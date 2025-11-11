@@ -1,0 +1,45 @@
+#include "n32g45x.h"
+#include "main.h"
+#include "delay.h"
+#include "TM1629A.h"
+#include "USART.h"
+#include "Timer.h"
+#include "LED_Key.h"
+
+
+int main()
+{
+    u8 key_value_temp = 0;
+    u8 key_status_temp = 0;
+    u8 key_value = 0;
+    u8 key_status = 0;
+    KEY_Info key_info;
+
+    USART2_Init(115200);
+    USART1_Init(115200);
+    TM1629A_GPIO_Init();
+    Timer6_Init();
+
+    RCC_EnableAPB1PeriphClk(RCC_APB1_PERIPH_WWDG, ENABLE);          // 使能WWDG时钟
+    WWDG_SetPrescalerDiv(WWDG_PRESCALER_DIV_8);                 // 设置预分频系数为8
+    WWDG_SetWValue(255);                        // 设置窗口值为255（最大窗口值）
+    WWDG_Enable(255);                   // 使能WWDG，窗口值为255
+
+    LED_EN(1);
+    TM1629A_Init(1);
+    area0(1);
+    while (1)
+    {
+        UART2_data_rec_update();
+        key_info = Key_get();
+
+        key_value = key_info.key_data;
+        key_status = key_info.key_status;
+//      USART_SendData(USART2, key_value);
+        // UART2_Fun();
+        LED_Key_Fun(key_value, key_status);
+        TM1629A_Send_All_Data();
+    }
+}
+
+

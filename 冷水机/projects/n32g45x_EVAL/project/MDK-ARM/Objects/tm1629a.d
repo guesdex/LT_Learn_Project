@@ -1,0 +1,41 @@
+.\objects\tm1629a.o: ..\..\my code\TM1629A.c
+.\objects\tm1629a.o: ..\..\..\..\firmware\CMSIS\device\n32g45x.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\CMSIS\core\core_cm4.h
+.\objects\tm1629a.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\CMSIS\core\cmsis_version.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\CMSIS\core\cmsis_compiler.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\CMSIS\core\cmsis_armcc.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\CMSIS\core\mpu_armv7.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\CMSIS\device\system_n32g45x.h
+.\objects\tm1629a.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\CMSIS\device\n32g45x_conf.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_adc.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\CMSIS\device\n32g45x.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_bkp.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_can.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_comp.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_crc.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dac.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dbg.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dma.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dvp.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_eth.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_exti.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_flash.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_gpio.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_i2c.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_iwdg.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_opamp.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_pwr.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_qspi.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rcc.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rtc.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_sdio.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_spi.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tim.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h
+.\objects\tm1629a.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h
+.\objects\tm1629a.o: ..\..\my code\TM1629A.h
+.\objects\tm1629a.o: ..\..\my code\delay.h
