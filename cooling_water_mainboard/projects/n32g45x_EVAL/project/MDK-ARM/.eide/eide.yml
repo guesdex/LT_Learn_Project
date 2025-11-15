@@ -1,0 +1,201 @@
+version: "4.1"
+name: main
+type: ARM
+deviceName: null
+packDir: null
+srcDirs:
+  - ../../mycode
+virtualFolder:
+  name: <virtual_root>
+  files: []
+  folders:
+    - name: STARTUP
+      files:
+        - path: ../../../../firmware/CMSIS/device/startup/startup_n32g45x.s
+      folders: []
+    - name: CMSIS
+      files:
+        - path: ../../../../firmware/CMSIS/device/system_n32g45x.c
+      folders: []
+    - name: FWLB
+      files:
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/misc.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_adc.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_bkp.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_can.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_comp.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_crc.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_dac.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_dbg.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_dma.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_dvp.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_eth.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_exti.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_flash.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_gpio.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_i2c.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_iwdg.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_opamp.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_pwr.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_qspi.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_rcc.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_rtc.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_sdio.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_spi.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_tim.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_tsc.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_usart.c
+        - path: ../../../../firmware/n32g45x_std_periph_driver/src/n32g45x_wwdg.c
+      folders: []
+    - name: USER
+      files:
+        - path: ../src/n32g45x_it.c
+        - path: ../src/main.c
+        - path: ../../bsp/src/delay.c
+      folders: []
+    - name: DOC
+      files: []
+      folders: []
+    - name: Mycode
+      files:
+        - path: ../../mycode/GPIO.c
+        - path: ../../mycode/Timer.c
+        - path: ../../mycode/USART.c
+        - path: ../../mycode/GPIO.h
+        - path: ../../mycode/Timer.h
+        - path: ../../mycode/USART.h
+      folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: 07e6e4e4a90360af2cf2b5854a5ea668
+targets:
+  N32G45x:
+    cppPreprocessAttrs:
+      defineList: []
+      incList:
+        - ../../../../firmware/CMSIS/core
+        - ../../../../firmware/CMSIS/device
+        - ../../../../firmware/n32g45x_std_periph_driver/src
+        - ../../mycode
+        - ../../bsp/src
+        - ../../bsp/inc
+        - ../../../../firmware/n32g45x_std_periph_driver/inc
+        - .cmsis/include
+        - RTE/_N32G45x
+      libList: []
+    excludeList: []
+    toolchain: AC5
+    toolchainConfigMap:
+      AC5:
+        archExtensions: ""
+        cpuType: Cortex-M4
+        floatingPointHardware: single
+        options:
+          version: 4
+          afterBuildTasks: []
+          asm-compiler: {}
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            CXX_FLAGS: --diag_suppress=1 --diag_suppress=1295
+            C_FLAGS: --diag_suppress=1 --diag_suppress=1295
+            c99-mode: true
+            one-elf-section-per-function: true
+            optimization: level-0
+            warnings: all-warnings
+          global:
+            output-debug-info: enable
+            use-microLIB: false
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            output-format: elf
+            ro-base: "0x08000000"
+            rw-base: "0x20000000"
+            xo-base: ""
+        scatterFilePath: ""
+        storageLayout:
+          RAM:
+            - id: 1
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 2
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 3
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 1
+              isChecked: true
+              mem:
+                size: "0x24000"
+                startAddr: "0x20000000"
+              noInit: false
+              tag: IRAM
+            - id: 2
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: IRAM
+          ROM:
+            - id: 1
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 2
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 3
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 1
+              isChecked: true
+              isStartup: true
+              mem:
+                size: "0x40000"
+                startAddr: "0x8000000"
+              tag: IROM
+            - id: 2
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: IROM
+        useCustomScatterFile: false
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+    uploader: JLink

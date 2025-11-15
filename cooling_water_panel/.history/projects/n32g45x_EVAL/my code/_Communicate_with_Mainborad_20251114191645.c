@@ -1,0 +1,18 @@
+#include "N32G45x.h"
+#include "_Communicate_with_Mainboard.h"
+#include "usart.h"
+#include "LED_Key.h"
+
+void _Send_to_Mainboard(void)
+{
+    USART_SendData(USART3, 0xAA);
+    USART_SendData(USART3, Start_flag);
+    USART_SendData(USART3, Heat_Cool_flag);
+    USART_SendData(USART3, Ozone_flag);
+    USART_SendData(USART3, Water_pump_flag);
+    USART_SendData(USART3, Temp_UpDown_flag);
+    USART_SendData(USART3, temp);
+    USART_SendData(USART3, water);
+    USART_SendData(USART3, 0X55);
+}
+
