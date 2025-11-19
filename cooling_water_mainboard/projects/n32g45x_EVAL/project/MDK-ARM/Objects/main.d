@@ -44,3 +44,4 @@
 .\objects\main.o: ..\..\mycode\NTC.h
 .\objects\main.o: ..\..\mycode\Mode_Fun.h
 .\objects\main.o: ..\..\mycode\_Communicate_with_Panel.h
+.\objects\main.o: ..\..\mycode\Buzzer.h

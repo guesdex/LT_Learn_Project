@@ -5,12 +5,13 @@
 TIM_TimeBaseInitType TIM_TimeBaseStructure;
 uint16_t PrescalerValue = 0;
 
-u16 delay_ms = 0;
-u16 wwwdg_time = 0;
+u8 time_count = 0;
+u32 delay_ms = 0;
+u32 wwwdg_time = 0;
 u16 buzzer_status = 0;
 u8 buzzer_on_flag = 0;
-u16 wifi_status_led_time = 0;
-u16 Relay_onoff_time = 0;
+u32 Pulse_cnt_ms = 0;   
+u32 Run_Time = 0;
 
 void Timer6_Init(void)
 {
@@ -31,6 +32,8 @@ void Timer6_Init(void)
 
    TIM_InitTimeBase(TIM6, &TIM_TimeBaseStructure);
 
+   
+
    NVIC_InitType NVIC_InitStructure;   
 
    NVIC_InitStructure.NVIC_IRQChannel                   = TIM6_IRQn;
@@ -45,7 +48,7 @@ void Timer6_Init(void)
 }
 
 
-u8 time_count = 0;
+
 void TIM6_IRQHandler(void)
 {
     if (TIM_GetIntStatus(TIM6, TIM_INT_UPDATE) != RESET)
@@ -57,11 +60,11 @@ void TIM6_IRQHandler(void)
             buzzer_status = ~buzzer_status;       // 每100us切换一次状态, 蜂鸣器频率5kHZ
             if(buzzer_status)
             {
-                GPIOA->PBSC = GPIO_PIN_12;          //  蜂鸣器引脚输出高电平
+                GPIOA->PBSC = GPIO_PIN_15;          //  蜂鸣器引脚输出高电平
             }
             else
             {
-                GPIOA->PBC = GPIO_PIN_12;          //  蜂鸣器引脚输出低电平
+                GPIOA->PBC = GPIO_PIN_15;          //  蜂鸣器引脚输出低电平
             }
         }
         time_count++;
@@ -86,13 +89,13 @@ void TIM6_IRQHandler(void)
                 wwwdg_time = 0;
                 WWDG_SetCnt(127);
             }
-            if(wifi_status_led_time < 100000)
+            if(Pulse_cnt_ms < 100000)
             {
-                wifi_status_led_time++;
+                Pulse_cnt_ms++;
             }
-            if(Relay_onoff_time < 100000)
+            if(Run_Time < 100000)
             {
-                Relay_onoff_time++;
+                Run_Time++;
             }
         }
     }

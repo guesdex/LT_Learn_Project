@@ -23,8 +23,8 @@ extern u8 Ozone_flag;              // 臭氧状态标志位 0：不开启 1：�
 extern u8 Water_pump_flag;         // 水泵状态标志位 0：不开启 1：开启
 extern u8 Temp_UpDown_flag;        // 温度设置标志位 0：降低 1：升高
 
-extern char temp;
-extern u8 water;
+extern char Temp_Set;
+extern u8 Water_Set;
 extern u8 LED_onoff;
 
 

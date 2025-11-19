@@ -143,7 +143,7 @@ void all_data_update(void)
     
     //此代码为平台自动生成，请按照实际数据修改每个可下发可上报函数和只上报函数
     mcu_dp_bool_update(DPID_SWITCH,Start_flag); //BOOL型数据上报;
-    mcu_dp_value_update(DPID_TEMP_SET,temp); //VALUE型数据上报;
+    mcu_dp_value_update(DPID_TEMP_SET,Temp_Set); //VALUE型数据上报;
     // mcu_dp_value_update(DPID_TEMP_CURRENT,当前当前温度); //VALUE型数据上报;
     mcu_dp_enum_update(DPID_MODE,Heat_Cool_flag); //枚举型数据上报;
     mcu_dp_bool_update(DPID_CHILD_LOCK,!Unlock_flag); //BOOL型数据上报;
@@ -207,7 +207,7 @@ static unsigned char dp_download_temp_set_handle(const unsigned char value[], un
     
     temp_set = mcu_get_dp_download_value(value,length);
     
-    temp = temp_set;
+    Temp_Set = temp_set;
     
     //There should be a report after processing the DP
     ret = mcu_dp_value_update(DPID_TEMP_SET,temp_set);
@@ -336,7 +336,7 @@ static unsigned char dp_download_temp_unit_convert_handle(const unsigned char va
         if(Unlock_flag == 1 && Start_flag == 1)
         {
             Temp_UpDown_flag = 0;
-            Temp_Set();
+            Temp_Set_Fun();
         }
         all_data_update();
         break;
@@ -345,7 +345,7 @@ static unsigned char dp_download_temp_unit_convert_handle(const unsigned char va
         if(Unlock_flag == 1 && Start_flag == 1)
         {
             Temp_UpDown_flag = 1;
-            Temp_Set();
+            Temp_Set_Fun();
         }
         all_data_update();
         break;

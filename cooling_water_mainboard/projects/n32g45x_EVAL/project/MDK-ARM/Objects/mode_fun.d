@@ -40,3 +40,5 @@
 .\objects\mode_fun.o: ..\..\mycode\Mode_Fun.h
 .\objects\mode_fun.o: ..\..\mycode\Relay.h
 .\objects\mode_fun.o: ..\..\mycode\_Communicate_with_Panel.h
+.\objects\mode_fun.o: ..\..\mycode\Timer.h
+.\objects\mode_fun.o: ..\..\mycode\NTC.h

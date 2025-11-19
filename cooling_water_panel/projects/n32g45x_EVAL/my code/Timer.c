@@ -5,11 +5,13 @@
 TIM_TimeBaseInitType TIM_TimeBaseStructure;
 uint16_t PrescalerValue = 0;
 
-u16 delay_ms = 0;
-u16 wwwdg_time = 0;
-u16 buzzer_status = 0;
+u32 delay_ms = 0;
+u32 wwwdg_time = 0;
+u32 buzzer_status = 0;
 u8 buzzer_on_flag = 0;
-u16 wifi_status_led_time = 0;
+u32 wifi_status_led_time = 0;
+u32 Temp_Set_Show_Time = 0;
+u32 Water_Set_Show_Time = 0;
 
 void Timer6_Init(void)
 {
@@ -88,6 +90,14 @@ void TIM6_IRQHandler(void)
             if(wifi_status_led_time < 100000)
             {
                 wifi_status_led_time++;
+            }
+            if(Temp_Set_Show_Time < 10000000)
+            {
+                Temp_Set_Show_Time++;
+            }
+            if(Water_Set_Show_Time < 10000000)
+            {
+                Water_Set_Show_Time++;
             }
         }
     }

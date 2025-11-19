@@ -1,8 +1,16 @@
 #include "n32g45x.h"
 #include "NTC.h"
 
-u16 ADC1_Value[2] = {0};
-u16 ADC2_Value[4] = {0};
+u16 ADC1_Value[2] = {
+  	ADC1_Channel_02_PA1,          // 环温NTC2
+	  ADC1_Channel_03_PA6           // 外盘管NTC
+};
+u16 ADC2_Value[4] = {
+  	ADC2_Channel_01_PA4,          // 出水管NTC
+    ADC2_Channel_02_PA5,          // 内盘管NTC
+    ADC2_Channel_04_PA7,          // 环温NTC1
+    ADC2_Channel_03_PB1,          // 压缩机
+};
 
 void ADC1_Init(void)
 {

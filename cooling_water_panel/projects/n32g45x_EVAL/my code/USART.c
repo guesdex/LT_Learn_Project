@@ -225,7 +225,7 @@ void USART3_IRQHandler(void)			// 处理USART3中断
 	{
     	USART3_rec[USART3_ZiJie_cnt] = USART_ReceiveData(USART3);
 		USART3_ZiJie_cnt++;
-		// USART_SendData(USART3, USART3_rec[USART3_ZiJie_cnt-1]);
+		// USART_SendData(USART2, USART3_rec[USART3_ZiJie_cnt-1]);
 		if(USART3_ZiJie_cnt >= USART3_rec_len)	USART3_ZiJie_cnt=0;
 		USART3_rec_time=0;	
 	}
@@ -250,6 +250,21 @@ void USART2_data_rec_update(void)			// 处理USART2接收数据
             USART2_rec_flag = 1;			// 标志位设置为1,表示接收到了数据
         }
         USART2_ZiJie_cnt = 0;				// 重置接收计数器,下次数据来的时候重置覆盖前面的
+    }
+}
+
+void USART3_data_rec_update(void)			// 处理USART3接收数据
+{
+    if(USART3_rec_time > 70)
+    {
+        USART3_rec_time = 0;
+        if(USART3_ZiJie_cnt > 2)			// 确保至少接收了3个字节
+        {
+			// USART_SendData(USART2, 0x55);
+            USART3_ZiJie_cnt_temp = USART3_ZiJie_cnt;
+            USART3_rec_flag = 1;
+        }
+		USART3_ZiJie_cnt = 0;
     }
 }
 

@@ -49,7 +49,9 @@ extern u8 USART3_send[USART3_send_len];
 
 void USART1_Init(uint32_t BaudRate);
 void USART2_Init(uint32_t BaudRate);
+void USART3_Init(uint32_t BaudRate);
 void USART2_data_rec_update(void);
+void USART3_data_rec_update(void);
 // u8 Key_get(void);
 // void UART2_Fun(void);
 

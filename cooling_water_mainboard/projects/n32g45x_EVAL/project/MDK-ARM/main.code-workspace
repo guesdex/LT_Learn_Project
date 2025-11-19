@@ -2,6 +2,9 @@
     "folders": [
         {
             "path": "."
+        },
+        {
+            "path": "../../../.."
         }
     ],
     "settings": {
@@ -22,7 +25,12 @@
             "*.c++": "cpp",
             "*.cpp": "cpp",
             "*.cxx": "cpp",
-            "*.cc": "cpp"
+            "*.cc": "cpp",
+            "compare": "c",
+            "limits": "c",
+            "type_traits": "c",
+            "cmath": "c",
+            "typeinfo": "c"
         },
         "[yaml]": {
             "editor.insertSpaces": true,

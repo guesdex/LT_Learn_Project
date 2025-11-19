@@ -46,6 +46,9 @@ int main()
     while (1)
     {
         USART2_data_rec_update();
+        USART3_data_rec_update();
+        
+        Receive_with_Panel();
         key_info = Key_get();
         if(Wifi_flag == 1) wifi_uart_service();
 
@@ -55,7 +58,6 @@ int main()
         Key_Fun(key_value, key_status);
         
         TM1629A_Send_All_Data();
-        _Send_to_Mainboard();
     }
 }
 

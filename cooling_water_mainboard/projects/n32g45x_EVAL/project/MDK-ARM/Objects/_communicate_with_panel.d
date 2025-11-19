@@ -39,3 +39,5 @@
 .\objects\_communicate_with_panel.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h
 .\objects\_communicate_with_panel.o: ..\..\mycode\_Communicate_with_Panel.h
 .\objects\_communicate_with_panel.o: ..\..\mycode\USART.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\Mode_Fun.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\Timer.h

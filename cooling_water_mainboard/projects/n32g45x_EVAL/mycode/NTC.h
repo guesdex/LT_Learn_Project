@@ -29,6 +29,11 @@
 #define Compressor_AD_Port                GPIOB
 #define Compressor_AD_Pin                 GPIO_PIN_1
 
+extern u16 ADC1_Value[2];
+extern u16 ADC2_Value[4];
+
+
+
 void NTC_Init(void);
 
 #endif
