@@ -30,7 +30,19 @@
             "limits": "c",
             "type_traits": "c",
             "cmath": "c",
-            "typeinfo": "c"
+            "typeinfo": "c",
+            "cstdio": "c",
+            "cstdint": "c",
+            "bit": "c",
+            "cctype": "c",
+            "climits": "c",
+            "concepts": "c",
+            "cstdarg": "c",
+            "cstdlib": "c",
+            "new": "c",
+            "cinttypes": "c",
+            "cstdbool": "c",
+            "*.rh": "c"
         },
         "[yaml]": {
             "editor.insertSpaces": true,

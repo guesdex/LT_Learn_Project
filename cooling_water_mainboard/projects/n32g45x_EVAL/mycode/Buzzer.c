@@ -2,6 +2,10 @@
 #include "Buzzer.h"
 #include "Timer.h"
 
+u8 Upgrade_ok = 0;
+u8 Upgrade_Step = 0;
+
+
 void Buzzer_Init(void)
 {
     GPIO_InitType GPIO_InitStructure;
@@ -27,3 +31,73 @@ void Buzzer_Off(void)
     buzzer_on_flag = 0;
 //    USART_SendData(USART2, 0xAA);
 }
+
+void Buzzer_Upgrade_Sound(void)
+{
+    // 如果升级成功，就蜂鸣器响两声
+    if(Upgrade_ok == 1)
+    {
+        if(Upgrade_Step == 0)
+        {
+            Buzzer_Off();
+            if(Buzzer_time > 99)
+            {
+                Buzzer_time = 0;
+                Upgrade_Step = 1;
+            }
+        }
+        else if(Upgrade_Step == 1)
+        {
+            Buzzer_On();
+            if(Buzzer_time > 99)
+            {
+                Buzzer_time = 0;
+                Upgrade_Step = 2;
+            }
+        }
+        else if(Upgrade_Step == 2)
+        {
+            Buzzer_Off();
+            if(Buzzer_time > 99)
+            {
+                Buzzer_time = 0;
+                Upgrade_Step = 3;
+            }
+        }
+        else if(Upgrade_Step == 3)
+        {
+            Buzzer_On();
+            if(Buzzer_time > 99)
+            {
+                Buzzer_time = 0;
+                Upgrade_Step = 0;
+                Buzzer_Off();
+                Upgrade_ok = 0;
+            }
+        }
+    }
+    // 如果升级失败，就蜂鸣器响一声
+    else if(Upgrade_ok == 0)    
+    {
+        if(Upgrade_Step == 0)
+        {
+            Buzzer_Off();
+            if(Buzzer_time > 99)
+            {
+                Buzzer_time = 0;
+                Upgrade_Step = 1;
+            }
+        }
+        else if(Upgrade_Step == 1)
+        {
+            Buzzer_On();
+            if(Buzzer_time > 999)
+            {
+                Buzzer_time = 0;
+                Upgrade_Step = 0;
+                Buzzer_Off();
+            }
+        }
+    }
+}
+

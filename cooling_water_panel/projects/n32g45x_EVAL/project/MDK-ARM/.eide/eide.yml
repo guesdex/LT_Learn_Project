@@ -82,6 +82,7 @@ targets:
         - ../../my code
         - .cmsis/include
         - RTE/_N32G45x
+        - ../../mcu_sdk
       libList: []
     excludeList: []
     toolchain: AC5

@@ -626,6 +626,26 @@
               <FileType>5</FileType>
               <FilePath>..\..\mycode\_Communicate_with_Panel.h</FilePath>
             </File>
+            <File>
+              <FileName>Flash_RD.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mycode\Flash_RD.c</FilePath>
+            </File>
+            <File>
+              <FileName>Flash_RD.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\mycode\Flash_RD.h</FilePath>
+            </File>
+            <File>
+              <FileName>IAP.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mycode\IAP.c</FilePath>
+            </File>
+            <File>
+              <FileName>IAP.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\mycode\IAP.h</FilePath>
+            </File>
           </Files>
         </Group>
       </Groups>

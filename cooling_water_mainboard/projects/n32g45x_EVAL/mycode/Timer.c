@@ -12,6 +12,7 @@ u16 buzzer_status = 0;
 u8 buzzer_on_flag = 0;
 u32 Pulse_cnt_ms = 0;   
 u32 Run_Time = 0;
+u32 Buzzer_time = 0;
 
 void Timer6_Init(void)
 {
@@ -96,6 +97,10 @@ void TIM6_IRQHandler(void)
             if(Run_Time < 100000)
             {
                 Run_Time++;
+            }
+            if(Buzzer_time < 100000)
+            {
+                Buzzer_time++;
             }
         }
     }

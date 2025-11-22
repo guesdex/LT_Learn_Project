@@ -6,6 +6,7 @@ extern u32 delay_ms;
 extern u8 buzzer_on_flag;
 extern u32 Pulse_cnt_ms;
 extern u32 Run_Time;
+extern u32 Buzzer_time;
 
 
 
