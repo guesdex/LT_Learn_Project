@@ -1,4 +1,5 @@
 .\objects\_communicate_with_panel.o: ..\..\mycode\_Communicate_with_Panel.c
+.\objects\_communicate_with_panel.o: ..\inc\main.h
 .\objects\_communicate_with_panel.o: ..\..\..\..\firmware\CMSIS\device\n32g45x.h
 .\objects\_communicate_with_panel.o: ..\..\..\..\firmware\CMSIS\core\core_cm4.h
 .\objects\_communicate_with_panel.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -37,7 +38,15 @@
 .\objects\_communicate_with_panel.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h
 .\objects\_communicate_with_panel.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h
 .\objects\_communicate_with_panel.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h
-.\objects\_communicate_with_panel.o: ..\..\mycode\_Communicate_with_Panel.h
-.\objects\_communicate_with_panel.o: ..\..\mycode\USART.h
-.\objects\_communicate_with_panel.o: ..\..\mycode\Mode_Fun.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\usart.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\Relay.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\delay.h
 .\objects\_communicate_with_panel.o: ..\..\mycode\Timer.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\NTC.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\Mode_Fun.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\_Communicate_with_Panel.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\Buzzer.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\Flash_RD.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\WaterFlow.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\IAP.h
+.\objects\_communicate_with_panel.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

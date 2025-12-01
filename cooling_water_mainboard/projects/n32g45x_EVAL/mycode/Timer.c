@@ -1,6 +1,4 @@
-#include "n32g45x.h"
-#include "Timer.h"
-#include "USART.h"
+#include "main.h"
 
 TIM_TimeBaseInitType TIM_TimeBaseStructure;
 uint16_t PrescalerValue = 0;
@@ -8,11 +6,15 @@ uint16_t PrescalerValue = 0;
 u8 time_count = 0;
 u32 delay_ms = 0;
 u32 wwwdg_time = 0;
-u16 buzzer_status = 0;
+u8 buzzer_status = 0;
 u8 buzzer_on_flag = 0;
 u32 Pulse_cnt_ms = 0;   
 u32 Run_Time = 0;
 u32 Buzzer_time = 0;
+u32 CompressorClose_time = 180000;     // 压缩机关闭时间，关闭压缩机后等待180s再开启
+u32 CompressorOpen_time = 120000;      // 压缩机开启时间，开启压缩机后等待120s再关闭
+
+
 
 void Timer6_Init(void)
 {
@@ -55,7 +57,6 @@ void TIM6_IRQHandler(void)
     if (TIM_GetIntStatus(TIM6, TIM_INT_UPDATE) != RESET)
     {
         TIM_ClrIntPendingBit(TIM6, TIM_INT_UPDATE);
-//        GPIO_DOWN(GPIOA,GPIO_PIN_12);
         if(buzzer_on_flag == 1)             // 蜂鸣器使能标志位为1时, 才会执行蜂鸣器操作
         {
             buzzer_status = ~buzzer_status;       // 每100us切换一次状态, 蜂鸣器频率5kHZ
@@ -102,6 +103,17 @@ void TIM6_IRQHandler(void)
             {
                 Buzzer_time++;
             }
+            if(CompressorClose_time < 1000000)
+            {
+                CompressorClose_time++;
+            }
+            if(CompressorOpen_time < 1000000)
+            {
+                CompressorOpen_time++;
+            }
         }
     }
 }
+
+
+

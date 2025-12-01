@@ -1,5 +1,4 @@
-#include "n32g45x.h"
-#include "Relay.h"
+#include "main.h"
 
 void Relay_Init(void)
 {
@@ -78,12 +77,24 @@ void Fan_OFF(void)
   GPIO_ResetBits(Fan_Port, Fan_Pin);
 }
 
+u8 CompressorRun_flag = 0;  // 压缩机运行标志位
+
 void Compressor_ON(void)
 {
+  if(CompressorRun_flag = 0)
+  {
+      CompressorRun_flag = 1;
+      CompressorOpen_time = 0;
+  }
   GPIO_SetBits(Compressor_Port, Compressor_Pin);
 }
 
 void Compressor_OFF(void)
 {
+  if(CompressorRun_flag = 1)
+  {
+      CompressorRun_flag = 0;
+      CompressorClose_time = 0;
+  }
   GPIO_ResetBits(Compressor_Port, Compressor_Pin);
 }

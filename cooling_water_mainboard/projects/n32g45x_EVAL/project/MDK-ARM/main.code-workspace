@@ -42,7 +42,17 @@
             "new": "c",
             "cinttypes": "c",
             "cstdbool": "c",
-            "*.rh": "c"
+            "*.rh": "c",
+            "string": "c",
+            "numbers": "c",
+            "random": "c",
+            "optional": "c",
+            "ranges": "c",
+            "tuple": "c",
+            "variant": "c",
+            "streambuf": "c",
+            "iosfwd": "c",
+            "system_error": "c"
         },
         "[yaml]": {
             "editor.insertSpaces": true,

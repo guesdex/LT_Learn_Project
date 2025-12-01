@@ -1,5 +1,4 @@
-#include "n32g45x.h"
-#include "usart.h"
+#include "main.h"
 
 //-------------------------------
 u8 USART2_rec_flag=0;
@@ -141,7 +140,7 @@ void USART2_IRQHandler(void)			// 处理USART2中断
 		USART2_ZiJie_cnt++;
 		// USART_SendData(USART2, USART2_rec[USART2_ZiJie_cnt-1]);
 		if(USART2_ZiJie_cnt >= USART2_rec_len)	USART2_ZiJie_cnt=0;
-		USART2_rec_time=0;	
+		USART2_rec_time=0;
 	}
 
 	if (USART_GetIntStatus(USART2, USART_INT_TXDE) != RESET)

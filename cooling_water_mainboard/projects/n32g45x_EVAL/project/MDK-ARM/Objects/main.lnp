@@ -39,6 +39,10 @@
 ".\objects\ntc.o"
 ".\objects\mode_fun.o"
 ".\objects\_communicate_with_panel.o"
+".\objects\flash_rd.o"
+".\objects\iap.o"
+".\objects\flash_usart.o"
+".\objects\waterflow.o"
 --strict --scatter ".\Objects\main.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

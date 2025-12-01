@@ -1,4 +1,5 @@
 .\objects\timer.o: ..\..\mycode\Timer.c
+.\objects\timer.o: ..\inc\main.h
 .\objects\timer.o: ..\..\..\..\firmware\CMSIS\device\n32g45x.h
 .\objects\timer.o: ..\..\..\..\firmware\CMSIS\core\core_cm4.h
 .\objects\timer.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -37,5 +38,15 @@
 .\objects\timer.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h
 .\objects\timer.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h
 .\objects\timer.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h
+.\objects\timer.o: ..\..\mycode\usart.h
+.\objects\timer.o: ..\..\mycode\Relay.h
+.\objects\timer.o: ..\..\mycode\delay.h
 .\objects\timer.o: ..\..\mycode\Timer.h
-.\objects\timer.o: ..\..\mycode\USART.h
+.\objects\timer.o: ..\..\mycode\NTC.h
+.\objects\timer.o: ..\..\mycode\Mode_Fun.h
+.\objects\timer.o: ..\..\mycode\_Communicate_with_Panel.h
+.\objects\timer.o: ..\..\mycode\Buzzer.h
+.\objects\timer.o: ..\..\mycode\Flash_RD.h
+.\objects\timer.o: ..\..\mycode\WaterFlow.h
+.\objects\timer.o: ..\..\mycode\IAP.h
+.\objects\timer.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

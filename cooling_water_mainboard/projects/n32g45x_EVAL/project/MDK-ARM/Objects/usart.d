@@ -1,4 +1,5 @@
 .\objects\usart.o: ..\..\mycode\USART.c
+.\objects\usart.o: ..\inc\main.h
 .\objects\usart.o: ..\..\..\..\firmware\CMSIS\device\n32g45x.h
 .\objects\usart.o: ..\..\..\..\firmware\CMSIS\core\core_cm4.h
 .\objects\usart.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -38,3 +39,14 @@
 .\objects\usart.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h
 .\objects\usart.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h
 .\objects\usart.o: ..\..\mycode\usart.h
+.\objects\usart.o: ..\..\mycode\Relay.h
+.\objects\usart.o: ..\..\mycode\delay.h
+.\objects\usart.o: ..\..\mycode\Timer.h
+.\objects\usart.o: ..\..\mycode\NTC.h
+.\objects\usart.o: ..\..\mycode\Mode_Fun.h
+.\objects\usart.o: ..\..\mycode\_Communicate_with_Panel.h
+.\objects\usart.o: ..\..\mycode\Buzzer.h
+.\objects\usart.o: ..\..\mycode\Flash_RD.h
+.\objects\usart.o: ..\..\mycode\WaterFlow.h
+.\objects\usart.o: ..\..\mycode\IAP.h
+.\objects\usart.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

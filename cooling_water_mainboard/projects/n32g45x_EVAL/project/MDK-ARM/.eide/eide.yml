@@ -83,6 +83,7 @@ targets:
         - ../../../../firmware/n32g45x_std_periph_driver/inc
         - .cmsis/include
         - RTE/_N32G45x
+        - ../inc
       libList: []
     excludeList: []
     toolchain: AC5

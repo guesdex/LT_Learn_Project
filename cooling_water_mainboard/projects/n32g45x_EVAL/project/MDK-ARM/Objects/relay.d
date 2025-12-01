@@ -1,4 +1,5 @@
 .\objects\relay.o: ..\..\mycode\Relay.c
+.\objects\relay.o: ..\inc\main.h
 .\objects\relay.o: ..\..\..\..\firmware\CMSIS\device\n32g45x.h
 .\objects\relay.o: ..\..\..\..\firmware\CMSIS\core\core_cm4.h
 .\objects\relay.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -37,4 +38,15 @@
 .\objects\relay.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h
 .\objects\relay.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h
 .\objects\relay.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h
+.\objects\relay.o: ..\..\mycode\usart.h
 .\objects\relay.o: ..\..\mycode\Relay.h
+.\objects\relay.o: ..\..\mycode\delay.h
+.\objects\relay.o: ..\..\mycode\Timer.h
+.\objects\relay.o: ..\..\mycode\NTC.h
+.\objects\relay.o: ..\..\mycode\Mode_Fun.h
+.\objects\relay.o: ..\..\mycode\_Communicate_with_Panel.h
+.\objects\relay.o: ..\..\mycode\Buzzer.h
+.\objects\relay.o: ..\..\mycode\Flash_RD.h
+.\objects\relay.o: ..\..\mycode\WaterFlow.h
+.\objects\relay.o: ..\..\mycode\IAP.h
+.\objects\relay.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

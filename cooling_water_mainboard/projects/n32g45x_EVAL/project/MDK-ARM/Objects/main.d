@@ -1,4 +1,5 @@
 .\objects\main.o: ..\src\main.c
+.\objects\main.o: ..\inc\main.h
 .\objects\main.o: ..\..\..\..\firmware\CMSIS\device\n32g45x.h
 .\objects\main.o: ..\..\..\..\firmware\CMSIS\core\core_cm4.h
 .\objects\main.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -45,3 +46,7 @@
 .\objects\main.o: ..\..\mycode\Mode_Fun.h
 .\objects\main.o: ..\..\mycode\_Communicate_with_Panel.h
 .\objects\main.o: ..\..\mycode\Buzzer.h
+.\objects\main.o: ..\..\mycode\Flash_RD.h
+.\objects\main.o: ..\..\mycode\WaterFlow.h
+.\objects\main.o: ..\..\mycode\IAP.h
+.\objects\main.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

@@ -1,8 +1,4 @@
-#include "n32g45x.h"
-#include "_Communicate_with_Panel.h"
-#include "USART.h"
-#include "Mode_Fun.h"
-#include "Timer.h"
+#include "main.h"
 
 
 
@@ -42,7 +38,7 @@ void Send_to_Panel(void)
         while(USART_GetFlagStatus(USART3, USART_FLAG_TXDE) == RESET);
         USART_SendData(USART3, 0xAA);
         while(USART_GetFlagStatus(USART3, USART_FLAG_TXDE) == RESET);
-        USART_SendData(USART3, Temp);
+        USART_SendData(USART3, ExhalentSiphonTemp_Index);
         while(USART_GetFlagStatus(USART3, USART_FLAG_TXDE) == RESET);
         USART_SendData(USART3, WaterFlow);
         while(USART_GetFlagStatus(USART3, USART_FLAG_TXDE) == RESET);
@@ -51,3 +47,6 @@ void Send_to_Panel(void)
         USART_SendData(USART3, WaterFlow_Error_Flag);
     }
 }
+
+
+

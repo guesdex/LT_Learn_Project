@@ -21,10 +21,6 @@
 #define LoopTemp2_Port                    GPIOA
 #define LoopTemp2_Pin                     GPIO_PIN_1
 
-// 定义流量计端口和引脚
-#define FlowMeter_Port                    GPIOB
-#define FlowMeter_Pin                     GPIO_PIN_0
-
 // 定义压缩机AD端口和引脚
 #define Compressor_AD_Port                GPIOB
 #define Compressor_AD_Pin                 GPIO_PIN_1
@@ -32,8 +28,18 @@
 extern u16 ADC1_Value[2];
 extern u16 ADC2_Value[4];
 
+extern const unsigned long _5K_DianZu[150];
+extern const unsigned long _50K_DianZu[190];
+extern u8 ExhalentSiphonTemp_Index;         // 出水管温度表索引，实际温度需要-40
+extern u8 InnerDiskTemp_Index;         // 内盘温度表索引，实际温度需要-40
+extern u8 OuterCoilTemp_Index;         // 外盘管温度表索引，实际温度需要-40
+extern u8 LoopTemp1_Index;         // 环温NTC1温度表索引，实际温度需要-40
+extern u8 LoopTemp2_Index;         // 环温NTC2温度表索引，实际温度需要-40
+
 
 
 void NTC_Init(void);
 
 #endif
+
+

@@ -1,8 +1,8 @@
-#include "n32g45x.h"
-#include "IAP.h"
+#include "main.h"
+
+u8 flash_buf[2060];
 
 iapfun jump2app; 
-u16 iapbuf[1024]; 
 
 
 __asm void MSR_MSP(u32 addr)  // 定义汇编函数：无返回值，参数是32位地址addr
@@ -44,7 +44,7 @@ int32_t app_flag_write(uint32_t data ,uint32_t start_add)
     return 0;
 }
 
-#define FLASH_PAGE_SIZE 		2048			 	
+	
 
 /**
  * @brief 向指定地址写入数组数据
@@ -57,15 +57,14 @@ int32_t app_flash_write(uint32_t *data ,uint32_t Flash_address)
     uint32_t i;
 	uint32_t start_add;
 	start_add = Flash_address;
-		
+
 	FLASH_Unlock();
 	//
 	for(i = 0;i<FLASH_PAGE_SIZE/FLASH_PAGE_SIZE;i++)
 	{
 		FLASH_EraseOnePage(start_add+i*FLASH_PAGE_SIZE);			// 先擦除一页
-	}
-	//
-	for(i=0;i<FLASH_PAGE_SIZE/4 ;i++)
+	} 
+	for(i=0;i<(FLASH_PAGE_SIZE/4);i++)
 	{
 		if (FLASH_COMPL != FLASH_ProgramWord(start_add+i*4, data[i]))		// 写入数据后，检查是否写入成功
 		{
@@ -80,16 +79,19 @@ int32_t app_flash_write(uint32_t *data ,uint32_t Flash_address)
 }
 /**
  * @brief 更新APP代码
- * 
+ * bas
  */
-void IAP_UPDATE_APP(void)
+
+uint8_t pages_number = 0;
+uint32_t ready_write_addr = 0;
+uint8_t Flash_write_ok = 0;
+void iap_update_app(void)
 {
-	ready_write_addr = FLASH_APP_BASE_ADDR + pages_number*2048;
-
-	// while(app_flash_write((uint32_t *)flash_buf , ready_write_addr));		//  IAP upgrade 2K each time
-
-	// memset(flash_buf,0x00,2048);
-	pages_number++;
-
+    ready_write_addr = FLASH_APP_BASE_ADDR + pages_number*2048;
+    //
+    while(app_flash_write((uint32_t *)flash_buf, ready_write_addr)); //IAP upgrade 2K each time
+    //
+    memset(flash_buf,0x00,2048);
+    pages_number++;
 }
 

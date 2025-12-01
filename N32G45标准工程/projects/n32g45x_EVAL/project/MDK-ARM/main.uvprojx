@@ -339,7 +339,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\..\..\..\firmware\CMSIS\core;..\..\..\..\firmware\CMSIS\device;..\..\..\..\firmware\n32g45x_std_periph_driver\src;..\..\mycode;..\..\bsp\src;..\..\bsp\inc;..\..\..\..\firmware\n32g45x_std_periph_driver\inc</IncludePath>
+              <IncludePath>..\..\..\..\firmware\CMSIS\core;..\..\..\..\firmware\CMSIS\device;..\..\..\..\firmware\n32g45x_std_periph_driver\src;..\..\mycode;..\..\bsp\src;..\..\bsp\inc;..\..\..\..\firmware\n32g45x_std_periph_driver\inc;..\inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>

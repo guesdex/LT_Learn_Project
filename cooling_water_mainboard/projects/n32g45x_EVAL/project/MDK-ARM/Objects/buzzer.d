@@ -1,4 +1,5 @@
 .\objects\buzzer.o: ..\..\mycode\Buzzer.c
+.\objects\buzzer.o: ..\inc\main.h
 .\objects\buzzer.o: ..\..\..\..\firmware\CMSIS\device\n32g45x.h
 .\objects\buzzer.o: ..\..\..\..\firmware\CMSIS\core\core_cm4.h
 .\objects\buzzer.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -37,5 +38,15 @@
 .\objects\buzzer.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h
 .\objects\buzzer.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h
 .\objects\buzzer.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h
-.\objects\buzzer.o: ..\..\mycode\Buzzer.h
+.\objects\buzzer.o: ..\..\mycode\usart.h
+.\objects\buzzer.o: ..\..\mycode\Relay.h
+.\objects\buzzer.o: ..\..\mycode\delay.h
 .\objects\buzzer.o: ..\..\mycode\Timer.h
+.\objects\buzzer.o: ..\..\mycode\NTC.h
+.\objects\buzzer.o: ..\..\mycode\Mode_Fun.h
+.\objects\buzzer.o: ..\..\mycode\_Communicate_with_Panel.h
+.\objects\buzzer.o: ..\..\mycode\Buzzer.h
+.\objects\buzzer.o: ..\..\mycode\Flash_RD.h
+.\objects\buzzer.o: ..\..\mycode\WaterFlow.h
+.\objects\buzzer.o: ..\..\mycode\IAP.h
+.\objects\buzzer.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

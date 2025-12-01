@@ -82,7 +82,7 @@
           <AfterMake>
             <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name></UserProg1Name>
+            <UserProg1Name>E:\LT\Soft\Keil_v5\ARM\ARMCC\bin\fromelf.exe --bin -o E:\LT\Learn_project\cooling_water_mainboard\projects\n32g45x_EVAL\project\MDK-ARM\Objects\main.bin E:\LT\Learn_project\cooling_water_mainboard\projects\n32g45x_EVAL\project\MDK-ARM\Objects\main.axf</UserProg1Name>
             <UserProg2Name></UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
@@ -275,8 +275,8 @@
               </OCR_RVCT3>
               <OCR_RVCT4>
                 <Type>1</Type>
-                <StartAddress>0x8000000</StartAddress>
-                <Size>0x40000</Size>
+                <StartAddress>0x8010000</StartAddress>
+                <Size>0x30000</Size>
               </OCR_RVCT4>
               <OCR_RVCT5>
                 <Type>1</Type>
@@ -339,7 +339,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\..\..\..\firmware\CMSIS\core;..\..\..\..\firmware\CMSIS\device;..\..\..\..\firmware\n32g45x_std_periph_driver\src;..\..\mycode;..\..\bsp\src;..\..\bsp\inc;..\..\..\..\firmware\n32g45x_std_periph_driver\inc</IncludePath>
+              <IncludePath>..\..\..\..\firmware\CMSIS\core;..\..\..\..\firmware\CMSIS\device;..\..\..\..\firmware\n32g45x_std_periph_driver\src;..\..\mycode;..\..\bsp\src;..\..\bsp\inc;..\..\..\..\firmware\n32g45x_std_periph_driver\inc;..\inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -645,6 +645,26 @@
               <FileName>IAP.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\mycode\IAP.h</FilePath>
+            </File>
+            <File>
+              <FileName>Flash_usart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mycode\Flash_usart.c</FilePath>
+            </File>
+            <File>
+              <FileName>Flash_usart.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\mycode\Flash_usart.h</FilePath>
+            </File>
+            <File>
+              <FileName>WaterFlow.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mycode\WaterFlow.c</FilePath>
+            </File>
+            <File>
+              <FileName>WaterFlow.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\mycode\WaterFlow.h</FilePath>
             </File>
           </Files>
         </Group>

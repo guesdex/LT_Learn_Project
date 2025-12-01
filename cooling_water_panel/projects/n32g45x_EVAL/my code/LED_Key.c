@@ -225,6 +225,7 @@ void Unlock_Show()                   // 解锁/上锁显示函数，实现解锁
 
 void LED_Temp_Show(void)            // 温度显示函数，实现温度显示
 {
+    char Temp = Temp_Index - 40;
     if(Unlock_flag == 0 || Start_flag == 0) return;
     if(Temp_Set_Show_Time < 3000)
     {
@@ -237,8 +238,16 @@ void LED_Temp_Show(void)            // 温度显示函数，实现温度显示
     {
         if(Temp_Error_Flag == 0)
         {
-            area6(Temp/10);
-            area7(Temp%10);
+            if(Temp >= 0)
+            {
+                area6((Temp)/10);
+                area7((Temp)%10);
+            }
+            else
+            {
+                area6(14);
+                area7(3);
+            }
             area8(1);
             area9(12);
         }

@@ -1,4 +1,5 @@
 .\objects\mode_fun.o: ..\..\mycode\Mode_Fun.c
+.\objects\mode_fun.o: ..\inc\main.h
 .\objects\mode_fun.o: ..\..\..\..\firmware\CMSIS\device\n32g45x.h
 .\objects\mode_fun.o: ..\..\..\..\firmware\CMSIS\core\core_cm4.h
 .\objects\mode_fun.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -37,8 +38,15 @@
 .\objects\mode_fun.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h
 .\objects\mode_fun.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h
 .\objects\mode_fun.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h
-.\objects\mode_fun.o: ..\..\mycode\Mode_Fun.h
+.\objects\mode_fun.o: ..\..\mycode\usart.h
 .\objects\mode_fun.o: ..\..\mycode\Relay.h
-.\objects\mode_fun.o: ..\..\mycode\_Communicate_with_Panel.h
+.\objects\mode_fun.o: ..\..\mycode\delay.h
 .\objects\mode_fun.o: ..\..\mycode\Timer.h
 .\objects\mode_fun.o: ..\..\mycode\NTC.h
+.\objects\mode_fun.o: ..\..\mycode\Mode_Fun.h
+.\objects\mode_fun.o: ..\..\mycode\_Communicate_with_Panel.h
+.\objects\mode_fun.o: ..\..\mycode\Buzzer.h
+.\objects\mode_fun.o: ..\..\mycode\Flash_RD.h
+.\objects\mode_fun.o: ..\..\mycode\WaterFlow.h
+.\objects\mode_fun.o: ..\..\mycode\IAP.h
+.\objects\mode_fun.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

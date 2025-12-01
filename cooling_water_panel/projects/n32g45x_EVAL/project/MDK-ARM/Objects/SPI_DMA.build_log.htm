@@ -27,12 +27,24 @@ Project File Date:  11/17/2025
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 6 (build 750)', folder: 'E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin'
 Build target 'N32G45x'
-compiling USART.c...
+compiling _Communicate_with_Mainborad.c...
+compiling LED_Key.c...
+..\..\my code\LED_Key.c(241): warning:  #186-D: pointless comparison of unsigned integer with zero
+              if(Temp >= 0)
+..\..\my code\LED_Key.c(408): warning:  #223-D: function "all_data_update" declared implicitly
+          case 1: Start_Fun(); all_data_update();_Send_to_Mainboard(); break;            // 每次进入按键，先清除所有LED
+..\..\my code\LED_Key.c(417): warning:  #223-D: function "mcu_reset_wifi" declared implicitly
+          case 7: if(key_status == 1) mcu_reset_wifi();      // 长按wifi重置       
+..\..\my code\LED_Key.c: 3 warnings, 0 errors
+compiling main.c...
+..\src\main.c(33): warning:  #188-D: enumerated type mixed with another type
+      RCC_EnableAPB1PeriphClk(RCC_APB1_PERIPH_WWDG, ENABLE);          // 使能WWDG时钟
+..\src\main.c: 1 warning, 0 errors
 linking...
-Program Size: Code=12424 RO-data=548 RW-data=120 ZI-data=6992  
+Program Size: Code=12440 RO-data=548 RW-data=120 ZI-data=6992  
 FromELF: creating hex file...
 After Build - User command #1: fromelf --bin --output=.\bin\SPI_DMA.bin .\Objects\SPI_DMA.axf
-".\Objects\SPI_DMA.axf" - 0 Error(s), 0 Warning(s).
+".\Objects\SPI_DMA.axf" - 0 Error(s), 4 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -46,7 +58,7 @@ Package Vendor: Nationstech
   E:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device
 
 <h2>Collection of Component Files used:</h2>
-Build Time Elapsed:  00:00:01
+Build Time Elapsed:  00:00:02
 </pre>
 </body>
 </html>

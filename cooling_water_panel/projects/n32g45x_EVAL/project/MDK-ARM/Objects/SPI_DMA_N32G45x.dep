@@ -1117,7 +1117,7 @@ I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E53505C)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
 I (..\..\mcu_sdk\protocol.h)(0x6912AC41)
 I (..\..\mcu_sdk\system.h)(0x690D8A8E)
-I (..\..\my code\_Communicate_with_Mainboard.h)(0x691C2B75)
+I (..\..\my code\_Communicate_with_Mainboard.h)(0x69259EAE)
 F (..\src\n32g45x_it.c)(0x684E8F7F)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I "..\..\..\..\..\..\Soft\Keil\Keil V5\ARM\ARMCC\include\rw" -I ..\..\bsp\inc -I ..\inc -I "..\..\my code" -I ..\..\mcu_sdk-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_ -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\objects\n32g45x_it.o --omf_browse .\objects\n32g45x_it.crf --depend .\objects\n32g45x_it.d)
 I (..\inc\n32g45x_it.h)(0x684E8F7F)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
@@ -1323,7 +1323,7 @@ I (..\..\my code\usart.h)(0x691C356C)
 I (..\..\my code\LED_Key.h)(0x691C2E85)
 I (..\..\mcu_sdk\mcu_api.h)(0x690D8A8E)
 F (..\..\my code\USART.h)(0x691C356C)()
-F (..\..\my code\LED_Key.c)(0x691C33C0)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I "..\..\..\..\..\..\Soft\Keil\Keil V5\ARM\ARMCC\include\rw" -I ..\..\bsp\inc -I ..\inc -I "..\..\my code" -I ..\..\mcu_sdk-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_ -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\objects\led_key.o --omf_browse .\objects\led_key.crf --depend .\objects\led_key.d)
+F (..\..\my code\LED_Key.c)(0x69259EC5)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I "..\..\..\..\..\..\Soft\Keil\Keil V5\ARM\ARMCC\include\rw" -I ..\..\bsp\inc -I ..\inc -I "..\..\my code" -I ..\..\mcu_sdk-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_ -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\objects\led_key.o --omf_browse .\objects\led_key.crf --depend .\objects\led_key.d)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
 I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
@@ -1368,7 +1368,7 @@ I (..\..\my code\Timer.h)(0x691C2E63)
 I (..\..\my code\delay.h)(0x6900C3C6)
 I (..\..\my code\Buzzer.h)(0x6909E519)
 I (..\..\my code\WBR3.h)(0x69142A94)
-I (..\..\my code\_Communicate_with_Mainboard.h)(0x691C2B75)
+I (..\..\my code\_Communicate_with_Mainboard.h)(0x69259EAE)
 F (..\..\my code\LED_Key.h)(0x691C2E85)()
 F (..\..\my code\Buzzer.c)(0x690C9137)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I "..\..\..\..\..\..\Soft\Keil\Keil V5\ARM\ARMCC\include\rw" -I ..\..\bsp\inc -I ..\inc -I "..\..\my code" -I ..\..\mcu_sdk-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_ -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\objects\buzzer.o --omf_browse .\objects\buzzer.crf --depend .\objects\buzzer.d)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
@@ -1459,8 +1459,8 @@ I (..\..\mcu_sdk\system.h)(0x690D8A8E)
 I (..\..\my code\timer.h)(0x691C2E63)
 I (..\..\my code\LED_Key.h)(0x691C2E85)
 F (..\..\my code\WBR3.h)(0x69142A94)()
-F (..\..\my code\_Communicate_with_Mainboard.h)(0x691C2B75)()
-F (..\..\my code\_Communicate_with_Mainborad.c)(0x691C2ED4)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I "..\..\..\..\..\..\Soft\Keil\Keil V5\ARM\ARMCC\include\rw" -I ..\..\bsp\inc -I ..\inc -I "..\..\my code" -I ..\..\mcu_sdk-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_ -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\objects\_communicate_with_mainborad.o --omf_browse .\objects\_communicate_with_mainborad.crf --depend .\objects\_communicate_with_mainborad.d)
+F (..\..\my code\_Communicate_with_Mainboard.h)(0x69259EAE)()
+F (..\..\my code\_Communicate_with_Mainborad.c)(0x69259EB5)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I "..\..\..\..\..\..\Soft\Keil\Keil V5\ARM\ARMCC\include\rw" -I ..\..\bsp\inc -I ..\inc -I "..\..\my code" -I ..\..\mcu_sdk-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_ -DN32G45X -DUSE_STDPERIPH_DRIVER-o .\objects\_communicate_with_mainborad.o --omf_browse .\objects\_communicate_with_mainborad.crf --depend .\objects\_communicate_with_mainborad.d)
 I (..\..\..\..\firmware\CMSIS\device\N32G45x.h)(0x68F9EDB6)
 I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
@@ -1498,7 +1498,7 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F8
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
-I (..\..\my code\_Communicate_with_Mainboard.h)(0x691C2B75)
+I (..\..\my code\_Communicate_with_Mainboard.h)(0x69259EAE)
 I (..\..\my code\usart.h)(0x691C356C)
 I (..\..\my code\LED_Key.h)(0x691C2E85)
 F (..\readme.txt)(0x684E8F7F)()
