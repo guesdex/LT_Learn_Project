@@ -50,3 +50,7 @@
 .\objects\timer.o: ..\..\mycode\WaterFlow.h
 .\objects\timer.o: ..\..\mycode\IAP.h
 .\objects\timer.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\timer.o: ..\..\mycode\Standby_Mode.h
+.\objects\timer.o: ..\..\mycode\Cool_Mode.h
+.\objects\timer.o: ..\..\mycode\Heat_Mode.h
+.\objects\timer.o: ..\..\mycode\Deforest_Mode.h

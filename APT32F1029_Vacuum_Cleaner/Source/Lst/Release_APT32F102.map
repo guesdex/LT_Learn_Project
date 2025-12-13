@@ -1,0 +1,2115 @@
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           CSKY
+  Version:                           0x1
+  Entry point address:               0x10c
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          287196 (bytes into file)
+  Flags:                             0x21000000
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         131
+  Section header string table index: 128
+
+Section Headers:
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        00000000 001000 001ac0 00  AX  0   0 1024
+  [ 2] .text.__main      PROGBITS        00001ac0 002ac0 000038 00  AX  0   0  4
+  [ 3] .text.SYSCON_Gene PROGBITS        00001af8 002af8 000074 00  AX  0   0  4
+  [ 4] .text.SYSCON_RST_ PROGBITS        00001b6c 002b6c 000058 00  AX  0   0  4
+  [ 5] .text.SYSCON_Gene PROGBITS        00001bc4 002bc4 000030 00  AX  0   0  4
+  [ 6] .text.SystemCLK_H PROGBITS        00001bf4 002bf4 000088 00  AX  0   0  4
+  [ 7] .text.SYSCON_HFOS PROGBITS        00001c7c 002c7c 000028 00  AX  0   0  4
+  [ 8] .text.SYSCON_WDT_ PROGBITS        00001ca4 002ca4 00003c 00  AX  0   0  4
+  [ 9] .text.SYSCON_IWDC PROGBITS        00001ce0 002ce0 000014 00  AX  0   0  4
+  [10] .text.SYSCON_IWDC PROGBITS        00001cf4 002cf4 000018 00  AX  0   0  4
+  [11] .text.SYSCON_LVD_ PROGBITS        00001d0c 002d0c 000020 00  AX  0   0  4
+  [12] .text.LVD_Int_Ena PROGBITS        00001d2c 002d2c 00001c 00  AX  0   0  4
+  [13] .text.IWDT_Int_En PROGBITS        00001d48 002d48 00001c 00  AX  0   0  4
+  [14] .text.EXTI_trigge PROGBITS        00001d64 002d64 000040 00  AX  0   0  4
+  [15] .text.SYSCON_Int_ PROGBITS        00001da4 002da4 00000c 00  AX  0   0  4
+  [16] .text.GPIO_Init   PROGBITS        00001db0 002db0 0000e0 00  AX  0   0  4
+  [17] .text.GPIO_Write_ PROGBITS        00001e90 002e90 000008 00  AX  0   0  2
+  [18] .text.GPIO_Write_ PROGBITS        00001e98 002e98 000008 00  AX  0   0  2
+  [19] .text.WWDT_CONFIG PROGBITS        00001ea0 002ea0 000018 00  AX  0   0  4
+  [20] .text.WWDT_CNT_Lo PROGBITS        00001eb8 002eb8 000010 00  AX  0   0  4
+  [21] .text.WWDT_Int_Co PROGBITS        00001ec8 002ec8 000034 00  AX  0   0  4
+  [22] .text.BT_DeInit   PROGBITS        00001efc 002efc 00001c 00  AX  0   0  2
+  [23] .text.BT_IO_Init  PROGBITS        00001f18 002f18 00014c 00  AX  0   0  4
+  [24] .text.BT_Start    PROGBITS        00002064 003064 000008 00  AX  0   0  2
+  [25] .text.BT_Configur PROGBITS        0000206c 00306c 000018 00  AX  0   0  2
+  [26] .text.BT_ControlS PROGBITS        00002084 003084 00002c 00  AX  0   0  2
+  [27] .text.BT_Period_C PROGBITS        000020b0 0030b0 000006 00  AX  0   0  2
+  [28] .text.BT_ConfigIn PROGBITS        000020b6 0030b6 000012 00  AX  0   0  2
+  [29] .text.BT0_INT_ENA PROGBITS        000020c8 0030c8 000010 00  AX  0   0  4
+  [30] .text.UART1_DeIni PROGBITS        000020d8 0030d8 000018 00  AX  0   0  4
+  [31] .text.UART1_Int_E PROGBITS        000020f0 0030f0 00001c 00  AX  0   0  4
+  [32] .text.UART_IO_Ini PROGBITS        0000210c 00310c 0000ec 00  AX  0   0  4
+  [33] .text.UARTInitRxI PROGBITS        000021f8 0031f8 00000a 00  AX  0   0  2
+  [34] .text.ADC12_RESET PROGBITS        00002204 003204 000064 00  AX  0   0  4
+  [35] .text.ADC12_Contr PROGBITS        00002268 003268 000010 00  AX  0   0  4
+  [36] .text.ADC12_CMD.p PROGBITS        00002278 003278 000020 00  AX  0   0  4
+  [37] .text.ADC12_CLK_C PROGBITS        00002298 003298 00002c 00  AX  0   0  4
+  [38] .text.ADC12_Softw PROGBITS        000022c4 0032c4 00000a 00  AX  0   0  2
+  [39] .text.ADC12_CMD   PROGBITS        000022d0 0032d0 000028 00  AX  0   0  4
+  [40] .text.ADC12_ready PROGBITS        000022f8 0032f8 000014 00  AX  0   0  4
+  [41] .text.ADC12_Confi PROGBITS        0000230c 00330c 00007c 00  AX  0   0  4
+  [42] .text.ADC12_Confi PROGBITS        00002388 003388 000198 00  AX  0   0  4
+  [43] .text.ADC12_Conve PROGBITS        00002520 003520 000180 00  AX  0   0  4
+  [44] .text.delay_nms   PROGBITS        000026a0 0036a0 00002c 00  AX  0   0  2
+  [45] .text.SYSCON_CONF PROGBITS        000026cc 0036cc 00007e 00  AX  0   0  2
+  [46] .text.APT32F102_i PROGBITS        0000274c 00374c 000034 00  AX  0   0  4
+  [47] .text.SYSCONIntHa PROGBITS        00002780 003780 0000f8 00  AX  0   0  4
+  [48] .text.IFCIntHandl PROGBITS        00002878 003878 000068 00  AX  0   0  4
+  [49] .text.ADCIntHandl PROGBITS        000028e0 0038e0 000068 00  AX  0   0  4
+  [50] .text.EPT0IntHand PROGBITS        00002948 003948 0001a8 00  AX  0   0  4
+  [51] .text.WWDTHandler PROGBITS        00002af0 003af0 000034 00  AX  0   0  4
+  [52] .text.GPT0IntHand PROGBITS        00002b24 003b24 000080 00  AX  0   0  4
+  [53] .text.RTCIntHandl PROGBITS        00002ba4 003ba4 000070 00  AX  0   0  4
+  [54] .text.UART0IntHan PROGBITS        00002c14 003c14 00003c 00  AX  0   0  4
+  [55] .text.UART2IntHan PROGBITS        00002c50 003c50 00003c 00  AX  0   0  4
+  [56] .text.SPI0IntHand PROGBITS        00002c8c 003c8c 0000e8 00  AX  0   0  4
+  [57] .text.SIO0IntHand PROGBITS        00002d74 003d74 000084 00  AX  0   0  4
+  [58] .text.EXI0IntHand PROGBITS        00002df8 003df8 000030 00  AX  0   0  4
+  [59] .text.EXI1IntHand PROGBITS        00002e28 003e28 000030 00  AX  0   0  4
+  [60] .text.EXI2to3IntH PROGBITS        00002e58 003e58 000048 00  AX  0   0  4
+  [61] .text.EXI4to9IntH PROGBITS        00002ea0 003ea0 00005c 00  AX  0   0  4
+  [62] .text.EXI10to15In PROGBITS        00002efc 003efc 000060 00  AX  0   0  4
+  [63] .text.LPTIntHandl PROGBITS        00002f5c 003f5c 000034 00  AX  0   0  4
+  [64] .text.BT1IntHandl PROGBITS        00002f90 003f90 000048 00  AX  0   0  4
+  [65] .text.PriviledgeV PROGBITS        00002fd8 003fd8 000002 00  AX  0   0  2
+  [66] .text.PendTrapHan PROGBITS        00002fda 003fda 000008 00  AX  0   0  2
+  [67] .text.Trap3Handle PROGBITS        00002fe2 003fe2 000008 00  AX  0   0  2
+  [68] .text.Trap2Handle PROGBITS        00002fea 003fea 000008 00  AX  0   0  2
+  [69] .text.Trap1Handle PROGBITS        00002ff2 003ff2 000008 00  AX  0   0  2
+  [70] .text.Trap0Handle PROGBITS        00002ffa 003ffa 000008 00  AX  0   0  2
+  [71] .text.UnrecExecpH PROGBITS        00003002 004002 000008 00  AX  0   0  2
+  [72] .text.BreakPointH PROGBITS        0000300a 00400a 000008 00  AX  0   0  2
+  [73] .text.AccessErrHa PROGBITS        00003012 004012 000008 00  AX  0   0  2
+  [74] .text.IllegalInst PROGBITS        0000301a 00401a 000008 00  AX  0   0  2
+  [75] .text.MisalignedH PROGBITS        00003022 004022 000008 00  AX  0   0  2
+  [76] .text.CNTAIntHand PROGBITS        0000302a 00402a 000008 00  AX  0   0  2
+  [77] .text.I2CIntHandl PROGBITS        00003032 004032 000008 00  AX  0   0  2
+  [78] .text.startup.mai PROGBITS        0000303c 00403c 00004c 00  AX  0   0  4
+  [79] .text.__divsi3    PROGBITS        00003088 004088 000024 00  AX  0   0  4
+  [80] .text.__udivsi3   PROGBITS        000030ac 0040ac 000024 00  AX  0   0  4
+  [81] .text.CK_CPU_EnAl PROGBITS        000030d0 0040d0 000006 00  AX  0   0  2
+  [82] .text.USART1_Init PROGBITS        000030d8 0040d8 000030 00  AX  0   0  4
+  [83] .text.UART1IntHan PROGBITS        00003108 004108 00008c 00  AX  0   0  4
+  [84] .text.USART_SendD PROGBITS        00003194 004194 000020 00  AX  0   0  4
+  [85] .text.fputc       PROGBITS        000031b4 0041b4 000018 00  AX  0   0  4
+  [86] .text.CORET_Init  PROGBITS        000031cc 0041cc 00001c 00  AX  0   0  4
+  [87] .text.systick_del PROGBITS        000031e8 0041e8 00004c 00  AX  0   0  4
+  [88] .text.systick_del PROGBITS        00003234 004234 000068 00  AX  0   0  4
+  [89] .text.BT0_Init    PROGBITS        0000329c 00429c 000064 00  AX  0   0  4
+  [90] .text.BT0IntHandl PROGBITS        00003300 004300 000058 00  AX  0   0  4
+  [91] .text.ADC_Init    PROGBITS        00003358 004358 0000d0 00  AX  0   0  2
+  [92] .text.ADC_Start   PROGBITS        00003428 004428 000010 00  AX  0   0  4
+  [93] .text.ADC_Convert PROGBITS        00003438 004438 000090 00  AX  0   0  4
+  [94] .text.LED_GPIO_In PROGBITS        000034c8 0044c8 00001c 00  AX  0   0  4
+  [95] .text.LED1_Set_ON PROGBITS        000034e4 0044e4 000014 00  AX  0   0  4
+  [96] .text.LED1_Set_OF PROGBITS        000034f8 0044f8 000014 00  AX  0   0  4
+  [97] .text.LED_Breath_ PROGBITS        0000350c 00450c 000030 00  AX  0   0  4
+  [98] .text.Set_ON      PROGBITS        0000353c 00453c 000014 00  AX  0   0  4
+  [99] .text.Set_OFF     PROGBITS        00003550 004550 000014 00  AX  0   0  4
+  [100] .text.Soft_PWM_In PROGBITS        00003564 004564 000030 00  AX  0   0  4
+  [101] .text.Soft_PWM    PROGBITS        00003594 004594 00003e 00  AX  0   0  2
+  [102] .text.TK_Sampling PROGBITS        000035d4 0045d4 0000cc 00  AX  0   0  4
+  [103] .text.get_key_num PROGBITS        000036a0 0046a0 000028 00  AX  0   0  4
+  [104] .text.TK_Scan_Sta PROGBITS        000036c8 0046c8 000068 00  AX  0   0  4
+  [105] .text.TK_Keymap_p PROGBITS        00003730 004730 000870 00  AX  0   0  4
+  [106] .text.TK_overflow PROGBITS        00003fa0 004fa0 000128 00  AX  0   0  4
+  [107] .text.TK_Baseline PROGBITS        000040c8 0050c8 000518 00  AX  0   0  4
+  [108] .text.TK_result_p PROGBITS        000045e0 0055e0 0001a8 00  AX  0   0  4
+  [109] .text.TKEYIntHand PROGBITS        00004788 005788 0000a0 00  AX  0   0  4
+  [110] .text.CORETHandle PROGBITS        00004828 005828 000170 00  AX  0   0  4
+  [111] .text.std_clk_cal PROGBITS        00004998 005998 000030 00  AX  0   0  4
+  [112] .text.std_clk_cal PROGBITS        000049c8 0059c8 000284 00  AX  0   0  4
+  [113] .RomCode          PROGBITS        00004c4c 006104 000000 00   W  0   0  1
+  [114] .rodata           PROGBITS        00004c4c 005c4c 000150 00   A  0   0  4
+  [115] .data             PROGBITS        20000000 006000 000104 00  WA  0   0  4
+  [116] .bss              NOBITS          20000104 006104 0005b8 00  WA  0   0  4
+  [117] .csky.attributes  CSKY_ATTRIBUTES 00000000 006104 000022 00      0   0  1
+  [118] .comment          PROGBITS        00000000 006126 000084 01  MS  0   0  1
+  [119] .csky_stack_size  PROGBITS        00000000 0061b0 0007fc 00      0   0 16
+  [120] .debug_line       PROGBITS        00000000 0069ac 002d78 00      0   0  1
+  [121] .debug_info       PROGBITS        00000000 009724 02b16b 00      0   0  1
+  [122] .debug_abbrev     PROGBITS        00000000 03488f 002723 00      0   0  1
+  [123] .debug_aranges    PROGBITS        00000000 036fb8 000a30 00      0   0  8
+  [124] .debug_ranges     PROGBITS        00000000 0379e8 0008f8 00      0   0  1
+  [125] .debug_str        PROGBITS        00000000 0382e0 005d67 01  MS  0   0  1
+  [126] .debug_frame      PROGBITS        00000000 03e048 0016a8 00      0   0  4
+  [127] .debug_loc        PROGBITS        00000000 03f6f0 001559 00      0   0  1
+  [128] .shstrtab         STRTAB          00000000 0457b9 000a23 00      0   0  1
+  [129] .symtab           SYMTAB          00000000 040c4c 0037d0 10     130 575  4
+  [130] .strtab           STRTAB          00000000 04441c 00139d 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x001000 0x00000000 0x00000000 0x04d9c 0x04d9c R E 0x1000
+  LOAD           0x006000 0x20000000 0x00004d9c 0x00104 0x006bc RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .text .text.__main .text.SYSCON_General_CMD.part.0 .text.SYSCON_RST_VALUE .text.SYSCON_General_CMD .text.SystemCLK_HCLKDIV_PCLKDIV_Config .text.SYSCON_HFOSC_SELECTE .text.SYSCON_WDT_CMD .text.SYSCON_IWDCNT_Reload .text.SYSCON_IWDCNT_Config .text.SYSCON_LVD_Config .text.LVD_Int_Enable .text.IWDT_Int_Enable .text.EXTI_trigger_CMD .text.SYSCON_Int_Enable .text.GPIO_Init .text.GPIO_Write_High .text.GPIO_Write_Low .text.WWDT_CONFIG .text.WWDT_CNT_Load .text.WWDT_Int_Config .text.BT_DeInit .text.BT_IO_Init .text.BT_Start .text.BT_Configure .text.BT_ControlSet_Configure .text.BT_Period_CMP_Write .text.BT_ConfigInterrupt_CMD .text.BT0_INT_ENABLE .text.UART1_DeInit .text.UART1_Int_Enable .text.UART_IO_Init .text.UARTInitRxIntEn .text.ADC12_RESET_VALUE .text.ADC12_Control .text.ADC12_CMD.part.0 .text.ADC12_CLK_CMD .text.ADC12_Software_Reset .text.ADC12_CMD .text.ADC12_ready_wait .text.ADC12_Configure_Mode .text.ADC12_Configure_VREF_Selecte .text.ADC12_ConversionChannel_Config .text.delay_nms .text.SYSCON_CONFIG .text.APT32F102_init .text.SYSCONIntHandler .text.IFCIntHandler .text.ADCIntHandler .text.EPT0IntHandler .text.WWDTHandler .text.GPT0IntHandler .text.RTCIntHandler .text.UART0IntHandler .text.UART2IntHandler .text.SPI0IntHandler .text.SIO0IntHandler .text.EXI0IntHandler .text.EXI1IntHandler .text.EXI2to3IntHandler .text.EXI4to9IntHandler .text.EXI10to15IntHandler .text.LPTIntHandler .text.BT1IntHandler .text.PriviledgeVioHandler .text.PendTrapHandler .text.Trap3Handler .text.Trap2Handler .text.Trap1Handler .text.Trap0Handler .text.UnrecExecpHandler .text.BreakPointHandler .text.AccessErrHandler .text.IllegalInstrHandler .text.MisalignedHandler .text.CNTAIntHandler .text.I2CIntHandler .text.startup.main .text.__divsi3 .text.__udivsi3 .text.CK_CPU_EnAllNormalIrq .text.USART1_Init .text.UART1IntHandler .text.USART_SendData .text.fputc .text.CORET_Init .text.systick_delay_us .text.systick_delay_ms .text.BT0_Init .text.BT0IntHandler .text.ADC_Init .text.ADC_Start .text.ADC_Convert .text.LED_GPIO_Init .text.LED1_Set_ON .text.LED1_Set_OFF .text.LED_Breath_Init .text.Set_ON .text.Set_OFF .text.Soft_PWM_Init .text.Soft_PWM .text.TK_Sampling_prog .text.get_key_number .text.TK_Scan_Start .text.TK_Keymap_prog .text.TK_overflow_predict .text.TK_Baseline_tracking .text.TK_result_prog .text.TKEYIntHandler .text.CORETHandler .text.std_clk_calib_source .text.std_clk_calib .rodata 
+   01     .data .bss 
+======================================================================
+Csky GNU Linker
+
+======================================================================
+
+Section Cross References
+
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_RST_VALUE) for SYSCON_RST_VALUE
+	Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_HFOSC_SELECTE) refers to Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_General_CMD) for SYSCON_General_CMD
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_General_CMD) for SYSCON_General_CMD
+	Obj/mycode_sys_delay.o(.text.CORET_Init) refers to Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_General_CMD) for SYSCON_General_CMD
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_syscon.o(.text.SystemCLK_HCLKDIV_PCLKDIV_Config) for SystemCLK_HCLKDIV_PCLKDIV_Config
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_HFOSC_SELECTE) for SYSCON_HFOSC_SELECTE
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_WDT_CMD) for SYSCON_WDT_CMD
+	Obj/apt32f102_initial.o(.text.delay_nms) refers to Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_IWDCNT_Reload) for SYSCON_IWDCNT_Reload
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_IWDCNT_Reload) for SYSCON_IWDCNT_Reload
+	Obj/main.o(.text.startup.main) refers to Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_IWDCNT_Reload) for SYSCON_IWDCNT_Reload
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_IWDCNT_Config) for SYSCON_IWDCNT_Config
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_LVD_Config) for SYSCON_LVD_Config
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_syscon.o(.text.LVD_Int_Enable) for LVD_Int_Enable
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_syscon.o(.text.IWDT_Int_Enable) for IWDT_Int_Enable
+	Obj/apt32f102_interrupt.o(.text.EPT0IntHandler) refers to Obj/FWlib_apt32f102_syscon.o(.text.EXTI_trigger_CMD) for EXTI_trigger_CMD
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_syscon.o(.text.SYSCON_Int_Enable) for SYSCON_Int_Enable
+	Obj/mycode_bsp_led.o(.text.LED_GPIO_Init) refers to Obj/FWlib_apt32f102_gpio.o(.text.GPIO_Init) for GPIO_Init
+	Obj/mycode_bsp_led.o(.text.LED_GPIO_Init) refers to Obj/FWlib_apt32f102_gpio.o(.text.GPIO_Write_High) for GPIO_Write_High
+	Obj/mycode_LED_Breath.o(.text.LED1_Set_OFF) refers to Obj/FWlib_apt32f102_gpio.o(.text.GPIO_Write_High) for GPIO_Write_High
+	Obj/mycode_PWM_Software.o(.text.Set_ON) refers to Obj/FWlib_apt32f102_gpio.o(.text.GPIO_Write_High) for GPIO_Write_High
+	Obj/mycode_LED_Breath.o(.text.LED1_Set_ON) refers to Obj/FWlib_apt32f102_gpio.o(.text.GPIO_Write_Low) for GPIO_Write_Low
+	Obj/mycode_PWM_Software.o(.text.Set_OFF) refers to Obj/FWlib_apt32f102_gpio.o(.text.GPIO_Write_Low) for GPIO_Write_Low
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_wwdt.o(.text.WWDT_CONFIG) for WWDT_CONFIG
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_wwdt.o(.text.WWDT_CNT_Load) for WWDT_CNT_Load
+	Obj/apt32f102_interrupt.o(.text.WWDTHandler) refers to Obj/FWlib_apt32f102_wwdt.o(.text.WWDT_CNT_Load) for WWDT_CNT_Load
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to Obj/FWlib_apt32f102_wwdt.o(.text.WWDT_Int_Config) for WWDT_Int_Config
+	Obj/mycode_bsp_timer.o(.text.BT0_Init) refers to Obj/FWlib_apt32f102_bt.o(.text.BT_DeInit) for BT_DeInit
+	Obj/mycode_bsp_timer.o(.text.BT0_Init) refers to Obj/FWlib_apt32f102_bt.o(.text.BT_IO_Init) for BT_IO_Init
+	Obj/mycode_bsp_timer.o(.text.BT0_Init) refers to Obj/FWlib_apt32f102_bt.o(.text.BT_Start) for BT_Start
+	Obj/mycode_bsp_timer.o(.text.BT0_Init) refers to Obj/FWlib_apt32f102_bt.o(.text.BT_Configure) for BT_Configure
+	Obj/mycode_bsp_timer.o(.text.BT0_Init) refers to Obj/FWlib_apt32f102_bt.o(.text.BT_ControlSet_Configure) for BT_ControlSet_Configure
+	Obj/mycode_bsp_timer.o(.text.BT0_Init) refers to Obj/FWlib_apt32f102_bt.o(.text.BT_Period_CMP_Write) for BT_Period_CMP_Write
+	Obj/mycode_bsp_timer.o(.text.BT0_Init) refers to Obj/FWlib_apt32f102_bt.o(.text.BT_ConfigInterrupt_CMD) for BT_ConfigInterrupt_CMD
+	FWlib_apt32f102_clkcalib.o(.text.std_clk_calib) refers to Obj/FWlib_apt32f102_bt.o(.text.BT_ConfigInterrupt_CMD) for BT_ConfigInterrupt_CMD
+	Obj/mycode_bsp_timer.o(.text.BT0_Init) refers to Obj/FWlib_apt32f102_bt.o(.text.BT0_INT_ENABLE) for BT0_INT_ENABLE
+	Obj/mycode_bsp_usart.o(.text.USART1_Init) refers to Obj/FWlib_apt32f102_uart.o(.text.UART1_DeInit) for UART1_DeInit
+	Obj/mycode_bsp_usart.o(.text.USART1_Init) refers to Obj/FWlib_apt32f102_uart.o(.text.UART1_Int_Enable) for UART1_Int_Enable
+	Obj/mycode_bsp_usart.o(.text.USART1_Init) refers to Obj/FWlib_apt32f102_uart.o(.text.UART_IO_Init) for UART_IO_Init
+	Obj/mycode_bsp_usart.o(.text.USART1_Init) refers to Obj/FWlib_apt32f102_uart.o(.text.UARTInitRxIntEn) for UARTInitRxIntEn
+	Obj/mycode_bsp_adc.o(.text.ADC_Init) refers to Obj/FWlib_apt32f102_adc.o(.text.ADC12_RESET_VALUE) for ADC12_RESET_VALUE
+	Obj/FWlib_apt32f102_adc.o(.text.ADC12_CMD.part.0) refers to Obj/FWlib_apt32f102_adc.o(.text.ADC12_Control) for ADC12_Control
+	Obj/FWlib_apt32f102_adc.o(.text.ADC12_Software_Reset) refers to Obj/FWlib_apt32f102_adc.o(.text.ADC12_Control) for ADC12_Control
+	Obj/FWlib_apt32f102_adc.o(.text.ADC12_CMD) refers to Obj/FWlib_apt32f102_adc.o(.text.ADC12_Control) for ADC12_Control
+	Obj/mycode_bsp_adc.o(.text.ADC_Init) refers to Obj/FWlib_apt32f102_adc.o(.text.ADC12_Control) for ADC12_Control
+	Obj/mycode_bsp_adc.o(.text.ADC_Init) refers to Obj/FWlib_apt32f102_adc.o(.text.ADC12_CLK_CMD) for ADC12_CLK_CMD
+	Obj/mycode_bsp_adc.o(.text.ADC_Init) refers to Obj/FWlib_apt32f102_adc.o(.text.ADC12_Software_Reset) for ADC12_Software_Reset
+	Obj/mycode_bsp_adc.o(.text.ADC_Init) refers to Obj/FWlib_apt32f102_adc.o(.text.ADC12_CMD) for ADC12_CMD
+	Obj/mycode_bsp_adc.o(.text.ADC_Init) refers to Obj/FWlib_apt32f102_adc.o(.text.ADC12_ready_wait) for ADC12_ready_wait
+	Obj/mycode_bsp_adc.o(.text.ADC_Init) refers to Obj/FWlib_apt32f102_adc.o(.text.ADC12_Configure_Mode) for ADC12_Configure_Mode
+	Obj/mycode_bsp_adc.o(.text.ADC_Init) refers to Obj/FWlib_apt32f102_adc.o(.text.ADC12_Configure_VREF_Selecte) for ADC12_Configure_VREF_Selecte
+	Obj/mycode_bsp_adc.o(.text.ADC_Init) refers to Obj/FWlib_apt32f102_adc.o(.text.ADC12_ConversionChannel_Config) for ADC12_ConversionChannel_Config
+	FWlib_apt32f102_clkcalib.o(.text.std_clk_calib) refers to Obj/apt32f102_initial.o(.text.delay_nms) for delay_nms
+	Obj/apt32f102_initial.o(.text.APT32F102_init) refers to Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) for SYSCON_CONFIG
+	Obj/main.o(.text.startup.main) refers to Obj/apt32f102_initial.o(.text.APT32F102_init) for APT32F102_init
+	FWlib_apt32f102_tkey_f_1_17.o(.text.TK_Keymap_prog) refers to Obj/drivers_apt32f102.o(.text.__divsi3) for __divsi3
+	FWlib_apt32f102_tkey_f_1_17.o(.text.TK_overflow_predict) refers to Obj/drivers_apt32f102.o(.text.__divsi3) for __divsi3
+	FWlib_apt32f102_clkcalib.o(.text.std_clk_calib) refers to Obj/drivers_apt32f102.o(.text.__udivsi3) for __udivsi3
+	Obj/apt32f102_initial.o(.text.APT32F102_init) refers to Obj/drivers_apt32f102_ck801.o(.text.CK_CPU_EnAllNormalIrq) for CK_CPU_EnAllNormalIrq
+	Obj/main.o(.text.startup.main) refers to Obj/mycode_bsp_usart.o(.text.USART1_Init) for USART1_Init
+	Obj/mycode_bsp_usart.o(.text.fputc) refers to Obj/mycode_bsp_usart.o(.text.USART_SendData) for USART_SendData
+	puts.o(.text) refers to Obj/mycode_bsp_usart.o(.text.fputc) for fputc
+	fputs.o(.text) refers to Obj/mycode_bsp_usart.o(.text.fputc) for fputc
+	Obj/mycode_sys_delay.o(.text.systick_delay_us) refers to Obj/mycode_sys_delay.o(.text.CORET_Init) for CORET_Init
+	Obj/mycode_sys_delay.o(.text.systick_delay_ms) refers to Obj/mycode_sys_delay.o(.text.CORET_Init) for CORET_Init
+	Obj/main.o(.text.startup.main) refers to Obj/mycode_sys_delay.o(.text.systick_delay_us) for systick_delay_us
+	Obj/apt32f102_initial.o(.text.APT32F102_init) refers to Obj/mycode_sys_delay.o(.text.systick_delay_ms) for systick_delay_ms
+	Obj/main.o(.text.startup.main) refers to Obj/mycode_bsp_timer.o(.text.BT0_Init) for BT0_Init
+	Obj/main.o(.text.startup.main) refers to Obj/mycode_bsp_adc.o(.text.ADC_Init) for ADC_Init
+	Obj/mycode_bsp_adc.o(.text.ADC_Convert) refers to Obj/mycode_bsp_adc.o(.text.ADC_Start) for ADC_Start
+	Obj/main.o(.text.startup.main) refers to Obj/mycode_bsp_adc.o(.text.ADC_Convert) for ADC_Convert
+	Obj/main.o(.text.startup.main) refers to Obj/mycode_bsp_led.o(.text.LED_GPIO_Init) for LED_GPIO_Init
+	Obj/main.o(.text.startup.main) refers to Obj/mycode_LED_Breath.o(.text.LED_Breath_Init) for LED_Breath_Init
+	Obj/main.o(.text.startup.main) refers to Obj/mycode_PWM_Software.o(.text.Soft_PWM_Init) for Soft_PWM_Init
+	Obj/main.o(.text.startup.main) refers to Obj/mycode_PWM_Software.o(.text.Soft_PWM) for Soft_PWM
+	FWlib_apt32f102_tkey_f_1_17.o(.text.TKEYIntHandler) refers to FWlib_apt32f102_tkey_f_1_17.o(.text.TK_Sampling_prog) for TK_Sampling_prog
+	FWlib_apt32f102_tkey_f_1_17.o(.text.TK_result_prog) refers to FWlib_apt32f102_tkey_f_1_17.o(.text.get_key_number) for get_key_number
+	FWlib_apt32f102_tkey_f_1_17.o(.text.CORETHandler) refers to FWlib_apt32f102_tkey_f_1_17.o(.text.TK_Scan_Start) for TK_Scan_Start
+	FWlib_apt32f102_tkey_f_1_17.o(.text.CORETHandler) refers to FWlib_apt32f102_tkey_f_1_17.o(.text.TK_Keymap_prog) for TK_Keymap_prog
+	FWlib_apt32f102_tkey_f_1_17.o(.text.CORETHandler) refers to FWlib_apt32f102_tkey_f_1_17.o(.text.TK_overflow_predict) for TK_overflow_predict
+	FWlib_apt32f102_tkey_f_1_17.o(.text.CORETHandler) refers to FWlib_apt32f102_tkey_f_1_17.o(.text.TK_Baseline_tracking) for TK_Baseline_tracking
+	FWlib_apt32f102_tkey_f_1_17.o(.text.CORETHandler) refers to FWlib_apt32f102_tkey_f_1_17.o(.text.TK_result_prog) for TK_result_prog
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to FWlib_apt32f102_clkcalib.o(.text.std_clk_calib_source) for std_clk_calib_source
+	Obj/apt32f102_initial.o(.text.SYSCON_CONFIG) refers to FWlib_apt32f102_clkcalib.o(.text.std_clk_calib) for std_clk_calib
+	FWlib_apt32f102_tkey_f_1_17.o(.text.TK_overflow_predict) refers to pow.o(.text) for pow
+	pow.o(.text) refers to fabs.o(.text) for fabs
+	pow.o(.text) refers to scalbn.o(.text) for scalbn
+	pow.o(.text) refers to sqrt.o(.text) for sqrt
+	Obj/FWlib_apt32f102_gpio.o(.text.GPIO_Init) refers to _csky_case_uqi.o(.text) for ___gnu_csky_case_uqi
+	Obj/FWlib_apt32f102_adc.o(.text.ADC12_ConversionChannel_Config) refers to _csky_case_uqi.o(.text) for ___gnu_csky_case_uqi
+	FWlib_apt32f102_tkey_f_1_17.o(.text.TK_overflow_predict) refers to _fixunsdfsi.o(.text) for __fixunsdfsi
+	pow.o(.text) refers to _addsub_df.o(.text) for __adddf3
+	sqrt.o(.text) refers to _addsub_df.o(.text) for __adddf3
+	pow.o(.text) refers to _addsub_df.o(.text) for __subdf3
+	sqrt.o(.text) refers to _addsub_df.o(.text) for __subdf3
+	_fixunsdfsi.o(.text) refers to _addsub_df.o(.text) for __subdf3
+	pow.o(.text) refers to _mul_df.o(.text) for __muldf3
+	sqrt.o(.text) refers to _mul_df.o(.text) for __muldf3
+	pow.o(.text) refers to _div_df.o(.text) for __divdf3
+	sqrt.o(.text) refers to _div_df.o(.text) for __divdf3
+	pow.o(.text) refers to _gt_df.o(.text) for __gtdf2
+	_fixunsdfsi.o(.text) refers to _ge_df.o(.text) for __gedf2
+	pow.o(.text) refers to _le_df.o(.text) for __ledf2
+	pow.o(.text) refers to _si_to_df.o(.text) for __floatsidf
+	_fixunsdfsi.o(.text) refers to _df_to_si.o(.text) for __fixdfsi
+	FWlib_apt32f102_tkey_f_1_17.o(.text.TK_overflow_predict) refers to _usi_to_df.o(.text) for __floatunsidf
+	_mul_df.o(.text) refers to _muldi3.o(.text) for __muldi3
+	_si_to_df.o(.text) refers to _clzsi2.o(.text) for __clzsi2
+	_usi_to_df.o(.text) refers to _clzsi2.o(.text) for __clzsi2
+	_addsub_df.o(.text) refers to _pack_df.o(.text) for __pack_d
+	_addsub_df.o(.text) refers to _pack_df.o(.text) for __pack_d
+	_mul_df.o(.text) refers to _pack_df.o(.text) for __pack_d
+	_div_df.o(.text) refers to _pack_df.o(.text) for __pack_d
+	_si_to_df.o(.text) refers to _pack_df.o(.text) for __pack_d
+	_usi_to_df.o(.text) refers to _pack_df.o(.text) for __pack_d
+	_addsub_df.o(.text) refers to _unpack_df.o(.text) for __unpack_d
+	_addsub_df.o(.text) refers to _unpack_df.o(.text) for __unpack_d
+	_mul_df.o(.text) refers to _unpack_df.o(.text) for __unpack_d
+	_div_df.o(.text) refers to _unpack_df.o(.text) for __unpack_d
+	_gt_df.o(.text) refers to _unpack_df.o(.text) for __unpack_d
+	_ge_df.o(.text) refers to _unpack_df.o(.text) for __unpack_d
+	_le_df.o(.text) refers to _unpack_df.o(.text) for __unpack_d
+	_df_to_si.o(.text) refers to _unpack_df.o(.text) for __unpack_d
+	_gt_df.o(.text) refers to _fpcmp_parts_df.o(.text) for __fpcmp_parts_d
+	_ge_df.o(.text) refers to _fpcmp_parts_df.o(.text) for __fpcmp_parts_d
+	_le_df.o(.text) refers to _fpcmp_parts_df.o(.text) for __fpcmp_parts_d
+	Obj/main.o(.text.startup.main) refers to puts.o(.text) for puts
+	puts.o(.text) refers to fputs.o(.text) for fputs
+	Obj/arch_mem_init.o(.text.__main) refers to memset_fast.o(.text) for memset
+	Obj/arch_mem_init.o(.text.__main) refers to memcpy_fast.o(.text) for memcpy
+	fputs.o(.text) refers to critical.o(.text) for os_critical_enter
+	fputs.o(.text) refers to critical.o(.text) for os_critical_exit
+
+
+======================================================================
+
+Removing Unused input sections from the image. 
+
+	Removing .data(Obj/arch_crt0.o), (4 bytes).
+	Removing .bss(Obj/arch_crt0.o), (0 bytes).
+	Removing .text(Obj/arch_mem_init.o), (0 bytes).
+	Removing .data(Obj/arch_mem_init.o), (0 bytes).
+	Removing .bss(Obj/arch_mem_init.o), (0 bytes).
+	Removing .text(Obj/arch_apt32f102_iostring.o), (0 bytes).
+	Removing .data(Obj/arch_apt32f102_iostring.o), (0 bytes).
+	Removing .bss(Obj/arch_apt32f102_iostring.o), (0 bytes).
+	Removing .text.__putchar__(Obj/arch_apt32f102_iostring.o), (16 bytes).
+	Removing .text.myitoa(Obj/arch_apt32f102_iostring.o), (140 bytes).
+	Removing .text.my_printf(Obj/arch_apt32f102_iostring.o), (198 bytes).
+	Removing .debug_info(Obj/arch_apt32f102_iostring.o), (7541 bytes).
+	Removing .debug_abbrev(Obj/arch_apt32f102_iostring.o), (485 bytes).
+	Removing .debug_loc(Obj/arch_apt32f102_iostring.o), (653 bytes).
+	Removing .debug_aranges(Obj/arch_apt32f102_iostring.o), (48 bytes).
+	Removing .debug_ranges(Obj/arch_apt32f102_iostring.o), (32 bytes).
+	Removing .debug_line(Obj/arch_apt32f102_iostring.o), (499 bytes).
+	Removing .debug_str(Obj/arch_apt32f102_iostring.o), (2897 bytes).
+	Removing .comment(Obj/arch_apt32f102_iostring.o), (67 bytes).
+	Removing .debug_frame(Obj/arch_apt32f102_iostring.o), (120 bytes).
+	Removing .csky.attributes(Obj/arch_apt32f102_iostring.o), (32 bytes).
+	Removing .text(Obj/FWlib_apt32f102_syscon.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_syscon.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_syscon.o), (0 bytes).
+	Removing .text.EMOSC_OSTR_Config(Obj/FWlib_apt32f102_syscon.o), (28 bytes).
+	Removing .text.SystemCLK_Clear(Obj/FWlib_apt32f102_syscon.o), (24 bytes).
+	Removing .text.SYSCON_IMOSC_SELECTE(Obj/FWlib_apt32f102_syscon.o), (20 bytes).
+	Removing .text.LVD_Int_Disable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.IWDT_Int_Disable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.Read_Reset_Status(Obj/FWlib_apt32f102_syscon.o), (24 bytes).
+	Removing .text.EXTI_interrupt_CMD(Obj/FWlib_apt32f102_syscon.o), (52 bytes).
+	Removing .text.GPIO_EXTI_interrupt(Obj/FWlib_apt32f102_syscon.o), (4 bytes).
+	Removing .text.PCLK_goto_idle_mode(Obj/FWlib_apt32f102_syscon.o), (6 bytes).
+	Removing .text.PCLK_goto_deepsleep_mode(Obj/FWlib_apt32f102_syscon.o), (20 bytes).
+	Removing .text.EXI0_Int_Enable(Obj/FWlib_apt32f102_syscon.o), (12 bytes).
+	Removing .text.EXI0_Int_Disable(Obj/FWlib_apt32f102_syscon.o), (12 bytes).
+	Removing .text.EXI1_Int_Enable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI1_Int_Disable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI2_Int_Enable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI2_Int_Disable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI3_Int_Enable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI3_Int_Disable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI4_Int_Enable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI4_Int_Disable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI0_WakeUp_Enable(Obj/FWlib_apt32f102_syscon.o), (12 bytes).
+	Removing .text.EXI0_WakeUp_Disable(Obj/FWlib_apt32f102_syscon.o), (12 bytes).
+	Removing .text.EXI1_WakeUp_Enable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI1_WakeUp_Disable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI2_WakeUp_Enable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI2_WakeUp_Disable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI3_WakeUp_Enable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI3_WakeUp_Disable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI4_WakeUp_Enable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.EXI4_WakeUp_Disable(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.SYSCON_Int_Disable(Obj/FWlib_apt32f102_syscon.o), (12 bytes).
+	Removing .text.SYSCON_WakeUp_Enable(Obj/FWlib_apt32f102_syscon.o), (12 bytes).
+	Removing .text.SYSCON_CLO_CONFIG(Obj/FWlib_apt32f102_syscon.o), (52 bytes).
+	Removing .text.SYSCON_CLO_SRC_SET(Obj/FWlib_apt32f102_syscon.o), (32 bytes).
+	Removing .text.SYSCON_WakeUp_Disable(Obj/FWlib_apt32f102_syscon.o), (12 bytes).
+	Removing .text.SYSCON_Read_CINF0(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.SYSCON_Read_CINF1(Obj/FWlib_apt32f102_syscon.o), (16 bytes).
+	Removing .text.SYSCON_Software_Reset(Obj/FWlib_apt32f102_syscon.o), (20 bytes).
+	Removing .text.SYSCON_INT_Priority(Obj/FWlib_apt32f102_syscon.o), (36 bytes).
+	Removing .text.Set_INT_Priority(Obj/FWlib_apt32f102_syscon.o), (48 bytes).
+	Removing .text.GPIO_Remap(Obj/FWlib_apt32f102_syscon.o), (652 bytes).
+	Removing .text(Obj/FWlib_apt32f102_gpio.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_gpio.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_gpio.o), (0 bytes).
+	Removing .text.GPIO_DeInit(Obj/FWlib_apt32f102_gpio.o), (100 bytes).
+	Removing .text.GPIO_Init2(Obj/FWlib_apt32f102_gpio.o), (16 bytes).
+	Removing .text.GPIO_InPutOutPut_Disable(Obj/FWlib_apt32f102_gpio.o), (164 bytes).
+	Removing .text.GPIO_MODE_Init(Obj/FWlib_apt32f102_gpio.o), (34 bytes).
+	Removing .text.GPIO_PullHigh_Init(Obj/FWlib_apt32f102_gpio.o), (20 bytes).
+	Removing .text.GPIO_PullLow_Init(Obj/FWlib_apt32f102_gpio.o), (20 bytes).
+	Removing .text.GPIO_PullHighLow_DIS(Obj/FWlib_apt32f102_gpio.o), (14 bytes).
+	Removing .text.GPIO_OpenDrain_EN(Obj/FWlib_apt32f102_gpio.o), (12 bytes).
+	Removing .text.GPIO_OpenDrain_DIS(Obj/FWlib_apt32f102_gpio.o), (14 bytes).
+	Removing .text.GPIO_TTL_COSM_Selecte(Obj/FWlib_apt32f102_gpio.o), (72 bytes).
+	Removing .text.GPIO_DriveStrength_EN(Obj/FWlib_apt32f102_gpio.o), (14 bytes).
+	Removing .text.GPIO_DriveStrength_DIS(Obj/FWlib_apt32f102_gpio.o), (16 bytes).
+	Removing .text.GPIO_IntGroup_Set(Obj/FWlib_apt32f102_gpio.o), (268 bytes).
+	Removing .text.GPIOA0_EXI_Init(Obj/FWlib_apt32f102_gpio.o), (252 bytes).
+	Removing .text.GPIOB0_EXI_Init(Obj/FWlib_apt32f102_gpio.o), (108 bytes).
+	Removing .text.GPIO_EXI_EN(Obj/FWlib_apt32f102_gpio.o), (12 bytes).
+	Removing .text.GPIO_Set_Value(Obj/FWlib_apt32f102_gpio.o), (22 bytes).
+	Removing .text.GPIO_Reverse(Obj/FWlib_apt32f102_gpio.o), (22 bytes).
+	Removing .text.GPIO_Read_Status(Obj/FWlib_apt32f102_gpio.o), (16 bytes).
+	Removing .text.GPIO_Read_Output(Obj/FWlib_apt32f102_gpio.o), (16 bytes).
+	Removing .text(Obj/FWlib_apt32f102_lpt.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_lpt.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_lpt.o), (0 bytes).
+	Removing .text.LPT_DeInit(Obj/FWlib_apt32f102_lpt.o), (60 bytes).
+	Removing .text.LPT_IO_Init(Obj/FWlib_apt32f102_lpt.o), (72 bytes).
+	Removing .text.LPT_Configure(Obj/FWlib_apt32f102_lpt.o), (44 bytes).
+	Removing .text.LPT_Debug_Mode(Obj/FWlib_apt32f102_lpt.o), (24 bytes).
+	Removing .text.LPT_Period_CMP_Write(Obj/FWlib_apt32f102_lpt.o), (16 bytes).
+	Removing .text.LPT_CNT_Write(Obj/FWlib_apt32f102_lpt.o), (12 bytes).
+	Removing .text.LPT_PRDR_Read(Obj/FWlib_apt32f102_lpt.o), (16 bytes).
+	Removing .text.LPT_CMP_Read(Obj/FWlib_apt32f102_lpt.o), (16 bytes).
+	Removing .text.LPT_CNT_Read(Obj/FWlib_apt32f102_lpt.o), (16 bytes).
+	Removing .text.LPT_ControlSet_Configure(Obj/FWlib_apt32f102_lpt.o), (40 bytes).
+	Removing .text.LPT_SyncSet_Configure(Obj/FWlib_apt32f102_lpt.o), (24 bytes).
+	Removing .text.LPT_Trigger_Configure(Obj/FWlib_apt32f102_lpt.o), (72 bytes).
+	Removing .text.LPT_Trigger_EVPS(Obj/FWlib_apt32f102_lpt.o), (20 bytes).
+	Removing .text.LPT_Trigger_Cnt(Obj/FWlib_apt32f102_lpt.o), (20 bytes).
+	Removing .text.LPT_Soft_Trigger(Obj/FWlib_apt32f102_lpt.o), (16 bytes).
+	Removing .text.LPT_Start(Obj/FWlib_apt32f102_lpt.o), (16 bytes).
+	Removing .text.LPT_Stop(Obj/FWlib_apt32f102_lpt.o), (16 bytes).
+	Removing .text.LPT_Soft_Reset(Obj/FWlib_apt32f102_lpt.o), (20 bytes).
+	Removing .text.LPT_REARM_Write(Obj/FWlib_apt32f102_lpt.o), (16 bytes).
+	Removing .text.LPT_REARM_Read(Obj/FWlib_apt32f102_lpt.o), (20 bytes).
+	Removing .text.LPT_ConfigInterrupt_CMD(Obj/FWlib_apt32f102_lpt.o), (28 bytes).
+	Removing .text.LPT_INT_ENABLE(Obj/FWlib_apt32f102_lpt.o), (16 bytes).
+	Removing .text.LPT_INT_DISABLE(Obj/FWlib_apt32f102_lpt.o), (16 bytes).
+	Removing .debug_info(Obj/FWlib_apt32f102_lpt.o), (8937 bytes).
+	Removing .debug_abbrev(Obj/FWlib_apt32f102_lpt.o), (485 bytes).
+	Removing .debug_loc(Obj/FWlib_apt32f102_lpt.o), (696 bytes).
+	Removing .debug_aranges(Obj/FWlib_apt32f102_lpt.o), (208 bytes).
+	Removing .debug_ranges(Obj/FWlib_apt32f102_lpt.o), (192 bytes).
+	Removing .debug_line(Obj/FWlib_apt32f102_lpt.o), (587 bytes).
+	Removing .debug_str(Obj/FWlib_apt32f102_lpt.o), (4689 bytes).
+	Removing .comment(Obj/FWlib_apt32f102_lpt.o), (67 bytes).
+	Removing .debug_frame(Obj/FWlib_apt32f102_lpt.o), (436 bytes).
+	Removing .csky.attributes(Obj/FWlib_apt32f102_lpt.o), (32 bytes).
+	Removing .text(Obj/FWlib_apt32f102_crc.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_crc.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_crc.o), (0 bytes).
+	Removing .text.CRC_CMD(Obj/FWlib_apt32f102_crc.o), (24 bytes).
+	Removing .text.CRC_Soft_Reset(Obj/FWlib_apt32f102_crc.o), (16 bytes).
+	Removing .text.CRC_Configure(Obj/FWlib_apt32f102_crc.o), (36 bytes).
+	Removing .text.CRC_Seed_Write(Obj/FWlib_apt32f102_crc.o), (12 bytes).
+	Removing .text.CRC_Seed_Read(Obj/FWlib_apt32f102_crc.o), (12 bytes).
+	Removing .text.CRC_Datain(Obj/FWlib_apt32f102_crc.o), (12 bytes).
+	Removing .text.CRC_Result_Read(Obj/FWlib_apt32f102_crc.o), (12 bytes).
+	Removing .text.Chip_CRC_CRC32(Obj/FWlib_apt32f102_crc.o), (28 bytes).
+	Removing .text.Chip_CRC_CRC16(Obj/FWlib_apt32f102_crc.o), (52 bytes).
+	Removing .text.Chip_CRC_CRC8(Obj/FWlib_apt32f102_crc.o), (44 bytes).
+	Removing .debug_info(Obj/FWlib_apt32f102_crc.o), (7732 bytes).
+	Removing .debug_abbrev(Obj/FWlib_apt32f102_crc.o), (592 bytes).
+	Removing .debug_loc(Obj/FWlib_apt32f102_crc.o), (358 bytes).
+	Removing .debug_aranges(Obj/FWlib_apt32f102_crc.o), (104 bytes).
+	Removing .debug_ranges(Obj/FWlib_apt32f102_crc.o), (112 bytes).
+	Removing .debug_line(Obj/FWlib_apt32f102_crc.o), (350 bytes).
+	Removing .debug_str(Obj/FWlib_apt32f102_crc.o), (3091 bytes).
+	Removing .comment(Obj/FWlib_apt32f102_crc.o), (67 bytes).
+	Removing .debug_frame(Obj/FWlib_apt32f102_crc.o), (204 bytes).
+	Removing .csky.attributes(Obj/FWlib_apt32f102_crc.o), (32 bytes).
+	Removing .text(Obj/FWlib_apt32f102_wwdt.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_wwdt.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_wwdt.o), (0 bytes).
+	Removing .text.WWDT_DeInit(Obj/FWlib_apt32f102_wwdt.o), (28 bytes).
+	Removing .text.WWDT_CMD(Obj/FWlib_apt32f102_wwdt.o), (24 bytes).
+	Removing .text(Obj/FWlib_apt32f102_countera.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_countera.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_countera.o), (0 bytes).
+	Removing .text.COUNT_DeInit(Obj/FWlib_apt32f102_countera.o), (20 bytes).
+	Removing .text.COUNTA_Int_Enable(Obj/FWlib_apt32f102_countera.o), (16 bytes).
+	Removing .text.COUNTA_Int_Disable(Obj/FWlib_apt32f102_countera.o), (16 bytes).
+	Removing .text.COUNTA_Wakeup_Enable(Obj/FWlib_apt32f102_countera.o), (16 bytes).
+	Removing .text.COUNTA_Wakeup_Disable(Obj/FWlib_apt32f102_countera.o), (16 bytes).
+	Removing .text.COUNTA_Init(Obj/FWlib_apt32f102_countera.o), (60 bytes).
+	Removing .text.COUNTA_Config(Obj/FWlib_apt32f102_countera.o), (32 bytes).
+	Removing .text.COUNTA_Start(Obj/FWlib_apt32f102_countera.o), (20 bytes).
+	Removing .text.COUNTA_Stop(Obj/FWlib_apt32f102_countera.o), (16 bytes).
+	Removing .text.COUNTA_Data_Update(Obj/FWlib_apt32f102_countera.o), (20 bytes).
+	Removing .text.COUNTA_IO_Init(Obj/FWlib_apt32f102_countera.o), (80 bytes).
+	Removing .debug_info(Obj/FWlib_apt32f102_countera.o), (7799 bytes).
+	Removing .debug_abbrev(Obj/FWlib_apt32f102_countera.o), (381 bytes).
+	Removing .debug_loc(Obj/FWlib_apt32f102_countera.o), (336 bytes).
+	Removing .debug_aranges(Obj/FWlib_apt32f102_countera.o), (112 bytes).
+	Removing .debug_ranges(Obj/FWlib_apt32f102_countera.o), (96 bytes).
+	Removing .debug_line(Obj/FWlib_apt32f102_countera.o), (350 bytes).
+	Removing .debug_str(Obj/FWlib_apt32f102_countera.o), (3408 bytes).
+	Removing .comment(Obj/FWlib_apt32f102_countera.o), (67 bytes).
+	Removing .debug_frame(Obj/FWlib_apt32f102_countera.o), (224 bytes).
+	Removing .csky.attributes(Obj/FWlib_apt32f102_countera.o), (32 bytes).
+	Removing .text(Obj/FWlib_apt32f102_et.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_et.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_et.o), (0 bytes).
+	Removing .text.ET_DeInit(Obj/FWlib_apt32f102_et.o), (40 bytes).
+	Removing .text.ET_ENABLE(Obj/FWlib_apt32f102_et.o), (16 bytes).
+	Removing .text.ET_DISABLE(Obj/FWlib_apt32f102_et.o), (16 bytes).
+	Removing .text.ET_SWTRG_CMD(Obj/FWlib_apt32f102_et.o), (28 bytes).
+	Removing .text.ET_CH0_SRCSEL(Obj/FWlib_apt32f102_et.o), (108 bytes).
+	Removing .text.ET_CH0_CONTROL(Obj/FWlib_apt32f102_et.o), (40 bytes).
+	Removing .text.ET_CH1_SRCSEL(Obj/FWlib_apt32f102_et.o), (108 bytes).
+	Removing .text.ET_CH1_CONTROL(Obj/FWlib_apt32f102_et.o), (40 bytes).
+	Removing .text.ET_CH2_SRCSEL(Obj/FWlib_apt32f102_et.o), (108 bytes).
+	Removing .text.ET_CH2_CONTROL(Obj/FWlib_apt32f102_et.o), (40 bytes).
+	Removing .text.ET_CHx_CONTROL(Obj/FWlib_apt32f102_et.o), (276 bytes).
+	Removing .debug_info(Obj/FWlib_apt32f102_et.o), (7781 bytes).
+	Removing .debug_abbrev(Obj/FWlib_apt32f102_et.o), (410 bytes).
+	Removing .debug_loc(Obj/FWlib_apt32f102_et.o), (1318 bytes).
+	Removing .debug_aranges(Obj/FWlib_apt32f102_et.o), (112 bytes).
+	Removing .debug_ranges(Obj/FWlib_apt32f102_et.o), (96 bytes).
+	Removing .debug_line(Obj/FWlib_apt32f102_et.o), (463 bytes).
+	Removing .debug_str(Obj/FWlib_apt32f102_et.o), (3153 bytes).
+	Removing .comment(Obj/FWlib_apt32f102_et.o), (67 bytes).
+	Removing .debug_frame(Obj/FWlib_apt32f102_et.o), (204 bytes).
+	Removing .csky.attributes(Obj/FWlib_apt32f102_et.o), (32 bytes).
+	Removing .text(Obj/FWlib_apt32f102_bt.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_bt.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_bt.o), (0 bytes).
+	Removing .text.BT_Stop(Obj/FWlib_apt32f102_bt.o), (8 bytes).
+	Removing .text.BT_Stop_High(Obj/FWlib_apt32f102_bt.o), (14 bytes).
+	Removing .text.BT_Stop_Low(Obj/FWlib_apt32f102_bt.o), (14 bytes).
+	Removing .text.BT_Soft_Reset(Obj/FWlib_apt32f102_bt.o), (10 bytes).
+	Removing .text.BT_CNT_Write(Obj/FWlib_apt32f102_bt.o), (4 bytes).
+	Removing .text.BT_PRDR_Read(Obj/FWlib_apt32f102_bt.o), (6 bytes).
+	Removing .text.BT_CMP_Read(Obj/FWlib_apt32f102_bt.o), (6 bytes).
+	Removing .text.BT_CNT_Read(Obj/FWlib_apt32f102_bt.o), (6 bytes).
+	Removing .text.BT_Trigger_Configure(Obj/FWlib_apt32f102_bt.o), (10 bytes).
+	Removing .text.BT_Soft_Tigger(Obj/FWlib_apt32f102_bt.o), (6 bytes).
+	Removing .text.BT0_INT_DISABLE(Obj/FWlib_apt32f102_bt.o), (16 bytes).
+	Removing .text.BT1_INT_ENABLE(Obj/FWlib_apt32f102_bt.o), (16 bytes).
+	Removing .text.BT1_INT_DISABLE(Obj/FWlib_apt32f102_bt.o), (16 bytes).
+	Removing .text(Obj/FWlib_apt32f102_gpt.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_gpt.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_gpt.o), (0 bytes).
+	Removing .text.GPT_DeInit(Obj/FWlib_apt32f102_gpt.o), (96 bytes).
+	Removing .text.GPT_IO_Init(Obj/FWlib_apt32f102_gpt.o), (160 bytes).
+	Removing .text.GPT_Configure(Obj/FWlib_apt32f102_gpt.o), (20 bytes).
+	Removing .text.GPT_WaveCtrl_Configure(Obj/FWlib_apt32f102_gpt.o), (68 bytes).
+	Removing .text.GPT_WaveLoad_Configure(Obj/FWlib_apt32f102_gpt.o), (20 bytes).
+	Removing .text.GPT_WaveOut_Configure(Obj/FWlib_apt32f102_gpt.o), (180 bytes).
+	Removing .text.GPT_Capture_Config(Obj/FWlib_apt32f102_gpt.o), (68 bytes).
+	Removing .text.GPT_SyncSet_Configure(Obj/FWlib_apt32f102_gpt.o), (36 bytes).
+	Removing .text.GPT_Trigger_Configure(Obj/FWlib_apt32f102_gpt.o), (44 bytes).
+	Removing .text.GPT_EVTRG_Configure(Obj/FWlib_apt32f102_gpt.o), (92 bytes).
+	Removing .text.GPT_OneceForce_Out(Obj/FWlib_apt32f102_gpt.o), (32 bytes).
+	Removing .text.GPT_Force_Out(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .text.GPT_CmpLoad_Configure(Obj/FWlib_apt32f102_gpt.o), (20 bytes).
+	Removing .text.GPT_Debug_Mode(Obj/FWlib_apt32f102_gpt.o), (24 bytes).
+	Removing .text.GPT_Start(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .text.GPT_Stop(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .text.GPT_Soft_Reset(Obj/FWlib_apt32f102_gpt.o), (20 bytes).
+	Removing .text.GPT_Cap_Rearm(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .text.GPT_Mode_CMD(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .text.GPT_REARM_Write(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .text.GPT_REARM_Read(Obj/FWlib_apt32f102_gpt.o), (20 bytes).
+	Removing .text.GPT_Period_CMP_Write(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .text.GPT_PRDR_Read(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .text.GPT_CMPA_Read(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .text.GPT_CMPB_Read(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .text.GPT_CNT_Read(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .text.GPT_ConfigInterrupt_CMD(Obj/FWlib_apt32f102_gpt.o), (28 bytes).
+	Removing .text.GPT_INT_ENABLE(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .text.GPT_INT_DISABLE(Obj/FWlib_apt32f102_gpt.o), (16 bytes).
+	Removing .debug_info(Obj/FWlib_apt32f102_gpt.o), (11442 bytes).
+	Removing .debug_abbrev(Obj/FWlib_apt32f102_gpt.o), (562 bytes).
+	Removing .debug_loc(Obj/FWlib_apt32f102_gpt.o), (2212 bytes).
+	Removing .debug_aranges(Obj/FWlib_apt32f102_gpt.o), (256 bytes).
+	Removing .debug_ranges(Obj/FWlib_apt32f102_gpt.o), (240 bytes).
+	Removing .debug_line(Obj/FWlib_apt32f102_gpt.o), (754 bytes).
+	Removing .debug_str(Obj/FWlib_apt32f102_gpt.o), (8016 bytes).
+	Removing .comment(Obj/FWlib_apt32f102_gpt.o), (67 bytes).
+	Removing .debug_frame(Obj/FWlib_apt32f102_gpt.o), (616 bytes).
+	Removing .csky.attributes(Obj/FWlib_apt32f102_gpt.o), (32 bytes).
+	Removing .text(Obj/FWlib_apt32f102_sio.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_sio.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_sio.o), (0 bytes).
+	Removing .text.SIO_DeInit(Obj/FWlib_apt32f102_sio.o), (32 bytes).
+	Removing .text.SIO_IO_Init(Obj/FWlib_apt32f102_sio.o), (96 bytes).
+	Removing .text.SIO_TX_Init(Obj/FWlib_apt32f102_sio.o), (16 bytes).
+	Removing .text.SIO_TX_Configure(Obj/FWlib_apt32f102_sio.o), (80 bytes).
+	Removing .text.SIO_TXBUF_Set(Obj/FWlib_apt32f102_sio.o), (156 bytes).
+	Removing .text.SIO_RX_Init(Obj/FWlib_apt32f102_sio.o), (20 bytes).
+	Removing .text.SIO_RX_Configure0(Obj/FWlib_apt32f102_sio.o), (96 bytes).
+	Removing .text.SIO_RX_Configure1(Obj/FWlib_apt32f102_sio.o), (32 bytes).
+	Removing .text.SIO_ConfigInterrupt_CMD(Obj/FWlib_apt32f102_sio.o), (28 bytes).
+	Removing .text.SIO_INT_ENABLE(Obj/FWlib_apt32f102_sio.o), (16 bytes).
+	Removing .text.SIO_INT_DISABLE(Obj/FWlib_apt32f102_sio.o), (16 bytes).
+	Removing .debug_info(Obj/FWlib_apt32f102_sio.o), (8669 bytes).
+	Removing .debug_abbrev(Obj/FWlib_apt32f102_sio.o), (405 bytes).
+	Removing .debug_loc(Obj/FWlib_apt32f102_sio.o), (1996 bytes).
+	Removing .debug_aranges(Obj/FWlib_apt32f102_sio.o), (112 bytes).
+	Removing .debug_ranges(Obj/FWlib_apt32f102_sio.o), (96 bytes).
+	Removing .debug_line(Obj/FWlib_apt32f102_sio.o), (391 bytes).
+	Removing .debug_str(Obj/FWlib_apt32f102_sio.o), (4121 bytes).
+	Removing .comment(Obj/FWlib_apt32f102_sio.o), (67 bytes).
+	Removing .debug_frame(Obj/FWlib_apt32f102_sio.o), (260 bytes).
+	Removing .csky.attributes(Obj/FWlib_apt32f102_sio.o), (32 bytes).
+	Removing .text(Obj/FWlib_apt32f102_spi.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_spi.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_spi.o), (0 bytes).
+	Removing .text.SPI_DeInit(Obj/FWlib_apt32f102_spi.o), (32 bytes).
+	Removing .text.SPI_NSS_IO_Init(Obj/FWlib_apt32f102_spi.o), (52 bytes).
+	Removing .text.SPI_Master_Init(Obj/FWlib_apt32f102_spi.o), (176 bytes).
+	Removing .text.SPI_Slave_Init(Obj/FWlib_apt32f102_spi.o), (156 bytes).
+	Removing .text.SPI_WRITE_BYTE(Obj/FWlib_apt32f102_spi.o), (32 bytes).
+	Removing .text.SPI_READ_BYTE(Obj/FWlib_apt32f102_spi.o), (100 bytes).
+	Removing .text.SPI_ConfigInterrupt_CMD(Obj/FWlib_apt32f102_spi.o), (28 bytes).
+	Removing .text.SPI_Int_Enable(Obj/FWlib_apt32f102_spi.o), (16 bytes).
+	Removing .text.SPI_Int_Disable(Obj/FWlib_apt32f102_spi.o), (16 bytes).
+	Removing .text.SPI_Wakeup_Enable(Obj/FWlib_apt32f102_spi.o), (16 bytes).
+	Removing .text.SPI_Wakeup_Disable(Obj/FWlib_apt32f102_spi.o), (16 bytes).
+	Removing .debug_info(Obj/FWlib_apt32f102_spi.o), (7854 bytes).
+	Removing .debug_abbrev(Obj/FWlib_apt32f102_spi.o), (402 bytes).
+	Removing .debug_loc(Obj/FWlib_apt32f102_spi.o), (641 bytes).
+	Removing .debug_aranges(Obj/FWlib_apt32f102_spi.o), (112 bytes).
+	Removing .debug_ranges(Obj/FWlib_apt32f102_spi.o), (96 bytes).
+	Removing .debug_line(Obj/FWlib_apt32f102_spi.o), (407 bytes).
+	Removing .debug_str(Obj/FWlib_apt32f102_spi.o), (3524 bytes).
+	Removing .comment(Obj/FWlib_apt32f102_spi.o), (67 bytes).
+	Removing .debug_frame(Obj/FWlib_apt32f102_spi.o), (240 bytes).
+	Removing .csky.attributes(Obj/FWlib_apt32f102_spi.o), (32 bytes).
+	Removing .text(Obj/FWlib_apt32f102_uart.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_uart.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_uart.o), (2 bytes).
+	Removing .text.UART0_DeInit(Obj/FWlib_apt32f102_uart.o), (24 bytes).
+	Removing .text.UART2_DeInit(Obj/FWlib_apt32f102_uart.o), (24 bytes).
+	Removing .text.UART0_Int_Enable(Obj/FWlib_apt32f102_uart.o), (28 bytes).
+	Removing .text.UART0_Int_Disable(Obj/FWlib_apt32f102_uart.o), (16 bytes).
+	Removing .text.UART1_Int_Disable(Obj/FWlib_apt32f102_uart.o), (16 bytes).
+	Removing .text.UART2_Int_Enable(Obj/FWlib_apt32f102_uart.o), (28 bytes).
+	Removing .text.UART2_Int_Disable(Obj/FWlib_apt32f102_uart.o), (16 bytes).
+	Removing .text.UART0_WakeUp_Enable(Obj/FWlib_apt32f102_uart.o), (16 bytes).
+	Removing .text.UART0_WakeUp_Disable(Obj/FWlib_apt32f102_uart.o), (16 bytes).
+	Removing .text.UART1_WakeUp_Enable(Obj/FWlib_apt32f102_uart.o), (16 bytes).
+	Removing .text.UART1_WakeUp_Disable(Obj/FWlib_apt32f102_uart.o), (16 bytes).
+	Removing .text.UART2_WakeUp_Enable(Obj/FWlib_apt32f102_uart.o), (16 bytes).
+	Removing .text.UART2_WakeUp_Disable(Obj/FWlib_apt32f102_uart.o), (16 bytes).
+	Removing .text.UARTInit(Obj/FWlib_apt32f102_uart.o), (10 bytes).
+	Removing .text.UARTInitRxTxIntEn(Obj/FWlib_apt32f102_uart.o), (10 bytes).
+	Removing .text.UARTClose(Obj/FWlib_apt32f102_uart.o), (6 bytes).
+	Removing .text.UARTTxByte(Obj/FWlib_apt32f102_uart.o), (14 bytes).
+	Removing .text.UARTTransmit(Obj/FWlib_apt32f102_uart.o), (30 bytes).
+	Removing .text.UARTTTransmit_data_set(Obj/FWlib_apt32f102_uart.o), (44 bytes).
+	Removing .text.UARTTransmit_INT_Send(Obj/FWlib_apt32f102_uart.o), (72 bytes).
+	Removing .text.UARTRxByte(Obj/FWlib_apt32f102_uart.o), (22 bytes).
+	Removing .text.UART_ReturnRxByte(Obj/FWlib_apt32f102_uart.o), (24 bytes).
+	Removing .text.UARTReceive(Obj/FWlib_apt32f102_uart.o), (56 bytes).
+	Removing COMMON(Obj/FWlib_apt32f102_uart.o), (36 bytes).
+	Removing .text(Obj/FWlib_apt32f102_i2c.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_i2c.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_i2c.o), (6 bytes).
+	Removing .text.I2C_DeInit(Obj/FWlib_apt32f102_i2c.o), (24 bytes).
+	Removing .text.I2C_Master_CONFIG(Obj/FWlib_apt32f102_i2c.o), (320 bytes).
+	Removing .text.I2C_Slave_CONFIG(Obj/FWlib_apt32f102_i2c.o), (332 bytes).
+	Removing .text.I2C_SDA_TSETUP_THOLD_CONFIG(Obj/FWlib_apt32f102_i2c.o), (20 bytes).
+	Removing .text.I2C_ConfigInterrupt_CMD(Obj/FWlib_apt32f102_i2c.o), (28 bytes).
+	Removing .text.I2C_FIFO_TriggerData(Obj/FWlib_apt32f102_i2c.o), (16 bytes).
+	Removing .text.I2C_Stop(Obj/FWlib_apt32f102_i2c.o), (16 bytes).
+	Removing .text.I2C_Enable(Obj/FWlib_apt32f102_i2c.o), (28 bytes).
+	Removing .text.I2C_Disable(Obj/FWlib_apt32f102_i2c.o), (28 bytes).
+	Removing .text.I2C_Abort_EN(Obj/FWlib_apt32f102_i2c.o), (16 bytes).
+	Removing .text.I2C_Abort_Status(Obj/FWlib_apt32f102_i2c.o), (20 bytes).
+	Removing .text.I2C_SDA_Recover_EN(Obj/FWlib_apt32f102_i2c.o), (16 bytes).
+	Removing .text.I2C_SDA_Recover_DIS(Obj/FWlib_apt32f102_i2c.o), (16 bytes).
+	Removing .text.I2C_Int_Enable(Obj/FWlib_apt32f102_i2c.o), (16 bytes).
+	Removing .text.I2C_Int_Disable(Obj/FWlib_apt32f102_i2c.o), (16 bytes).
+	Removing .text.I2C_WRITE_Byte(Obj/FWlib_apt32f102_i2c.o), (112 bytes).
+	Removing .text.I2C_WRITE_nByte(Obj/FWlib_apt32f102_i2c.o), (160 bytes).
+	Removing .text.I2C_READ_Byte(Obj/FWlib_apt32f102_i2c.o), (100 bytes).
+	Removing .text.I2C_READ_nByte(Obj/FWlib_apt32f102_i2c.o), (160 bytes).
+	Removing .text.I2C_Slave_Receive(Obj/FWlib_apt32f102_i2c.o), (384 bytes).
+	Removing .debug_info(Obj/FWlib_apt32f102_i2c.o), (8426 bytes).
+	Removing .debug_abbrev(Obj/FWlib_apt32f102_i2c.o), (576 bytes).
+	Removing .debug_loc(Obj/FWlib_apt32f102_i2c.o), (1150 bytes).
+	Removing .debug_aranges(Obj/FWlib_apt32f102_i2c.o), (184 bytes).
+	Removing .debug_ranges(Obj/FWlib_apt32f102_i2c.o), (168 bytes).
+	Removing .debug_line(Obj/FWlib_apt32f102_i2c.o), (847 bytes).
+	Removing .debug_str(Obj/FWlib_apt32f102_i2c.o), (3640 bytes).
+	Removing .comment(Obj/FWlib_apt32f102_i2c.o), (67 bytes).
+	Removing .debug_frame(Obj/FWlib_apt32f102_i2c.o), (452 bytes).
+	Removing .csky.attributes(Obj/FWlib_apt32f102_i2c.o), (32 bytes).
+	Removing COMMON(Obj/FWlib_apt32f102_i2c.o), (70 bytes).
+	Removing .text(Obj/FWlib_apt32f102_ept.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_ept.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_ept.o), (0 bytes).
+	Removing .text.EPT_Software_Prg(Obj/FWlib_apt32f102_ept.o), (32 bytes).
+	Removing .text.EPT_Start(Obj/FWlib_apt32f102_ept.o), (40 bytes).
+	Removing .text.EPT_Stop(Obj/FWlib_apt32f102_ept.o), (40 bytes).
+	Removing .text.EPT_IO_SET(Obj/FWlib_apt32f102_ept.o), (568 bytes).
+	Removing .text.EPT_PWM_Config(Obj/FWlib_apt32f102_ept.o), (56 bytes).
+	Removing .text.EPT_CG_gate_Config(Obj/FWlib_apt32f102_ept.o), (116 bytes).
+	Removing .text.EPT_Capture_Config(Obj/FWlib_apt32f102_ept.o), (104 bytes).
+	Removing .text.EPT_SYNCR_Config(Obj/FWlib_apt32f102_ept.o), (52 bytes).
+	Removing .text.EPT_CPCR_Config(Obj/FWlib_apt32f102_ept.o), (80 bytes).
+	Removing .text.EPT_DBCR_Config(Obj/FWlib_apt32f102_ept.o), (96 bytes).
+	Removing .text.EPT_DB_CLK_Config(Obj/FWlib_apt32f102_ept.o), (16 bytes).
+	Removing .text.EPT_PWMX_Output_Control(Obj/FWlib_apt32f102_ept.o), (216 bytes).
+	Removing .text.EPT_Tevent_Selecte(Obj/FWlib_apt32f102_ept.o), (16 bytes).
+	Removing .text.EPT_PHSEN_Config(Obj/FWlib_apt32f102_ept.o), (24 bytes).
+	Removing .text.EPT_PRDR_CMPA_CMPB_CMPC_CMPD_Config(Obj/FWlib_apt32f102_ept.o), (28 bytes).
+	Removing .text.EPT_SYNCR_RearmClr(Obj/FWlib_apt32f102_ept.o), (40 bytes).
+	Removing .text.EPT_Caputure_Rearm(Obj/FWlib_apt32f102_ept.o), (20 bytes).
+	Removing .text.EPT_Globle_Eventload_Config(Obj/FWlib_apt32f102_ept.o), (24 bytes).
+	Removing .text.EPT_Globle_SwLoad_CMD(Obj/FWlib_apt32f102_ept.o), (28 bytes).
+	Removing .text.EPT_PRDR_EventLoad_Config(Obj/FWlib_apt32f102_ept.o), (28 bytes).
+	Removing .text.EPT_CMP_EventLoad_Config(Obj/FWlib_apt32f102_ept.o), (68 bytes).
+	Removing .text.EPT_AQCR_Eventload_Config(Obj/FWlib_apt32f102_ept.o), (72 bytes).
+	Removing .text.EPT_DB_Eventload_Config(Obj/FWlib_apt32f102_ept.o), (72 bytes).
+	Removing .text.EPT_TRGSRCX_Config(Obj/FWlib_apt32f102_ept.o), (136 bytes).
+	Removing .text.EPT_TRGSRCX_SWFTRG(Obj/FWlib_apt32f102_ept.o), (72 bytes).
+	Removing .text.EPT_Int_Enable(Obj/FWlib_apt32f102_ept.o), (20 bytes).
+	Removing .text.EPT_Int_Disable(Obj/FWlib_apt32f102_ept.o), (20 bytes).
+	Removing .text.EPT_EMInt_Enable(Obj/FWlib_apt32f102_ept.o), (20 bytes).
+	Removing .text.EPT_EMInt_Disable(Obj/FWlib_apt32f102_ept.o), (20 bytes).
+	Removing .text.EPT_Vector_Int_Enable(Obj/FWlib_apt32f102_ept.o), (12 bytes).
+	Removing .text.EPT_Vector_Int_Disable(Obj/FWlib_apt32f102_ept.o), (12 bytes).
+	Removing .text.EPT_EPX_Config(Obj/FWlib_apt32f102_ept.o), (176 bytes).
+	Removing .text.EPT_EPIX_POL_Config(Obj/FWlib_apt32f102_ept.o), (24 bytes).
+	Removing .text.EPT_LKCR_TRG_Config(Obj/FWlib_apt32f102_ept.o), (120 bytes).
+	Removing .text.EPT_SHLOCK_OUTPUT_Config(Obj/FWlib_apt32f102_ept.o), (28 bytes).
+	Removing .text.EPT_SLock_CLR(Obj/FWlib_apt32f102_ept.o), (20 bytes).
+	Removing .text.EPT_HLock_CLR(Obj/FWlib_apt32f102_ept.o), (20 bytes).
+	Removing .text.EPT_SW_Set_lock(Obj/FWlib_apt32f102_ept.o), (28 bytes).
+	Removing .debug_info(Obj/FWlib_apt32f102_ept.o), (12790 bytes).
+	Removing .debug_abbrev(Obj/FWlib_apt32f102_ept.o), (494 bytes).
+	Removing .debug_loc(Obj/FWlib_apt32f102_ept.o), (2467 bytes).
+	Removing .debug_aranges(Obj/FWlib_apt32f102_ept.o), (328 bytes).
+	Removing .debug_ranges(Obj/FWlib_apt32f102_ept.o), (312 bytes).
+	Removing .debug_line(Obj/FWlib_apt32f102_ept.o), (1185 bytes).
+	Removing .debug_str(Obj/FWlib_apt32f102_ept.o), (12428 bytes).
+	Removing .comment(Obj/FWlib_apt32f102_ept.o), (67 bytes).
+	Removing .debug_frame(Obj/FWlib_apt32f102_ept.o), (784 bytes).
+	Removing .csky.attributes(Obj/FWlib_apt32f102_ept.o), (32 bytes).
+	Removing .text(Obj/FWlib_apt32f102_rtc.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_rtc.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_rtc.o), (0 bytes).
+	Removing .text.RTC_RST_VALUE(Obj/FWlib_apt32f102_rtc.o), (40 bytes).
+	Removing .text.RTC_ALM_IO_SET(Obj/FWlib_apt32f102_rtc.o), (64 bytes).
+	Removing .text.RTCCLK_CONFIG(Obj/FWlib_apt32f102_rtc.o), (72 bytes).
+	Removing .text.RTC_Function_Config(Obj/FWlib_apt32f102_rtc.o), (44 bytes).
+	Removing .text.RTC_Start(Obj/FWlib_apt32f102_rtc.o), (44 bytes).
+	Removing .text.RTC_Stop(Obj/FWlib_apt32f102_rtc.o), (44 bytes).
+	Removing .text.RTC_TIMR_DATR_SET(Obj/FWlib_apt32f102_rtc.o), (84 bytes).
+	Removing .text.RTC_TIMR_DATR_Read(Obj/FWlib_apt32f102_rtc.o), (84 bytes).
+	Removing .text.RTC_Alarm_TIMR_DATR_SET(Obj/FWlib_apt32f102_rtc.o), (172 bytes).
+	Removing .text.RTC_AlarmA_TIMR_DATR_Read(Obj/FWlib_apt32f102_rtc.o), (60 bytes).
+	Removing .text.RTC_AlarmB_TIMR_DATR_Read(Obj/FWlib_apt32f102_rtc.o), (60 bytes).
+	Removing .text.RTC_TRGSRC0_Config(Obj/FWlib_apt32f102_rtc.o), (40 bytes).
+	Removing .text.RTC_TRGSRC1_Config(Obj/FWlib_apt32f102_rtc.o), (40 bytes).
+	Removing .text.RTC_TRGSRC0_SWFTRG(Obj/FWlib_apt32f102_rtc.o), (16 bytes).
+	Removing .text.RTC_TRGSRC1_SWFTRG(Obj/FWlib_apt32f102_rtc.o), (16 bytes).
+	Removing .text.RTC_Int_Enable(Obj/FWlib_apt32f102_rtc.o), (20 bytes).
+	Removing .text.RTC_Int_Disable(Obj/FWlib_apt32f102_rtc.o), (16 bytes).
+	Removing .text.RTC_Vector_Int_Enable(Obj/FWlib_apt32f102_rtc.o), (16 bytes).
+	Removing .text.RTC_Vector_Int_Disable(Obj/FWlib_apt32f102_rtc.o), (16 bytes).
+	Removing .text.RTC_WakeUp_Enable(Obj/FWlib_apt32f102_rtc.o), (16 bytes).
+	Removing .text.RTC_WakeUp_Disable(Obj/FWlib_apt32f102_rtc.o), (16 bytes).
+	Removing .debug_info(Obj/FWlib_apt32f102_rtc.o), (8816 bytes).
+	Removing .debug_abbrev(Obj/FWlib_apt32f102_rtc.o), (494 bytes).
+	Removing .debug_loc(Obj/FWlib_apt32f102_rtc.o), (546 bytes).
+	Removing .debug_aranges(Obj/FWlib_apt32f102_rtc.o), (192 bytes).
+	Removing .debug_ranges(Obj/FWlib_apt32f102_rtc.o), (176 bytes).
+	Removing .debug_line(Obj/FWlib_apt32f102_rtc.o), (611 bytes).
+	Removing .debug_str(Obj/FWlib_apt32f102_rtc.o), (4840 bytes).
+	Removing .comment(Obj/FWlib_apt32f102_rtc.o), (67 bytes).
+	Removing .debug_frame(Obj/FWlib_apt32f102_rtc.o), (428 bytes).
+	Removing .csky.attributes(Obj/FWlib_apt32f102_rtc.o), (32 bytes).
+	Removing COMMON(Obj/FWlib_apt32f102_rtc.o), (15 bytes).
+	Removing .text(Obj/FWlib_apt32f102_adc.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_adc.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_adc.o), (0 bytes).
+	Removing .text.ADC12_ConfigInterrupt_CMD(Obj/FWlib_apt32f102_adc.o), (32 bytes).
+	Removing .text.ADC12_Read_IntEnStatus(Obj/FWlib_apt32f102_adc.o), (20 bytes).
+	Removing .text.ADC12_EOC_wait(Obj/FWlib_apt32f102_adc.o), (20 bytes).
+	Removing .text.ADC12_SEQEND_wait(Obj/FWlib_apt32f102_adc.o), (24 bytes).
+	Removing .text.ADC12_DATA_OUPUT(Obj/FWlib_apt32f102_adc.o), (20 bytes).
+	Removing .text.ADC12_CompareFunction_set(Obj/FWlib_apt32f102_adc.o), (32 bytes).
+	Removing .text.ADC12_Compare_statue(Obj/FWlib_apt32f102_adc.o), (44 bytes).
+	Removing .text.ADC_Int_Enable(Obj/FWlib_apt32f102_adc.o), (28 bytes).
+	Removing .text.ADC_Int_Disable(Obj/FWlib_apt32f102_adc.o), (12 bytes).
+	Removing .text(Obj/FWlib_apt32f102_ifc.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_ifc.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_ifc.o), (1 bytes).
+	Removing .text.ChipErase(Obj/FWlib_apt32f102_ifc.o), (36 bytes).
+	Removing .text.PageErase(Obj/FWlib_apt32f102_ifc.o), (36 bytes).
+	Removing .text.Page_ProgramData_int(Obj/FWlib_apt32f102_ifc.o), (156 bytes).
+	Removing .text.Page_ProgramData(Obj/FWlib_apt32f102_ifc.o), (160 bytes).
+	Removing .text.Page_ProgramData_U32(Obj/FWlib_apt32f102_ifc.o), (128 bytes).
+	Removing .text.ReadDataArry(Obj/FWlib_apt32f102_ifc.o), (46 bytes).
+	Removing .text.ReadDataArry_U8(Obj/FWlib_apt32f102_ifc.o), (42 bytes).
+	Removing .text.ReadDataArry_U32(Obj/FWlib_apt32f102_ifc.o), (26 bytes).
+	Removing .text.IFC_interrupt_CMD(Obj/FWlib_apt32f102_ifc.o), (28 bytes).
+	Removing .text.IFC_Int_Enable(Obj/FWlib_apt32f102_ifc.o), (28 bytes).
+	Removing .text.IFC_Int_Disable(Obj/FWlib_apt32f102_ifc.o), (12 bytes).
+	Removing .debug_info(Obj/FWlib_apt32f102_ifc.o), (9887 bytes).
+	Removing .debug_abbrev(Obj/FWlib_apt32f102_ifc.o), (510 bytes).
+	Removing .debug_loc(Obj/FWlib_apt32f102_ifc.o), (392 bytes).
+	Removing .debug_aranges(Obj/FWlib_apt32f102_ifc.o), (112 bytes).
+	Removing .debug_ranges(Obj/FWlib_apt32f102_ifc.o), (96 bytes).
+	Removing .debug_line(Obj/FWlib_apt32f102_ifc.o), (470 bytes).
+	Removing .debug_str(Obj/FWlib_apt32f102_ifc.o), (7597 bytes).
+	Removing .comment(Obj/FWlib_apt32f102_ifc.o), (67 bytes).
+	Removing .debug_frame(Obj/FWlib_apt32f102_ifc.o), (276 bytes).
+	Removing .csky.attributes(Obj/FWlib_apt32f102_ifc.o), (32 bytes).
+	Removing COMMON(Obj/FWlib_apt32f102_ifc.o), (4 bytes).
+	Removing .text(Obj/FWlib_apt32f102_tkey_parameter.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_tkey_parameter.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_tkey_parameter.o), (0 bytes).
+	Removing .text.tk_parameter_init(Obj/FWlib_apt32f102_tkey_parameter.o), (280 bytes).
+	Removing .text(Obj/FWlib_apt32f102_coret.o), (0 bytes).
+	Removing .data(Obj/FWlib_apt32f102_coret.o), (0 bytes).
+	Removing .bss(Obj/FWlib_apt32f102_coret.o), (0 bytes).
+	Removing .text.CORET_DeInit(Obj/FWlib_apt32f102_coret.o), (24 bytes).
+	Removing .text.CORET_Int_Enable(Obj/FWlib_apt32f102_coret.o), (24 bytes).
+	Removing .text.CORET_Int_Disable(Obj/FWlib_apt32f102_coret.o), (12 bytes).
+	Removing .text.CORET_WakeUp_Enable(Obj/FWlib_apt32f102_coret.o), (12 bytes).
+	Removing .text.CORET_WakeUp_Disable(Obj/FWlib_apt32f102_coret.o), (12 bytes).
+	Removing .text.CORET_start(Obj/FWlib_apt32f102_coret.o), (16 bytes).
+	Removing .text.CORET_stop(Obj/FWlib_apt32f102_coret.o), (16 bytes).
+	Removing .text.CORET_CLKSOURCE_EX(Obj/FWlib_apt32f102_coret.o), (16 bytes).
+	Removing .text.CORET_CLKSOURCE_IN(Obj/FWlib_apt32f102_coret.o), (16 bytes).
+	Removing .text.CORET_TICKINT_Enable(Obj/FWlib_apt32f102_coret.o), (16 bytes).
+	Removing .text.CORET_TICKINT_Disable(Obj/FWlib_apt32f102_coret.o), (16 bytes).
+	Removing .text.CORET_reload(Obj/FWlib_apt32f102_coret.o), (16 bytes).
+	Removing .debug_info(Obj/FWlib_apt32f102_coret.o), (7132 bytes).
+	Removing .debug_abbrev(Obj/FWlib_apt32f102_coret.o), (295 bytes).
+	Removing .debug_aranges(Obj/FWlib_apt32f102_coret.o), (120 bytes).
+	Removing .debug_ranges(Obj/FWlib_apt32f102_coret.o), (104 bytes).
+	Removing .debug_line(Obj/FWlib_apt32f102_coret.o), (323 bytes).
+	Removing .debug_str(Obj/FWlib_apt32f102_coret.o), (2846 bytes).
+	Removing .comment(Obj/FWlib_apt32f102_coret.o), (67 bytes).
+	Removing .debug_frame(Obj/FWlib_apt32f102_coret.o), (208 bytes).
+	Removing .csky.attributes(Obj/FWlib_apt32f102_coret.o), (32 bytes).
+	Removing .text(Obj/apt32f102_initial.o), (0 bytes).
+	Removing .data(Obj/apt32f102_initial.o), (0 bytes).
+	Removing .bss(Obj/apt32f102_initial.o), (0 bytes).
+	Removing .text.delay_nus(Obj/apt32f102_initial.o), (34 bytes).
+	Removing .text.GPIO_CONFIG(Obj/apt32f102_initial.o), (28 bytes).
+	Removing .text.EPT0_CONFIG(Obj/apt32f102_initial.o), (292 bytes).
+	Removing .text.GPT0_CONFIG(Obj/apt32f102_initial.o), (168 bytes).
+	Removing .text.BT_CONFIG(Obj/apt32f102_initial.o), (100 bytes).
+	Removing .text.COUNTA_CONFIG(Obj/apt32f102_initial.o), (64 bytes).
+	Removing .text.RTC_CONFIG(Obj/apt32f102_initial.o), (184 bytes).
+	Removing .text.ET_CONFIG(Obj/apt32f102_initial.o), (32 bytes).
+	Removing .text.SIO_CONFIG(Obj/apt32f102_initial.o), (64 bytes).
+	Removing .text.SPI_MASTER_CONFIG(Obj/apt32f102_initial.o), (56 bytes).
+	Removing .text.SPI_SLAVE_CONFIG(Obj/apt32f102_initial.o), (50 bytes).
+	Removing .text.I2C_MASTER_CONFIG(Obj/apt32f102_initial.o), (48 bytes).
+	Removing .text.I2C_SLAVE_CONFIG(Obj/apt32f102_initial.o), (148 bytes).
+	Removing .text.UART0_CONFIG(Obj/apt32f102_initial.o), (36 bytes).
+	Removing .text.UART1_CONFIG(Obj/apt32f102_initial.o), (48 bytes).
+	Removing .text.UART2_CONFIG(Obj/apt32f102_initial.o), (36 bytes).
+	Removing .text.ADC12_CONFIG(Obj/apt32f102_initial.o), (76 bytes).
+	Removing .text.TK_CONFIG(Obj/apt32f102_initial.o), (8 bytes).
+	Removing .text(Obj/apt32f102_interrupt.o), (0 bytes).
+	Removing .data(Obj/apt32f102_interrupt.o), (0 bytes).
+	Removing .bss(Obj/apt32f102_interrupt.o), (0 bytes).
+	Removing .text.SystemDesPtr(Obj/apt32f102_interrupt.o), (2 bytes).
+	Removing .text(Obj/main.o), (0 bytes).
+	Removing .data(Obj/main.o), (0 bytes).
+	Removing .bss(Obj/main.o), (0 bytes).
+	Removing .text(Obj/drivers_apt32f102.o), (0 bytes).
+	Removing .bss(Obj/drivers_apt32f102.o), (0 bytes).
+	Removing .text.__modsi3(Obj/drivers_apt32f102.o), (36 bytes).
+	Removing .text.__umodsi3(Obj/drivers_apt32f102.o), (36 bytes).
+	Removing .text(Obj/drivers_apt32f102_ck801.o), (0 bytes).
+	Removing .data(Obj/drivers_apt32f102_ck801.o), (0 bytes).
+	Removing .bss(Obj/drivers_apt32f102_ck801.o), (0 bytes).
+	Removing .text.CK801_Init(Obj/drivers_apt32f102_ck801.o), (108 bytes).
+	Removing .text.force_interrupt(Obj/drivers_apt32f102_ck801.o), (24 bytes).
+	Removing .text.CK_CPU_DisAllNormalIrq(Obj/drivers_apt32f102_ck801.o), (6 bytes).
+	Removing .text(Obj/mycode_bsp_usart.o), (0 bytes).
+	Removing .data(Obj/mycode_bsp_usart.o), (0 bytes).
+	Removing .text.USART_SendString(Obj/mycode_bsp_usart.o), (56 bytes).
+	Removing .text(Obj/mycode_sys_delay.o), (0 bytes).
+	Removing .data(Obj/mycode_sys_delay.o), (0 bytes).
+	Removing .text.systick_delay_s(Obj/mycode_sys_delay.o), (32 bytes).
+	Removing .text(Obj/mycode_bsp_timer.o), (0 bytes).
+	Removing .data(Obj/mycode_bsp_timer.o), (0 bytes).
+	Removing .bss(Obj/mycode_bsp_timer.o), (0 bytes).
+	Removing .text(Obj/mycode_bsp_adc.o), (0 bytes).
+	Removing .data(Obj/mycode_bsp_adc.o), (0 bytes).
+	Removing .text.VDD_GET(Obj/mycode_bsp_adc.o), (36 bytes).
+	Removing .text(Obj/mycode_bsp_led.o), (0 bytes).
+	Removing .data(Obj/mycode_bsp_led.o), (0 bytes).
+	Removing .bss(Obj/mycode_bsp_led.o), (0 bytes).
+	Removing .text(Obj/mycode_LED_Breath.o), (0 bytes).
+	Removing .data(Obj/mycode_LED_Breath.o), (0 bytes).
+	Removing .bss(Obj/mycode_LED_Breath.o), (0 bytes).
+	Removing .text.LED_Breath_Process(Obj/mycode_LED_Breath.o), (148 bytes).
+	Removing .text(Obj/mycode_PWM_Software.o), (0 bytes).
+	Removing .data(Obj/mycode_PWM_Software.o), (0 bytes).
+	Removing .bss(Obj/mycode_PWM_Software.o), (0 bytes).
+	Removing .text(Obj/__rt_entry.o), (240 bytes).
+	Removing .data(Obj/__rt_entry.o), (0 bytes).
+	Removing .bss(Obj/__rt_entry.o), (0 bytes).
+	Removing .debug_line(Obj/__rt_entry.o), (131 bytes).
+	Removing .debug_info(Obj/__rt_entry.o), (111 bytes).
+	Removing .debug_abbrev(Obj/__rt_entry.o), (20 bytes).
+	Removing .debug_aranges(Obj/__rt_entry.o), (32 bytes).
+	Removing .csky.attributes(Obj/__rt_entry.o), (32 bytes).
+	Removing .text(FWlib_apt32f102_tkey_f_1_17.o), (0 bytes).
+	Removing .text.TK_ConfigInterrupt_CMD.part.0(FWlib_apt32f102_tkey_f_1_17.o), (16 bytes).
+	Removing .text.TK_DeInit(FWlib_apt32f102_tkey_f_1_17.o), (60 bytes).
+	Removing .text.tk_clk_config(FWlib_apt32f102_tkey_f_1_17.o), (40 bytes).
+	Removing .text.TK_con0_config(FWlib_apt32f102_tkey_f_1_17.o), (188 bytes).
+	Removing .text.tk_scan_config(FWlib_apt32f102_tkey_f_1_17.o), (40 bytes).
+	Removing .text.TK_ConfigInterrupt_CMD(FWlib_apt32f102_tkey_f_1_17.o), (32 bytes).
+	Removing .text.tk_io_enable(FWlib_apt32f102_tkey_f_1_17.o), (308 bytes).
+	Removing .text.lpt_init(FWlib_apt32f102_tkey_f_1_17.o), (76 bytes).
+	Removing .text.TK_setup_sleep(FWlib_apt32f102_tkey_f_1_17.o), (92 bytes).
+	Removing .text.TK_quit_sleep(FWlib_apt32f102_tkey_f_1_17.o), (40 bytes).
+	Removing .text.TK_Baseline_prog(FWlib_apt32f102_tkey_f_1_17.o), (336 bytes).
+	Removing .text.TK_Baseline_prog2(FWlib_apt32f102_tkey_f_1_17.o), (328 bytes).
+	Removing .text.tk_poweron_data_fineturn(FWlib_apt32f102_tkey_f_1_17.o), (292 bytes).
+	Removing .text.get_key_seq(FWlib_apt32f102_tkey_f_1_17.o), (56 bytes).
+	Removing .text.CORET_CONFIG(FWlib_apt32f102_tkey_f_1_17.o), (56 bytes).
+	Removing .text.tk_chxval_seqxcon_clr(FWlib_apt32f102_tkey_f_1_17.o), (28 bytes).
+	Removing .text.tk_freq_para_init(FWlib_apt32f102_tkey_f_1_17.o), (172 bytes).
+	Removing .text.tk_reserved_init(FWlib_apt32f102_tkey_f_1_17.o), (40 bytes).
+	Removing .text.tk_init(FWlib_apt32f102_tkey_f_1_17.o), (272 bytes).
+	Removing .text.tk_prgm(FWlib_apt32f102_tkey_f_1_17.o), (2 bytes).
+	Removing .text(FWlib_apt32f102_clkcalib.o), (0 bytes).
+	Removing .data(FWlib_apt32f102_clkcalib.o), (0 bytes).
+	Removing .bss(FWlib_apt32f102_clkcalib.o), (0 bytes).
+	Removing .data(pow.o), (0 bytes).
+	Removing .bss(pow.o), (0 bytes).
+	Removing .data(fabs.o), (0 bytes).
+	Removing .bss(fabs.o), (0 bytes).
+	Removing .data(scalbn.o), (0 bytes).
+	Removing .bss(scalbn.o), (0 bytes).
+	Removing .data(sqrt.o), (0 bytes).
+	Removing .bss(sqrt.o), (0 bytes).
+	Removing .data(_csky_case_uqi.o), (0 bytes).
+	Removing .bss(_csky_case_uqi.o), (0 bytes).
+	Removing .data(_fixunsdfsi.o), (0 bytes).
+	Removing .bss(_fixunsdfsi.o), (0 bytes).
+	Removing .text(_div_sf.o), (188 bytes).
+	Removing .data(_div_sf.o), (0 bytes).
+	Removing .bss(_div_sf.o), (0 bytes).
+	Removing .comment(_div_sf.o), (67 bytes).
+	Removing .csky.attributes(_div_sf.o), (34 bytes).
+	Removing .text(_thenan_sf.o), (0 bytes).
+	Removing .data(_thenan_sf.o), (0 bytes).
+	Removing .bss(_thenan_sf.o), (0 bytes).
+	Removing .rodata(_thenan_sf.o), (16 bytes).
+	Removing .comment(_thenan_sf.o), (67 bytes).
+	Removing .csky.attributes(_thenan_sf.o), (32 bytes).
+	Removing .text(_usi_to_sf.o), (96 bytes).
+	Removing .data(_usi_to_sf.o), (0 bytes).
+	Removing .bss(_usi_to_sf.o), (0 bytes).
+	Removing .comment(_usi_to_sf.o), (67 bytes).
+	Removing .csky.attributes(_usi_to_sf.o), (34 bytes).
+	Removing .data(_addsub_df.o), (0 bytes).
+	Removing .bss(_addsub_df.o), (0 bytes).
+	Removing .data(_mul_df.o), (0 bytes).
+	Removing .bss(_mul_df.o), (0 bytes).
+	Removing .data(_div_df.o), (0 bytes).
+	Removing .bss(_div_df.o), (0 bytes).
+	Removing .data(_gt_df.o), (0 bytes).
+	Removing .bss(_gt_df.o), (0 bytes).
+	Removing .data(_ge_df.o), (0 bytes).
+	Removing .bss(_ge_df.o), (0 bytes).
+	Removing .data(_le_df.o), (0 bytes).
+	Removing .bss(_le_df.o), (0 bytes).
+	Removing .data(_si_to_df.o), (0 bytes).
+	Removing .bss(_si_to_df.o), (0 bytes).
+	Removing .data(_df_to_si.o), (0 bytes).
+	Removing .bss(_df_to_si.o), (0 bytes).
+	Removing .text(_thenan_df.o), (0 bytes).
+	Removing .data(_thenan_df.o), (0 bytes).
+	Removing .bss(_thenan_df.o), (0 bytes).
+	Removing .data(_usi_to_df.o), (0 bytes).
+	Removing .bss(_usi_to_df.o), (0 bytes).
+	Removing .data(_muldi3.o), (0 bytes).
+	Removing .bss(_muldi3.o), (0 bytes).
+	Removing .data(_clzsi2.o), (0 bytes).
+	Removing .bss(_clzsi2.o), (0 bytes).
+	Removing .text(_pack_sf.o), (184 bytes).
+	Removing .data(_pack_sf.o), (0 bytes).
+	Removing .bss(_pack_sf.o), (0 bytes).
+	Removing .comment(_pack_sf.o), (67 bytes).
+	Removing .csky.attributes(_pack_sf.o), (34 bytes).
+	Removing .text(_unpack_sf.o), (132 bytes).
+	Removing .data(_unpack_sf.o), (0 bytes).
+	Removing .bss(_unpack_sf.o), (0 bytes).
+	Removing .comment(_unpack_sf.o), (67 bytes).
+	Removing .csky.attributes(_unpack_sf.o), (32 bytes).
+	Removing .data(_pack_df.o), (0 bytes).
+	Removing .bss(_pack_df.o), (0 bytes).
+	Removing .data(_unpack_df.o), (0 bytes).
+	Removing .bss(_unpack_df.o), (0 bytes).
+	Removing .data(_fpcmp_parts_df.o), (0 bytes).
+	Removing .bss(_fpcmp_parts_df.o), (0 bytes).
+	Removing .text(_clz.o), (0 bytes).
+	Removing .data(_clz.o), (0 bytes).
+	Removing .bss(_clz.o), (0 bytes).
+	Removing .data(puts.o), (0 bytes).
+	Removing .bss(puts.o), (0 bytes).
+	Removing .text(stdinit.o), (0 bytes).
+	Removing .bss(stdinit.o), (0 bytes).
+	Removing .data(fputs.o), (0 bytes).
+	Removing .bss(fputs.o), (0 bytes).
+	Removing .data(memset_fast.o), (0 bytes).
+	Removing .bss(memset_fast.o), (0 bytes).
+	Removing .data(memcpy_fast.o), (0 bytes).
+	Removing .bss(memcpy_fast.o), (0 bytes).
+	Removing .data(critical.o), (0 bytes).
+	Removing .bss(critical.o), (0 bytes).
+
+694 unused seciton(s) (total 235801 bytes) removed from the image.
+
+======================================================================
+
+Image Symbol Table 
+
+	Local Symbols
+
+	Symbol Name                        Value        Type   Size  Section
+	FWlib_apt32f102_clkcalib.o         0x00000000     df        0  *ABS*
+	FWlib_apt32f102_tkey_f_1_17.o      0x00000000     df        0  *ABS*
+	Obj/FWlib_apt32f102_adc.o          0x00000000     df        0  *ABS*
+	Obj/FWlib_apt32f102_bt.o           0x00000000     df        0  *ABS*
+	Obj/FWlib_apt32f102_gpio.o         0x00000000     df        0  *ABS*
+	Obj/FWlib_apt32f102_syscon.o       0x00000000     df        0  *ABS*
+	Obj/FWlib_apt32f102_uart.o         0x00000000     df        0  *ABS*
+	Obj/FWlib_apt32f102_wwdt.o         0x00000000     df        0  *ABS*
+	Obj/apt32f102_initial.o            0x00000000     df        0  *ABS*
+	Obj/apt32f102_interrupt.o          0x00000000     df        0  *ABS*
+	Obj/arch_crt0.o                    0x00000000     df        0  *ABS*
+	Obj/arch_mem_init.o                0x00000000     df        0  *ABS*
+	Obj/drivers_apt32f102.o            0x00000000     df        0  *ABS*
+	Obj/drivers_apt32f102_ck801.o      0x00000000     df        0  *ABS*
+	Obj/main.o                         0x00000000     df        0  *ABS*
+	Obj/mycode_LED_Breath.o            0x00000000     df        0  *ABS*
+	Obj/mycode_PWM_Software.o          0x00000000     df        0  *ABS*
+	Obj/mycode_bsp_adc.o               0x00000000     df        0  *ABS*
+	Obj/mycode_bsp_led.o               0x00000000     df        0  *ABS*
+	Obj/mycode_bsp_timer.o             0x00000000     df        0  *ABS*
+	Obj/mycode_bsp_usart.o             0x00000000     df        0  *ABS*
+	Obj/mycode_sys_delay.o             0x00000000     df        0  *ABS*
+	_addsub_df.o                       0x00000000     df        0  *ABS*
+	_clzsi2.o                          0x00000000     df        0  *ABS*
+	_csky_case_uqi.o                   0x00000000     df        0  *ABS*
+	_df_to_si.o                        0x00000000     df        0  *ABS*
+	_div_df.o                          0x00000000     df        0  *ABS*
+	_fixunsdfsi.o                      0x00000000     df        0  *ABS*
+	_fpcmp_parts_df.o                  0x00000000     df        0  *ABS*
+	_ge_df.o                           0x00000000     df        0  *ABS*
+	_gt_df.o                           0x00000000     df        0  *ABS*
+	_le_df.o                           0x00000000     df        0  *ABS*
+	_mul_df.o                          0x00000000     df        0  *ABS*
+	_muldi3.o                          0x00000000     df        0  *ABS*
+	_pack_df.o                         0x00000000     df        0  *ABS*
+	_si_to_df.o                        0x00000000     df        0  *ABS*
+	_unpack_df.o                       0x00000000     df        0  *ABS*
+	_usi_to_df.o                       0x00000000     df        0  *ABS*
+	critical.o                         0x00000000     df        0  *ABS*
+	fabs.o                             0x00000000     df        0  *ABS*
+	fputs.o                            0x00000000     df        0  *ABS*
+	memcpy_fast.o                      0x00000000     df        0  *ABS*
+	memset_fast.o                      0x00000000     df        0  *ABS*
+	pow.o                              0x00000000     df        0  *ABS*
+	puts.o                             0x00000000     df        0  *ABS*
+	scalbn.o                           0x00000000     df        0  *ABS*
+	sqrt.o                             0x00000000     df        0  *ABS*
+	stdinit.o                          0x00000000     df        0  *ABS*
+	$d                                 0x00000000               0  .text
+	$t                                 0x0000010c               0  .text
+	INIT_KERLE_STACK                   0x0000013e               0  .text
+	__to_main                          0x00000146               0  .text
+	__dummy                            0x00000182               0  .text
+	$d                                 0x00000186               0  .text
+	$d                                 0x000001b4               0  .text
+	$t                                 0x000001b4               0  .text
+	$d                                 0x00000578               0  .text
+	$t                                 0x000005e0               0  .text
+	$d                                 0x00000aa8               0  .text
+	$t                                 0x00000b58               0  .text
+	$d                                 0x00000b5e               0  .text
+	$t                                 0x00000b5e               0  .text
+	$d                                 0x00000b64               0  .text
+	$t                                 0x00000b64               0  .text
+	$d                                 0x00000b80               0  .text
+	$d                                 0x00000b84               0  .text
+	$t                                 0x00000b84               0  .text
+	$d                                 0x00000cf0               0  .text
+	$d                                 0x00000cfc               0  .text
+	$t                                 0x00000cfc               0  .text
+	$d                                 0x00000d10               0  .text
+	$t                                 0x00000d10               0  .text
+	$d                                 0x00000d44               0  .text
+	_fpadd_parts                       0x00000d48      F      724  .text
+	$d                                 0x00000d48               0  .text
+	$t                                 0x00000d48               0  .text
+	$d                                 0x00001010               0  .text
+	$t                                 0x0000101c               0  .text
+	$d                                 0x00001084               0  .text
+	$t                                 0x00001084               0  .text
+	$d                                 0x000012ac               0  .text
+	$d                                 0x000012b8               0  .text
+	$t                                 0x000012b8               0  .text
+	$d                                 0x00001408               0  .text
+	$d                                 0x0000140c               0  .text
+	$t                                 0x0000140c               0  .text
+	$d                                 0x00001448               0  .text
+	$t                                 0x00001448               0  .text
+	$d                                 0x00001484               0  .text
+	$t                                 0x00001484               0  .text
+	$d                                 0x000014c0               0  .text
+	$t                                 0x000014c0               0  .text
+	$d                                 0x0000152c               0  .text
+	$d                                 0x00001530               0  .text
+	$t                                 0x00001530               0  .text
+	$d                                 0x0000159c               0  .text
+	$d                                 0x000015a0               0  .text
+	$t                                 0x000015a0               0  .text
+	$d                                 0x000015f4               0  .text
+	$t                                 0x000015f4               0  .text
+	$d                                 0x00001638               0  .text
+	$t                                 0x00001638               0  .text
+	$d                                 0x0000166c               0  .text
+	$d                                 0x00001678               0  .text
+	$t                                 0x00001678               0  .text
+	$d                                 0x00001800               0  .text
+	$d                                 0x00001814               0  .text
+	$t                                 0x00001814               0  .text
+	$d                                 0x000018cc               0  .text
+	$d                                 0x000018d8               0  .text
+	$t                                 0x000018d8               0  .text
+	$d                                 0x00001964               0  .text
+	$t                                 0x00001964               0  .text
+	$d                                 0x00001978               0  .text
+	$d                                 0x0000197c               0  .text
+	$t                                 0x0000197c               0  .text
+	$d                                 0x000019c4               0  .text
+	$t                                 0x000019c4               0  .text
+	$d                                 0x00001a4c               0  .text
+	$t                                 0x00001a4c               0  .text
+	$d                                 0x00001ab0               0  .text
+	$t                                 0x00001ab0               0  .text
+	$d                                 0x00001ac0               0  .text.__main
+	$t                                 0x00001ac0               0  .text.__main
+	$d                                 0x00001ae4               0  .text.__main
+	SYSCON_General_CMD.part.0          0x00001af8      F      116  .text.SYSCON_General_CMD.part.0
+	$d                                 0x00001af8               0  .text.SYSCON_General_CMD.part.0
+	$t                                 0x00001af8               0  .text.SYSCON_General_CMD.part.0
+	$d                                 0x00001b64               0  .text.SYSCON_General_CMD.part.0
+	$d                                 0x00001b6c               0  .text.SYSCON_RST_VALUE
+	$t                                 0x00001b6c               0  .text.SYSCON_RST_VALUE
+	$d                                 0x00001ba8               0  .text.SYSCON_RST_VALUE
+	$d                                 0x00001bc4               0  .text.SYSCON_General_CMD
+	$t                                 0x00001bc4               0  .text.SYSCON_General_CMD
+	$d                                 0x00001bf0               0  .text.SYSCON_General_CMD
+	$d                                 0x00001bf4               0  .text.SystemCLK_HCLKDIV_PCLKDIV_Config
+	$t                                 0x00001bf4               0  .text.SystemCLK_HCLKDIV_PCLKDIV_Config
+	$d                                 0x00001c6c               0  .text.SystemCLK_HCLKDIV_PCLKDIV_Config
+	$d                                 0x00001c7c               0  .text.SYSCON_HFOSC_SELECTE
+	$t                                 0x00001c7c               0  .text.SYSCON_HFOSC_SELECTE
+	$d                                 0x00001ca0               0  .text.SYSCON_HFOSC_SELECTE
+	$d                                 0x00001ca4               0  .text.SYSCON_WDT_CMD
+	$t                                 0x00001ca4               0  .text.SYSCON_WDT_CMD
+	$d                                 0x00001cd4               0  .text.SYSCON_WDT_CMD
+	$d                                 0x00001ce0               0  .text.SYSCON_IWDCNT_Reload
+	$t                                 0x00001ce0               0  .text.SYSCON_IWDCNT_Reload
+	$d                                 0x00001cf0               0  .text.SYSCON_IWDCNT_Reload
+	$d                                 0x00001cf4               0  .text.SYSCON_IWDCNT_Config
+	$t                                 0x00001cf4               0  .text.SYSCON_IWDCNT_Config
+	$d                                 0x00001d04               0  .text.SYSCON_IWDCNT_Config
+	$d                                 0x00001d0c               0  .text.SYSCON_LVD_Config
+	$t                                 0x00001d0c               0  .text.SYSCON_LVD_Config
+	$d                                 0x00001d24               0  .text.SYSCON_LVD_Config
+	$d                                 0x00001d2c               0  .text.LVD_Int_Enable
+	$t                                 0x00001d2c               0  .text.LVD_Int_Enable
+	$d                                 0x00001d44               0  .text.LVD_Int_Enable
+	$d                                 0x00001d48               0  .text.IWDT_Int_Enable
+	$t                                 0x00001d48               0  .text.IWDT_Int_Enable
+	$d                                 0x00001d60               0  .text.IWDT_Int_Enable
+	$d                                 0x00001d64               0  .text.EXTI_trigger_CMD
+	$t                                 0x00001d64               0  .text.EXTI_trigger_CMD
+	$d                                 0x00001da0               0  .text.EXTI_trigger_CMD
+	$d                                 0x00001da4               0  .text.SYSCON_Int_Enable
+	$t                                 0x00001da4               0  .text.SYSCON_Int_Enable
+	$d                                 0x00001dac               0  .text.SYSCON_Int_Enable
+	$d                                 0x00001db0               0  .text.GPIO_Init
+	$t                                 0x00001db0               0  .text.GPIO_Init
+	$d                                 0x00001dc2               0  .text.GPIO_Init
+	$t                                 0x00001dca               0  .text.GPIO_Init
+	$d                                 0x00001e26               0  .text.GPIO_Init
+	$t                                 0x00001e2e               0  .text.GPIO_Init
+	$d                                 0x00001e7c               0  .text.GPIO_Init
+	$d                                 0x00001e90               0  .text.GPIO_Write_High
+	$t                                 0x00001e90               0  .text.GPIO_Write_High
+	$d                                 0x00001e98               0  .text.GPIO_Write_Low
+	$t                                 0x00001e98               0  .text.GPIO_Write_Low
+	$d                                 0x00001ea0               0  .text.WWDT_CONFIG
+	$t                                 0x00001ea0               0  .text.WWDT_CONFIG
+	$d                                 0x00001eb4               0  .text.WWDT_CONFIG
+	$d                                 0x00001eb8               0  .text.WWDT_CNT_Load
+	$t                                 0x00001eb8               0  .text.WWDT_CNT_Load
+	$d                                 0x00001ec4               0  .text.WWDT_CNT_Load
+	$d                                 0x00001ec8               0  .text.WWDT_Int_Config
+	$t                                 0x00001ec8               0  .text.WWDT_Int_Config
+	$d                                 0x00001ef0               0  .text.WWDT_Int_Config
+	$d                                 0x00001efc               0  .text.BT_DeInit
+	$t                                 0x00001efc               0  .text.BT_DeInit
+	$d                                 0x00001f18               0  .text.BT_IO_Init
+	$t                                 0x00001f18               0  .text.BT_IO_Init
+	$d                                 0x0000205c               0  .text.BT_IO_Init
+	$d                                 0x00002064               0  .text.BT_Start
+	$t                                 0x00002064               0  .text.BT_Start
+	$d                                 0x0000206c               0  .text.BT_Configure
+	$t                                 0x0000206c               0  .text.BT_Configure
+	$d                                 0x00002084               0  .text.BT_ControlSet_Configure
+	$t                                 0x00002084               0  .text.BT_ControlSet_Configure
+	$d                                 0x000020b0               0  .text.BT_Period_CMP_Write
+	$t                                 0x000020b0               0  .text.BT_Period_CMP_Write
+	$d                                 0x000020b6               0  .text.BT_ConfigInterrupt_CMD
+	$t                                 0x000020b6               0  .text.BT_ConfigInterrupt_CMD
+	$d                                 0x000020c8               0  .text.BT0_INT_ENABLE
+	$t                                 0x000020c8               0  .text.BT0_INT_ENABLE
+	$d                                 0x000020d4               0  .text.BT0_INT_ENABLE
+	$d                                 0x000020d8               0  .text.UART1_DeInit
+	$t                                 0x000020d8               0  .text.UART1_DeInit
+	$d                                 0x000020ec               0  .text.UART1_DeInit
+	$d                                 0x000020f0               0  .text.UART1_Int_Enable
+	$t                                 0x000020f0               0  .text.UART1_Int_Enable
+	$d                                 0x00002104               0  .text.UART1_Int_Enable
+	$d                                 0x0000210c               0  .text.UART_IO_Init
+	$t                                 0x0000210c               0  .text.UART_IO_Init
+	$d                                 0x000021f0               0  .text.UART_IO_Init
+	$d                                 0x000021f8               0  .text.UARTInitRxIntEn
+	$t                                 0x000021f8               0  .text.UARTInitRxIntEn
+	$d                                 0x00002204               0  .text.ADC12_RESET_VALUE
+	$t                                 0x00002204               0  .text.ADC12_RESET_VALUE
+	$d                                 0x00002264               0  .text.ADC12_RESET_VALUE
+	$d                                 0x00002268               0  .text.ADC12_Control
+	$t                                 0x00002268               0  .text.ADC12_Control
+	$d                                 0x00002274               0  .text.ADC12_Control
+	ADC12_CMD.part.0                   0x00002278      F       32  .text.ADC12_CMD.part.0
+	$d                                 0x00002278               0  .text.ADC12_CMD.part.0
+	$t                                 0x00002278               0  .text.ADC12_CMD.part.0
+	$d                                 0x00002294               0  .text.ADC12_CMD.part.0
+	$d                                 0x00002298               0  .text.ADC12_CLK_CMD
+	$t                                 0x00002298               0  .text.ADC12_CLK_CMD
+	$d                                 0x000022c0               0  .text.ADC12_CLK_CMD
+	$d                                 0x000022c4               0  .text.ADC12_Software_Reset
+	$t                                 0x000022c4               0  .text.ADC12_Software_Reset
+	$d                                 0x000022d0               0  .text.ADC12_CMD
+	$t                                 0x000022d0               0  .text.ADC12_CMD
+	$d                                 0x000022f4               0  .text.ADC12_CMD
+	$d                                 0x000022f8               0  .text.ADC12_ready_wait
+	$t                                 0x000022f8               0  .text.ADC12_ready_wait
+	$d                                 0x00002308               0  .text.ADC12_ready_wait
+	$d                                 0x0000230c               0  .text.ADC12_Configure_Mode
+	$t                                 0x0000230c               0  .text.ADC12_Configure_Mode
+	$d                                 0x00002384               0  .text.ADC12_Configure_Mode
+	$d                                 0x00002388               0  .text.ADC12_Configure_VREF_Selecte
+	$t                                 0x00002388               0  .text.ADC12_Configure_VREF_Selecte
+	$d                                 0x000024fc               0  .text.ADC12_Configure_VREF_Selecte
+	$d                                 0x00002520               0  .text.ADC12_ConversionChannel_Config
+	$t                                 0x00002520               0  .text.ADC12_ConversionChannel_Config
+	$d                                 0x0000254c               0  .text.ADC12_ConversionChannel_Config
+	$t                                 0x0000255c               0  .text.ADC12_ConversionChannel_Config
+	$d                                 0x00002694               0  .text.ADC12_ConversionChannel_Config
+	$d                                 0x000026a0               0  .text.delay_nms
+	$t                                 0x000026a0               0  .text.delay_nms
+	$d                                 0x000026cc               0  .text.SYSCON_CONFIG
+	$t                                 0x000026cc               0  .text.SYSCON_CONFIG
+	$d                                 0x0000274c               0  .text.APT32F102_init
+	$t                                 0x0000274c               0  .text.APT32F102_init
+	$d                                 0x00002774               0  .text.APT32F102_init
+	$d                                 0x00002780               0  .text.SYSCONIntHandler
+	$t                                 0x00002780               0  .text.SYSCONIntHandler
+	$d                                 0x00002874               0  .text.SYSCONIntHandler
+	$d                                 0x00002878               0  .text.IFCIntHandler
+	$t                                 0x00002878               0  .text.IFCIntHandler
+	$d                                 0x000028dc               0  .text.IFCIntHandler
+	$d                                 0x000028e0               0  .text.ADCIntHandler
+	$t                                 0x000028e0               0  .text.ADCIntHandler
+	$d                                 0x00002944               0  .text.ADCIntHandler
+	$d                                 0x00002948               0  .text.EPT0IntHandler
+	$t                                 0x00002948               0  .text.EPT0IntHandler
+	$d                                 0x00002ae4               0  .text.EPT0IntHandler
+	$d                                 0x00002af0               0  .text.WWDTHandler
+	$t                                 0x00002af0               0  .text.WWDTHandler
+	$d                                 0x00002b20               0  .text.WWDTHandler
+	$d                                 0x00002b24               0  .text.GPT0IntHandler
+	$t                                 0x00002b24               0  .text.GPT0IntHandler
+	$d                                 0x00002ba0               0  .text.GPT0IntHandler
+	$d                                 0x00002ba4               0  .text.RTCIntHandler
+	$t                                 0x00002ba4               0  .text.RTCIntHandler
+	$d                                 0x00002c0c               0  .text.RTCIntHandler
+	$d                                 0x00002c14               0  .text.UART0IntHandler
+	$t                                 0x00002c14               0  .text.UART0IntHandler
+	$d                                 0x00002c4c               0  .text.UART0IntHandler
+	$d                                 0x00002c50               0  .text.UART2IntHandler
+	$t                                 0x00002c50               0  .text.UART2IntHandler
+	$d                                 0x00002c88               0  .text.UART2IntHandler
+	$d                                 0x00002c8c               0  .text.SPI0IntHandler
+	$t                                 0x00002c8c               0  .text.SPI0IntHandler
+	$d                                 0x00002d70               0  .text.SPI0IntHandler
+	$d                                 0x00002d74               0  .text.SIO0IntHandler
+	$t                                 0x00002d74               0  .text.SIO0IntHandler
+	$d                                 0x00002dec               0  .text.SIO0IntHandler
+	$d                                 0x00002df8               0  .text.EXI0IntHandler
+	$t                                 0x00002df8               0  .text.EXI0IntHandler
+	$d                                 0x00002e24               0  .text.EXI0IntHandler
+	$d                                 0x00002e28               0  .text.EXI1IntHandler
+	$t                                 0x00002e28               0  .text.EXI1IntHandler
+	$d                                 0x00002e54               0  .text.EXI1IntHandler
+	$d                                 0x00002e58               0  .text.EXI2to3IntHandler
+	$t                                 0x00002e58               0  .text.EXI2to3IntHandler
+	$d                                 0x00002e9c               0  .text.EXI2to3IntHandler
+	$d                                 0x00002ea0               0  .text.EXI4to9IntHandler
+	$t                                 0x00002ea0               0  .text.EXI4to9IntHandler
+	$d                                 0x00002ef8               0  .text.EXI4to9IntHandler
+	$d                                 0x00002efc               0  .text.EXI10to15IntHandler
+	$t                                 0x00002efc               0  .text.EXI10to15IntHandler
+	$d                                 0x00002f58               0  .text.EXI10to15IntHandler
+	$d                                 0x00002f5c               0  .text.LPTIntHandler
+	$t                                 0x00002f5c               0  .text.LPTIntHandler
+	$d                                 0x00002f8c               0  .text.LPTIntHandler
+	$d                                 0x00002f90               0  .text.BT1IntHandler
+	$t                                 0x00002f90               0  .text.BT1IntHandler
+	$d                                 0x00002fd0               0  .text.BT1IntHandler
+	$d                                 0x00002fd8               0  .text.PriviledgeVioHandler
+	$t                                 0x00002fd8               0  .text.PriviledgeVioHandler
+	$d                                 0x00002fda               0  .text.PendTrapHandler
+	$t                                 0x00002fda               0  .text.PendTrapHandler
+	$d                                 0x00002fe2               0  .text.Trap3Handler
+	$t                                 0x00002fe2               0  .text.Trap3Handler
+	$d                                 0x00002fea               0  .text.Trap2Handler
+	$t                                 0x00002fea               0  .text.Trap2Handler
+	$d                                 0x00002ff2               0  .text.Trap1Handler
+	$t                                 0x00002ff2               0  .text.Trap1Handler
+	$d                                 0x00002ffa               0  .text.Trap0Handler
+	$t                                 0x00002ffa               0  .text.Trap0Handler
+	$d                                 0x00003002               0  .text.UnrecExecpHandler
+	$t                                 0x00003002               0  .text.UnrecExecpHandler
+	$d                                 0x0000300a               0  .text.BreakPointHandler
+	$t                                 0x0000300a               0  .text.BreakPointHandler
+	$d                                 0x00003012               0  .text.AccessErrHandler
+	$t                                 0x00003012               0  .text.AccessErrHandler
+	$d                                 0x0000301a               0  .text.IllegalInstrHandler
+	$t                                 0x0000301a               0  .text.IllegalInstrHandler
+	$d                                 0x00003022               0  .text.MisalignedHandler
+	$t                                 0x00003022               0  .text.MisalignedHandler
+	$d                                 0x0000302a               0  .text.CNTAIntHandler
+	$t                                 0x0000302a               0  .text.CNTAIntHandler
+	$d                                 0x00003032               0  .text.I2CIntHandler
+	$t                                 0x00003032               0  .text.I2CIntHandler
+	$d                                 0x0000303c               0  .text.startup.main
+	$t                                 0x0000303c               0  .text.startup.main
+	$d                                 0x00003080               0  .text.startup.main
+	$d                                 0x00003088               0  .text.__divsi3
+	$t                                 0x00003088               0  .text.__divsi3
+	$d                                 0x000030a8               0  .text.__divsi3
+	$d                                 0x000030ac               0  .text.__udivsi3
+	$t                                 0x000030ac               0  .text.__udivsi3
+	$d                                 0x000030cc               0  .text.__udivsi3
+	$d                                 0x000030d0               0  .text.CK_CPU_EnAllNormalIrq
+	$t                                 0x000030d0               0  .text.CK_CPU_EnAllNormalIrq
+	$d                                 0x000030d8               0  .text.USART1_Init
+	$t                                 0x000030d8               0  .text.USART1_Init
+	$d                                 0x00003104               0  .text.USART1_Init
+	$d                                 0x00003108               0  .text.UART1IntHandler
+	$t                                 0x00003108               0  .text.UART1IntHandler
+	$d                                 0x00003188               0  .text.UART1IntHandler
+	$d                                 0x00003194               0  .text.USART_SendData
+	$t                                 0x00003194               0  .text.USART_SendData
+	$d                                 0x000031b0               0  .text.USART_SendData
+	$d                                 0x000031b4               0  .text.fputc
+	$t                                 0x000031b4               0  .text.fputc
+	$d                                 0x000031c8               0  .text.fputc
+	$d                                 0x000031cc               0  .text.CORET_Init
+	$t                                 0x000031cc               0  .text.CORET_Init
+	$d                                 0x000031e4               0  .text.CORET_Init
+	$d                                 0x000031e8               0  .text.systick_delay_us
+	$t                                 0x000031e8               0  .text.systick_delay_us
+	$d                                 0x00003228               0  .text.systick_delay_us
+	$d                                 0x00003234               0  .text.systick_delay_ms
+	$t                                 0x00003234               0  .text.systick_delay_ms
+	$d                                 0x00003288               0  .text.systick_delay_ms
+	$d                                 0x0000329c               0  .text.BT0_Init
+	$t                                 0x0000329c               0  .text.BT0_Init
+	$d                                 0x000032fc               0  .text.BT0_Init
+	$d                                 0x00003300               0  .text.BT0IntHandler
+	$t                                 0x00003300               0  .text.BT0IntHandler
+	$d                                 0x0000334c               0  .text.BT0IntHandler
+	$d                                 0x00003358               0  .text.ADC_Init
+	$t                                 0x00003358               0  .text.ADC_Init
+	$d                                 0x00003428               0  .text.ADC_Start
+	$t                                 0x00003428               0  .text.ADC_Start
+	$d                                 0x00003434               0  .text.ADC_Start
+	$d                                 0x00003438               0  .text.ADC_Convert
+	$t                                 0x00003438               0  .text.ADC_Convert
+	$d                                 0x000034c0               0  .text.ADC_Convert
+	$d                                 0x000034c8               0  .text.LED_GPIO_Init
+	$t                                 0x000034c8               0  .text.LED_GPIO_Init
+	$d                                 0x000034e0               0  .text.LED_GPIO_Init
+	$d                                 0x000034e4               0  .text.LED1_Set_ON
+	$t                                 0x000034e4               0  .text.LED1_Set_ON
+	$d                                 0x000034f4               0  .text.LED1_Set_ON
+	$d                                 0x000034f8               0  .text.LED1_Set_OFF
+	$t                                 0x000034f8               0  .text.LED1_Set_OFF
+	$d                                 0x00003508               0  .text.LED1_Set_OFF
+	$d                                 0x0000350c               0  .text.LED_Breath_Init
+	$t                                 0x0000350c               0  .text.LED_Breath_Init
+	$d                                 0x00003530               0  .text.LED_Breath_Init
+	$d                                 0x0000353c               0  .text.Set_ON
+	$t                                 0x0000353c               0  .text.Set_ON
+	$d                                 0x0000354c               0  .text.Set_ON
+	$d                                 0x00003550               0  .text.Set_OFF
+	$t                                 0x00003550               0  .text.Set_OFF
+	$d                                 0x00003560               0  .text.Set_OFF
+	$d                                 0x00003564               0  .text.Soft_PWM_Init
+	$t                                 0x00003564               0  .text.Soft_PWM_Init
+	$d                                 0x00003588               0  .text.Soft_PWM_Init
+	$d                                 0x00003594               0  .text.Soft_PWM
+	$t                                 0x00003594               0  .text.Soft_PWM
+	$d                                 0x000035d4               0  .text.TK_Sampling_prog
+	$t                                 0x000035d4               0  .text.TK_Sampling_prog
+	$d                                 0x0000367c               0  .text.TK_Sampling_prog
+	$d                                 0x000036a0               0  .text.get_key_number
+	$t                                 0x000036a0               0  .text.get_key_number
+	$d                                 0x000036c4               0  .text.get_key_number
+	$d                                 0x000036c8               0  .text.TK_Scan_Start
+	$t                                 0x000036c8               0  .text.TK_Scan_Start
+	$d                                 0x00003714               0  .text.TK_Scan_Start
+	$d                                 0x00003730               0  .text.TK_Keymap_prog
+	$t                                 0x00003730               0  .text.TK_Keymap_prog
+	$d                                 0x00003a6c               0  .text.TK_Keymap_prog
+	$t                                 0x00003af0               0  .text.TK_Keymap_prog
+	$d                                 0x00003e4c               0  .text.TK_Keymap_prog
+	$t                                 0x00003e90               0  .text.TK_Keymap_prog
+	$d                                 0x00003f8c               0  .text.TK_Keymap_prog
+	$d                                 0x00003fa0               0  .text.TK_overflow_predict
+	$t                                 0x00003fa0               0  .text.TK_overflow_predict
+	$d                                 0x00004094               0  .text.TK_overflow_predict
+	$d                                 0x000040c8               0  .text.TK_Baseline_tracking
+	$t                                 0x000040c8               0  .text.TK_Baseline_tracking
+	$d                                 0x00004424               0  .text.TK_Baseline_tracking
+	$t                                 0x00004478               0  .text.TK_Baseline_tracking
+	$d                                 0x000045cc               0  .text.TK_Baseline_tracking
+	$d                                 0x000045e0               0  .text.TK_result_prog
+	$t                                 0x000045e0               0  .text.TK_result_prog
+	$d                                 0x0000474c               0  .text.TK_result_prog
+	$d                                 0x00004788               0  .text.TKEYIntHandler
+	$t                                 0x00004788               0  .text.TKEYIntHandler
+	$d                                 0x00004818               0  .text.TKEYIntHandler
+	$d                                 0x00004828               0  .text.CORETHandler
+	$t                                 0x00004828               0  .text.CORETHandler
+	$d                                 0x00004964               0  .text.CORETHandler
+	$d                                 0x00004998               0  .text.std_clk_calib_source
+	$t                                 0x00004998               0  .text.std_clk_calib_source
+	$d                                 0x000049bc               0  .text.std_clk_calib_source
+	$d                                 0x000049c8               0  .text.std_clk_calib
+	$t                                 0x000049c8               0  .text.std_clk_calib
+	$d                                 0x00004c14               0  .text.std_clk_calib
+	bp                                 0x00004c4c      O       16  .rodata
+	dp_l                               0x00004c5c      O       16  .rodata
+	dp_h                               0x00004c6c      O       16  .rodata
+	__stderr                           0x200000a8      O       28  .data
+	__stdout                           0x200000c8      O       28  .data
+	__stdin                            0x200000e8      O       28  .data
+
+	Global Symbols
+
+	Symbol Name                        Value        Type   Size  Section
+	vector_table                       0x00000000               0  .text
+	__start                            0x0000010c               0  .text
+	__exit                             0x00000160               0  .text
+	__fail                             0x00000176               0  .text
+	DummyHandler                       0x00000184               0  .text
+	__GI_pow                           0x000001b4      F     2474  .text
+	pow                                0x000001b4      F     2474  .text
+	__GI_fabs                          0x00000b5e      F        6  .text
+	fabs                               0x00000b5e      F        6  .text
+	__GI_scalbn                        0x00000b64      F       32  .text
+	scalbn                             0x00000b64      F       32  .text
+	__GI_sqrt                          0x00000b84      F      376  .text
+	sqrt                               0x00000b84      F      376  .text
+	___gnu_csky_case_uqi               0x00000cfc      F       20  .text
+	__fixunsdfsi                       0x00000d10      F       56  .text
+	__adddf3                           0x0000101c      F       46  .text
+	__subdf3                           0x0000104c      F       54  .text
+	__muldf3                           0x00001084      F      564  .text
+	__divdf3                           0x000012b8      F      340  .text
+	__gtdf2                            0x0000140c      F       60  .text
+	__gedf2                            0x00001448      F       60  .text
+	__ledf2                            0x00001484      F       58  .text
+	__floatsidf                        0x000014c0      F      112  .text
+	__fixdfsi                          0x00001530      F      112  .text
+	__floatunsidf                      0x000015a0      F       84  .text
+	__muldi3                           0x000015f4      F       68  .text
+	__clzsi2                           0x00001638      F       64  .text
+	__pack_d                           0x00001678      F      412  .text
+	__unpack_d                         0x00001814      F      196  .text
+	__fpcmp_parts_d                    0x000018d8      F      140  .text
+	__GI_puts                          0x00001964      F       24  .text
+	puts                               0x00001964    w F       24  .text
+	__GI_fputs                         0x0000197c      F       72  .text
+	fputs                              0x0000197c    w F       72  .text
+	__memset_fast                      0x000019c4    w F      136  .text
+	memset                             0x000019c4    w F      136  .text
+	__memcpy_fast                      0x00001a4c    w F      100  .text
+	memcpy                             0x00001a4c    w F      100  .text
+	__GI_os_critical_open              0x00001ab0      F        4  .text
+	os_critical_open                   0x00001ab0    w F        4  .text
+	__GI_os_critical_enter             0x00001ab4      F        4  .text
+	os_critical_enter                  0x00001ab4    w F        4  .text
+	__GI_os_critical_exit              0x00001ab8      F        4  .text
+	os_critical_exit                   0x00001ab8    w F        4  .text
+	__GI_os_critical_close             0x00001abc      F        4  .text
+	os_critical_close                  0x00001abc    w F        4  .text
+	__main                             0x00001ac0      F       56  .text.__main
+	SYSCON_RST_VALUE                   0x00001b6c      F       88  .text.SYSCON_RST_VALUE
+	SYSCON_General_CMD                 0x00001bc4      F       48  .text.SYSCON_General_CMD
+	SystemCLK_HCLKDIV_PCLKDIV_Config   0x00001bf4      F      136  .text.SystemCLK_HCLKDIV_PCLKDIV_Config
+	SYSCON_HFOSC_SELECTE               0x00001c7c      F       40  .text.SYSCON_HFOSC_SELECTE
+	SYSCON_WDT_CMD                     0x00001ca4      F       60  .text.SYSCON_WDT_CMD
+	SYSCON_IWDCNT_Reload               0x00001ce0      F       20  .text.SYSCON_IWDCNT_Reload
+	SYSCON_IWDCNT_Config               0x00001cf4      F       24  .text.SYSCON_IWDCNT_Config
+	SYSCON_LVD_Config                  0x00001d0c      F       32  .text.SYSCON_LVD_Config
+	LVD_Int_Enable                     0x00001d2c      F       28  .text.LVD_Int_Enable
+	IWDT_Int_Enable                    0x00001d48      F       28  .text.IWDT_Int_Enable
+	EXTI_trigger_CMD                   0x00001d64      F       64  .text.EXTI_trigger_CMD
+	SYSCON_Int_Enable                  0x00001da4      F       12  .text.SYSCON_Int_Enable
+	GPIO_Init                          0x00001db0      F      224  .text.GPIO_Init
+	GPIO_Write_High                    0x00001e90      F        8  .text.GPIO_Write_High
+	GPIO_Write_Low                     0x00001e98      F        8  .text.GPIO_Write_Low
+	WWDT_CONFIG                        0x00001ea0      F       24  .text.WWDT_CONFIG
+	WWDT_CNT_Load                      0x00001eb8      F       16  .text.WWDT_CNT_Load
+	WWDT_Int_Config                    0x00001ec8      F       52  .text.WWDT_Int_Config
+	BT_DeInit                          0x00001efc      F       28  .text.BT_DeInit
+	BT_IO_Init                         0x00001f18      F      332  .text.BT_IO_Init
+	BT_Start                           0x00002064      F        8  .text.BT_Start
+	BT_Configure                       0x0000206c      F       24  .text.BT_Configure
+	BT_ControlSet_Configure            0x00002084      F       44  .text.BT_ControlSet_Configure
+	BT_Period_CMP_Write                0x000020b0      F        6  .text.BT_Period_CMP_Write
+	BT_ConfigInterrupt_CMD             0x000020b6      F       18  .text.BT_ConfigInterrupt_CMD
+	BT0_INT_ENABLE                     0x000020c8      F       16  .text.BT0_INT_ENABLE
+	UART1_DeInit                       0x000020d8      F       24  .text.UART1_DeInit
+	UART1_Int_Enable                   0x000020f0      F       28  .text.UART1_Int_Enable
+	UART_IO_Init                       0x0000210c      F      236  .text.UART_IO_Init
+	UARTInitRxIntEn                    0x000021f8      F       10  .text.UARTInitRxIntEn
+	ADC12_RESET_VALUE                  0x00002204      F      100  .text.ADC12_RESET_VALUE
+	ADC12_Control                      0x00002268      F       16  .text.ADC12_Control
+	ADC12_CLK_CMD                      0x00002298      F       44  .text.ADC12_CLK_CMD
+	ADC12_Software_Reset               0x000022c4      F       10  .text.ADC12_Software_Reset
+	ADC12_CMD                          0x000022d0      F       40  .text.ADC12_CMD
+	ADC12_ready_wait                   0x000022f8      F       20  .text.ADC12_ready_wait
+	ADC12_Configure_Mode               0x0000230c      F      124  .text.ADC12_Configure_Mode
+	ADC12_Configure_VREF_Selecte       0x00002388      F      408  .text.ADC12_Configure_VREF_Selecte
+	ADC12_ConversionChannel_Config     0x00002520      F      384  .text.ADC12_ConversionChannel_Config
+	delay_nms                          0x000026a0      F       44  .text.delay_nms
+	SYSCON_CONFIG                      0x000026cc      F      126  .text.SYSCON_CONFIG
+	APT32F102_init                     0x0000274c      F       52  .text.APT32F102_init
+	SYSCONIntHandler                   0x00002780      F      248  .text.SYSCONIntHandler
+	IFCIntHandler                      0x00002878      F      104  .text.IFCIntHandler
+	ADCIntHandler                      0x000028e0      F      104  .text.ADCIntHandler
+	EPT0IntHandler                     0x00002948      F      424  .text.EPT0IntHandler
+	WWDTHandler                        0x00002af0      F       52  .text.WWDTHandler
+	GPT0IntHandler                     0x00002b24      F      128  .text.GPT0IntHandler
+	RTCIntHandler                      0x00002ba4      F      112  .text.RTCIntHandler
+	UART0IntHandler                    0x00002c14      F       60  .text.UART0IntHandler
+	UART2IntHandler                    0x00002c50      F       60  .text.UART2IntHandler
+	SPI0IntHandler                     0x00002c8c      F      232  .text.SPI0IntHandler
+	SIO0IntHandler                     0x00002d74      F      132  .text.SIO0IntHandler
+	EXI0IntHandler                     0x00002df8      F       48  .text.EXI0IntHandler
+	EXI1IntHandler                     0x00002e28      F       48  .text.EXI1IntHandler
+	EXI2to3IntHandler                  0x00002e58      F       72  .text.EXI2to3IntHandler
+	EXI4to9IntHandler                  0x00002ea0      F       92  .text.EXI4to9IntHandler
+	EXI10to15IntHandler                0x00002efc      F       96  .text.EXI10to15IntHandler
+	LPTIntHandler                      0x00002f5c      F       52  .text.LPTIntHandler
+	BT1IntHandler                      0x00002f90      F       72  .text.BT1IntHandler
+	PriviledgeVioHandler               0x00002fd8      F        2  .text.PriviledgeVioHandler
+	PendTrapHandler                    0x00002fda      F        8  .text.PendTrapHandler
+	Trap3Handler                       0x00002fe2      F        8  .text.Trap3Handler
+	Trap2Handler                       0x00002fea      F        8  .text.Trap2Handler
+	Trap1Handler                       0x00002ff2      F        8  .text.Trap1Handler
+	Trap0Handler                       0x00002ffa      F        8  .text.Trap0Handler
+	UnrecExecpHandler                  0x00003002      F        8  .text.UnrecExecpHandler
+	BreakPointHandler                  0x0000300a      F        8  .text.BreakPointHandler
+	AccessErrHandler                   0x00003012      F        8  .text.AccessErrHandler
+	IllegalInstrHandler                0x0000301a      F        8  .text.IllegalInstrHandler
+	MisalignedHandler                  0x00003022      F        8  .text.MisalignedHandler
+	CNTAIntHandler                     0x0000302a      F        8  .text.CNTAIntHandler
+	I2CIntHandler                      0x00003032      F        8  .text.I2CIntHandler
+	main                               0x0000303c      F       76  .text.startup.main
+	__divsi3                           0x00003088      F       36  .text.__divsi3
+	__udivsi3                          0x000030ac      F       36  .text.__udivsi3
+	CK_CPU_EnAllNormalIrq              0x000030d0      F        6  .text.CK_CPU_EnAllNormalIrq
+	USART1_Init                        0x000030d8      F       48  .text.USART1_Init
+	UART1IntHandler                    0x00003108      F      140  .text.UART1IntHandler
+	USART_SendData                     0x00003194      F       32  .text.USART_SendData
+	fputc                              0x000031b4      F       24  .text.fputc
+	CORET_Init                         0x000031cc      F       28  .text.CORET_Init
+	systick_delay_us                   0x000031e8      F       76  .text.systick_delay_us
+	systick_delay_ms                   0x00003234      F      104  .text.systick_delay_ms
+	BT0_Init                           0x0000329c      F      100  .text.BT0_Init
+	BT0IntHandler                      0x00003300      F       88  .text.BT0IntHandler
+	ADC_Init                           0x00003358      F      208  .text.ADC_Init
+	ADC_Start                          0x00003428      F       16  .text.ADC_Start
+	ADC_Convert                        0x00003438      F      144  .text.ADC_Convert
+	LED_GPIO_Init                      0x000034c8      F       28  .text.LED_GPIO_Init
+	LED1_Set_ON                        0x000034e4      F       20  .text.LED1_Set_ON
+	LED1_Set_OFF                       0x000034f8      F       20  .text.LED1_Set_OFF
+	LED_Breath_Init                    0x0000350c      F       48  .text.LED_Breath_Init
+	Set_ON                             0x0000353c      F       20  .text.Set_ON
+	Set_OFF                            0x00003550      F       20  .text.Set_OFF
+	Soft_PWM_Init                      0x00003564      F       48  .text.Soft_PWM_Init
+	Soft_PWM                           0x00003594      F       62  .text.Soft_PWM
+	TK_Sampling_prog                   0x000035d4      F      204  .text.TK_Sampling_prog
+	get_key_number                     0x000036a0      F       40  .text.get_key_number
+	TK_Scan_Start                      0x000036c8      F      104  .text.TK_Scan_Start
+	TK_Keymap_prog                     0x00003730      F     2160  .text.TK_Keymap_prog
+	TK_overflow_predict                0x00003fa0      F      296  .text.TK_overflow_predict
+	TK_Baseline_tracking               0x000040c8      F     1304  .text.TK_Baseline_tracking
+	TK_result_prog                     0x000045e0      F      424  .text.TK_result_prog
+	TKEYIntHandler                     0x00004788      F      160  .text.TKEYIntHandler
+	CORETHandler                       0x00004828      F      368  .text.CORETHandler
+	std_clk_calib_source               0x00004998      F       48  .text.std_clk_calib_source
+	std_clk_calib                      0x000049c8      F      644  .text.std_clk_calib
+	__thenan_df                        0x00004c7c      O       20  .rodata
+	__clz_tab                          0x00004c90      O      256  .rodata
+	_end_rodata                        0x00004d9c               0  .rodata
+	HWD                                0x20000000      O        4  .data
+	_start_data                        0x20000000               0  .data
+	CRC                                0x20000004      O        4  .data
+	BT1                                0x20000008      O        4  .data
+	BT0                                0x2000000c      O        4  .data
+	WWDT                               0x20000010      O        4  .data
+	LPT                                0x20000014      O        4  .data
+	RTC                                0x20000018      O        4  .data
+	ETCB                               0x2000001c      O        4  .data
+	EPT0                               0x20000020      O        4  .data
+	GPT0                               0x20000024      O        4  .data
+	CA0                                0x20000028      O        4  .data
+	SIO0                               0x2000002c      O        4  .data
+	I2C0                               0x20000030      O        4  .data
+	SPI0                               0x20000034      O        4  .data
+	UART2                              0x20000038      O        4  .data
+	UART1                              0x2000003c      O        4  .data
+	UART0                              0x20000040      O        4  .data
+	GPIOGRP                            0x20000044      O        4  .data
+	GPIOB0                             0x20000048      O        4  .data
+	GPIOA0                             0x2000004c      O        4  .data
+	ADC0                               0x20000050      O        4  .data
+	TKEYBUF                            0x20000054      O        4  .data
+	TKEY                               0x20000058      O        4  .data
+	SYSCON                             0x2000005c      O        4  .data
+	IFC                                0x20000060      O        4  .data
+	CK801                              0x20000064      O        4  .data
+	s_tkey                             0x20000068      O        1  .data
+	tk_dataturn_en                     0x20000069      O        1  .data
+	scan_step_temp                     0x2000006a      O        1  .data
+	samp_setover_f                     0x2000006b      O        1  .data
+	tk_overflow_en                     0x2000006c      O        1  .data
+	tk_div                             0x2000006e      O       34  .data
+	neg_build_bounce                   0x20000090      O        1  .data
+	pos_build_bounce                   0x20000091      O        1  .data
+	tk_scan_para0                      0x20000094      O        4  .data
+	tk_scan_para1                      0x20000098      O        4  .data
+	tk_scan_para2                      0x2000009c      O        4  .data
+	TkeyRebaseTime                     0x200000a0      O        1  .data
+	stderr                             0x200000a4      O        4  .data
+	stdout                             0x200000c4      O        4  .data
+	stdin                              0x200000e4      O        4  .data
+	_end_data                          0x20000104               0  .data
+	USART1_half_duplex_mode            0x20000104      O        1  .bss
+	_bss_start                         0x20000104               0  .bss
+	USART1_ZiJie_cnt                   0x20000106      O        2  .bss
+	USART1_rec                         0x20000108      O      150  .bss
+	USART1_send_flag                   0x2000019e      O        1  .bss
+	USART1_send                        0x2000019f      O      150  .bss
+	USART1_ZiJie_cnt_temp              0x20000236      O        2  .bss
+	USART1_rec_time                    0x20000238      O        2  .bss
+	USART1_rec_flag                    0x2000023a      O        1  .bss
+	CORET_Init_flag                    0x2000023b      O        1  .bss
+	AdcBuff                            0x2000023c      O       24  .bss
+	adc_val                            0x20000254      O        2  .bss
+	keymap_strict_mode                 0x20000256      O        1  .bss
+	Press_debounce_data                0x20000258      O        1  .bss
+	TK_Lowpower_mode                   0x20000259      O        1  .bss
+	TK_Lowpower_level                  0x2000025a      O        1  .bss
+	TK_Slider1_Value                   0x2000025b      O        1  .bss
+	TK_Wheel_Value                     0x2000025c      O        1  .bss
+	TK_longpress_time                  0x20000260      O        4  .bss
+	TK_Slider0_Seq                     0x20000264      O        4  .bss
+	Release_debounce_data              0x20000268      O        1  .bss
+	Key_mode                           0x20000269      O        1  .bss
+	TK_icon                            0x2000026a      O       34  .bss
+	MultiTimes_Filter                  0x2000028c      O        1  .bss
+	TK_Slider1_Level                   0x2000028d      O        1  .bss
+	TK_Slider1_Function                0x2000028e      O        1  .bss
+	TK_Slider0_Function                0x2000028f      O        1  .bss
+	Base_Speed                         0x20000290      O        1  .bss
+	TK_Slider0_Level                   0x20000291      O        1  .bss
+	TK_IO_ENABLE                       0x20000294      O        4  .bss
+	Valid_Key_Num                      0x20000298      O        1  .bss
+	TK_senprd                          0x2000029a      O       34  .bss
+	TK_Slider1_Seq                     0x200002bc      O        4  .bss
+	TK_Wakeup_level                    0x200002c0      O        1  .bss
+	TK_Triggerlevel                    0x200002c2      O       34  .bss
+	TK_EC_LEVEL                        0x200002e4      O        2  .bss
+	TK_Wheel_Seq                       0x200002e6      O        4  .bss
+	TK_Slider0_Value                   0x200002ea      O        1  .bss
+	TK_Wheel_Level                     0x200002eb      O        1  .bss
+	TK_FVR_LEVEL                       0x200002ec      O        2  .bss
+	TK_BaseCnt                         0x200002f0      O        4  .bss
+	TK_Wheel_Function                  0x200002f4      O        1  .bss
+	TK_PSEL_MODE                       0x200002f6      O        2  .bss
+	R_CMPB_BUF                         0x200002f8      O        4  .bss
+	R_SIOTX_count                      0x200002fc      O        4  .bss
+	R_CMPA_BUF                         0x20000300      O        4  .bss
+	R_SIORX_count                      0x20000304      O        4  .bss
+	R_SIORX_buf                        0x20000308      O       40  .bss
+	delay                              0x20000330      O        4  .bss
+	led1                               0x20000334      O       28  .bss
+	pwm1                               0x20000350      O       32  .bss
+	Tk_press_time_cnt4                 0x20000370      O        4  .bss
+	baseline_data0                     0x20000374      O       34  .bss
+	TK_Postive_build2                  0x20000396      O       17  .bss
+	Key_Map1                           0x200003a8      O        4  .bss
+	offset_data2_abs                   0x200003ac      O       34  .bss
+	time_cnt0                          0x200003d0      O        4  .bss
+	offset0_max_tempB                  0x200003d4      O        2  .bss
+	scan_f                             0x200003d6      O        1  .bss
+	offset_data1_abs                   0x200003d8      O       34  .bss
+	Release_debounce0                  0x200003fa      O       17  .bss
+	Key_Map0                           0x2000040c      O        4  .bss
+	Tk_press_time_cnt2                 0x20000410      O        4  .bss
+	bsae_over_f                        0x20000414      O        1  .bss
+	Press_debounce0                    0x20000415      O       17  .bss
+	Valid_key_f                        0x20000426      O        1  .bss
+	offset_data0                       0x20000428      O       34  .bss
+	offset2_max_tempA                  0x2000044a      O        2  .bss
+	TK_Scan_Freq1                      0x2000044c      O        4  .bss
+	sampling_data1                     0x20000450      O       34  .bss
+	Tk_press_time_cnt3                 0x20000474      O        4  .bss
+	TK_Scan_Freq2                      0x20000478      O        4  .bss
+	Key_Map2                           0x2000047c      O        4  .bss
+	Release_debounce1                  0x20000480      O       17  .bss
+	tk_overflow_f                      0x20000491      O        1  .bss
+	time_cnt2                          0x20000494      O        4  .bss
+	TK_Negtive_build2                  0x20000498      O       17  .bss
+	base_update_f                      0x200004a9      O        1  .bss
+	TK_Postive_build1                  0x200004aa      O       17  .bss
+	offset_max_data                    0x200004bc      O       64  .bss
+	time_cnt                           0x200004fc      O        4  .bss
+	lpt_scan_pend_cnt                  0x20000500      O        2  .bss
+	TK_track_cnt                       0x20000502      O        1  .bss
+	Key_Map                            0x20000504      O        4  .bss
+	offset2_max_tempB                  0x20000508      O        2  .bss
+	baseline_data1                     0x2000050a      O       34  .bss
+	TK_Postive_build0                  0x2000052c      O       17  .bss
+	sampling_data2                     0x2000053e      O       34  .bss
+	offset_data1                       0x20000560      O       34  .bss
+	TK_ovrdect_cnt                     0x20000582      O        1  .bss
+	time_cnt1                          0x20000584      O        4  .bss
+	Press_debounce2                    0x20000588      O       17  .bss
+	Tk_press_time_cnt0                 0x2000059c      O        4  .bss
+	TK_Negtive_build1                  0x200005a0      O       17  .bss
+	coret_spread_step                  0x200005b1      O        1  .bss
+	offset0_max_tempA                  0x200005b2      O        2  .bss
+	tk_num                             0x200005b4      O        1  .bss
+	offset1_max_tempB                  0x200005b6      O        2  .bss
+	TK_Negtive_build0                  0x200005b8      O       17  .bss
+	Tk_press_time_cnt1                 0x200005cc      O        4  .bss
+	Press_debounce1                    0x200005d0      O       17  .bss
+	Release_debounce2                  0x200005e1      O       17  .bss
+	r_Key_Map_Temp                     0x200005f4      O        4  .bss
+	tk_seque                           0x200005f8      O       17  .bss
+	scan_step                          0x20000609      O        1  .bss
+	baseline_data2                     0x2000060a      O       34  .bss
+	tk_sampling_max                    0x2000062c      O       34  .bss
+	coret_spread_cnt                   0x2000064e      O        2  .bss
+	offset_data0_abs                   0x20000650      O       34  .bss
+	offset_data2                       0x20000672      O       34  .bss
+	offset1_max_tempA                  0x20000694      O        2  .bss
+	sampling_data0                     0x20000696      O       34  .bss
+	TK_Scan_Freq0                      0x200006b8      O        4  .bss
+	_ebss                              0x200006bc               0  .bss
+	_end                               0x200006bc               0  .bss
+	end                                0x200006bc               0  .bss
+	__kernel_stack                     0x20000ff8               0  .text
+
+	(w:Weak    d:Deubg    F:Function    f:File name    O:Zero)
+
+
+======================================================================
+
+Memory Map of the image
+
+    Image Entry point : 0x0000010c
+
+    Region ROM (Base: 0x00000000, Size: 0x00004d9c, Max: 0x00010000)
+
+    Base Addr    Size         Type   Attr      Idx   Section Name       Object
+    0x00000000   0x000001b4   Code   RO         16  .text          	Obj/arch_crt0.o
+    0x000001b4   0x000009aa   Code   RO       1046  .text          	pow.o
+    0x00000b5e   0x00000006   Code   RO       1054  .text          	fabs.o
+    0x00000b64   0x00000020   Code   RO       1060  .text          	scalbn.o
+    0x00000b84   0x00000178   Code   RO       1067  .text          	sqrt.o
+    0x00000cfc   0x00000014   Code   RO       1078  .text          	_csky_case_uqi.o
+    0x00000d10   0x00000038   Code   RO       1083  .text          	_fixunsdfsi.o
+    0x00000d48   0x0000033a   Code   RO       1111  .text          	_addsub_df.o
+    0x00001082   0x00000002   PAD
+    0x00001084   0x00000234   Code   RO       1118  .text          	_mul_df.o
+    0x000012b8   0x00000154   Code   RO       1125  .text          	_div_df.o
+    0x0000140c   0x0000003c   Code   RO       1132  .text          	_gt_df.o
+    0x00001448   0x0000003c   Code   RO       1139  .text          	_ge_df.o
+    0x00001484   0x0000003a   Code   RO       1146  .text          	_le_df.o
+    0x000014be   0x00000002   PAD
+    0x000014c0   0x00000070   Code   RO       1153  .text          	_si_to_df.o
+    0x00001530   0x00000070   Code   RO       1160  .text          	_df_to_si.o
+    0x000015a0   0x00000054   Code   RO       1174  .text          	_usi_to_df.o
+    0x000015f4   0x00000044   Code   RO       1181  .text          	_muldi3.o
+    0x00001638   0x00000040   Code   RO       1188  .text          	_clzsi2.o
+    0x00001678   0x0000019c   Code   RO       1208  .text          	_pack_df.o
+    0x00001814   0x000000c4   Code   RO       1215  .text          	_unpack_df.o
+    0x000018d8   0x0000008c   Code   RO       1222  .text          	_fpcmp_parts_df.o
+    0x00001964   0x00000018   Code   RO       1243  .text          	puts.o
+    0x0000197c   0x00000048   Code   RO       1256  .text          	fputs.o
+    0x000019c4   0x00000088   Code   RO       1263  .text          	memset_fast.o
+    0x00001a4c   0x00000064   Code   RO       1268  .text          	memcpy_fast.o
+    0x00001ab0   0x00000010   Code   RO       1274  .text          	critical.o
+    0x00001ac0   0x00000038   Code   RO         28  .text.__main   	Obj/arch_mem_init.o
+    0x00001af8   0x00000074   Code   RO         61  .text.SYSCON_General_CMD.part.0	Obj/FWlib_apt32f102_syscon.o
+    0x00001b6c   0x00000058   Code   RO         62  .text.SYSCON_RST_VALUE	Obj/FWlib_apt32f102_syscon.o
+    0x00001bc4   0x00000030   Code   RO         64  .text.SYSCON_General_CMD	Obj/FWlib_apt32f102_syscon.o
+    0x00001bf4   0x00000088   Code   RO         65  .text.SystemCLK_HCLKDIV_PCLKDIV_Config	Obj/FWlib_apt32f102_syscon.o
+    0x00001c7c   0x00000028   Code   RO         68  .text.SYSCON_HFOSC_SELECTE	Obj/FWlib_apt32f102_syscon.o
+    0x00001ca4   0x0000003c   Code   RO         69  .text.SYSCON_WDT_CMD	Obj/FWlib_apt32f102_syscon.o
+    0x00001ce0   0x00000014   Code   RO         70  .text.SYSCON_IWDCNT_Reload	Obj/FWlib_apt32f102_syscon.o
+    0x00001cf4   0x00000018   Code   RO         71  .text.SYSCON_IWDCNT_Config	Obj/FWlib_apt32f102_syscon.o
+    0x00001d0c   0x00000020   Code   RO         72  .text.SYSCON_LVD_Config	Obj/FWlib_apt32f102_syscon.o
+    0x00001d2c   0x0000001c   Code   RO         73  .text.LVD_Int_Enable	Obj/FWlib_apt32f102_syscon.o
+    0x00001d48   0x0000001c   Code   RO         75  .text.IWDT_Int_Enable	Obj/FWlib_apt32f102_syscon.o
+    0x00001d64   0x00000040   Code   RO         78  .text.EXTI_trigger_CMD	Obj/FWlib_apt32f102_syscon.o
+    0x00001da4   0x0000000c   Code   RO        103  .text.SYSCON_Int_Enable	Obj/FWlib_apt32f102_syscon.o
+    0x00001db0   0x000000e0   Code   RO        132  .text.GPIO_Init	Obj/FWlib_apt32f102_gpio.o
+    0x00001e90   0x00000008   Code   RO        147  .text.GPIO_Write_High	Obj/FWlib_apt32f102_gpio.o
+    0x00001e98   0x00000008   Code   RO        148  .text.GPIO_Write_Low	Obj/FWlib_apt32f102_gpio.o
+    0x00001ea0   0x00000018   Code   RO        232  .text.WWDT_CONFIG	Obj/FWlib_apt32f102_wwdt.o
+    0x00001eb8   0x00000010   Code   RO        234  .text.WWDT_CNT_Load	Obj/FWlib_apt32f102_wwdt.o
+    0x00001ec8   0x00000034   Code   RO        235  .text.WWDT_Int_Config	Obj/FWlib_apt32f102_wwdt.o
+    0x00001efc   0x0000001c   Code   RO        303  .text.BT_DeInit	Obj/FWlib_apt32f102_bt.o
+    0x00001f18   0x0000014c   Code   RO        304  .text.BT_IO_Init	Obj/FWlib_apt32f102_bt.o
+    0x00002064   0x00000008   Code   RO        305  .text.BT_Start 	Obj/FWlib_apt32f102_bt.o
+    0x0000206c   0x00000018   Code   RO        310  .text.BT_Configure	Obj/FWlib_apt32f102_bt.o
+    0x00002084   0x0000002c   Code   RO        311  .text.BT_ControlSet_Configure	Obj/FWlib_apt32f102_bt.o
+    0x000020b0   0x00000006   Code   RO        312  .text.BT_Period_CMP_Write	Obj/FWlib_apt32f102_bt.o
+    0x000020b6   0x00000012   Code   RO        319  .text.BT_ConfigInterrupt_CMD	Obj/FWlib_apt32f102_bt.o
+    0x000020c8   0x00000010   Code   RO        320  .text.BT0_INT_ENABLE	Obj/FWlib_apt32f102_bt.o
+    0x000020d8   0x00000018   Code   RO        436  .text.UART1_DeInit	Obj/FWlib_apt32f102_uart.o
+    0x000020f0   0x0000001c   Code   RO        440  .text.UART1_Int_Enable	Obj/FWlib_apt32f102_uart.o
+    0x0000210c   0x000000ec   Code   RO        450  .text.UART_IO_Init	Obj/FWlib_apt32f102_uart.o
+    0x000021f8   0x0000000a   Code   RO        453  .text.UARTInitRxIntEn	Obj/FWlib_apt32f102_uart.o
+    0x00002204   0x00000064   Code   RO        604  .text.ADC12_RESET_VALUE	Obj/FWlib_apt32f102_adc.o
+    0x00002268   0x00000010   Code   RO        605  .text.ADC12_Control	Obj/FWlib_apt32f102_adc.o
+    0x00002278   0x00000020   Code   RO        606  .text.ADC12_CMD.part.0	Obj/FWlib_apt32f102_adc.o
+    0x00002298   0x0000002c   Code   RO        609  .text.ADC12_CLK_CMD	Obj/FWlib_apt32f102_adc.o
+    0x000022c4   0x0000000a   Code   RO        610  .text.ADC12_Software_Reset	Obj/FWlib_apt32f102_adc.o
+    0x000022d0   0x00000028   Code   RO        611  .text.ADC12_CMD	Obj/FWlib_apt32f102_adc.o
+    0x000022f8   0x00000014   Code   RO        612  .text.ADC12_ready_wait	Obj/FWlib_apt32f102_adc.o
+    0x0000230c   0x0000007c   Code   RO        616  .text.ADC12_Configure_Mode	Obj/FWlib_apt32f102_adc.o
+    0x00002388   0x00000198   Code   RO        617  .text.ADC12_Configure_VREF_Selecte	Obj/FWlib_apt32f102_adc.o
+    0x00002520   0x00000180   Code   RO        619  .text.ADC12_ConversionChannel_Config	Obj/FWlib_apt32f102_adc.o
+    0x000026a0   0x0000002c   Code   RO        705  .text.delay_nms	Obj/apt32f102_initial.o
+    0x000026cc   0x0000007e   Code   RO        724  .text.SYSCON_CONFIG	Obj/apt32f102_initial.o
+    0x0000274c   0x00000034   Code   RO        725  .text.APT32F102_init	Obj/apt32f102_initial.o
+    0x00002780   0x000000f8   Code   RO        741  .text.SYSCONIntHandler	Obj/apt32f102_interrupt.o
+    0x00002878   0x00000068   Code   RO        742  .text.IFCIntHandler	Obj/apt32f102_interrupt.o
+    0x000028e0   0x00000068   Code   RO        743  .text.ADCIntHandler	Obj/apt32f102_interrupt.o
+    0x00002948   0x000001a8   Code   RO        744  .text.EPT0IntHandler	Obj/apt32f102_interrupt.o
+    0x00002af0   0x00000034   Code   RO        745  .text.WWDTHandler	Obj/apt32f102_interrupt.o
+    0x00002b24   0x00000080   Code   RO        746  .text.GPT0IntHandler	Obj/apt32f102_interrupt.o
+    0x00002ba4   0x00000070   Code   RO        747  .text.RTCIntHandler	Obj/apt32f102_interrupt.o
+    0x00002c14   0x0000003c   Code   RO        748  .text.UART0IntHandler	Obj/apt32f102_interrupt.o
+    0x00002c50   0x0000003c   Code   RO        749  .text.UART2IntHandler	Obj/apt32f102_interrupt.o
+    0x00002c8c   0x000000e8   Code   RO        750  .text.SPI0IntHandler	Obj/apt32f102_interrupt.o
+    0x00002d74   0x00000084   Code   RO        751  .text.SIO0IntHandler	Obj/apt32f102_interrupt.o
+    0x00002df8   0x00000030   Code   RO        752  .text.EXI0IntHandler	Obj/apt32f102_interrupt.o
+    0x00002e28   0x00000030   Code   RO        753  .text.EXI1IntHandler	Obj/apt32f102_interrupt.o
+    0x00002e58   0x00000048   Code   RO        754  .text.EXI2to3IntHandler	Obj/apt32f102_interrupt.o
+    0x00002ea0   0x0000005c   Code   RO        755  .text.EXI4to9IntHandler	Obj/apt32f102_interrupt.o
+    0x00002efc   0x00000060   Code   RO        756  .text.EXI10to15IntHandler	Obj/apt32f102_interrupt.o
+    0x00002f5c   0x00000034   Code   RO        757  .text.LPTIntHandler	Obj/apt32f102_interrupt.o
+    0x00002f90   0x00000048   Code   RO        758  .text.BT1IntHandler	Obj/apt32f102_interrupt.o
+    0x00002fd8   0x00000002   Code   RO        759  .text.PriviledgeVioHandler	Obj/apt32f102_interrupt.o
+    0x00002fda   0x00000008   Code   RO        761  .text.PendTrapHandler	Obj/apt32f102_interrupt.o
+    0x00002fe2   0x00000008   Code   RO        762  .text.Trap3Handler	Obj/apt32f102_interrupt.o
+    0x00002fea   0x00000008   Code   RO        763  .text.Trap2Handler	Obj/apt32f102_interrupt.o
+    0x00002ff2   0x00000008   Code   RO        764  .text.Trap1Handler	Obj/apt32f102_interrupt.o
+    0x00002ffa   0x00000008   Code   RO        765  .text.Trap0Handler	Obj/apt32f102_interrupt.o
+    0x00003002   0x00000008   Code   RO        766  .text.UnrecExecpHandler	Obj/apt32f102_interrupt.o
+    0x0000300a   0x00000008   Code   RO        767  .text.BreakPointHandler	Obj/apt32f102_interrupt.o
+    0x00003012   0x00000008   Code   RO        768  .text.AccessErrHandler	Obj/apt32f102_interrupt.o
+    0x0000301a   0x00000008   Code   RO        769  .text.IllegalInstrHandler	Obj/apt32f102_interrupt.o
+    0x00003022   0x00000008   Code   RO        770  .text.MisalignedHandler	Obj/apt32f102_interrupt.o
+    0x0000302a   0x00000008   Code   RO        771  .text.CNTAIntHandler	Obj/apt32f102_interrupt.o
+    0x00003032   0x00000008   Code   RO        772  .text.I2CIntHandler	Obj/apt32f102_interrupt.o
+    0x0000303c   0x0000004c   Code   RO        788  .text.startup.main	Obj/main.o
+    0x00003088   0x00000024   Code   RO        805  .text.__divsi3 	Obj/drivers_apt32f102.o
+    0x000030ac   0x00000024   Code   RO        806  .text.__udivsi3	Obj/drivers_apt32f102.o
+    0x000030d0   0x00000006   Code   RO        826  .text.CK_CPU_EnAllNormalIrq	Obj/drivers_apt32f102_ck801.o
+    0x000030d8   0x00000030   Code   RO        841  .text.USART1_Init	Obj/mycode_bsp_usart.o
+    0x00003108   0x0000008c   Code   RO        842  .text.UART1IntHandler	Obj/mycode_bsp_usart.o
+    0x00003194   0x00000020   Code   RO        843  .text.USART_SendData	Obj/mycode_bsp_usart.o
+    0x000031b4   0x00000018   Code   RO        845  .text.fputc    	Obj/mycode_bsp_usart.o
+    0x000031cc   0x0000001c   Code   RO        861  .text.CORET_Init	Obj/mycode_sys_delay.o
+    0x000031e8   0x0000004c   Code   RO        862  .text.systick_delay_us	Obj/mycode_sys_delay.o
+    0x00003234   0x00000068   Code   RO        863  .text.systick_delay_ms	Obj/mycode_sys_delay.o
+    0x0000329c   0x00000064   Code   RO        880  .text.BT0_Init 	Obj/mycode_bsp_timer.o
+    0x00003300   0x00000058   Code   RO        881  .text.BT0IntHandler	Obj/mycode_bsp_timer.o
+    0x00003358   0x000000d0   Code   RO        897  .text.ADC_Init 	Obj/mycode_bsp_adc.o
+    0x00003428   0x00000010   Code   RO        898  .text.ADC_Start	Obj/mycode_bsp_adc.o
+    0x00003438   0x00000090   Code   RO        899  .text.ADC_Convert	Obj/mycode_bsp_adc.o
+    0x000034c8   0x0000001c   Code   RO        916  .text.LED_GPIO_Init	Obj/mycode_bsp_led.o
+    0x000034e4   0x00000014   Code   RO        931  .text.LED1_Set_ON	Obj/mycode_LED_Breath.o
+    0x000034f8   0x00000014   Code   RO        932  .text.LED1_Set_OFF	Obj/mycode_LED_Breath.o
+    0x0000350c   0x00000030   Code   RO        933  .text.LED_Breath_Init	Obj/mycode_LED_Breath.o
+    0x0000353c   0x00000014   Code   RO        951  .text.Set_ON   	Obj/mycode_PWM_Software.o
+    0x00003550   0x00000014   Code   RO        952  .text.Set_OFF  	Obj/mycode_PWM_Software.o
+    0x00003564   0x00000030   Code   RO        953  .text.Soft_PWM_Init	Obj/mycode_PWM_Software.o
+    0x00003594   0x0000003e   Code   RO        954  .text.Soft_PWM 	Obj/mycode_PWM_Software.o
+    0x000035d4   0x000000cc   Code   RO        987  .text.TK_Sampling_prog	FWlib_apt32f102_tkey_f_1_17.o
+    0x000036a0   0x00000028   Code   RO        991  .text.get_key_number	FWlib_apt32f102_tkey_f_1_17.o
+    0x000036c8   0x00000068   Code   RO        995  .text.TK_Scan_Start	FWlib_apt32f102_tkey_f_1_17.o
+    0x00003730   0x00000870   Code   RO        996  .text.TK_Keymap_prog	FWlib_apt32f102_tkey_f_1_17.o
+    0x00003fa0   0x00000128   Code   RO        997  .text.TK_overflow_predict	FWlib_apt32f102_tkey_f_1_17.o
+    0x000040c8   0x00000518   Code   RO        998  .text.TK_Baseline_tracking	FWlib_apt32f102_tkey_f_1_17.o
+    0x000045e0   0x000001a8   Code   RO        999  .text.TK_result_prog	FWlib_apt32f102_tkey_f_1_17.o
+    0x00004788   0x000000a0   Code   RO       1005  .text.TKEYIntHandler	FWlib_apt32f102_tkey_f_1_17.o
+    0x00004828   0x00000170   Code   RO       1006  .text.CORETHandler	FWlib_apt32f102_tkey_f_1_17.o
+    0x00004998   0x00000030   Code   RO       1025  .text.std_clk_calib_source	FWlib_apt32f102_clkcalib.o
+    0x000049c8   0x00000284   Code   RO       1026  .text.std_clk_calib	FWlib_apt32f102_clkcalib.o
+    0x00004c4c   0x00000030   Data   RO       1049  .rodata        	pow.o
+    0x00004c7c   0x00000014   Data   RO       1170  .rodata        	_thenan_df.o
+    0x00004c90   0x00000100   Data   RO       1232  .rodata        	_clz.o
+    0x00004d90   0x0000000a   Data   RO        789  .rodata.str1.1 	Obj/main.o
+    0x00004d9a   0x00000002   PAD
+
+    Region RAM (Base: 0x20000000, Size: 0x000006bc, Max: 0x00001000)
+
+    Base Addr    Size         Type   Attr      Idx   Section Name       Object
+    0x20000000   0x00000068   Data   RW        803  .data          	Obj/drivers_apt32f102.o
+    0x20000068   0x00000039   Data   RW        978  .data          	FWlib_apt32f102_tkey_f_1_17.o
+    0x200000a1   0x00000003   PAD
+    0x200000a4   0x00000060   Data   RW       1251  .data          	stdinit.o
+    0x20000104   0x00000137   Zero   RW        840  .bss           	Obj/mycode_bsp_usart.o
+    0x2000023b   0x00000001   Zero   RW        860  .bss           	Obj/mycode_sys_delay.o
+    0x2000023c   0x0000001a   Zero   RW        896  .bss           	Obj/mycode_bsp_adc.o
+    0x20000256   0x00000001   Zero   RW        979  .bss           	FWlib_apt32f102_tkey_f_1_17.o
+    0x20000257   0x00000001   PAD
+    0x20000258   0x000000a0   Zero   RW        676  COMMON         	Obj/FWlib_apt32f102_tkey_parameter.o
+    0x200002f8   0x00000038   Zero   RW        784  COMMON         	Obj/apt32f102_interrupt.o
+    0x20000330   0x00000004   Zero   RW        893  COMMON         	Obj/mycode_bsp_timer.o
+    0x20000334   0x0000001c   Zero   RW        947  COMMON         	Obj/mycode_LED_Breath.o
+    0x20000350   0x00000020   Zero   RW        967  COMMON         	Obj/mycode_PWM_Software.o
+    0x20000370   0x0000034c   Zero   RW       1021  COMMON         	FWlib_apt32f102_tkey_f_1_17.o
+
+    Region *default* (Base: 0x00000000, Size: 0x00000000, Max: 0xffffffff)
+
+
+======================================================================
+
+Image component sizes
+
+       Code    RO Data    RW Data    ZI Data      Debug   Object Name
+
+          0          0          0          0          0   linker stubs
+        436          0          0          0        272   Obj/arch_crt0.o
+         56          0          0          0        812   Obj/arch_mem_init.o
+          0          0          0          0          0   Obj/arch_apt32f102_iostring.o
+        696          0          0          0      21154   Obj/FWlib_apt32f102_syscon.o
+        240          0          0          0      13084   Obj/FWlib_apt32f102_gpio.o
+          0          0          0          0          0   Obj/FWlib_apt32f102_lpt.o
+          0          0          0          0          0   Obj/FWlib_apt32f102_crc.o
+         92          0          0          0       8335   Obj/FWlib_apt32f102_wwdt.o
+          0          0          0          0          0   Obj/FWlib_apt32f102_countera.o
+          0          0          0          0          0   Obj/FWlib_apt32f102_et.o
+        476          0          0          0      11840   Obj/FWlib_apt32f102_bt.o
+          0          0          0          0          0   Obj/FWlib_apt32f102_gpt.o
+          0          0          0          0          0   Obj/FWlib_apt32f102_sio.o
+          0          0          0          0          0   Obj/FWlib_apt32f102_spi.o
+        298          0          0          0      11726   Obj/FWlib_apt32f102_uart.o
+          0          0          0          0          0   Obj/FWlib_apt32f102_i2c.o
+          0          0          0          0          0   Obj/FWlib_apt32f102_ept.o
+          0          0          0          0          0   Obj/FWlib_apt32f102_rtc.o
+       1178          0          0          0      13987   Obj/FWlib_apt32f102_adc.o
+          0          0          0          0          0   Obj/FWlib_apt32f102_ifc.o
+          0          0          0        160       9411   Obj/FWlib_apt32f102_tkey_parameter.o
+          0          0          0          0          0   Obj/FWlib_apt32f102_coret.o
+        222          0          0          0      22394   Obj/apt32f102_initial.o
+       2234          0          0         56      12296   Obj/apt32f102_interrupt.o
+         76         10          0          0      10322   Obj/main.o
+         72          0        104          0       8379   Obj/drivers_apt32f102.o
+          6          0          0          0       8319   Obj/drivers_apt32f102_ck801.o
+        244          0          0        311       9141   Obj/mycode_bsp_usart.o
+        208          0          0          1       8342   Obj/mycode_sys_delay.o
+        188          0          0          4       8184   Obj/mycode_bsp_timer.o
+        368          0          0         26       8819   Obj/mycode_bsp_adc.o
+         28          0          0          0       7485   Obj/mycode_bsp_led.o
+         88          0          0         28       8238   Obj/mycode_LED_Breath.o
+        150          0          0         32       8129   Obj/mycode_PWM_Software.o
+          0          0          0          0          0   Obj/__rt_entry.o
+	------------------------------------------------------------
+       7356         10        104        618     210669   Object Totals
+          4          2          3          1          0   Pad
+          0          0          0          0          0   LD_GEN
+
+	------------------------------------------------------------
+    [Library Name]: .\lib_102TKey_1_17.a
+	------------------------------------------------------------
+       Code    RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+       5060          0         57        845      18452   FWlib_apt32f102_tkey_f_1_17.o
+	------------------------------------------------------------
+       5060          0         57        845      18452   Library Totals
+          0          0          0          0          0   Pad
+          0          0          0          0          0   LD_GEN
+
+	------------------------------------------------------------
+    [Library Name]: .\lib_102ClkCalib_1_04.a
+	------------------------------------------------------------
+       Code    RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+        692          0          0          0       9109   FWlib_apt32f102_clkcalib.o
+	------------------------------------------------------------
+        692          0          0          0       9109   Library Totals
+          0          0          0          0          0   Pad
+          0          0          0          0          0   LD_GEN
+
+	------------------------------------------------------------
+    [Library Name]: e:/lt/soft/c-sky/cdk/csky/mingw/csky-abiv2-elf-toolchain/bin/../lib/gcc/csky-elfabiv2/6.3.0/../../../../csky-elfabiv2/lib/ck801\libm.a
+	------------------------------------------------------------
+       Code    RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+       2474         48          0          0          0   pow.o
+          6          0          0          0          0   fabs.o
+         32          0          0          0          0   scalbn.o
+        376          0          0          0          0   sqrt.o
+	------------------------------------------------------------
+       2888         48          0          0          0   Library Totals
+          0          0          0          0          0   Pad
+          0          0          0          0          0   LD_GEN
+
+	------------------------------------------------------------
+    [Library Name]: e:/lt/soft/c-sky/cdk/csky/mingw/csky-abiv2-elf-toolchain/bin/../lib/gcc/csky-elfabiv2/6.3.0/ck801\libgcc.a
+	------------------------------------------------------------
+       Code    RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+         20          0          0          0          0   _csky_case_uqi.o
+         56          0          0          0          0   _fixunsdfsi.o
+          0          0          0          0          0   _div_sf.o
+          0          0          0          0          0   _thenan_sf.o
+          0          0          0          0          0   _usi_to_sf.o
+        826          0          0          0          0   _addsub_df.o
+        564          0          0          0          0   _mul_df.o
+        340          0          0          0          0   _div_df.o
+         60          0          0          0          0   _gt_df.o
+         60          0          0          0          0   _ge_df.o
+         58          0          0          0          0   _le_df.o
+        112          0          0          0          0   _si_to_df.o
+        112          0          0          0          0   _df_to_si.o
+          0         20          0          0          0   _thenan_df.o
+         84          0          0          0          0   _usi_to_df.o
+         68          0          0          0          0   _muldi3.o
+         64          0          0          0          0   _clzsi2.o
+          0          0          0          0          0   _pack_sf.o
+          0          0          0          0          0   _unpack_sf.o
+        412          0          0          0          0   _pack_df.o
+        196          0          0          0          0   _unpack_df.o
+        140          0          0          0          0   _fpcmp_parts_df.o
+          0        256          0          0          0   _clz.o
+	------------------------------------------------------------
+       3172        276          0          0          0   Library Totals
+          0          0          0          0          0   Pad
+          0          0          0          0          0   LD_GEN
+
+	------------------------------------------------------------
+    [Library Name]: e:/lt/soft/c-sky/cdk/csky/mingw/csky-abiv2-elf-toolchain/bin/../lib/gcc/csky-elfabiv2/6.3.0/../../../../csky-elfabiv2/lib/ck801\libc.a
+	------------------------------------------------------------
+       Code    RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+         24          0          0          0          0   puts.o
+          0          0         96          0          0   stdinit.o
+         72          0          0          0          0   fputs.o
+        136          0          0          0          0   memset_fast.o
+        100          0          0          0          0   memcpy_fast.o
+         16          0          0          0          0   critical.o
+	------------------------------------------------------------
+        348          0         96          0          0   Library Totals
+          0          0          0          0          0   Pad
+          0          0          0          0          0   LD_GEN
+
+	------------------------------------------------------------
+
+======================================================================
+
+
+       Code    RO Data    RW Data    ZI Data      Debug
+      19520        336        260       1464     238230   Grand Totals
+      19520        336        260       1464     238230   Elf Image Totals
+      19520        336        260          0          0   ROM Totals
+
+======================================================================
+
+Total	RO	Size (Code + RO Data)				19856 (  19.39kB)
+Total	RW	Size (RW Data + ZI Data)			1724 (  1.68kB)
+Total	ROM	Size (Code + RO Data + RW Data)		20116 (  19.64kB)
+
+======================================================================

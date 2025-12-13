@@ -1,5 +1,4 @@
 .\objects\waterflow.o: ..\..\mycode\WaterFlow.c
-.\objects\waterflow.o: ..\inc\main.h
 .\objects\waterflow.o: ..\..\..\..\firmware\CMSIS\device\n32g45x.h
 .\objects\waterflow.o: ..\..\..\..\firmware\CMSIS\core\core_cm4.h
 .\objects\waterflow.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -38,15 +37,5 @@
 .\objects\waterflow.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h
 .\objects\waterflow.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h
 .\objects\waterflow.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h
-.\objects\waterflow.o: ..\..\mycode\usart.h
-.\objects\waterflow.o: ..\..\mycode\Relay.h
-.\objects\waterflow.o: ..\..\mycode\delay.h
-.\objects\waterflow.o: ..\..\mycode\Timer.h
-.\objects\waterflow.o: ..\..\mycode\NTC.h
-.\objects\waterflow.o: ..\..\mycode\Mode_Fun.h
-.\objects\waterflow.o: ..\..\mycode\_Communicate_with_Panel.h
-.\objects\waterflow.o: ..\..\mycode\Buzzer.h
-.\objects\waterflow.o: ..\..\mycode\Flash_RD.h
 .\objects\waterflow.o: ..\..\mycode\WaterFlow.h
-.\objects\waterflow.o: ..\..\mycode\IAP.h
-.\objects\waterflow.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\waterflow.o: ..\..\mycode\Timer.h

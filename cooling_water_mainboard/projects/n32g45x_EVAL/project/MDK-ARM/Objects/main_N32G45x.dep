@@ -1103,8 +1103,8 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F8
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
-F (..\src\main.c)(0x69264ADB)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
-I (..\inc\main.h)(0x69256B7B)
+F (..\src\main.c)(0x6930040F)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
+I (..\inc\main.h)(0x692FF428)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
 I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
@@ -1143,17 +1143,21 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
 I (..\..\mycode\usart.h)(0x6923FCA6)
-I (..\..\mycode\Relay.h)(0x6916D0A9)
+I (..\..\mycode\Relay.h)(0x693006BB)
 I (..\..\mycode\delay.h)(0x6900C3C6)
-I (..\..\mycode\Timer.h)(0x69269C5B)
-I (..\..\mycode\NTC.h)(0x6928F931)
-I (..\..\mycode\Mode_Fun.h)(0x69264A82)
+I (..\..\mycode\Timer.h)(0x693006DD)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
 I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
 I (..\..\mycode\Buzzer.h)(0x6925215C)
 I (..\..\mycode\Flash_RD.h)(0x69256B18)
-I (..\..\mycode\WaterFlow.h)(0x69257760)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
 I (..\..\mycode\IAP.h)(0x692513C1)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+I (..\..\mycode\Cool_Mode.h)(0x692FAAFD)
+I (..\..\mycode\Heat_Mode.h)(0x692FAAED)
+I (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)
 F (..\..\bsp\src\delay.c)(0x684E8F80)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\delay.o --omf_browse .\objects\delay.crf --depend .\objects\delay.d)
 I (..\..\mycode\delay.h)(0x6900C3C6)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
@@ -1193,9 +1197,56 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F8
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
-F (..\..\mycode\GPIO.c)(0x68F8A47B)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\gpio.o --omf_browse .\objects\gpio.crf --depend .\objects\gpio.d)
-F (..\..\mycode\Timer.c)(0x6926C8D0)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\timer.o --omf_browse .\objects\timer.crf --depend .\objects\timer.d)
-I (..\inc\main.h)(0x69256B7B)
+F (..\..\mycode\Mode_Fun.c)(0x69300331)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\mode_fun.o --omf_browse .\objects\mode_fun.crf --depend .\objects\mode_fun.d)
+I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
+I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_version.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_compiler.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_armcc.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\mpu_armv7.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\device\system_n32g45x.h)(0x684E8F82)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5E53505C)
+I (..\..\..\..\firmware\CMSIS\device\n32g45x_conf.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_adc.h)(0x6916A4C0)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_bkp.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_can.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_comp.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_crc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dac.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dbg.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dma.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dvp.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_eth.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_exti.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_flash.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_gpio.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_i2c.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_iwdg.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_opamp.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_pwr.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_qspi.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rcc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rtc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_sdio.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_spi.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tim.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
+I (..\..\mycode\Timer.h)(0x693006DD)
+I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+I (..\..\mycode\Heat_Mode.h)(0x692FAAED)
+I (..\..\mycode\Cool_Mode.h)(0x692FAAFD)
+I (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)
+I (..\..\mycode\Relay.h)(0x693006BB)
+F (..\..\mycode\_Communicate_with_Panel.c)(0x692FFC62)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\_communicate_with_panel.o --omf_browse .\objects\_communicate_with_panel.crf --depend .\objects\_communicate_with_panel.d)
+I (..\inc\main.h)(0x692FF428)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
 I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
@@ -1234,19 +1285,261 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
 I (..\..\mycode\usart.h)(0x6923FCA6)
-I (..\..\mycode\Relay.h)(0x6916D0A9)
+I (..\..\mycode\Relay.h)(0x693006BB)
 I (..\..\mycode\delay.h)(0x6900C3C6)
-I (..\..\mycode\Timer.h)(0x69269C5B)
-I (..\..\mycode\NTC.h)(0x6928F931)
-I (..\..\mycode\Mode_Fun.h)(0x69264A82)
+I (..\..\mycode\Timer.h)(0x693006DD)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
 I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
 I (..\..\mycode\Buzzer.h)(0x6925215C)
 I (..\..\mycode\Flash_RD.h)(0x69256B18)
-I (..\..\mycode\WaterFlow.h)(0x69257760)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
 I (..\..\mycode\IAP.h)(0x692513C1)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+I (..\..\mycode\Cool_Mode.h)(0x692FAAFD)
+I (..\..\mycode\Heat_Mode.h)(0x692FAAED)
+I (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)
+F (..\..\mycode\Deforest_Mode.c)(0x692FFFEA)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\deforest_mode.o --omf_browse .\objects\deforest_mode.crf --depend .\objects\deforest_mode.d)
+I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
+I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_version.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_compiler.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_armcc.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\mpu_armv7.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\device\system_n32g45x.h)(0x684E8F82)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5E53505C)
+I (..\..\..\..\firmware\CMSIS\device\n32g45x_conf.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_adc.h)(0x6916A4C0)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_bkp.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_can.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_comp.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_crc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dac.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dbg.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dma.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dvp.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_eth.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_exti.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_flash.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_gpio.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_i2c.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_iwdg.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_opamp.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_pwr.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_qspi.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rcc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rtc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_sdio.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_spi.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tim.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
+I (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
+I (..\..\mycode\Timer.h)(0x693006DD)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Relay.h)(0x693006BB)
+F (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)()
+F (..\..\mycode\Cool_Mode.c)(0x693006FC)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\cool_mode.o --omf_browse .\objects\cool_mode.crf --depend .\objects\cool_mode.d)
+I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
+I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_version.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_compiler.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_armcc.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\mpu_armv7.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\device\system_n32g45x.h)(0x684E8F82)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5E53505C)
+I (..\..\..\..\firmware\CMSIS\device\n32g45x_conf.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_adc.h)(0x6916A4C0)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_bkp.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_can.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_comp.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_crc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dac.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dbg.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dma.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dvp.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_eth.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_exti.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_flash.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_gpio.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_i2c.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_iwdg.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_opamp.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_pwr.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_qspi.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rcc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rtc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_sdio.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_spi.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tim.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
+I (..\..\mycode\Cool_Mode.h)(0x692FAAFD)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
+I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Relay.h)(0x693006BB)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+F (..\..\mycode\Cool_Mode.h)(0x692FAAFD)()
+F (..\..\mycode\Heat_Mode.c)(0x692FFAB5)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\heat_mode.o --omf_browse .\objects\heat_mode.crf --depend .\objects\heat_mode.d)
+I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
+I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_version.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_compiler.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_armcc.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\mpu_armv7.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\device\system_n32g45x.h)(0x684E8F82)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5E53505C)
+I (..\..\..\..\firmware\CMSIS\device\n32g45x_conf.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_adc.h)(0x6916A4C0)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_bkp.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_can.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_comp.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_crc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dac.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dbg.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dma.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dvp.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_eth.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_exti.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_flash.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_gpio.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_i2c.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_iwdg.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_opamp.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_pwr.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_qspi.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rcc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rtc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_sdio.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_spi.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tim.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
+I (..\..\mycode\Heat_Mode.h)(0x692FAAED)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
+I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)
+I (..\..\mycode\Relay.h)(0x693006BB)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+F (..\..\mycode\Heat_Mode.h)(0x692FAAED)()
+F (..\..\mycode\Standby_Mode.c)(0x692FFD2C)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\standby_mode.o --omf_browse .\objects\standby_mode.crf --depend .\objects\standby_mode.d)
+I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
+I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_version.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_compiler.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_armcc.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\mpu_armv7.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\device\system_n32g45x.h)(0x684E8F82)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5E53505C)
+I (..\..\..\..\firmware\CMSIS\device\n32g45x_conf.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_adc.h)(0x6916A4C0)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_bkp.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_can.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_comp.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_crc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dac.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dbg.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dma.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dvp.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_eth.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_exti.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_flash.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_gpio.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_i2c.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_iwdg.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_opamp.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_pwr.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_qspi.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rcc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rtc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_sdio.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_spi.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tim.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
+I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Relay.h)(0x693006BB)
+F (..\..\mycode\GPIO.c)(0x692FF091)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\gpio.o --omf_browse .\objects\gpio.crf --depend .\objects\gpio.d)
+F (..\..\mycode\Timer.c)(0x693006D4)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\timer.o --omf_browse .\objects\timer.crf --depend .\objects\timer.d)
+I (..\inc\main.h)(0x692FF428)
+I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
+I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_version.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_compiler.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\cmsis_armcc.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\core\mpu_armv7.h)(0x684E8F82)
+I (..\..\..\..\firmware\CMSIS\device\system_n32g45x.h)(0x684E8F82)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5E53505C)
+I (..\..\..\..\firmware\CMSIS\device\n32g45x_conf.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_adc.h)(0x6916A4C0)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_bkp.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_can.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_comp.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_crc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dac.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dbg.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dma.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dvp.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_eth.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_exti.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_flash.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_gpio.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_i2c.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_iwdg.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_opamp.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_pwr.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_qspi.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rcc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rtc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_sdio.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_spi.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tim.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
+I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
+I (..\..\mycode\usart.h)(0x6923FCA6)
+I (..\..\mycode\Relay.h)(0x693006BB)
+I (..\..\mycode\delay.h)(0x6900C3C6)
+I (..\..\mycode\Timer.h)(0x693006DD)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
+I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
+I (..\..\mycode\Buzzer.h)(0x6925215C)
+I (..\..\mycode\Flash_RD.h)(0x69256B18)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
+I (..\..\mycode\IAP.h)(0x692513C1)
+I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+I (..\..\mycode\Cool_Mode.h)(0x692FAAFD)
+I (..\..\mycode\Heat_Mode.h)(0x692FAAED)
+I (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)
 F (..\..\mycode\USART.c)(0x69256A8E)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\usart.o --omf_browse .\objects\usart.crf --depend .\objects\usart.d)
-I (..\inc\main.h)(0x69256B7B)
+I (..\inc\main.h)(0x692FF428)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
 I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
@@ -1285,19 +1578,23 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
 I (..\..\mycode\usart.h)(0x6923FCA6)
-I (..\..\mycode\Relay.h)(0x6916D0A9)
+I (..\..\mycode\Relay.h)(0x693006BB)
 I (..\..\mycode\delay.h)(0x6900C3C6)
-I (..\..\mycode\Timer.h)(0x69269C5B)
-I (..\..\mycode\NTC.h)(0x6928F931)
-I (..\..\mycode\Mode_Fun.h)(0x69264A82)
+I (..\..\mycode\Timer.h)(0x693006DD)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
 I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
 I (..\..\mycode\Buzzer.h)(0x6925215C)
 I (..\..\mycode\Flash_RD.h)(0x69256B18)
-I (..\..\mycode\WaterFlow.h)(0x69257760)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
 I (..\..\mycode\IAP.h)(0x692513C1)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+I (..\..\mycode\Cool_Mode.h)(0x692FAAFD)
+I (..\..\mycode\Heat_Mode.h)(0x692FAAED)
+I (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)
 F (..\..\mycode\Buzzer.c)(0x69256B31)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\buzzer.o --omf_browse .\objects\buzzer.crf --depend .\objects\buzzer.d)
-I (..\inc\main.h)(0x69256B7B)
+I (..\inc\main.h)(0x692FF428)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
 I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
@@ -1336,19 +1633,23 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
 I (..\..\mycode\usart.h)(0x6923FCA6)
-I (..\..\mycode\Relay.h)(0x6916D0A9)
+I (..\..\mycode\Relay.h)(0x693006BB)
 I (..\..\mycode\delay.h)(0x6900C3C6)
-I (..\..\mycode\Timer.h)(0x69269C5B)
-I (..\..\mycode\NTC.h)(0x6928F931)
-I (..\..\mycode\Mode_Fun.h)(0x69264A82)
+I (..\..\mycode\Timer.h)(0x693006DD)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
 I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
 I (..\..\mycode\Buzzer.h)(0x6925215C)
 I (..\..\mycode\Flash_RD.h)(0x69256B18)
-I (..\..\mycode\WaterFlow.h)(0x69257760)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
 I (..\..\mycode\IAP.h)(0x692513C1)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
-F (..\..\mycode\Relay.c)(0x6926E7F0)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\relay.o --omf_browse .\objects\relay.crf --depend .\objects\relay.d)
-I (..\inc\main.h)(0x69256B7B)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+I (..\..\mycode\Cool_Mode.h)(0x692FAAFD)
+I (..\..\mycode\Heat_Mode.h)(0x692FAAED)
+I (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)
+F (..\..\mycode\Relay.c)(0x692FAA56)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\relay.o --omf_browse .\objects\relay.crf --depend .\objects\relay.d)
+I (..\inc\main.h)(0x692FF428)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
 I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
@@ -1387,20 +1688,23 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
 I (..\..\mycode\usart.h)(0x6923FCA6)
-I (..\..\mycode\Relay.h)(0x6916D0A9)
+I (..\..\mycode\Relay.h)(0x693006BB)
 I (..\..\mycode\delay.h)(0x6900C3C6)
-I (..\..\mycode\Timer.h)(0x69269C5B)
-I (..\..\mycode\NTC.h)(0x6928F931)
-I (..\..\mycode\Mode_Fun.h)(0x69264A82)
+I (..\..\mycode\Timer.h)(0x693006DD)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
 I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
 I (..\..\mycode\Buzzer.h)(0x6925215C)
 I (..\..\mycode\Flash_RD.h)(0x69256B18)
-I (..\..\mycode\WaterFlow.h)(0x69257760)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
 I (..\..\mycode\IAP.h)(0x692513C1)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
-F (..\..\mycode\Relay.h)(0x6916D0A9)()
-F (..\..\mycode\NTC.c)(0x692CDE9B)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\ntc.o --omf_browse .\objects\ntc.crf --depend .\objects\ntc.d)
-I (..\inc\main.h)(0x69256B7B)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+I (..\..\mycode\Cool_Mode.h)(0x692FAAFD)
+I (..\..\mycode\Heat_Mode.h)(0x692FAAED)
+I (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)
+F (..\..\mycode\Relay.h)(0x693006BB)()
+F (..\..\mycode\NTC.c)(0x6930016C)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\ntc.o --omf_browse .\objects\ntc.crf --depend .\objects\ntc.d)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
 I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
@@ -1438,125 +1742,10 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F8
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
-I (..\..\mycode\usart.h)(0x6923FCA6)
-I (..\..\mycode\Relay.h)(0x6916D0A9)
-I (..\..\mycode\delay.h)(0x6900C3C6)
-I (..\..\mycode\Timer.h)(0x69269C5B)
-I (..\..\mycode\NTC.h)(0x6928F931)
-I (..\..\mycode\Mode_Fun.h)(0x69264A82)
-I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
-I (..\..\mycode\Buzzer.h)(0x6925215C)
-I (..\..\mycode\Flash_RD.h)(0x69256B18)
-I (..\..\mycode\WaterFlow.h)(0x69257760)
-I (..\..\mycode\IAP.h)(0x692513C1)
-I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
-F (..\..\mycode\NTC.h)(0x6928F931)()
-F (..\..\mycode\Mode_Fun.c)(0x692CF5CE)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\mode_fun.o --omf_browse .\objects\mode_fun.crf --depend .\objects\mode_fun.d)
-I (..\inc\main.h)(0x69256B7B)
-I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
-I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
-I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
-I (..\..\..\..\firmware\CMSIS\core\cmsis_version.h)(0x684E8F82)
-I (..\..\..\..\firmware\CMSIS\core\cmsis_compiler.h)(0x684E8F82)
-I (..\..\..\..\firmware\CMSIS\core\cmsis_armcc.h)(0x684E8F82)
-I (..\..\..\..\firmware\CMSIS\core\mpu_armv7.h)(0x684E8F82)
-I (..\..\..\..\firmware\CMSIS\device\system_n32g45x.h)(0x684E8F82)
-I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5E53505C)
-I (..\..\..\..\firmware\CMSIS\device\n32g45x_conf.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_adc.h)(0x6916A4C0)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_bkp.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_can.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_comp.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_crc.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dac.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dbg.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dma.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dvp.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_eth.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_exti.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_flash.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_gpio.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_i2c.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_iwdg.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_opamp.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_pwr.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_qspi.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rcc.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rtc.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_sdio.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_spi.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tim.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
-I (..\..\mycode\usart.h)(0x6923FCA6)
-I (..\..\mycode\Relay.h)(0x6916D0A9)
-I (..\..\mycode\delay.h)(0x6900C3C6)
-I (..\..\mycode\Timer.h)(0x69269C5B)
-I (..\..\mycode\NTC.h)(0x6928F931)
-I (..\..\mycode\Mode_Fun.h)(0x69264A82)
-I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
-I (..\..\mycode\Buzzer.h)(0x6925215C)
-I (..\..\mycode\Flash_RD.h)(0x69256B18)
-I (..\..\mycode\WaterFlow.h)(0x69257760)
-I (..\..\mycode\IAP.h)(0x692513C1)
-I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
-F (..\..\mycode\Mode_Fun.h)(0x69264A82)()
-F (..\..\mycode\_Communicate_with_Panel.c)(0x6928F90B)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\_communicate_with_panel.o --omf_browse .\objects\_communicate_with_panel.crf --depend .\objects\_communicate_with_panel.d)
-I (..\inc\main.h)(0x69256B7B)
-I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
-I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
-I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
-I (..\..\..\..\firmware\CMSIS\core\cmsis_version.h)(0x684E8F82)
-I (..\..\..\..\firmware\CMSIS\core\cmsis_compiler.h)(0x684E8F82)
-I (..\..\..\..\firmware\CMSIS\core\cmsis_armcc.h)(0x684E8F82)
-I (..\..\..\..\firmware\CMSIS\core\mpu_armv7.h)(0x684E8F82)
-I (..\..\..\..\firmware\CMSIS\device\system_n32g45x.h)(0x684E8F82)
-I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5E53505C)
-I (..\..\..\..\firmware\CMSIS\device\n32g45x_conf.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_adc.h)(0x6916A4C0)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_bkp.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_can.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_comp.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_crc.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dac.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dbg.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dma.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_dvp.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_eth.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_exti.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_flash.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_gpio.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_i2c.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_iwdg.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_opamp.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_pwr.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_qspi.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rcc.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_rtc.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_sdio.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_spi.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tim.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
-I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
-I (..\..\mycode\usart.h)(0x6923FCA6)
-I (..\..\mycode\Relay.h)(0x6916D0A9)
-I (..\..\mycode\delay.h)(0x6900C3C6)
-I (..\..\mycode\Timer.h)(0x69269C5B)
-I (..\..\mycode\NTC.h)(0x6928F931)
-I (..\..\mycode\Mode_Fun.h)(0x69264A82)
-I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
-I (..\..\mycode\Buzzer.h)(0x6925215C)
-I (..\..\mycode\Flash_RD.h)(0x69256B18)
-I (..\..\mycode\WaterFlow.h)(0x69257760)
-I (..\..\mycode\IAP.h)(0x692513C1)
-I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
-F (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)()
+I (..\..\mycode\NTC.h)(0x692F94C7)
+F (..\..\mycode\NTC.h)(0x692F94C7)()
 F (..\..\mycode\Flash_RD.c)(0x69256B62)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\flash_rd.o --omf_browse .\objects\flash_rd.crf --depend .\objects\flash_rd.d)
-I (..\inc\main.h)(0x69256B7B)
+I (..\inc\main.h)(0x692FF428)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
 I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
@@ -1595,20 +1784,24 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
 I (..\..\mycode\usart.h)(0x6923FCA6)
-I (..\..\mycode\Relay.h)(0x6916D0A9)
+I (..\..\mycode\Relay.h)(0x693006BB)
 I (..\..\mycode\delay.h)(0x6900C3C6)
-I (..\..\mycode\Timer.h)(0x69269C5B)
-I (..\..\mycode\NTC.h)(0x6928F931)
-I (..\..\mycode\Mode_Fun.h)(0x69264A82)
+I (..\..\mycode\Timer.h)(0x693006DD)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
 I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
 I (..\..\mycode\Buzzer.h)(0x6925215C)
 I (..\..\mycode\Flash_RD.h)(0x69256B18)
-I (..\..\mycode\WaterFlow.h)(0x69257760)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
 I (..\..\mycode\IAP.h)(0x692513C1)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+I (..\..\mycode\Cool_Mode.h)(0x692FAAFD)
+I (..\..\mycode\Heat_Mode.h)(0x692FAAED)
+I (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)
 F (..\..\mycode\Flash_RD.h)(0x69256B18)()
 F (..\..\mycode\IAP.c)(0x69256A6A)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\iap.o --omf_browse .\objects\iap.crf --depend .\objects\iap.d)
-I (..\inc\main.h)(0x69256B7B)
+I (..\inc\main.h)(0x692FF428)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
 I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
@@ -1647,20 +1840,24 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
 I (..\..\mycode\usart.h)(0x6923FCA6)
-I (..\..\mycode\Relay.h)(0x6916D0A9)
+I (..\..\mycode\Relay.h)(0x693006BB)
 I (..\..\mycode\delay.h)(0x6900C3C6)
-I (..\..\mycode\Timer.h)(0x69269C5B)
-I (..\..\mycode\NTC.h)(0x6928F931)
-I (..\..\mycode\Mode_Fun.h)(0x69264A82)
+I (..\..\mycode\Timer.h)(0x693006DD)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
 I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
 I (..\..\mycode\Buzzer.h)(0x6925215C)
 I (..\..\mycode\Flash_RD.h)(0x69256B18)
-I (..\..\mycode\WaterFlow.h)(0x69257760)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
 I (..\..\mycode\IAP.h)(0x692513C1)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+I (..\..\mycode\Cool_Mode.h)(0x692FAAFD)
+I (..\..\mycode\Heat_Mode.h)(0x692FAAED)
+I (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)
 F (..\..\mycode\IAP.h)(0x692513C1)()
 F (..\..\mycode\Flash_usart.c)(0x69256A5D)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\flash_usart.o --omf_browse .\objects\flash_usart.crf --depend .\objects\flash_usart.d)
-I (..\inc\main.h)(0x69256B7B)
+I (..\inc\main.h)(0x692FF428)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
 I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
@@ -1699,20 +1896,23 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
 I (..\..\mycode\usart.h)(0x6923FCA6)
-I (..\..\mycode\Relay.h)(0x6916D0A9)
+I (..\..\mycode\Relay.h)(0x693006BB)
 I (..\..\mycode\delay.h)(0x6900C3C6)
-I (..\..\mycode\Timer.h)(0x69269C5B)
-I (..\..\mycode\NTC.h)(0x6928F931)
-I (..\..\mycode\Mode_Fun.h)(0x69264A82)
+I (..\..\mycode\Timer.h)(0x693006DD)
+I (..\..\mycode\NTC.h)(0x692F94C7)
+I (..\..\mycode\Mode_Fun.h)(0x692FFAB2)
 I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
 I (..\..\mycode\Buzzer.h)(0x6925215C)
 I (..\..\mycode\Flash_RD.h)(0x69256B18)
-I (..\..\mycode\WaterFlow.h)(0x69257760)
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
 I (..\..\mycode\IAP.h)(0x692513C1)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
+I (..\..\mycode\Standby_Mode.h)(0x692FAAD7)
+I (..\..\mycode\Cool_Mode.h)(0x692FAAFD)
+I (..\..\mycode\Heat_Mode.h)(0x692FAAED)
+I (..\..\mycode\Deforest_Mode.h)(0x692FF8DD)
 F (..\..\mycode\Flash_usart.h)(0x6923AE0F)()
-F (..\..\mycode\WaterFlow.c)(0x692577BD)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\waterflow.o --omf_browse .\objects\waterflow.crf --depend .\objects\waterflow.d)
-I (..\inc\main.h)(0x69256B7B)
+F (..\..\mycode\WaterFlow.c)(0x692FFE03)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ..\..\..\..\firmware\CMSIS\core -I ..\..\..\..\firmware\CMSIS\device -I ..\..\..\..\firmware\n32g45x_std_periph_driver\src -I ..\..\mycode -I ..\..\bsp\src -I ..\..\bsp\inc -I ..\..\..\..\firmware\n32g45x_std_periph_driver\inc -I ..\inc-I.\RTE\_N32G45x-IE:\LT\Soft\Keil_v5\ARM\PACK\Nationstech\N32G45x_DFP\1.1.0\firmware\CMSIS\device-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -DN32G45X -DN32G452 -DUSE_STDPERIPH_DRIVER -D_RTE_-o .\objects\waterflow.o --omf_browse .\objects\waterflow.crf --depend .\objects\waterflow.d)
 I (..\..\..\..\firmware\CMSIS\device\n32g45x.h)(0x68F9EDB6)
 I (..\..\..\..\firmware\CMSIS\core\core_cm4.h)(0x684E8F82)
 I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E53505C)
@@ -1750,16 +1950,6 @@ I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_usart.h)(0x684E8F8
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h)(0x684E8F82)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h)(0x684E8F81)
 I (..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h)(0x684E8F81)
-I (..\..\mycode\usart.h)(0x6923FCA6)
-I (..\..\mycode\Relay.h)(0x6916D0A9)
-I (..\..\mycode\delay.h)(0x6900C3C6)
-I (..\..\mycode\Timer.h)(0x69269C5B)
-I (..\..\mycode\NTC.h)(0x6928F931)
-I (..\..\mycode\Mode_Fun.h)(0x69264A82)
-I (..\..\mycode\_Communicate_with_Panel.h)(0x6916EDF3)
-I (..\..\mycode\Buzzer.h)(0x6925215C)
-I (..\..\mycode\Flash_RD.h)(0x69256B18)
-I (..\..\mycode\WaterFlow.h)(0x69257760)
-I (..\..\mycode\IAP.h)(0x692513C1)
-I (E:\LT\Soft\Keil_v5\ARM\ARMCC\include\string.h)(0x5E53505C)
-F (..\..\mycode\WaterFlow.h)(0x69257760)()
+I (..\..\mycode\WaterFlow.h)(0x692FF5DA)
+I (..\..\mycode\Timer.h)(0x693006DD)
+F (..\..\mycode\WaterFlow.h)(0x692FF5DA)()

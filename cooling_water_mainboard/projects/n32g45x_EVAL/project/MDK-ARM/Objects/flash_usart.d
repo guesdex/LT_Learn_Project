@@ -50,3 +50,7 @@
 .\objects\flash_usart.o: ..\..\mycode\WaterFlow.h
 .\objects\flash_usart.o: ..\..\mycode\IAP.h
 .\objects\flash_usart.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\flash_usart.o: ..\..\mycode\Standby_Mode.h
+.\objects\flash_usart.o: ..\..\mycode\Cool_Mode.h
+.\objects\flash_usart.o: ..\..\mycode\Heat_Mode.h
+.\objects\flash_usart.o: ..\..\mycode\Deforest_Mode.h

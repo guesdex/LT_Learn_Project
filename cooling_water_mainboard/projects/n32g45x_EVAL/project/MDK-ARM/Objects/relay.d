@@ -50,3 +50,7 @@
 .\objects\relay.o: ..\..\mycode\WaterFlow.h
 .\objects\relay.o: ..\..\mycode\IAP.h
 .\objects\relay.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\relay.o: ..\..\mycode\Standby_Mode.h
+.\objects\relay.o: ..\..\mycode\Cool_Mode.h
+.\objects\relay.o: ..\..\mycode\Heat_Mode.h
+.\objects\relay.o: ..\..\mycode\Deforest_Mode.h

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Session Name="E:\LT\Learn_project\APT32F1029_Vacuum_Cleaner\Workspace\Workspace.cdkws">
+  <int Value="0" Name="m_selectedTab"/>
+  <wxString Value="E:\LT\Learn_project\APT32F1029_Vacuum_Cleaner\Workspace\Workspace.cdkws" Name="m_workspaceName"/>
+  <TabInfoArray Name="TabInfoArray">
+    <TabInfo>
+      <wxString Value="E:\LT\Learn_project\APT32F1029_Vacuum_Cleaner\Source\main.c" Name="FileName"/>
+      <int Value="77" Name="FirstVisibleLine"/>
+      <int Value="101" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+    <TabInfo>
+      <wxString Value="E:\LT\Learn_project\APT32F1029_Vacuum_Cleaner\Source\apt32f102_initial.c" Name="FileName"/>
+      <int Value="509" Name="FirstVisibleLine"/>
+      <int Value="541" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+    <TabInfo>
+      <wxString Value="E:\LT\Learn_project\APT32F1029_Vacuum_Cleaner\Source\include\apt32f102_gpio.h" Name="FileName"/>
+      <int Value="180" Name="FirstVisibleLine"/>
+      <int Value="196" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+    <TabInfo>
+      <wxString Value="E:\LT\Learn_project\APT32F1029_Vacuum_Cleaner\Source\FWlib\apt32f102_gpio.c" Name="FileName"/>
+      <int Value="376" Name="FirstVisibleLine"/>
+      <int Value="420" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+    <TabInfo>
+      <wxString Value="E:\LT\Learn_project\APT32F1029_Vacuum_Cleaner\Source\mycode\LED_Breath.c" Name="FileName"/>
+      <int Value="40" Name="FirstVisibleLine"/>
+      <int Value="62" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+    <TabInfo>
+      <wxString Value="E:\LT\Learn_project\APT32F1029_Vacuum_Cleaner\Source\mycode\LED_Breath.h" Name="FileName"/>
+      <int Value="1" Name="FirstVisibleLine"/>
+      <int Value="15" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+    <TabInfo>
+      <wxString Value="E:\LT\Learn_project\APT32F1029_Vacuum_Cleaner\Source\mycode\bsp_led.c" Name="FileName"/>
+      <int Value="0" Name="FirstVisibleLine"/>
+      <int Value="7" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+    <TabInfo>
+      <wxString Value="E:\LT\Learn_project\APT32F1029_Vacuum_Cleaner\Source\mycode\bsp_led.h" Name="FileName"/>
+      <int Value="0" Name="FirstVisibleLine"/>
+      <int Value="0" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+    <TabInfo>
+      <wxString Value="E:\LT\Learn_project\APT32F1029_Vacuum_Cleaner\Source\mycode\PWM_Software.c" Name="FileName"/>
+      <int Value="0" Name="FirstVisibleLine"/>
+      <int Value="17" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+    <TabInfo>
+      <wxString Value="E:\LT\Learn_project\APT32F1029_Vacuum_Cleaner\Source\mycode\PWM_Software.h" Name="FileName"/>
+      <int Value="3" Name="FirstVisibleLine"/>
+      <int Value="32" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+  </TabInfoArray>
+  <SerializedObject Name="m_breakpoints">
+    <long Value="0" Name="Count"/>
+  </SerializedObject>
+</Session>

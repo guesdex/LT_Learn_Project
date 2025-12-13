@@ -1,4 +1,7 @@
-#include "main.h"
+#include "n32g45x.h"
+#include "NTC.h"
+
+
 
 u16 ADC1_Value[2] = {
   	ADC1_Channel_02_PA1,          // 环温NTC2
@@ -11,32 +14,36 @@ u16 ADC2_Value[4] = {
     ADC2_Channel_03_PB1,          // 压缩机
 };
 
-u8 ExhalentSiphonTemp_Index = 60;         // 出水管温度表索引，实际温度需要-40
-u8 OuterCoilTemp_Index = 60;         // 外盘管温度表索引，实际温度需要-40
-u8 InnerDiskTemp_Index = 60;         // 内盘温度表索引，实际温度需要-40
-u8 LoopTemp1_Index = 60;         // 环温NTC1温度表索引，实际温度需要-40
-u8 LoopTemp2_Index = 60;         // 环温NTC2温度表索引，实际温度需要-40
+
+
+TempSensor_t ExhalentSiphon;
+TempSensor_t OuterCoil;
+TempSensor_t InnerDisk;
+TempSensor_t LoopTemp1;
+TempSensor_t LoopTemp2;
 
 
 
 void ADC1_Init(void)
 {
-    // 配置DMA1、DMA2时钟
+    // 配置DMA1时钟
     RCC_EnableAHBPeriphClk(RCC_AHB_PERIPH_DMA1, ENABLE);
 
-    // 配置ADC时钟
+    // 配置ADC1时钟
     RCC_EnableAHBPeriphClk(RCC_AHB_PERIPH_ADC1, ENABLE);
 
-    // 配置ADC时钟分频系数为16
+    // 配置ADC1时钟分频系数为16
     ADC_ConfigClk(ADC_CTRL3_CKMOD_AHB,RCC_ADCHCLK_DIV16);     // 设置ADC的主要工作时钟，决定ADC常规转换的速度
     RCC_ConfigAdc1mClk(RCC_ADC1MCLK_SRC_HSE, RCC_ADC1MCLK_DIV8);  // 配置ADC1M时钟，即ADC的高精度采样时钟，用于特定高精度功能
 
     // 配置GPIO口时钟
     RCC_EnableAPB2PeriphClk(RCC_APB2_PERIPH_GPIOA, ENABLE);
+    // 配置AFIO时钟，用于配置GPIO口的复用功能
+    RCC_EnableAPB2PeriphClk(RCC_APB2_PERIPH_AFIO, ENABLE);
 
     // 配置GPIO口
     GPIO_InitType GPIO_InitStructure;
-    GPIO_InitStructure.Pin       = LoopTemp1_Pin | OuterCoil_Pin;
+    GPIO_InitStructure.Pin       = LoopTemp2_Pin | OuterCoil_Pin;
 		GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AIN;
 		GPIO_InitPeripheral(GPIOA, &GPIO_InitStructure);
 
@@ -51,8 +58,8 @@ void ADC1_Init(void)
     DMA_InitStructure.BufSize        = 2;                 // 设置DMA1通道1的缓冲区大小为2，表示传输2次
     DMA_InitStructure.PeriphInc      = DMA_PERIPH_INC_DISABLE;    // 禁用外设地址增量模式, 因为这里是ADC1的DAT寄存器，ADC每个通道数据会覆盖上去，这也是为什么要用DMA转运
     DMA_InitStructure.DMA_MemoryInc  = DMA_MEM_INC_ENABLE;       // 启用内存地址增量模式
-    DMA_InitStructure.PeriphDataSize = DMA_PERIPH_DATA_SIZE_HALFWORD;   // 设置DMA1通道1的外设数据大小为半字，8位
-    DMA_InitStructure.MemDataSize    = DMA_MemoryDataSize_HalfWord;     // 设置DMA1通道1的内存数据大小为半字，8位
+    DMA_InitStructure.PeriphDataSize = DMA_PERIPH_DATA_SIZE_HALFWORD;   // 设置DMA1通道1的外设数据大小为半字，16位
+    DMA_InitStructure.MemDataSize    = DMA_MemoryDataSize_HalfWord;     // 设置DMA1通道1的内存数据大小为半字，16位
     DMA_InitStructure.CircularMode   = DMA_MODE_CIRCULAR;         // 使能DMA1通道1的循环模式
     DMA_InitStructure.Priority       = DMA_PRIORITY_HIGH;         // 设置DMA1通道1的优先级为高
     DMA_InitStructure.Mem2Mem        = DMA_M2M_DISABLE;       // 存储器到存储器是否开启
@@ -92,11 +99,11 @@ void ADC1_Init(void)
 
 void ADC2_Init(void)
 {
-    // 配置DMA1、DMA2时钟
+    // 配置DMA1时钟
     RCC_EnableAHBPeriphClk(RCC_AHB_PERIPH_DMA1, ENABLE);
 
-    // 配置ADC时钟
-    RCC_EnableAHBPeriphClk(RCC_AHB_PERIPH_ADC1, ENABLE);
+    // 配置ADC2时钟
+    RCC_EnableAHBPeriphClk(RCC_AHB_PERIPH_ADC2, ENABLE);
 
     // 配置ADC时钟分频系数为16
     ADC_ConfigClk(ADC_CTRL3_CKMOD_AHB,RCC_ADCHCLK_DIV16);     // 设置ADC的主要工作时钟，决定ADC常规转换的速度
@@ -104,6 +111,8 @@ void ADC2_Init(void)
 
     // 配置GPIO口时钟
     RCC_EnableAPB2PeriphClk(RCC_APB2_PERIPH_GPIOA | RCC_APB2_PERIPH_GPIOB, ENABLE);
+    // 配置AFIO时钟，用于配置GPIO口的复用功能
+    RCC_EnableAPB2PeriphClk(RCC_APB2_PERIPH_AFIO, ENABLE);
 
     // 配置GPIO口
     GPIO_InitType GPIO_InitStructure;
@@ -126,8 +135,8 @@ void ADC2_Init(void)
     DMA_InitStructure.BufSize        = 4;                 // 设置DMA1通道8的缓冲区大小为4，表示传输4次
     DMA_InitStructure.PeriphInc      = DMA_PERIPH_INC_DISABLE;    // 禁用外设地址增量模式
     DMA_InitStructure.DMA_MemoryInc  = DMA_MEM_INC_ENABLE;       // 启用内存地址增量模式
-    DMA_InitStructure.PeriphDataSize = DMA_PERIPH_DATA_SIZE_HALFWORD;   // 设置DMA1通道8的外设数据大小为半字，8位
-    DMA_InitStructure.MemDataSize    = DMA_MemoryDataSize_HalfWord;     // 设置DMA1通道8的内存数据大小为半字，8位
+    DMA_InitStructure.PeriphDataSize = DMA_PERIPH_DATA_SIZE_HALFWORD;   // 设置DMA1通道8的外设数据大小为半字，16位
+    DMA_InitStructure.MemDataSize    = DMA_MemoryDataSize_HalfWord;     // 设置DMA1通道8的内存数据大小为半字，16位
     DMA_InitStructure.CircularMode   = DMA_MODE_CIRCULAR;         // 使能DMA1通道8的循环模式
     DMA_InitStructure.Priority       = DMA_PRIORITY_HIGH;         // 设置DMA1通道8的优先级为高
     DMA_InitStructure.Mem2Mem        = DMA_M2M_DISABLE;       // 存储器到存储器是否开启
@@ -249,5 +258,37 @@ u8 Temp_get_fun(const unsigned long *temp_table, u16 table_size, u16 ref_resista
 	return temp_index;
 }
 
+// 温度获取函数
+void Temp_get(void)
+{
+    // ExhalentSiphon.Temp_Index = Temp_get_fun(_5K_DianZu, sizeof(_5K_DianZu), 5600, ADC2_Value[0]); // 出水管温度检测
+    // InnerDiskTemp_Index = Temp_get_fun(_5K_DianZu, sizeof(_5K_DianZu), 5600, ADC2_Value[1]);	// 内盘温度检测
+    // OuterCoilTemp_Index = Temp_get_fun(_5K_DianZu, sizeof(_5K_DianZu), 5600, ADC1_Value[1]);	// 外盘管温度检测
+    // LoopTemp1_Index = Temp_get_fun(_50K_DianZu, sizeof(_50K_DianZu), 5600, ADC2_Value[2]);	// 环温NTC1温度检测，内部
+    // LoopTemp2_Index = Temp_get_fun(_50K_DianZu, sizeof(_50K_DianZu), 5600, ADC1_Value[0]);	// 环温NTC2温度检测,外界
+    ExhalentSiphon.Temp_Index = 60;
+    InnerDisk.Temp_Index = 60;
+    OuterCoil.Temp_Index = 40; // 化霜模式 <= 45
+    LoopTemp1.Temp_Index = 60;	  //
+    LoopTemp2.Temp_Index = 30;	  // 化霜模式 <= 54 , 外界和内管差值大于4度
 
+
+    // 如果检测到传感器异常
+    // if ((ADC2_Value[0] < 100) || (ADC2_Value[0] > 3900)) // 传感器断路或者短路
+    if(0)
+    {
+        ExhalentSiphon.Runtime++;
+        if (ExhalentSiphon.Runtime > 19) // 检测传感器异常,导致的水温异常持续2s
+        {
+            ExhalentSiphon.Runtime = 0;
+            ExhalentSiphon.Error = 1;
+            // Start_flag = 0;
+        }
+    }
+    else
+    {
+        ExhalentSiphon.Runtime = 0;
+        ExhalentSiphon.Error = 0;
+    }
+}
 

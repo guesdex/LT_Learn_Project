@@ -1,8 +1,17 @@
-#include "main.h"
+#include "n32g45x.h"
+#include "WaterFlow.h"
+#include "Timer.h"
 
 
+
+#define _PA11_OUT (GPIOA->POD & GPIO_PIN_11) >> 11 // 检测水泵是否打开，1为打开，0为关闭
+
+
+
+WaterFlow_t WaterFlow = {.Status_L = 1};
 u16 Pulse_cnt = 0;    // 水流传感器的脉冲计数
-u16 WaterFlow = 12;    // 水流速率,单位:L/min
+
+
 
 void WaterFlow_GPIO_Init(void)
 {
@@ -40,12 +49,41 @@ void WaterFlow_Detect(void)
     if(Pulse_cnt_ms >= 1000)
     {
         Pulse_cnt_ms = 0;
-        WaterFlow = 2 * Pulse_cnt;
-        WaterFlow = WaterFlow * 60;
-        WaterFlow = WaterFlow / 1000;
+        WaterFlow.Flow = 2 * Pulse_cnt;
+        WaterFlow.Flow = WaterFlow.Flow * 60;
+        WaterFlow.Flow = WaterFlow.Flow / 1000;
         Pulse_cnt = 0;
     }
 }
+
+void WaterFlow_get(void)
+{
+    WaterFlow_Detect();
+    // 如果检测到水流异常
+    if (_PA11_OUT == 1)
+    {
+        if (WaterFlow.Flow < 5)
+        {
+            WaterFlow.Cnt++;
+            if (WaterFlow.Cnt > 19) // 检测水流异常持续2s
+            {
+                WaterFlow.Cnt = 0;
+                WaterFlow.Error = 1;
+                // Start_flag = 0;
+            }
+        }
+        else
+        {
+            WaterFlow.Cnt = 0;
+            WaterFlow.Error = 0;
+        }
+    }
+    else
+    {
+        WaterFlow.Cnt = 0;
+    }
+}
+
 
 
 void EXTI0_IRQHandler(void)

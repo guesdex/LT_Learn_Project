@@ -3,7 +3,7 @@
 
 
 u8 Start_flag = 0;
-u8 Heat_Cool_flag = 0;              // 制热/制冷状态标志位 0：制冷 1：制热
+u8 Heat_Cool_flag = 0;          // 制热/制冷状态标志位 0：制冷 1：制热
 u8 Ozone_flag = 0;              // 臭氧状态标志位 0：不开启 1：开启
 u8 Water_pump_flag = 0;         // 水泵状态标志位 0：不开启 1：开启
 u8 Temp_UpDown_flag = 0;        // 温度设置标志位 0：降低 1：升高
@@ -38,13 +38,13 @@ void Send_to_Panel(void)
         while(USART_GetFlagStatus(USART3, USART_FLAG_TXDE) == RESET);
         USART_SendData(USART3, 0xAA);
         while(USART_GetFlagStatus(USART3, USART_FLAG_TXDE) == RESET);
-        USART_SendData(USART3, ExhalentSiphonTemp_Index);
+        USART_SendData(USART3, ExhalentSiphon.Temp_Index);
         while(USART_GetFlagStatus(USART3, USART_FLAG_TXDE) == RESET);
-        USART_SendData(USART3, WaterFlow);
+        USART_SendData(USART3, WaterFlow.Flow);
         while(USART_GetFlagStatus(USART3, USART_FLAG_TXDE) == RESET);
-        USART_SendData(USART3, Temp_Error_Flag);
+        USART_SendData(USART3, ExhalentSiphon.Error);
         while(USART_GetFlagStatus(USART3, USART_FLAG_TXDE) == RESET);
-        USART_SendData(USART3, WaterFlow_Error_Flag);
+        USART_SendData(USART3, WaterFlow.Error);
     }
 }
 

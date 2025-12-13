@@ -50,3 +50,7 @@
 .\objects\_communicate_with_panel.o: ..\..\mycode\WaterFlow.h
 .\objects\_communicate_with_panel.o: ..\..\mycode\IAP.h
 .\objects\_communicate_with_panel.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\Standby_Mode.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\Cool_Mode.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\Heat_Mode.h
+.\objects\_communicate_with_panel.o: ..\..\mycode\Deforest_Mode.h

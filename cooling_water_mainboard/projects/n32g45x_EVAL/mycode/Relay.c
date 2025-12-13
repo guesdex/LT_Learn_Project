@@ -1,5 +1,10 @@
 #include "main.h"
 
+
+
+Relay_t Compressor;
+
+
 void Relay_Init(void)
 {
   GPIO_InitType GPIO_InitStructure;
@@ -39,11 +44,13 @@ void AirValve_OFF(void)
 
 void WaterPump_ON(void)
 {
+  WaterFlow.Run_flag = 1;
   GPIO_SetBits(WaterPump_Port, WaterPump_Pin);
 }
 
 void WaterPump_OFF(void)
 {
+  WaterFlow.Run_flag = 0;
   GPIO_ResetBits(WaterPump_Port, WaterPump_Pin);
 }
 
@@ -77,24 +84,16 @@ void Fan_OFF(void)
   GPIO_ResetBits(Fan_Port, Fan_Pin);
 }
 
-u8 CompressorRun_flag = 0;  // 压缩机运行标志位
-
 void Compressor_ON(void)
 {
-  if(CompressorRun_flag = 0)
-  {
-      CompressorRun_flag = 1;
-      CompressorOpen_time = 0;
-  }
+  Compressor.Run_flag = 1;
+  Compressor.Close_time = 0;
   GPIO_SetBits(Compressor_Port, Compressor_Pin);
 }
 
 void Compressor_OFF(void)
 {
-  if(CompressorRun_flag = 1)
-  {
-      CompressorRun_flag = 0;
-      CompressorClose_time = 0;
-  }
+  Compressor.Run_flag = 0;
+  Compressor.Open_time = 0;
   GPIO_ResetBits(Compressor_Port, Compressor_Pin);
 }

@@ -14,5 +14,9 @@
 #include "WaterFlow.h"
 #include "IAP.h"
 #include "string.h"
+#include "Standby_Mode.h"
+#include "Cool_Mode.h"
+#include "Heat_Mode.h"
+#include "Deforest_Mode.h"
 
 #endif /* __MAIN_H__ */

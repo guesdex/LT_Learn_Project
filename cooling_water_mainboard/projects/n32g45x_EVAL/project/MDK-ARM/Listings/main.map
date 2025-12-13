@@ -187,23 +187,104 @@ Section Cross References
     main.o(i.main) refers to usart.o(i.USART2_Init) for USART2_Init
     main.o(i.main) refers to usart.o(i.USART3_Init) for USART3_Init
     main.o(i.main) refers to timer.o(i.Timer6_Init) for Timer6_Init
+    main.o(i.main) refers to ntc.o(i.NTC_Init) for NTC_Init
     main.o(i.main) refers to relay.o(i.Relay_Init) for Relay_Init
     main.o(i.main) refers to waterflow.o(i.WaterFlow_GPIO_Init) for WaterFlow_GPIO_Init
     main.o(i.main) refers to n32g45x_flash.o(i.FLASH_Unlock) for FLASH_Unlock
     main.o(i.main) refers to usart.o(i.USART3_data_rec_update) for USART3_data_rec_update
     main.o(i.main) refers to _communicate_with_panel.o(i.Receive_with_Panel) for Receive_with_Panel
-    main.o(i.main) refers to mode_fun.o(i.Run_Fun) for Run_Fun
+    main.o(i.main) refers to mode_fun.o(i.Start_Run) for Start_Run
     main.o(i.main) refers to _communicate_with_panel.o(i.Send_to_Panel) for Send_to_Panel
+    main.o(i.main) refers to relay.o(.bss) for Compressor
     main.o(i.main) refers to timer.o(.data) for Buzzer_time
     delay.o(i.systick_delay_ms) refers to misc.o(i.SysTick_CLKSourceConfig) for SysTick_CLKSourceConfig
     delay.o(i.systick_delay_ms) refers to system_n32g45x.o(.data) for SystemCoreClock
     delay.o(i.systick_delay_us) refers to misc.o(i.SysTick_CLKSourceConfig) for SysTick_CLKSourceConfig
     delay.o(i.systick_delay_us) refers to system_n32g45x.o(.data) for SystemCoreClock
+    mode_fun.o(i.Close_Fun) refers to relay.o(i.Compressor_OFF) for Compressor_OFF
+    mode_fun.o(i.Close_Fun) refers to relay.o(i.Fan_OFF) for Fan_OFF
+    mode_fun.o(i.Close_Fun) refers to relay.o(i.WaterPump_OFF) for WaterPump_OFF
+    mode_fun.o(i.Close_Fun) refers to relay.o(i.FourWayValve_OFF) for FourWayValve_OFF
+    mode_fun.o(i.Close_Fun) refers to mode_fun.o(i.Mode_Init) for Mode_Init
+    mode_fun.o(i.Close_Fun) refers to mode_fun.o(.data) for Close
+    mode_fun.o(i.Mode_Init) refers to ntc.o(.data) for ExhalentSiphon
+    mode_fun.o(i.Mode_Init) refers to waterflow.o(.data) for WaterFlow
+    mode_fun.o(i.Mode_Init) refers to mode_fun.o(.data) for Cool
+    mode_fun.o(i.Mode_Init) refers to deforest_mode.o(.data) for HotModeRun_time
+    mode_fun.o(i.Mode_Init) refers to relay.o(.bss) for Compressor
+    mode_fun.o(i.Open_Fun) refers to ntc.o(i.Temp_get) for Temp_get
+    mode_fun.o(i.Open_Fun) refers to deforest_mode.o(i.Deforest_Detect) for Deforest_Detect
+    mode_fun.o(i.Open_Fun) refers to cool_mode.o(i.Cool_Fun) for Cool_Fun
+    mode_fun.o(i.Open_Fun) refers to heat_mode.o(i.Heat_Fun) for Heat_Fun
+    mode_fun.o(i.Open_Fun) refers to deforest_mode.o(i.Deforest_Fun) for Deforest_Fun
+    mode_fun.o(i.Open_Fun) refers to mode_fun.o(.data) for Close
+    mode_fun.o(i.Open_Fun) refers to waterflow.o(.data) for WaterFlow
+    mode_fun.o(i.Start_Run) refers to mode_fun.o(i.Close_Fun) for Close_Fun
+    mode_fun.o(i.Start_Run) refers to mode_fun.o(i.Open_Fun) for Open_Fun
+    mode_fun.o(i.Start_Run) refers to _communicate_with_panel.o(i.Send_to_Panel) for Send_to_Panel
+    mode_fun.o(i.Start_Run) refers to timer.o(.data) for Run_Time
+    mode_fun.o(i.Start_Run) refers to _communicate_with_panel.o(.data) for Start_flag
+    mode_fun.o(i.Start_Run) refers to ntc.o(.data) for ExhalentSiphon
+    mode_fun.o(i.Start_Run) refers to waterflow.o(.data) for WaterFlow
+    _communicate_with_panel.o(i.Receive_with_Panel) refers to usart.o(.data) for USART3_rec_flag
+    _communicate_with_panel.o(i.Receive_with_Panel) refers to usart.o(.bss) for USART3_rec
+    _communicate_with_panel.o(i.Receive_with_Panel) refers to _communicate_with_panel.o(.data) for Start_flag
+    _communicate_with_panel.o(i.Send_to_Panel) refers to n32g45x_usart.o(i.USART_GetFlagStatus) for USART_GetFlagStatus
+    _communicate_with_panel.o(i.Send_to_Panel) refers to n32g45x_usart.o(i.USART_SendData) for USART_SendData
+    _communicate_with_panel.o(i.Send_to_Panel) refers to _communicate_with_panel.o(.data) for Start_flag
+    _communicate_with_panel.o(i.Send_to_Panel) refers to ntc.o(.data) for ExhalentSiphon
+    _communicate_with_panel.o(i.Send_to_Panel) refers to waterflow.o(.data) for WaterFlow
+    deforest_mode.o(i.Deforest_Detect) refers to ntc.o(.data) for LoopTemp2
+    deforest_mode.o(i.Deforest_Detect) refers to deforest_mode.o(.data) for Deforest_Outer_time
+    deforest_mode.o(i.Deforest_Detect) refers to mode_fun.o(.data) for Deforest
+    deforest_mode.o(i.Deforest_Fun) refers to relay.o(i.Compressor_OFF) for Compressor_OFF
+    deforest_mode.o(i.Deforest_Fun) refers to relay.o(i.Fan_OFF) for Fan_OFF
+    deforest_mode.o(i.Deforest_Fun) refers to relay.o(i.FourWayValve_ON) for FourWayValve_ON
+    deforest_mode.o(i.Deforest_Fun) refers to relay.o(i.Compressor_ON) for Compressor_ON
+    deforest_mode.o(i.Deforest_Fun) refers to relay.o(i.FourWayValve_OFF) for FourWayValve_OFF
+    deforest_mode.o(i.Deforest_Fun) refers to relay.o(i.Fan_ON) for Fan_ON
+    deforest_mode.o(i.Deforest_Fun) refers to ntc.o(.data) for OuterCoil
+    deforest_mode.o(i.Deforest_Fun) refers to mode_fun.o(.data) for Deforest
+    deforest_mode.o(i.Deforest_Fun) refers to deforest_mode.o(.data) for Deforest_Outer_time
+    deforest_mode.o(i.Deforest_Fun) refers to relay.o(.bss) for Compressor
+    cool_mode.o(i.Cool_Fun) refers to relay.o(i.FourWayValve_OFF) for FourWayValve_OFF
+    cool_mode.o(i.Cool_Fun) refers to relay.o(i.Fan_OFF) for Fan_OFF
+    cool_mode.o(i.Cool_Fun) refers to n32g45x_gpio.o(i.GPIO_ResetBits) for GPIO_ResetBits
+    cool_mode.o(i.Cool_Fun) refers to relay.o(i.WaterPump_ON) for WaterPump_ON
+    cool_mode.o(i.Cool_Fun) refers to relay.o(i.Fan_ON) for Fan_ON
+    cool_mode.o(i.Cool_Fun) refers to relay.o(i.Compressor_ON) for Compressor_ON
+    cool_mode.o(i.Cool_Fun) refers to standby_mode.o(i.Standby_Fun) for Standby_Fun
+    cool_mode.o(i.Cool_Fun) refers to mode_fun.o(.data) for Cool
+    cool_mode.o(i.Cool_Fun) refers to relay.o(.bss) for Compressor
+    cool_mode.o(i.Cool_Fun) refers to waterflow.o(.data) for WaterFlow
+    cool_mode.o(i.Cool_Fun) refers to _communicate_with_panel.o(.data) for Temp_Set
+    cool_mode.o(i.Cool_Fun) refers to ntc.o(.data) for ExhalentSiphon
+    heat_mode.o(i.Heat_Fun) refers to relay.o(i.FourWayValve_OFF) for FourWayValve_OFF
+    heat_mode.o(i.Heat_Fun) refers to relay.o(i.Fan_OFF) for Fan_OFF
+    heat_mode.o(i.Heat_Fun) refers to n32g45x_gpio.o(i.GPIO_ResetBits) for GPIO_ResetBits
+    heat_mode.o(i.Heat_Fun) refers to relay.o(i.FourWayValve_ON) for FourWayValve_ON
+    heat_mode.o(i.Heat_Fun) refers to relay.o(i.WaterPump_ON) for WaterPump_ON
+    heat_mode.o(i.Heat_Fun) refers to relay.o(i.Fan_ON) for Fan_ON
+    heat_mode.o(i.Heat_Fun) refers to relay.o(i.Compressor_ON) for Compressor_ON
+    heat_mode.o(i.Heat_Fun) refers to standby_mode.o(i.Standby_Fun) for Standby_Fun
+    heat_mode.o(i.Heat_Fun) refers to mode_fun.o(.data) for Heat
+    heat_mode.o(i.Heat_Fun) refers to waterflow.o(.data) for WaterFlow
+    heat_mode.o(i.Heat_Fun) refers to _communicate_with_panel.o(.data) for Temp_Set
+    heat_mode.o(i.Heat_Fun) refers to deforest_mode.o(.data) for HotModeRun_Alltime
+    heat_mode.o(i.Heat_Fun) refers to ntc.o(.data) for ExhalentSiphon
+    heat_mode.o(i.Heat_Fun) refers to relay.o(.bss) for Compressor
+    standby_mode.o(i.Standby_Fun) refers to relay.o(i.Compressor_OFF) for Compressor_OFF
+    standby_mode.o(i.Standby_Fun) refers to relay.o(i.Fan_OFF) for Fan_OFF
+    standby_mode.o(i.Standby_Fun) refers to relay.o(i.WaterPump_ON) for WaterPump_ON
+    standby_mode.o(i.Standby_Fun) refers to relay.o(i.WaterPump_OFF) for WaterPump_OFF
+    standby_mode.o(i.Standby_Fun) refers to waterflow.o(.data) for WaterFlow
+    standby_mode.o(i.Standby_Fun) refers to relay.o(.bss) for Compressor
     timer.o(i.TIM6_IRQHandler) refers to n32g45x_tim.o(i.TIM_GetIntStatus) for TIM_GetIntStatus
     timer.o(i.TIM6_IRQHandler) refers to n32g45x_tim.o(i.TIM_ClrIntPendingBit) for TIM_ClrIntPendingBit
     timer.o(i.TIM6_IRQHandler) refers to n32g45x_wwdg.o(i.WWDG_SetCnt) for WWDG_SetCnt
     timer.o(i.TIM6_IRQHandler) refers to timer.o(.data) for buzzer_on_flag
     timer.o(i.TIM6_IRQHandler) refers to usart.o(.data) for USART2_rec_time
+    timer.o(i.TIM6_IRQHandler) refers to relay.o(.bss) for Compressor
     timer.o(i.Timer6_Init) refers to n32g45x_rcc.o(i.RCC_ConfigPclk1) for RCC_ConfigPclk1
     timer.o(i.Timer6_Init) refers to n32g45x_rcc.o(i.RCC_EnableAPB1PeriphClk) for RCC_EnableAPB1PeriphClk
     timer.o(i.Timer6_Init) refers to n32g45x_tim.o(i.TIM_InitTimBaseStruct) for TIM_InitTimBaseStruct
@@ -247,11 +328,9 @@ Section Cross References
     relay.o(i.AirValve_OFF) refers to n32g45x_gpio.o(i.GPIO_ResetBits) for GPIO_ResetBits
     relay.o(i.AirValve_ON) refers to n32g45x_gpio.o(i.GPIO_SetBits) for GPIO_SetBits
     relay.o(i.Compressor_OFF) refers to n32g45x_gpio.o(i.GPIO_ResetBits) for GPIO_ResetBits
-    relay.o(i.Compressor_OFF) refers to relay.o(.data) for CompressorRun_flag
-    relay.o(i.Compressor_OFF) refers to timer.o(.data) for CompressorClose_time
+    relay.o(i.Compressor_OFF) refers to relay.o(.bss) for Compressor
     relay.o(i.Compressor_ON) refers to n32g45x_gpio.o(i.GPIO_SetBits) for GPIO_SetBits
-    relay.o(i.Compressor_ON) refers to relay.o(.data) for CompressorRun_flag
-    relay.o(i.Compressor_ON) refers to timer.o(.data) for CompressorOpen_time
+    relay.o(i.Compressor_ON) refers to relay.o(.bss) for Compressor
     relay.o(i.Fan_OFF) refers to n32g45x_gpio.o(i.GPIO_ResetBits) for GPIO_ResetBits
     relay.o(i.Fan_ON) refers to n32g45x_gpio.o(i.GPIO_SetBits) for GPIO_SetBits
     relay.o(i.FourWayValve_OFF) refers to n32g45x_gpio.o(i.GPIO_ResetBits) for GPIO_ResetBits
@@ -262,7 +341,9 @@ Section Cross References
     relay.o(i.Relay_Init) refers to n32g45x_gpio.o(i.GPIO_InitPeripheral) for GPIO_InitPeripheral
     relay.o(i.Relay_Init) refers to n32g45x_gpio.o(i.GPIO_ResetBits) for GPIO_ResetBits
     relay.o(i.WaterPump_OFF) refers to n32g45x_gpio.o(i.GPIO_ResetBits) for GPIO_ResetBits
+    relay.o(i.WaterPump_OFF) refers to waterflow.o(.data) for WaterFlow
     relay.o(i.WaterPump_ON) refers to n32g45x_gpio.o(i.GPIO_SetBits) for GPIO_SetBits
+    relay.o(i.WaterPump_ON) refers to waterflow.o(.data) for WaterFlow
     ntc.o(i.ADC1_Init) refers to n32g45x_rcc.o(i.RCC_EnableAHBPeriphClk) for RCC_EnableAHBPeriphClk
     ntc.o(i.ADC1_Init) refers to n32g45x_adc.o(i.ADC_ConfigClk) for ADC_ConfigClk
     ntc.o(i.ADC1_Init) refers to n32g45x_rcc.o(i.RCC_ConfigAdc1mClk) for RCC_ConfigAdc1mClk
@@ -303,62 +384,7 @@ Section Cross References
     ntc.o(i.ADC2_Init) refers to ntc.o(.data) for ADC2_Value
     ntc.o(i.NTC_Init) refers to ntc.o(i.ADC1_Init) for ADC1_Init
     ntc.o(i.NTC_Init) refers to ntc.o(i.ADC2_Init) for ADC2_Init
-    mode_fun.o(i.Close_Fun) refers to relay.o(i.Compressor_OFF) for Compressor_OFF
-    mode_fun.o(i.Close_Fun) refers to relay.o(i.Fan_OFF) for Fan_OFF
-    mode_fun.o(i.Close_Fun) refers to relay.o(i.WaterPump_OFF) for WaterPump_OFF
-    mode_fun.o(i.Close_Fun) refers to relay.o(i.FourWayValve_OFF) for FourWayValve_OFF
-    mode_fun.o(i.Close_Fun) refers to _communicate_with_panel.o(.data) for Start_flag
-    mode_fun.o(i.Close_Fun) refers to mode_fun.o(.data) for Open_Step_flag
-    mode_fun.o(i.Deforest_Fun) refers to relay.o(i.Compressor_OFF) for Compressor_OFF
-    mode_fun.o(i.Deforest_Fun) refers to relay.o(i.Fan_OFF) for Fan_OFF
-    mode_fun.o(i.Deforest_Fun) refers to relay.o(i.FourWayValve_ON) for FourWayValve_ON
-    mode_fun.o(i.Deforest_Fun) refers to relay.o(i.Compressor_ON) for Compressor_ON
-    mode_fun.o(i.Deforest_Fun) refers to relay.o(i.FourWayValve_OFF) for FourWayValve_OFF
-    mode_fun.o(i.Deforest_Fun) refers to relay.o(i.Fan_ON) for Fan_ON
-    mode_fun.o(i.Deforest_Fun) refers to _communicate_with_panel.o(.data) for Start_flag
-    mode_fun.o(i.Deforest_Fun) refers to mode_fun.o(.data) for Deforest_Flag
-    mode_fun.o(i.Deforest_Fun) refers to ntc.o(.data) for LoopTemp2_Index
-    mode_fun.o(i.HeatCoolMode_Fun) refers to relay.o(i.Fan_ON) for Fan_ON
-    mode_fun.o(i.HeatCoolMode_Fun) refers to relay.o(i.Compressor_ON) for Compressor_ON
-    mode_fun.o(i.HeatCoolMode_Fun) refers to mode_fun.o(i.Standby_Fun) for Standby_Fun
-    mode_fun.o(i.HeatCoolMode_Fun) refers to _communicate_with_panel.o(.data) for Temp_Set
-    mode_fun.o(i.HeatCoolMode_Fun) refers to mode_fun.o(.data) for Deforest_Flag
-    mode_fun.o(i.HeatCoolMode_Fun) refers to ntc.o(.data) for ExhalentSiphonTemp_Index
-    mode_fun.o(i.HeatCoolMode_Fun) refers to timer.o(.data) for CompressorClose_time
-    mode_fun.o(i.Open_Fun) refers to relay.o(i.FourWayValve_OFF) for FourWayValve_OFF
-    mode_fun.o(i.Open_Fun) refers to relay.o(i.Fan_OFF) for Fan_OFF
-    mode_fun.o(i.Open_Fun) refers to relay.o(i.Compressor_OFF) for Compressor_OFF
-    mode_fun.o(i.Open_Fun) refers to relay.o(i.FourWayValve_ON) for FourWayValve_ON
-    mode_fun.o(i.Open_Fun) refers to relay.o(i.WaterPump_ON) for WaterPump_ON
-    mode_fun.o(i.Open_Fun) refers to mode_fun.o(i.HeatCoolMode_Fun) for HeatCoolMode_Fun
-    mode_fun.o(i.Open_Fun) refers to _communicate_with_panel.o(.data) for Start_flag
-    mode_fun.o(i.Open_Fun) refers to mode_fun.o(.data) for Close_Step_flag
-    mode_fun.o(i.Open_Fun) refers to timer.o(.data) for CompressorClose_time
-    mode_fun.o(i.Open_Fun) refers to waterflow.o(.data) for WaterFlow
-    mode_fun.o(i.Run_Fun) refers to _communicate_with_panel.o(i.Send_to_Panel) for Send_to_Panel
-    mode_fun.o(i.Run_Fun) refers to mode_fun.o(i.Open_Fun) for Open_Fun
-    mode_fun.o(i.Run_Fun) refers to mode_fun.o(i.Close_Fun) for Close_Fun
-    mode_fun.o(i.Run_Fun) refers to mode_fun.o(i.Deforest_Fun) for Deforest_Fun
-    mode_fun.o(i.Run_Fun) refers to timer.o(.data) for Run_Time
-    mode_fun.o(i.Run_Fun) refers to ntc.o(.data) for ExhalentSiphonTemp_Index
-    mode_fun.o(i.Run_Fun) refers to _communicate_with_panel.o(.data) for Start_flag
-    mode_fun.o(i.Run_Fun) refers to mode_fun.o(.data) for Temp_Error_Cnt
-    mode_fun.o(i.Run_Fun) refers to waterflow.o(.data) for WaterFlow
-    mode_fun.o(i.Standby_Fun) refers to relay.o(i.Compressor_OFF) for Compressor_OFF
-    mode_fun.o(i.Standby_Fun) refers to relay.o(i.Fan_OFF) for Fan_OFF
-    mode_fun.o(i.Standby_Fun) refers to relay.o(i.WaterPump_ON) for WaterPump_ON
-    mode_fun.o(i.Standby_Fun) refers to relay.o(i.WaterPump_OFF) for WaterPump_OFF
-    mode_fun.o(i.Standby_Fun) refers to mode_fun.o(.data) for WaterPump_Status_L
-    mode_fun.o(i.Standby_Fun) refers to timer.o(.data) for CompressorOpen_time
-    _communicate_with_panel.o(i.Receive_with_Panel) refers to usart.o(.data) for USART3_rec_flag
-    _communicate_with_panel.o(i.Receive_with_Panel) refers to usart.o(.bss) for USART3_rec
-    _communicate_with_panel.o(i.Receive_with_Panel) refers to _communicate_with_panel.o(.data) for Start_flag
-    _communicate_with_panel.o(i.Send_to_Panel) refers to n32g45x_usart.o(i.USART_GetFlagStatus) for USART_GetFlagStatus
-    _communicate_with_panel.o(i.Send_to_Panel) refers to n32g45x_usart.o(i.USART_SendData) for USART_SendData
-    _communicate_with_panel.o(i.Send_to_Panel) refers to _communicate_with_panel.o(.data) for Start_flag
-    _communicate_with_panel.o(i.Send_to_Panel) refers to ntc.o(.data) for ExhalentSiphonTemp_Index
-    _communicate_with_panel.o(i.Send_to_Panel) refers to waterflow.o(.data) for WaterFlow
-    _communicate_with_panel.o(i.Send_to_Panel) refers to mode_fun.o(.data) for Temp_Error_Flag
+    ntc.o(i.Temp_get) refers to ntc.o(.data) for ExhalentSiphon
     flash_rd.o(i.All_Peripheral_Off) refers to n32g45x_rcc.o(i.RCC_EnableAPB2PeriphClk) for RCC_EnableAPB2PeriphClk
     flash_rd.o(i.All_Peripheral_Off) refers to n32g45x_tim.o(i.TIM_Enable) for TIM_Enable
     flash_rd.o(i.All_Peripheral_Off) refers to n32g45x_rcc.o(i.RCC_EnableAPB1PeriphClk) for RCC_EnableAPB1PeriphClk
@@ -402,6 +428,8 @@ Section Cross References
     waterflow.o(i.WaterFlow_GPIO_Init) refers to n32g45x_gpio.o(i.GPIO_ConfigEXTILine) for GPIO_ConfigEXTILine
     waterflow.o(i.WaterFlow_GPIO_Init) refers to n32g45x_exti.o(i.EXTI_InitPeripheral) for EXTI_InitPeripheral
     waterflow.o(i.WaterFlow_GPIO_Init) refers to misc.o(i.NVIC_Init) for NVIC_Init
+    waterflow.o(i.WaterFlow_get) refers to waterflow.o(i.WaterFlow_Detect) for WaterFlow_Detect
+    waterflow.o(i.WaterFlow_get) refers to waterflow.o(.data) for WaterFlow
     rt_memclr.o(.text) refers to rt_memclr_w.o(.text) for _memset_w
     __main.o(!!!main) refers to __rtentry.o(.ARM.Collect$$rtentry$$00000000) for __rt_entry
     __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000A) for __rt_entry_li
@@ -522,50 +550,37 @@ Removing Unused input sections from the image.
     Removing n32g45x_adc.o(.rev16_text), (4 bytes).
     Removing n32g45x_adc.o(.revsh_text), (4 bytes).
     Removing n32g45x_adc.o(.rrx_text), (6 bytes).
-    Removing n32g45x_adc.o(i.ADC_AHB_Clock_Mode_Config), (10 bytes).
     Removing n32g45x_adc.o(i.ADC_ClearFlag), (8 bytes).
     Removing n32g45x_adc.o(i.ADC_ClearIntPendingBit), (12 bytes).
     Removing n32g45x_adc.o(i.ADC_ConfigAnalogWatchdogSingleChannel), (16 bytes).
     Removing n32g45x_adc.o(i.ADC_ConfigAnalogWatchdogThresholds), (6 bytes).
     Removing n32g45x_adc.o(i.ADC_ConfigAnalogWatchdogWorkChannelType), (20 bytes).
-    Removing n32g45x_adc.o(i.ADC_ConfigClk), (108 bytes).
     Removing n32g45x_adc.o(i.ADC_ConfigDiscModeChannelCount), (24 bytes).
     Removing n32g45x_adc.o(i.ADC_ConfigExternalTrigInjectedConv), (16 bytes).
     Removing n32g45x_adc.o(i.ADC_ConfigInjectedChannel), (146 bytes).
     Removing n32g45x_adc.o(i.ADC_ConfigInjectedSequencerLength), (24 bytes).
     Removing n32g45x_adc.o(i.ADC_ConfigInt), (62 bytes).
-    Removing n32g45x_adc.o(i.ADC_ConfigRegularChannel), (200 bytes).
     Removing n32g45x_adc.o(i.ADC_DeInit), (124 bytes).
-    Removing n32g45x_adc.o(i.ADC_Enable), (36 bytes).
     Removing n32g45x_adc.o(i.ADC_EnableAutoInjectedConv), (22 bytes).
-    Removing n32g45x_adc.o(i.ADC_EnableDMA), (22 bytes).
     Removing n32g45x_adc.o(i.ADC_EnableDiscMode), (22 bytes).
     Removing n32g45x_adc.o(i.ADC_EnableExternalTrigConv), (22 bytes).
     Removing n32g45x_adc.o(i.ADC_EnableExternalTrigInjectedConv), (22 bytes).
     Removing n32g45x_adc.o(i.ADC_EnableInjectedDiscMode), (22 bytes).
-    Removing n32g45x_adc.o(i.ADC_EnableSoftwareStartConv), (22 bytes).
     Removing n32g45x_adc.o(i.ADC_EnableSoftwareStartInjectedConv), (22 bytes).
     Removing n32g45x_adc.o(i.ADC_EnableTempSensorVrefint), (68 bytes).
-    Removing n32g45x_adc.o(i.ADC_GetCalibrationStatus), (26 bytes).
     Removing n32g45x_adc.o(i.ADC_GetDat), (8 bytes).
     Removing n32g45x_adc.o(i.ADC_GetDualModeConversionDat), (56 bytes).
     Removing n32g45x_adc.o(i.ADC_GetFlagStatus), (68 bytes).
-    Removing n32g45x_adc.o(i.ADC_GetFlagStatusNew), (18 bytes).
     Removing n32g45x_adc.o(i.ADC_GetInjectedConversionDat), (28 bytes).
     Removing n32g45x_adc.o(i.ADC_GetIntStatus), (160 bytes).
     Removing n32g45x_adc.o(i.ADC_GetSoftwareStartConvStatus), (20 bytes).
     Removing n32g45x_adc.o(i.ADC_GetSoftwareStartInjectedConvCmdStatus), (20 bytes).
-    Removing n32g45x_adc.o(i.ADC_Init), (108 bytes).
     Removing n32g45x_adc.o(i.ADC_InitEx), (176 bytes).
-    Removing n32g45x_adc.o(i.ADC_InitStruct), (18 bytes).
-    Removing n32g45x_adc.o(i.ADC_PLL_Clock_Mode_Config), (10 bytes).
     Removing n32g45x_adc.o(i.ADC_SetBypassCalibration), (22 bytes).
     Removing n32g45x_adc.o(i.ADC_SetConvResultBitNum), (16 bytes).
     Removing n32g45x_adc.o(i.ADC_SetDifChs), (4 bytes).
     Removing n32g45x_adc.o(i.ADC_SetInjectedOffsetDat), (20 bytes).
-    Removing n32g45x_adc.o(i.ADC_StartCalibration), (28 bytes).
     Removing n32g45x_adc.o(i.Delay_2ADC_Colck), (72 bytes).
-    Removing n32g45x_adc.o(.bss), (24 bytes).
     Removing n32g45x_bkp.o(.rev16_text), (4 bytes).
     Removing n32g45x_bkp.o(.revsh_text), (4 bytes).
     Removing n32g45x_bkp.o(.rrx_text), (6 bytes).
@@ -678,15 +693,11 @@ Removing Unused input sections from the image.
     Removing n32g45x_dma.o(i.DMA_ClearFlag), (4 bytes).
     Removing n32g45x_dma.o(i.DMA_ClrIntPendingBit), (4 bytes).
     Removing n32g45x_dma.o(i.DMA_ConfigInt), (18 bytes).
-    Removing n32g45x_dma.o(i.DMA_DeInit), (436 bytes).
-    Removing n32g45x_dma.o(i.DMA_EnableChannel), (24 bytes).
     Removing n32g45x_dma.o(i.DMA_GetCurrDataCounter), (8 bytes).
     Removing n32g45x_dma.o(i.DMA_GetFlagStatus), (24 bytes).
     Removing n32g45x_dma.o(i.DMA_GetIntStatus), (24 bytes).
-    Removing n32g45x_dma.o(i.DMA_Init), (60 bytes).
     Removing n32g45x_dma.o(i.DMA_RequestRemap), (22 bytes).
     Removing n32g45x_dma.o(i.DMA_SetCurrDataCounter), (4 bytes).
-    Removing n32g45x_dma.o(i.DMA_StructInit), (26 bytes).
     Removing n32g45x_dvp.o(.rev16_text), (4 bytes).
     Removing n32g45x_dvp.o(.revsh_text), (4 bytes).
     Removing n32g45x_dvp.o(.rrx_text), (6 bytes).
@@ -962,9 +973,6 @@ Removing Unused input sections from the image.
     Removing n32g45x_rcc.o(.rrx_text), (6 bytes).
     Removing n32g45x_rcc.o(i.RCC_ClrFlag), (28 bytes).
     Removing n32g45x_rcc.o(i.RCC_ClrIntPendingBit), (12 bytes).
-    Removing n32g45x_rcc.o(i.RCC_ConfigAdc1mClk), (28 bytes).
-    Removing n32g45x_rcc.o(i.RCC_ConfigAdcHclk), (24 bytes).
-    Removing n32g45x_rcc.o(i.RCC_ConfigAdcPllClk), (36 bytes).
     Removing n32g45x_rcc.o(i.RCC_ConfigHSITrim), (64 bytes).
     Removing n32g45x_rcc.o(i.RCC_ConfigHclk), (24 bytes).
     Removing n32g45x_rcc.o(i.RCC_ConfigHse), (76 bytes).
@@ -980,7 +988,6 @@ Removing Unused input sections from the image.
     Removing n32g45x_rcc.o(i.RCC_ConfigTrng1mClk), (28 bytes).
     Removing n32g45x_rcc.o(i.RCC_ConfigUsbClk), (20 bytes).
     Removing n32g45x_rcc.o(i.RCC_DeInit), (96 bytes).
-    Removing n32g45x_rcc.o(i.RCC_EnableAHBPeriphClk), (32 bytes).
     Removing n32g45x_rcc.o(i.RCC_EnableAHBPeriphReset), (32 bytes).
     Removing n32g45x_rcc.o(i.RCC_EnableAPB1PeriphReset), (32 bytes).
     Removing n32g45x_rcc.o(i.RCC_EnableAPB2PeriphReset), (32 bytes).
@@ -1262,12 +1269,29 @@ Removing Unused input sections from the image.
     Removing main.o(.rev16_text), (4 bytes).
     Removing main.o(.revsh_text), (4 bytes).
     Removing main.o(.rrx_text), (6 bytes).
-    Removing main.o(.data), (1 bytes).
     Removing delay.o(.rev16_text), (4 bytes).
     Removing delay.o(.revsh_text), (4 bytes).
     Removing delay.o(.rrx_text), (6 bytes).
     Removing delay.o(i.systick_delay_ms), (100 bytes).
     Removing delay.o(i.systick_delay_us), (96 bytes).
+    Removing mode_fun.o(.rev16_text), (4 bytes).
+    Removing mode_fun.o(.revsh_text), (4 bytes).
+    Removing mode_fun.o(.rrx_text), (6 bytes).
+    Removing _communicate_with_panel.o(.rev16_text), (4 bytes).
+    Removing _communicate_with_panel.o(.revsh_text), (4 bytes).
+    Removing _communicate_with_panel.o(.rrx_text), (6 bytes).
+    Removing deforest_mode.o(.rev16_text), (4 bytes).
+    Removing deforest_mode.o(.revsh_text), (4 bytes).
+    Removing deforest_mode.o(.rrx_text), (6 bytes).
+    Removing cool_mode.o(.rev16_text), (4 bytes).
+    Removing cool_mode.o(.revsh_text), (4 bytes).
+    Removing cool_mode.o(.rrx_text), (6 bytes).
+    Removing heat_mode.o(.rev16_text), (4 bytes).
+    Removing heat_mode.o(.revsh_text), (4 bytes).
+    Removing heat_mode.o(.rrx_text), (6 bytes).
+    Removing standby_mode.o(.rev16_text), (4 bytes).
+    Removing standby_mode.o(.revsh_text), (4 bytes).
+    Removing standby_mode.o(.rrx_text), (6 bytes).
     Removing timer.o(.rev16_text), (4 bytes).
     Removing timer.o(.revsh_text), (4 bytes).
     Removing timer.o(.rrx_text), (6 bytes).
@@ -1291,17 +1315,8 @@ Removing Unused input sections from the image.
     Removing ntc.o(.rev16_text), (4 bytes).
     Removing ntc.o(.revsh_text), (4 bytes).
     Removing ntc.o(.rrx_text), (6 bytes).
-    Removing ntc.o(i.ADC1_Init), (304 bytes).
-    Removing ntc.o(i.ADC2_Init), (356 bytes).
-    Removing ntc.o(i.NTC_Init), (12 bytes).
     Removing ntc.o(i.Temp_get_fun), (82 bytes).
     Removing ntc.o(.constdata), (1360 bytes).
-    Removing mode_fun.o(.rev16_text), (4 bytes).
-    Removing mode_fun.o(.revsh_text), (4 bytes).
-    Removing mode_fun.o(.rrx_text), (6 bytes).
-    Removing _communicate_with_panel.o(.rev16_text), (4 bytes).
-    Removing _communicate_with_panel.o(.revsh_text), (4 bytes).
-    Removing _communicate_with_panel.o(.rrx_text), (6 bytes).
     Removing flash_rd.o(.rev16_text), (4 bytes).
     Removing flash_rd.o(.revsh_text), (4 bytes).
     Removing flash_rd.o(.rrx_text), (6 bytes).
@@ -1328,9 +1343,10 @@ Removing Unused input sections from the image.
     Removing waterflow.o(.rev16_text), (4 bytes).
     Removing waterflow.o(.revsh_text), (4 bytes).
     Removing waterflow.o(.rrx_text), (6 bytes).
-    Removing waterflow.o(i.WaterFlow_Detect), (84 bytes).
+    Removing waterflow.o(i.WaterFlow_Detect), (80 bytes).
+    Removing waterflow.o(i.WaterFlow_get), (80 bytes).
 
-821 unused section(s) (total 36992 bytes) removed from the image.
+809 unused section(s) (total 35155 bytes) removed from the image.
 
 ==============================================================================
 
@@ -1340,53 +1356,53 @@ Image Symbol Table
 
     Symbol Name                              Value     Ov Type        Size  Object(Section)
 
-    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit2.o ABSOLUTE
-    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardshut.o ABSOLUTE
-    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit1.o ABSOLUTE
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit3.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit2.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit1.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardshut.o ABSOLUTE
     ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_zi.o ABSOLUTE
     ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_copy.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry2.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit2.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry4.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry2.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit2.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_raise.o ABSOLUTE
     ../clib/angel/scatter.s                  0x00000000   Number         0  __scatter.o ABSOLUTE
     ../clib/angel/startup.s                  0x00000000   Number         0  __main.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  libspace.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  indicate_semi.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  sys_stackheap_outer.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  libspace.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
+    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_wrch.o ABSOLUTE
     ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_exit.o ABSOLUTE
     ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_command.o ABSOLUTE
-    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_wrch.o ABSOLUTE
-    ../clib/armsys.c                         0x00000000   Number         0  no_argv.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  _get_argv_nomalloc.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  no_argv.o ABSOLUTE
     ../clib/heapalloc.c                      0x00000000   Number         0  hrguard.o ABSOLUTE
     ../clib/heapaux.c                        0x00000000   Number         0  heapauxi.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libinit.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libshutdown.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libshutdown2.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libinit2.o ABSOLUTE
-    ../clib/libinit.s                        0x00000000   Number         0  libshutdown.o ABSOLUTE
-    ../clib/libinit.s                        0x00000000   Number         0  libinit.o ABSOLUTE
-    ../clib/memcpset.s                       0x00000000   Number         0  rt_memclr_w.o ABSOLUTE
     ../clib/memcpset.s                       0x00000000   Number         0  rt_memclr.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
+    ../clib/memcpset.s                       0x00000000   Number         0  rt_memclr_w.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_stak_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  __raise.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_stak_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
     ../clib/signal.s                         0x00000000   Number         0  defsig.o ABSOLUTE
     ../clib/stdlib.c                         0x00000000   Number         0  exit.o ABSOLUTE
     ../fplib/fpinit.s                        0x00000000   Number         0  fpinit.o ABSOLUTE
@@ -1421,13 +1437,17 @@ Image Symbol Table
     ..\..\..\..\firmware\n32g45x_std_periph_driver\src\n32g45x_wwdg.c 0x00000000   Number         0  n32g45x_wwdg.o ABSOLUTE
     ..\..\bsp\src\delay.c                    0x00000000   Number         0  delay.o ABSOLUTE
     ..\..\mycode\Buzzer.c                    0x00000000   Number         0  buzzer.o ABSOLUTE
+    ..\..\mycode\Cool_Mode.c                 0x00000000   Number         0  cool_mode.o ABSOLUTE
+    ..\..\mycode\Deforest_Mode.c             0x00000000   Number         0  deforest_mode.o ABSOLUTE
     ..\..\mycode\Flash_RD.c                  0x00000000   Number         0  flash_rd.o ABSOLUTE
     ..\..\mycode\Flash_usart.c               0x00000000   Number         0  flash_usart.o ABSOLUTE
     ..\..\mycode\GPIO.c                      0x00000000   Number         0  gpio.o ABSOLUTE
+    ..\..\mycode\Heat_Mode.c                 0x00000000   Number         0  heat_mode.o ABSOLUTE
     ..\..\mycode\IAP.c                       0x00000000   Number         0  iap.o ABSOLUTE
     ..\..\mycode\Mode_Fun.c                  0x00000000   Number         0  mode_fun.o ABSOLUTE
     ..\..\mycode\NTC.c                       0x00000000   Number         0  ntc.o ABSOLUTE
     ..\..\mycode\Relay.c                     0x00000000   Number         0  relay.o ABSOLUTE
+    ..\..\mycode\Standby_Mode.c              0x00000000   Number         0  standby_mode.o ABSOLUTE
     ..\..\mycode\Timer.c                     0x00000000   Number         0  timer.o ABSOLUTE
     ..\..\mycode\USART.c                     0x00000000   Number         0  usart.o ABSOLUTE
     ..\..\mycode\WaterFlow.c                 0x00000000   Number         0  waterflow.o ABSOLUTE
@@ -1462,12 +1482,16 @@ Image Symbol Table
     ..\\..\\..\\..\\firmware\\n32g45x_std_periph_driver\\src\\n32g45x_wwdg.c 0x00000000   Number         0  n32g45x_wwdg.o ABSOLUTE
     ..\\..\\bsp\\src\\delay.c                0x00000000   Number         0  delay.o ABSOLUTE
     ..\\..\\mycode\\Buzzer.c                 0x00000000   Number         0  buzzer.o ABSOLUTE
+    ..\\..\\mycode\\Cool_Mode.c              0x00000000   Number         0  cool_mode.o ABSOLUTE
+    ..\\..\\mycode\\Deforest_Mode.c          0x00000000   Number         0  deforest_mode.o ABSOLUTE
     ..\\..\\mycode\\Flash_RD.c               0x00000000   Number         0  flash_rd.o ABSOLUTE
     ..\\..\\mycode\\Flash_usart.c            0x00000000   Number         0  flash_usart.o ABSOLUTE
+    ..\\..\\mycode\\Heat_Mode.c              0x00000000   Number         0  heat_mode.o ABSOLUTE
     ..\\..\\mycode\\IAP.c                    0x00000000   Number         0  iap.o ABSOLUTE
     ..\\..\\mycode\\Mode_Fun.c               0x00000000   Number         0  mode_fun.o ABSOLUTE
     ..\\..\\mycode\\NTC.c                    0x00000000   Number         0  ntc.o ABSOLUTE
     ..\\..\\mycode\\Relay.c                  0x00000000   Number         0  relay.o ABSOLUTE
+    ..\\..\\mycode\\Standby_Mode.c           0x00000000   Number         0  standby_mode.o ABSOLUTE
     ..\\..\\mycode\\Timer.c                  0x00000000   Number         0  timer.o ABSOLUTE
     ..\\..\\mycode\\USART.c                  0x00000000   Number         0  usart.o ABSOLUTE
     ..\\..\\mycode\\WaterFlow.c              0x00000000   Number         0  waterflow.o ABSOLUTE
@@ -1533,100 +1557,130 @@ Image Symbol Table
     .text                                    0x080102e4   Section        0  sys_exit.o(.text)
     .text                                    0x080102f0   Section        2  use_no_semi.o(.text)
     .text                                    0x080102f2   Section        0  indicate_semi.o(.text)
-    i.BusFault_Handler                       0x080102f2   Section        0  n32g45x_it.o(i.BusFault_Handler)
-    i.Close_Fun                              0x080102f8   Section        0  mode_fun.o(i.Close_Fun)
-    i.Compressor_OFF                         0x080103d8   Section        0  relay.o(i.Compressor_OFF)
-    i.Compressor_ON                          0x08010404   Section        0  relay.o(i.Compressor_ON)
-    i.DebugMon_Handler                       0x08010430   Section        0  n32g45x_it.o(i.DebugMon_Handler)
-    i.Deforest_Fun                           0x08010434   Section        0  mode_fun.o(i.Deforest_Fun)
-    i.EXTI0_IRQHandler                       0x0801062c   Section        0  waterflow.o(i.EXTI0_IRQHandler)
-    i.EXTI_ClrITPendBit                      0x0801064c   Section        0  n32g45x_exti.o(i.EXTI_ClrITPendBit)
-    i.EXTI_GetStatusFlag                     0x08010658   Section        0  n32g45x_exti.o(i.EXTI_GetStatusFlag)
-    i.EXTI_InitPeripheral                    0x08010670   Section        0  n32g45x_exti.o(i.EXTI_InitPeripheral)
-    i.FLASH_Unlock                           0x08010704   Section        0  n32g45x_flash.o(i.FLASH_Unlock)
-    i.Fan_OFF                                0x0801071c   Section        0  relay.o(i.Fan_OFF)
-    i.Fan_ON                                 0x08010730   Section        0  relay.o(i.Fan_ON)
-    i.FourWayValve_OFF                       0x08010744   Section        0  relay.o(i.FourWayValve_OFF)
-    i.FourWayValve_ON                        0x08010758   Section        0  relay.o(i.FourWayValve_ON)
-    i.GPIO_ConfigEXTILine                    0x0801076c   Section        0  n32g45x_gpio.o(i.GPIO_ConfigEXTILine)
-    i.GPIO_InitPeripheral                    0x080107ac   Section        0  n32g45x_gpio.o(i.GPIO_InitPeripheral)
-    i.GPIO_ResetBits                         0x080108c2   Section        0  n32g45x_gpio.o(i.GPIO_ResetBits)
-    i.GPIO_SetBits                           0x080108c6   Section        0  n32g45x_gpio.o(i.GPIO_SetBits)
-    i.HardFault_Handler                      0x080108ca   Section        0  n32g45x_it.o(i.HardFault_Handler)
-    i.HeatCoolMode_Fun                       0x080108d0   Section        0  mode_fun.o(i.HeatCoolMode_Fun)
-    i.MemManage_Handler                      0x080109b4   Section        0  n32g45x_it.o(i.MemManage_Handler)
-    i.NMI_Handler                            0x080109b8   Section        0  n32g45x_it.o(i.NMI_Handler)
-    i.NVIC_Init                              0x080109bc   Section        0  misc.o(i.NVIC_Init)
-    i.NVIC_PriorityGroupConfig               0x08010a2c   Section        0  misc.o(i.NVIC_PriorityGroupConfig)
-    i.Open_Fun                               0x08010a40   Section        0  mode_fun.o(i.Open_Fun)
-    i.RCC_ConfigPclk1                        0x08010b64   Section        0  n32g45x_rcc.o(i.RCC_ConfigPclk1)
-    i.RCC_ConfigSysclk                       0x08010b7c   Section        0  n32g45x_rcc.o(i.RCC_ConfigSysclk)
-    i.RCC_EnableAPB1PeriphClk                0x08010b94   Section        0  n32g45x_rcc.o(i.RCC_EnableAPB1PeriphClk)
-    i.RCC_EnableAPB2PeriphClk                0x08010bb4   Section        0  n32g45x_rcc.o(i.RCC_EnableAPB2PeriphClk)
-    i.RCC_GetClocksFreqValue                 0x08010bd4   Section        0  n32g45x_rcc.o(i.RCC_GetClocksFreqValue)
-    i.RCC_GetSysclkSrc                       0x08010ce0   Section        0  n32g45x_rcc.o(i.RCC_GetSysclkSrc)
-    i.Receive_with_Panel                     0x08010cf0   Section        0  _communicate_with_panel.o(i.Receive_with_Panel)
-    i.Relay_Init                             0x08010d64   Section        0  relay.o(i.Relay_Init)
-    i.Run_Fun                                0x08010dec   Section        0  mode_fun.o(i.Run_Fun)
-    i.SVC_Handler                            0x08010edc   Section        0  n32g45x_it.o(i.SVC_Handler)
-    i.Send_to_Panel                          0x08010ee0   Section        0  _communicate_with_panel.o(i.Send_to_Panel)
-    i.SetSysClock                            0x08010f7c   Section        0  system_n32g45x.o(i.SetSysClock)
-    SetSysClock                              0x08010f7d   Thumb Code   218  system_n32g45x.o(i.SetSysClock)
-    i.SetVDDDBKTrim                          0x08011070   Section        0  system_n32g45x.o(i.SetVDDDBKTrim)
-    SetVDDDBKTrim                            0x08011071   Thumb Code    70  system_n32g45x.o(i.SetVDDDBKTrim)
-    i.Standby_Fun                            0x080110c4   Section        0  mode_fun.o(i.Standby_Fun)
-    i.SysTick_Handler                        0x08011158   Section        0  n32g45x_it.o(i.SysTick_Handler)
-    i.SystemInit                             0x0801115c   Section        0  system_n32g45x.o(i.SystemInit)
-    i.TIM6_IRQHandler                        0x08011250   Section        0  timer.o(i.TIM6_IRQHandler)
-    i.TIM_ClrIntPendingBit                   0x080113b0   Section        0  n32g45x_tim.o(i.TIM_ClrIntPendingBit)
-    i.TIM_ConfigInt                          0x080113b6   Section        0  n32g45x_tim.o(i.TIM_ConfigInt)
-    i.TIM_ConfigPrescaler                    0x080113c8   Section        0  n32g45x_tim.o(i.TIM_ConfigPrescaler)
-    i.TIM_Enable                             0x080113ce   Section        0  n32g45x_tim.o(i.TIM_Enable)
-    i.TIM_GetIntStatus                       0x080113e4   Section        0  n32g45x_tim.o(i.TIM_GetIntStatus)
-    i.TIM_InitTimBaseStruct                  0x08011406   Section        0  n32g45x_tim.o(i.TIM_InitTimBaseStruct)
-    i.TIM_InitTimeBase                       0x08011424   Section        0  n32g45x_tim.o(i.TIM_InitTimeBase)
-    i.Timer6_Init                            0x0801157c   Section        0  timer.o(i.Timer6_Init)
-    i.USART2_IRQHandler                      0x080115f8   Section        0  usart.o(i.USART2_IRQHandler)
-    i.USART2_Init                            0x08011658   Section        0  usart.o(i.USART2_Init)
-    i.USART3_IRQHandler                      0x080116ec   Section        0  usart.o(i.USART3_IRQHandler)
-    i.USART3_Init                            0x08011744   Section        0  usart.o(i.USART3_Init)
-    i.USART3_data_rec_update                 0x080117d4   Section        0  usart.o(i.USART3_data_rec_update)
-    i.USART_ConfigInt                        0x08011810   Section        0  n32g45x_usart.o(i.USART_ConfigInt)
-    i.USART_Enable                           0x0801185a   Section        0  n32g45x_usart.o(i.USART_Enable)
-    i.USART_GetFlagStatus                    0x08011872   Section        0  n32g45x_usart.o(i.USART_GetFlagStatus)
-    i.USART_GetIntStatus                     0x0801188c   Section        0  n32g45x_usart.o(i.USART_GetIntStatus)
-    i.USART_Init                             0x080118e0   Section        0  n32g45x_usart.o(i.USART_Init)
-    i.USART_ReceiveData                      0x080119a8   Section        0  n32g45x_usart.o(i.USART_ReceiveData)
-    i.USART_SendData                         0x080119b2   Section        0  n32g45x_usart.o(i.USART_SendData)
-    i.UartConfiguration                      0x080119ba   Section        0  usart.o(i.UartConfiguration)
-    i.UsageFault_Handler                     0x08011a12   Section        0  n32g45x_it.o(i.UsageFault_Handler)
-    i.WWDG_SetCnt                            0x08011a18   Section        0  n32g45x_wwdg.o(i.WWDG_SetCnt)
-    i.WaterFlow_GPIO_Init                    0x08011a28   Section        0  waterflow.o(i.WaterFlow_GPIO_Init)
-    i.WaterPump_OFF                          0x08011a94   Section        0  relay.o(i.WaterPump_OFF)
-    i.WaterPump_ON                           0x08011aa8   Section        0  relay.o(i.WaterPump_ON)
-    i.main                                   0x08011abc   Section        0  main.o(i.main)
-    x$fpl$fpinit                             0x08011b14   Section       10  fpinit.o(x$fpl$fpinit)
-    $v0                                      0x08011b14   Number         0  fpinit.o(x$fpl$fpinit)
-    .constdata                               0x08011b1e   Section       64  n32g45x_rcc.o(.constdata)
-    s_ApbAhbPresTable                        0x08011b1e   Data          16  n32g45x_rcc.o(.constdata)
-    s_AdcHclkPresTable                       0x08011b2e   Data          16  n32g45x_rcc.o(.constdata)
-    s_AdcPllClkPresTable                     0x08011b3e   Data          32  n32g45x_rcc.o(.constdata)
+    i.ADC1_Init                              0x080102f4   Section        0  ntc.o(i.ADC1_Init)
+    i.ADC2_Init                              0x0801042c   Section        0  ntc.o(i.ADC2_Init)
+    i.ADC_AHB_Clock_Mode_Config              0x08010598   Section        0  n32g45x_adc.o(i.ADC_AHB_Clock_Mode_Config)
+    i.ADC_ConfigClk                          0x080105a4   Section        0  n32g45x_adc.o(i.ADC_ConfigClk)
+    i.ADC_ConfigRegularChannel               0x08010610   Section        0  n32g45x_adc.o(i.ADC_ConfigRegularChannel)
+    i.ADC_Enable                             0x080106d8   Section        0  n32g45x_adc.o(i.ADC_Enable)
+    i.ADC_EnableDMA                          0x080106fc   Section        0  n32g45x_adc.o(i.ADC_EnableDMA)
+    i.ADC_EnableSoftwareStartConv            0x08010712   Section        0  n32g45x_adc.o(i.ADC_EnableSoftwareStartConv)
+    i.ADC_GetCalibrationStatus               0x08010728   Section        0  n32g45x_adc.o(i.ADC_GetCalibrationStatus)
+    i.ADC_GetFlagStatusNew                   0x08010742   Section        0  n32g45x_adc.o(i.ADC_GetFlagStatusNew)
+    i.ADC_Init                               0x08010754   Section        0  n32g45x_adc.o(i.ADC_Init)
+    i.ADC_InitStruct                         0x080107c0   Section        0  n32g45x_adc.o(i.ADC_InitStruct)
+    i.ADC_PLL_Clock_Mode_Config              0x080107d2   Section        0  n32g45x_adc.o(i.ADC_PLL_Clock_Mode_Config)
+    i.ADC_StartCalibration                   0x080107dc   Section        0  n32g45x_adc.o(i.ADC_StartCalibration)
+    i.BusFault_Handler                       0x080107f8   Section        0  n32g45x_it.o(i.BusFault_Handler)
+    i.Close_Fun                              0x080107fc   Section        0  mode_fun.o(i.Close_Fun)
+    i.Compressor_OFF                         0x080108b8   Section        0  relay.o(i.Compressor_OFF)
+    i.Compressor_ON                          0x080108d8   Section        0  relay.o(i.Compressor_ON)
+    i.Cool_Fun                               0x080108f8   Section        0  cool_mode.o(i.Cool_Fun)
+    i.DMA_DeInit                             0x08010a34   Section        0  n32g45x_dma.o(i.DMA_DeInit)
+    i.DMA_EnableChannel                      0x08010be8   Section        0  n32g45x_dma.o(i.DMA_EnableChannel)
+    i.DMA_Init                               0x08010c00   Section        0  n32g45x_dma.o(i.DMA_Init)
+    i.DMA_StructInit                         0x08010c3c   Section        0  n32g45x_dma.o(i.DMA_StructInit)
+    i.DebugMon_Handler                       0x08010c56   Section        0  n32g45x_it.o(i.DebugMon_Handler)
+    i.Deforest_Detect                        0x08010c58   Section        0  deforest_mode.o(i.Deforest_Detect)
+    i.Deforest_Fun                           0x08010d20   Section        0  deforest_mode.o(i.Deforest_Fun)
+    i.EXTI0_IRQHandler                       0x08010e1c   Section        0  waterflow.o(i.EXTI0_IRQHandler)
+    i.EXTI_ClrITPendBit                      0x08010e3c   Section        0  n32g45x_exti.o(i.EXTI_ClrITPendBit)
+    i.EXTI_GetStatusFlag                     0x08010e48   Section        0  n32g45x_exti.o(i.EXTI_GetStatusFlag)
+    i.EXTI_InitPeripheral                    0x08010e60   Section        0  n32g45x_exti.o(i.EXTI_InitPeripheral)
+    i.FLASH_Unlock                           0x08010ef4   Section        0  n32g45x_flash.o(i.FLASH_Unlock)
+    i.Fan_OFF                                0x08010f0c   Section        0  relay.o(i.Fan_OFF)
+    i.Fan_ON                                 0x08010f20   Section        0  relay.o(i.Fan_ON)
+    i.FourWayValve_OFF                       0x08010f34   Section        0  relay.o(i.FourWayValve_OFF)
+    i.FourWayValve_ON                        0x08010f48   Section        0  relay.o(i.FourWayValve_ON)
+    i.GPIO_ConfigEXTILine                    0x08010f5c   Section        0  n32g45x_gpio.o(i.GPIO_ConfigEXTILine)
+    i.GPIO_InitPeripheral                    0x08010f9c   Section        0  n32g45x_gpio.o(i.GPIO_InitPeripheral)
+    i.GPIO_ResetBits                         0x080110b2   Section        0  n32g45x_gpio.o(i.GPIO_ResetBits)
+    i.GPIO_SetBits                           0x080110b6   Section        0  n32g45x_gpio.o(i.GPIO_SetBits)
+    i.HardFault_Handler                      0x080110ba   Section        0  n32g45x_it.o(i.HardFault_Handler)
+    i.Heat_Fun                               0x080110c0   Section        0  heat_mode.o(i.Heat_Fun)
+    i.MemManage_Handler                      0x08011204   Section        0  n32g45x_it.o(i.MemManage_Handler)
+    i.Mode_Init                              0x08011208   Section        0  mode_fun.o(i.Mode_Init)
+    i.NMI_Handler                            0x08011268   Section        0  n32g45x_it.o(i.NMI_Handler)
+    i.NTC_Init                               0x0801126a   Section        0  ntc.o(i.NTC_Init)
+    i.NVIC_Init                              0x08011278   Section        0  misc.o(i.NVIC_Init)
+    i.NVIC_PriorityGroupConfig               0x080112e8   Section        0  misc.o(i.NVIC_PriorityGroupConfig)
+    i.Open_Fun                               0x080112fc   Section        0  mode_fun.o(i.Open_Fun)
+    i.RCC_ConfigAdc1mClk                     0x08011348   Section        0  n32g45x_rcc.o(i.RCC_ConfigAdc1mClk)
+    i.RCC_ConfigAdcHclk                      0x08011364   Section        0  n32g45x_rcc.o(i.RCC_ConfigAdcHclk)
+    i.RCC_ConfigAdcPllClk                    0x0801137c   Section        0  n32g45x_rcc.o(i.RCC_ConfigAdcPllClk)
+    i.RCC_ConfigPclk1                        0x080113a0   Section        0  n32g45x_rcc.o(i.RCC_ConfigPclk1)
+    i.RCC_ConfigSysclk                       0x080113b8   Section        0  n32g45x_rcc.o(i.RCC_ConfigSysclk)
+    i.RCC_EnableAHBPeriphClk                 0x080113d0   Section        0  n32g45x_rcc.o(i.RCC_EnableAHBPeriphClk)
+    i.RCC_EnableAPB1PeriphClk                0x080113f0   Section        0  n32g45x_rcc.o(i.RCC_EnableAPB1PeriphClk)
+    i.RCC_EnableAPB2PeriphClk                0x08011410   Section        0  n32g45x_rcc.o(i.RCC_EnableAPB2PeriphClk)
+    i.RCC_GetClocksFreqValue                 0x08011430   Section        0  n32g45x_rcc.o(i.RCC_GetClocksFreqValue)
+    i.RCC_GetSysclkSrc                       0x0801153c   Section        0  n32g45x_rcc.o(i.RCC_GetSysclkSrc)
+    i.Receive_with_Panel                     0x0801154c   Section        0  _communicate_with_panel.o(i.Receive_with_Panel)
+    i.Relay_Init                             0x080115c0   Section        0  relay.o(i.Relay_Init)
+    i.SVC_Handler                            0x08011648   Section        0  n32g45x_it.o(i.SVC_Handler)
+    i.Send_to_Panel                          0x0801164c   Section        0  _communicate_with_panel.o(i.Send_to_Panel)
+    i.SetSysClock                            0x080116e0   Section        0  system_n32g45x.o(i.SetSysClock)
+    SetSysClock                              0x080116e1   Thumb Code   218  system_n32g45x.o(i.SetSysClock)
+    i.SetVDDDBKTrim                          0x080117d4   Section        0  system_n32g45x.o(i.SetVDDDBKTrim)
+    SetVDDDBKTrim                            0x080117d5   Thumb Code    70  system_n32g45x.o(i.SetVDDDBKTrim)
+    i.Standby_Fun                            0x08011828   Section        0  standby_mode.o(i.Standby_Fun)
+    i.Start_Run                              0x080118a8   Section        0  mode_fun.o(i.Start_Run)
+    i.SysTick_Handler                        0x080118fc   Section        0  n32g45x_it.o(i.SysTick_Handler)
+    i.SystemInit                             0x08011900   Section        0  system_n32g45x.o(i.SystemInit)
+    i.TIM6_IRQHandler                        0x080119f4   Section        0  timer.o(i.TIM6_IRQHandler)
+    i.TIM_ClrIntPendingBit                   0x08011b5c   Section        0  n32g45x_tim.o(i.TIM_ClrIntPendingBit)
+    i.TIM_ConfigInt                          0x08011b62   Section        0  n32g45x_tim.o(i.TIM_ConfigInt)
+    i.TIM_ConfigPrescaler                    0x08011b74   Section        0  n32g45x_tim.o(i.TIM_ConfigPrescaler)
+    i.TIM_Enable                             0x08011b7a   Section        0  n32g45x_tim.o(i.TIM_Enable)
+    i.TIM_GetIntStatus                       0x08011b90   Section        0  n32g45x_tim.o(i.TIM_GetIntStatus)
+    i.TIM_InitTimBaseStruct                  0x08011bb2   Section        0  n32g45x_tim.o(i.TIM_InitTimBaseStruct)
+    i.TIM_InitTimeBase                       0x08011bd0   Section        0  n32g45x_tim.o(i.TIM_InitTimeBase)
+    i.Temp_get                               0x08011d28   Section        0  ntc.o(i.Temp_get)
+    i.Timer6_Init                            0x08011d64   Section        0  timer.o(i.Timer6_Init)
+    i.USART2_IRQHandler                      0x08011de0   Section        0  usart.o(i.USART2_IRQHandler)
+    i.USART2_Init                            0x08011e40   Section        0  usart.o(i.USART2_Init)
+    i.USART3_IRQHandler                      0x08011ed4   Section        0  usart.o(i.USART3_IRQHandler)
+    i.USART3_Init                            0x08011f2c   Section        0  usart.o(i.USART3_Init)
+    i.USART3_data_rec_update                 0x08011fbc   Section        0  usart.o(i.USART3_data_rec_update)
+    i.USART_ConfigInt                        0x08011ff8   Section        0  n32g45x_usart.o(i.USART_ConfigInt)
+    i.USART_Enable                           0x08012042   Section        0  n32g45x_usart.o(i.USART_Enable)
+    i.USART_GetFlagStatus                    0x0801205a   Section        0  n32g45x_usart.o(i.USART_GetFlagStatus)
+    i.USART_GetIntStatus                     0x08012074   Section        0  n32g45x_usart.o(i.USART_GetIntStatus)
+    i.USART_Init                             0x080120c8   Section        0  n32g45x_usart.o(i.USART_Init)
+    i.USART_ReceiveData                      0x08012190   Section        0  n32g45x_usart.o(i.USART_ReceiveData)
+    i.USART_SendData                         0x0801219a   Section        0  n32g45x_usart.o(i.USART_SendData)
+    i.UartConfiguration                      0x080121a2   Section        0  usart.o(i.UartConfiguration)
+    i.UsageFault_Handler                     0x080121fa   Section        0  n32g45x_it.o(i.UsageFault_Handler)
+    i.WWDG_SetCnt                            0x08012200   Section        0  n32g45x_wwdg.o(i.WWDG_SetCnt)
+    i.WaterFlow_GPIO_Init                    0x08012210   Section        0  waterflow.o(i.WaterFlow_GPIO_Init)
+    i.WaterPump_OFF                          0x0801227c   Section        0  relay.o(i.WaterPump_OFF)
+    i.WaterPump_ON                           0x08012298   Section        0  relay.o(i.WaterPump_ON)
+    i.main                                   0x080122b4   Section        0  main.o(i.main)
+    x$fpl$fpinit                             0x0801231c   Section       10  fpinit.o(x$fpl$fpinit)
+    $v0                                      0x0801231c   Number         0  fpinit.o(x$fpl$fpinit)
+    .constdata                               0x08012326   Section       64  n32g45x_rcc.o(.constdata)
+    s_ApbAhbPresTable                        0x08012326   Data          16  n32g45x_rcc.o(.constdata)
+    s_AdcHclkPresTable                       0x08012336   Data          16  n32g45x_rcc.o(.constdata)
+    s_AdcPllClkPresTable                     0x08012346   Data          32  n32g45x_rcc.o(.constdata)
     .data                                    0x20000000   Section        4  system_n32g45x.o(.data)
-    .data                                    0x20000004   Section       36  timer.o(.data)
-    .data                                    0x20000028   Section       16  usart.o(.data)
-    .data                                    0x20000038   Section        1  relay.o(.data)
-    .data                                    0x2000003a   Section       17  ntc.o(.data)
-    .data                                    0x2000004c   Section       34  mode_fun.o(.data)
-    .data                                    0x2000006e   Section        7  _communicate_with_panel.o(.data)
-    .data                                    0x20000076   Section        4  waterflow.o(.data)
-    .bss                                     0x2000007c   Section       16  timer.o(.bss)
-    .bss                                     0x2000008c   Section      860  usart.o(.bss)
-    .bss                                     0x200003e8   Section       96  libspace.o(.bss)
-    HEAP                                     0x20000448   Section      768  startup_n32g45x.o(HEAP)
-    Heap_Mem                                 0x20000448   Data         768  startup_n32g45x.o(HEAP)
-    STACK                                    0x20000748   Section     5376  startup_n32g45x.o(STACK)
-    Stack_Mem                                0x20000748   Data        5376  startup_n32g45x.o(STACK)
-    __initial_sp                             0x20001c48   Data           0  startup_n32g45x.o(STACK)
+    .data                                    0x20000004   Section       25  mode_fun.o(.data)
+    .data                                    0x2000001d   Section        7  _communicate_with_panel.o(.data)
+    .data                                    0x20000024   Section       10  deforest_mode.o(.data)
+    .data                                    0x20000030   Section       28  timer.o(.data)
+    .data                                    0x2000004c   Section       16  usart.o(.data)
+    .data                                    0x2000005c   Section       42  ntc.o(.data)
+    .data                                    0x20000086   Section       10  waterflow.o(.data)
+    .bss                                     0x20000090   Section       24  n32g45x_adc.o(.bss)
+    RCC_Clocks                               0x20000090   Data          24  n32g45x_adc.o(.bss)
+    .bss                                     0x200000a8   Section       16  timer.o(.bss)
+    .bss                                     0x200000b8   Section      860  usart.o(.bss)
+    .bss                                     0x20000414   Section       12  relay.o(.bss)
+    .bss                                     0x20000420   Section       96  libspace.o(.bss)
+    HEAP                                     0x20000480   Section      768  startup_n32g45x.o(HEAP)
+    Heap_Mem                                 0x20000480   Data         768  startup_n32g45x.o(HEAP)
+    STACK                                    0x20000780   Section     5376  startup_n32g45x.o(STACK)
+    Stack_Mem                                0x20000780   Data        5376  startup_n32g45x.o(STACK)
+    __initial_sp                             0x20001c80   Data           0  startup_n32g45x.o(STACK)
 
     Global Symbols
 
@@ -1808,146 +1862,160 @@ Image Symbol Table
     _sys_exit                                0x080102e5   Thumb Code     8  sys_exit.o(.text)
     __I$use$semihosting                      0x080102f1   Thumb Code     0  use_no_semi.o(.text)
     __use_no_semihosting_swi                 0x080102f1   Thumb Code     2  use_no_semi.o(.text)
-    BusFault_Handler                         0x080102f3   Thumb Code     4  n32g45x_it.o(i.BusFault_Handler)
     __semihosting_library_function           0x080102f3   Thumb Code     0  indicate_semi.o(.text)
-    Close_Fun                                0x080102f9   Thumb Code   202  mode_fun.o(i.Close_Fun)
-    Compressor_OFF                           0x080103d9   Thumb Code    30  relay.o(i.Compressor_OFF)
-    Compressor_ON                            0x08010405   Thumb Code    32  relay.o(i.Compressor_ON)
-    DebugMon_Handler                         0x08010431   Thumb Code     2  n32g45x_it.o(i.DebugMon_Handler)
-    Deforest_Fun                             0x08010435   Thumb Code   450  mode_fun.o(i.Deforest_Fun)
-    EXTI0_IRQHandler                         0x0801062d   Thumb Code    28  waterflow.o(i.EXTI0_IRQHandler)
-    EXTI_ClrITPendBit                        0x0801064d   Thumb Code     6  n32g45x_exti.o(i.EXTI_ClrITPendBit)
-    EXTI_GetStatusFlag                       0x08010659   Thumb Code    20  n32g45x_exti.o(i.EXTI_GetStatusFlag)
-    EXTI_InitPeripheral                      0x08010671   Thumb Code   142  n32g45x_exti.o(i.EXTI_InitPeripheral)
-    FLASH_Unlock                             0x08010705   Thumb Code    12  n32g45x_flash.o(i.FLASH_Unlock)
-    Fan_OFF                                  0x0801071d   Thumb Code    14  relay.o(i.Fan_OFF)
-    Fan_ON                                   0x08010731   Thumb Code    14  relay.o(i.Fan_ON)
-    FourWayValve_OFF                         0x08010745   Thumb Code    14  relay.o(i.FourWayValve_OFF)
-    FourWayValve_ON                          0x08010759   Thumb Code    14  relay.o(i.FourWayValve_ON)
-    GPIO_ConfigEXTILine                      0x0801076d   Thumb Code    60  n32g45x_gpio.o(i.GPIO_ConfigEXTILine)
-    GPIO_InitPeripheral                      0x080107ad   Thumb Code   278  n32g45x_gpio.o(i.GPIO_InitPeripheral)
-    GPIO_ResetBits                           0x080108c3   Thumb Code     4  n32g45x_gpio.o(i.GPIO_ResetBits)
-    GPIO_SetBits                             0x080108c7   Thumb Code     4  n32g45x_gpio.o(i.GPIO_SetBits)
-    HardFault_Handler                        0x080108cb   Thumb Code     4  n32g45x_it.o(i.HardFault_Handler)
-    HeatCoolMode_Fun                         0x080108d1   Thumb Code   196  mode_fun.o(i.HeatCoolMode_Fun)
-    MemManage_Handler                        0x080109b5   Thumb Code     4  n32g45x_it.o(i.MemManage_Handler)
-    NMI_Handler                              0x080109b9   Thumb Code     2  n32g45x_it.o(i.NMI_Handler)
-    NVIC_Init                                0x080109bd   Thumb Code   100  misc.o(i.NVIC_Init)
-    NVIC_PriorityGroupConfig                 0x08010a2d   Thumb Code    10  misc.o(i.NVIC_PriorityGroupConfig)
-    Open_Fun                                 0x08010a41   Thumb Code   242  mode_fun.o(i.Open_Fun)
-    RCC_ConfigPclk1                          0x08010b65   Thumb Code    18  n32g45x_rcc.o(i.RCC_ConfigPclk1)
-    RCC_ConfigSysclk                         0x08010b7d   Thumb Code    18  n32g45x_rcc.o(i.RCC_ConfigSysclk)
-    RCC_EnableAPB1PeriphClk                  0x08010b95   Thumb Code    26  n32g45x_rcc.o(i.RCC_EnableAPB1PeriphClk)
-    RCC_EnableAPB2PeriphClk                  0x08010bb5   Thumb Code    26  n32g45x_rcc.o(i.RCC_EnableAPB2PeriphClk)
-    RCC_GetClocksFreqValue                   0x08010bd5   Thumb Code   240  n32g45x_rcc.o(i.RCC_GetClocksFreqValue)
-    RCC_GetSysclkSrc                         0x08010ce1   Thumb Code    10  n32g45x_rcc.o(i.RCC_GetSysclkSrc)
-    Receive_with_Panel                       0x08010cf1   Thumb Code    78  _communicate_with_panel.o(i.Receive_with_Panel)
-    Relay_Init                               0x08010d65   Thumb Code   128  relay.o(i.Relay_Init)
-    Run_Fun                                  0x08010ded   Thumb Code   186  mode_fun.o(i.Run_Fun)
-    SVC_Handler                              0x08010edd   Thumb Code     2  n32g45x_it.o(i.SVC_Handler)
-    Send_to_Panel                            0x08010ee1   Thumb Code   130  _communicate_with_panel.o(i.Send_to_Panel)
-    Standby_Fun                              0x080110c5   Thumb Code   126  mode_fun.o(i.Standby_Fun)
-    SysTick_Handler                          0x08011159   Thumb Code     2  n32g45x_it.o(i.SysTick_Handler)
-    SystemInit                               0x0801115d   Thumb Code   206  system_n32g45x.o(i.SystemInit)
-    TIM6_IRQHandler                          0x08011251   Thumb Code   286  timer.o(i.TIM6_IRQHandler)
-    TIM_ClrIntPendingBit                     0x080113b1   Thumb Code     6  n32g45x_tim.o(i.TIM_ClrIntPendingBit)
-    TIM_ConfigInt                            0x080113b7   Thumb Code    18  n32g45x_tim.o(i.TIM_ConfigInt)
-    TIM_ConfigPrescaler                      0x080113c9   Thumb Code     6  n32g45x_tim.o(i.TIM_ConfigPrescaler)
-    TIM_Enable                               0x080113cf   Thumb Code    22  n32g45x_tim.o(i.TIM_Enable)
-    TIM_GetIntStatus                         0x080113e5   Thumb Code    34  n32g45x_tim.o(i.TIM_GetIntStatus)
-    TIM_InitTimBaseStruct                    0x08011407   Thumb Code    30  n32g45x_tim.o(i.TIM_InitTimBaseStruct)
-    TIM_InitTimeBase                         0x08011425   Thumb Code   314  n32g45x_tim.o(i.TIM_InitTimeBase)
-    Timer6_Init                              0x0801157d   Thumb Code   112  timer.o(i.Timer6_Init)
-    USART2_IRQHandler                        0x080115f9   Thumb Code    76  usart.o(i.USART2_IRQHandler)
-    USART2_Init                              0x08011659   Thumb Code   134  usart.o(i.USART2_Init)
-    USART3_IRQHandler                        0x080116ed   Thumb Code    70  usart.o(i.USART3_IRQHandler)
-    USART3_Init                              0x08011745   Thumb Code   132  usart.o(i.USART3_Init)
-    USART3_data_rec_update                   0x080117d5   Thumb Code    44  usart.o(i.USART3_data_rec_update)
-    USART_ConfigInt                          0x08011811   Thumb Code    74  n32g45x_usart.o(i.USART_ConfigInt)
-    USART_Enable                             0x0801185b   Thumb Code    24  n32g45x_usart.o(i.USART_Enable)
-    USART_GetFlagStatus                      0x08011873   Thumb Code    26  n32g45x_usart.o(i.USART_GetFlagStatus)
-    USART_GetIntStatus                       0x0801188d   Thumb Code    84  n32g45x_usart.o(i.USART_GetIntStatus)
-    USART_Init                               0x080118e1   Thumb Code   188  n32g45x_usart.o(i.USART_Init)
-    USART_ReceiveData                        0x080119a9   Thumb Code    10  n32g45x_usart.o(i.USART_ReceiveData)
-    USART_SendData                           0x080119b3   Thumb Code     8  n32g45x_usart.o(i.USART_SendData)
-    UartConfiguration                        0x080119bb   Thumb Code    88  usart.o(i.UartConfiguration)
-    UsageFault_Handler                       0x08011a13   Thumb Code     4  n32g45x_it.o(i.UsageFault_Handler)
-    WWDG_SetCnt                              0x08011a19   Thumb Code    10  n32g45x_wwdg.o(i.WWDG_SetCnt)
-    WaterFlow_GPIO_Init                      0x08011a29   Thumb Code   104  waterflow.o(i.WaterFlow_GPIO_Init)
-    WaterPump_OFF                            0x08011a95   Thumb Code    14  relay.o(i.WaterPump_OFF)
-    WaterPump_ON                             0x08011aa9   Thumb Code    14  relay.o(i.WaterPump_ON)
-    main                                     0x08011abd   Thumb Code    74  main.o(i.main)
-    _fp_init                                 0x08011b15   Thumb Code    10  fpinit.o(x$fpl$fpinit)
-    __fplib_config_fpu_vfp                   0x08011b1d   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    __fplib_config_pureend_doubles           0x08011b1d   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    Region$$Table$$Base                      0x08011b60   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08011b80   Number         0  anon$$obj.o(Region$$Table)
+    ADC1_Init                                0x080102f5   Thumb Code   294  ntc.o(i.ADC1_Init)
+    ADC2_Init                                0x0801042d   Thumb Code   342  ntc.o(i.ADC2_Init)
+    ADC_AHB_Clock_Mode_Config                0x08010599   Thumb Code    10  n32g45x_adc.o(i.ADC_AHB_Clock_Mode_Config)
+    ADC_ConfigClk                            0x080105a5   Thumb Code    90  n32g45x_adc.o(i.ADC_ConfigClk)
+    ADC_ConfigRegularChannel                 0x08010611   Thumb Code   200  n32g45x_adc.o(i.ADC_ConfigRegularChannel)
+    ADC_Enable                               0x080106d9   Thumb Code    36  n32g45x_adc.o(i.ADC_Enable)
+    ADC_EnableDMA                            0x080106fd   Thumb Code    22  n32g45x_adc.o(i.ADC_EnableDMA)
+    ADC_EnableSoftwareStartConv              0x08010713   Thumb Code    22  n32g45x_adc.o(i.ADC_EnableSoftwareStartConv)
+    ADC_GetCalibrationStatus                 0x08010729   Thumb Code    26  n32g45x_adc.o(i.ADC_GetCalibrationStatus)
+    ADC_GetFlagStatusNew                     0x08010743   Thumb Code    18  n32g45x_adc.o(i.ADC_GetFlagStatusNew)
+    ADC_Init                                 0x08010755   Thumb Code    94  n32g45x_adc.o(i.ADC_Init)
+    ADC_InitStruct                           0x080107c1   Thumb Code    18  n32g45x_adc.o(i.ADC_InitStruct)
+    ADC_PLL_Clock_Mode_Config                0x080107d3   Thumb Code    10  n32g45x_adc.o(i.ADC_PLL_Clock_Mode_Config)
+    ADC_StartCalibration                     0x080107dd   Thumb Code    28  n32g45x_adc.o(i.ADC_StartCalibration)
+    BusFault_Handler                         0x080107f9   Thumb Code     4  n32g45x_it.o(i.BusFault_Handler)
+    Close_Fun                                0x080107fd   Thumb Code   182  mode_fun.o(i.Close_Fun)
+    Compressor_OFF                           0x080108b9   Thumb Code    22  relay.o(i.Compressor_OFF)
+    Compressor_ON                            0x080108d9   Thumb Code    24  relay.o(i.Compressor_ON)
+    Cool_Fun                                 0x080108f9   Thumb Code   278  cool_mode.o(i.Cool_Fun)
+    DMA_DeInit                               0x08010a35   Thumb Code   428  n32g45x_dma.o(i.DMA_DeInit)
+    DMA_EnableChannel                        0x08010be9   Thumb Code    24  n32g45x_dma.o(i.DMA_EnableChannel)
+    DMA_Init                                 0x08010c01   Thumb Code    60  n32g45x_dma.o(i.DMA_Init)
+    DMA_StructInit                           0x08010c3d   Thumb Code    26  n32g45x_dma.o(i.DMA_StructInit)
+    DebugMon_Handler                         0x08010c57   Thumb Code     2  n32g45x_it.o(i.DebugMon_Handler)
+    Deforest_Detect                          0x08010c59   Thumb Code   164  deforest_mode.o(i.Deforest_Detect)
+    Deforest_Fun                             0x08010d21   Thumb Code   216  deforest_mode.o(i.Deforest_Fun)
+    EXTI0_IRQHandler                         0x08010e1d   Thumb Code    28  waterflow.o(i.EXTI0_IRQHandler)
+    EXTI_ClrITPendBit                        0x08010e3d   Thumb Code     6  n32g45x_exti.o(i.EXTI_ClrITPendBit)
+    EXTI_GetStatusFlag                       0x08010e49   Thumb Code    20  n32g45x_exti.o(i.EXTI_GetStatusFlag)
+    EXTI_InitPeripheral                      0x08010e61   Thumb Code   142  n32g45x_exti.o(i.EXTI_InitPeripheral)
+    FLASH_Unlock                             0x08010ef5   Thumb Code    12  n32g45x_flash.o(i.FLASH_Unlock)
+    Fan_OFF                                  0x08010f0d   Thumb Code    14  relay.o(i.Fan_OFF)
+    Fan_ON                                   0x08010f21   Thumb Code    14  relay.o(i.Fan_ON)
+    FourWayValve_OFF                         0x08010f35   Thumb Code    14  relay.o(i.FourWayValve_OFF)
+    FourWayValve_ON                          0x08010f49   Thumb Code    14  relay.o(i.FourWayValve_ON)
+    GPIO_ConfigEXTILine                      0x08010f5d   Thumb Code    60  n32g45x_gpio.o(i.GPIO_ConfigEXTILine)
+    GPIO_InitPeripheral                      0x08010f9d   Thumb Code   278  n32g45x_gpio.o(i.GPIO_InitPeripheral)
+    GPIO_ResetBits                           0x080110b3   Thumb Code     4  n32g45x_gpio.o(i.GPIO_ResetBits)
+    GPIO_SetBits                             0x080110b7   Thumb Code     4  n32g45x_gpio.o(i.GPIO_SetBits)
+    HardFault_Handler                        0x080110bb   Thumb Code     4  n32g45x_it.o(i.HardFault_Handler)
+    Heat_Fun                                 0x080110c1   Thumb Code   280  heat_mode.o(i.Heat_Fun)
+    MemManage_Handler                        0x08011205   Thumb Code     4  n32g45x_it.o(i.MemManage_Handler)
+    Mode_Init                                0x08011209   Thumb Code    54  mode_fun.o(i.Mode_Init)
+    NMI_Handler                              0x08011269   Thumb Code     2  n32g45x_it.o(i.NMI_Handler)
+    NTC_Init                                 0x0801126b   Thumb Code    12  ntc.o(i.NTC_Init)
+    NVIC_Init                                0x08011279   Thumb Code   100  misc.o(i.NVIC_Init)
+    NVIC_PriorityGroupConfig                 0x080112e9   Thumb Code    10  misc.o(i.NVIC_PriorityGroupConfig)
+    Open_Fun                                 0x080112fd   Thumb Code    64  mode_fun.o(i.Open_Fun)
+    RCC_ConfigAdc1mClk                       0x08011349   Thumb Code    24  n32g45x_rcc.o(i.RCC_ConfigAdc1mClk)
+    RCC_ConfigAdcHclk                        0x08011365   Thumb Code    18  n32g45x_rcc.o(i.RCC_ConfigAdcHclk)
+    RCC_ConfigAdcPllClk                      0x0801137d   Thumb Code    30  n32g45x_rcc.o(i.RCC_ConfigAdcPllClk)
+    RCC_ConfigPclk1                          0x080113a1   Thumb Code    18  n32g45x_rcc.o(i.RCC_ConfigPclk1)
+    RCC_ConfigSysclk                         0x080113b9   Thumb Code    18  n32g45x_rcc.o(i.RCC_ConfigSysclk)
+    RCC_EnableAHBPeriphClk                   0x080113d1   Thumb Code    26  n32g45x_rcc.o(i.RCC_EnableAHBPeriphClk)
+    RCC_EnableAPB1PeriphClk                  0x080113f1   Thumb Code    26  n32g45x_rcc.o(i.RCC_EnableAPB1PeriphClk)
+    RCC_EnableAPB2PeriphClk                  0x08011411   Thumb Code    26  n32g45x_rcc.o(i.RCC_EnableAPB2PeriphClk)
+    RCC_GetClocksFreqValue                   0x08011431   Thumb Code   240  n32g45x_rcc.o(i.RCC_GetClocksFreqValue)
+    RCC_GetSysclkSrc                         0x0801153d   Thumb Code    10  n32g45x_rcc.o(i.RCC_GetSysclkSrc)
+    Receive_with_Panel                       0x0801154d   Thumb Code    78  _communicate_with_panel.o(i.Receive_with_Panel)
+    Relay_Init                               0x080115c1   Thumb Code   128  relay.o(i.Relay_Init)
+    SVC_Handler                              0x08011649   Thumb Code     2  n32g45x_it.o(i.SVC_Handler)
+    Send_to_Panel                            0x0801164d   Thumb Code   130  _communicate_with_panel.o(i.Send_to_Panel)
+    Standby_Fun                              0x08011829   Thumb Code   114  standby_mode.o(i.Standby_Fun)
+    Start_Run                                0x080118a9   Thumb Code    66  mode_fun.o(i.Start_Run)
+    SysTick_Handler                          0x080118fd   Thumb Code     2  n32g45x_it.o(i.SysTick_Handler)
+    SystemInit                               0x08011901   Thumb Code   206  system_n32g45x.o(i.SystemInit)
+    TIM6_IRQHandler                          0x080119f5   Thumb Code   300  timer.o(i.TIM6_IRQHandler)
+    TIM_ClrIntPendingBit                     0x08011b5d   Thumb Code     6  n32g45x_tim.o(i.TIM_ClrIntPendingBit)
+    TIM_ConfigInt                            0x08011b63   Thumb Code    18  n32g45x_tim.o(i.TIM_ConfigInt)
+    TIM_ConfigPrescaler                      0x08011b75   Thumb Code     6  n32g45x_tim.o(i.TIM_ConfigPrescaler)
+    TIM_Enable                               0x08011b7b   Thumb Code    22  n32g45x_tim.o(i.TIM_Enable)
+    TIM_GetIntStatus                         0x08011b91   Thumb Code    34  n32g45x_tim.o(i.TIM_GetIntStatus)
+    TIM_InitTimBaseStruct                    0x08011bb3   Thumb Code    30  n32g45x_tim.o(i.TIM_InitTimBaseStruct)
+    TIM_InitTimeBase                         0x08011bd1   Thumb Code   314  n32g45x_tim.o(i.TIM_InitTimeBase)
+    Temp_get                                 0x08011d29   Thumb Code    38  ntc.o(i.Temp_get)
+    Timer6_Init                              0x08011d65   Thumb Code   112  timer.o(i.Timer6_Init)
+    USART2_IRQHandler                        0x08011de1   Thumb Code    76  usart.o(i.USART2_IRQHandler)
+    USART2_Init                              0x08011e41   Thumb Code   134  usart.o(i.USART2_Init)
+    USART3_IRQHandler                        0x08011ed5   Thumb Code    70  usart.o(i.USART3_IRQHandler)
+    USART3_Init                              0x08011f2d   Thumb Code   132  usart.o(i.USART3_Init)
+    USART3_data_rec_update                   0x08011fbd   Thumb Code    44  usart.o(i.USART3_data_rec_update)
+    USART_ConfigInt                          0x08011ff9   Thumb Code    74  n32g45x_usart.o(i.USART_ConfigInt)
+    USART_Enable                             0x08012043   Thumb Code    24  n32g45x_usart.o(i.USART_Enable)
+    USART_GetFlagStatus                      0x0801205b   Thumb Code    26  n32g45x_usart.o(i.USART_GetFlagStatus)
+    USART_GetIntStatus                       0x08012075   Thumb Code    84  n32g45x_usart.o(i.USART_GetIntStatus)
+    USART_Init                               0x080120c9   Thumb Code   188  n32g45x_usart.o(i.USART_Init)
+    USART_ReceiveData                        0x08012191   Thumb Code    10  n32g45x_usart.o(i.USART_ReceiveData)
+    USART_SendData                           0x0801219b   Thumb Code     8  n32g45x_usart.o(i.USART_SendData)
+    UartConfiguration                        0x080121a3   Thumb Code    88  usart.o(i.UartConfiguration)
+    UsageFault_Handler                       0x080121fb   Thumb Code     4  n32g45x_it.o(i.UsageFault_Handler)
+    WWDG_SetCnt                              0x08012201   Thumb Code    10  n32g45x_wwdg.o(i.WWDG_SetCnt)
+    WaterFlow_GPIO_Init                      0x08012211   Thumb Code   104  waterflow.o(i.WaterFlow_GPIO_Init)
+    WaterPump_OFF                            0x0801227d   Thumb Code    20  relay.o(i.WaterPump_OFF)
+    WaterPump_ON                             0x08012299   Thumb Code    18  relay.o(i.WaterPump_ON)
+    main                                     0x080122b5   Thumb Code    84  main.o(i.main)
+    _fp_init                                 0x0801231d   Thumb Code    10  fpinit.o(x$fpl$fpinit)
+    __fplib_config_fpu_vfp                   0x08012325   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fplib_config_pureend_doubles           0x08012325   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    Region$$Table$$Base                      0x08012368   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08012388   Number         0  anon$$obj.o(Region$$Table)
     SystemCoreClock                          0x20000000   Data           4  system_n32g45x.o(.data)
-    PrescalerValue                           0x20000004   Data           2  timer.o(.data)
-    time_count                               0x20000006   Data           1  timer.o(.data)
-    delay_ms                                 0x20000008   Data           4  timer.o(.data)
-    wwwdg_time                               0x2000000c   Data           4  timer.o(.data)
-    buzzer_status                            0x20000010   Data           1  timer.o(.data)
-    buzzer_on_flag                           0x20000011   Data           1  timer.o(.data)
-    Pulse_cnt_ms                             0x20000014   Data           4  timer.o(.data)
-    Run_Time                                 0x20000018   Data           4  timer.o(.data)
-    Buzzer_time                              0x2000001c   Data           4  timer.o(.data)
-    CompressorClose_time                     0x20000020   Data           4  timer.o(.data)
-    CompressorOpen_time                      0x20000024   Data           4  timer.o(.data)
-    USART2_rec_flag                          0x20000028   Data           1  usart.o(.data)
-    USART2_rec_time                          0x2000002a   Data           2  usart.o(.data)
-    USART2_ZiJie_cnt                         0x2000002c   Data           2  usart.o(.data)
-    USART2_ZiJie_cnt_temp                    0x2000002e   Data           2  usart.o(.data)
-    usart2_irq_flag                          0x20000030   Data           1  usart.o(.data)
-    USART3_rec_flag                          0x20000031   Data           1  usart.o(.data)
-    USART3_rec_time                          0x20000032   Data           2  usart.o(.data)
-    USART3_ZiJie_cnt                         0x20000034   Data           2  usart.o(.data)
-    USART3_ZiJie_cnt_temp                    0x20000036   Data           2  usart.o(.data)
-    CompressorRun_flag                       0x20000038   Data           1  relay.o(.data)
-    ADC1_Value                               0x2000003a   Data           4  ntc.o(.data)
-    ADC2_Value                               0x2000003e   Data           8  ntc.o(.data)
-    ExhalentSiphonTemp_Index                 0x20000046   Data           1  ntc.o(.data)
-    OuterCoilTemp_Index                      0x20000047   Data           1  ntc.o(.data)
-    InnerDiskTemp_Index                      0x20000048   Data           1  ntc.o(.data)
-    LoopTemp1_Index                          0x20000049   Data           1  ntc.o(.data)
-    LoopTemp2_Index                          0x2000004a   Data           1  ntc.o(.data)
-    Temp_Error_Cnt                           0x2000004c   Data           1  mode_fun.o(.data)
-    Temp_Error_Flag                          0x2000004d   Data           1  mode_fun.o(.data)
-    WaterFlow_Error_Cnt                      0x2000004e   Data           1  mode_fun.o(.data)
-    WaterFlow_Error_Flag                     0x2000004f   Data           1  mode_fun.o(.data)
-    Open_Step_flag                           0x20000050   Data           1  mode_fun.o(.data)
-    Close_Step_flag                          0x20000051   Data           1  mode_fun.o(.data)
-    Open_Step_time_1s                        0x20000052   Data           2  mode_fun.o(.data)
-    Close_Step_time_1s                       0x20000054   Data           2  mode_fun.o(.data)
-    Heat_Cool_flag_temp                      0x20000056   Data           1  mode_fun.o(.data)
-    WaterPump_Runtime                        0x20000058   Data           2  mode_fun.o(.data)
-    WaterPump_Status_L                       0x2000005a   Data           2  mode_fun.o(.data)
-    WaterPump_Status                         0x2000005c   Data           2  mode_fun.o(.data)
-    Deforest_Flag                            0x2000005e   Data           1  mode_fun.o(.data)
-    Deforest_Step_Flag                       0x2000005f   Data           1  mode_fun.o(.data)
-    Deforest_Run_time                        0x20000060   Data           2  mode_fun.o(.data)
-    Deforest_Step_time                       0x20000062   Data           2  mode_fun.o(.data)
-    Deforest_Outer_time                      0x20000064   Data           2  mode_fun.o(.data)
-    Deforest_OuterCoil_time                  0x20000066   Data           2  mode_fun.o(.data)
-    HotModeRun_Alltime                       0x20000068   Data           2  mode_fun.o(.data)
-    HotModeRun_time                          0x2000006a   Data           2  mode_fun.o(.data)
-    Deforest_differtemp_time                 0x2000006c   Data           2  mode_fun.o(.data)
-    Start_flag                               0x2000006e   Data           1  _communicate_with_panel.o(.data)
-    Heat_Cool_flag                           0x2000006f   Data           1  _communicate_with_panel.o(.data)
-    Ozone_flag                               0x20000070   Data           1  _communicate_with_panel.o(.data)
-    Water_pump_flag                          0x20000071   Data           1  _communicate_with_panel.o(.data)
-    Temp_UpDown_flag                         0x20000072   Data           1  _communicate_with_panel.o(.data)
-    Temp_Set                                 0x20000073   Data           1  _communicate_with_panel.o(.data)
-    Water_Set                                0x20000074   Data           1  _communicate_with_panel.o(.data)
-    Pulse_cnt                                0x20000076   Data           2  waterflow.o(.data)
-    WaterFlow                                0x20000078   Data           2  waterflow.o(.data)
-    TIM_TimeBaseStructure                    0x2000007c   Data          16  timer.o(.bss)
-    USART2_rec                               0x2000008c   Data         280  usart.o(.bss)
-    USART2_send                              0x200001a4   Data         150  usart.o(.bss)
-    USART3_rec                               0x2000023a   Data         280  usart.o(.bss)
-    USART3_send                              0x20000352   Data         150  usart.o(.bss)
-    __libspace_start                         0x200003e8   Data          96  libspace.o(.bss)
-    __temporary_stack_top$libspace           0x20000448   Data           0  libspace.o(.bss)
+    Close                                    0x20000004   Data           6  mode_fun.o(.data)
+    Heat                                     0x2000000a   Data           6  mode_fun.o(.data)
+    Cool                                     0x20000010   Data           6  mode_fun.o(.data)
+    Deforest                                 0x20000016   Data           6  mode_fun.o(.data)
+    Mode_Status                              0x2000001c   Data           1  mode_fun.o(.data)
+    Start_flag                               0x2000001d   Data           1  _communicate_with_panel.o(.data)
+    Heat_Cool_flag                           0x2000001e   Data           1  _communicate_with_panel.o(.data)
+    Ozone_flag                               0x2000001f   Data           1  _communicate_with_panel.o(.data)
+    Water_pump_flag                          0x20000020   Data           1  _communicate_with_panel.o(.data)
+    Temp_UpDown_flag                         0x20000021   Data           1  _communicate_with_panel.o(.data)
+    Temp_Set                                 0x20000022   Data           1  _communicate_with_panel.o(.data)
+    Water_Set                                0x20000023   Data           1  _communicate_with_panel.o(.data)
+    Deforest_Outer_time                      0x20000024   Data           2  deforest_mode.o(.data)
+    Deforest_OuterCoil_time                  0x20000026   Data           2  deforest_mode.o(.data)
+    HotModeRun_Alltime                       0x20000028   Data           2  deforest_mode.o(.data)
+    HotModeRun_time                          0x2000002a   Data           2  deforest_mode.o(.data)
+    Deforest_differtemp_time                 0x2000002c   Data           2  deforest_mode.o(.data)
+    PrescalerValue                           0x20000030   Data           2  timer.o(.data)
+    time_count                               0x20000032   Data           1  timer.o(.data)
+    delay_ms                                 0x20000034   Data           4  timer.o(.data)
+    wwwdg_time                               0x20000038   Data           4  timer.o(.data)
+    buzzer_status                            0x2000003c   Data           1  timer.o(.data)
+    buzzer_on_flag                           0x2000003d   Data           1  timer.o(.data)
+    Pulse_cnt_ms                             0x20000040   Data           4  timer.o(.data)
+    Run_Time                                 0x20000044   Data           4  timer.o(.data)
+    Buzzer_time                              0x20000048   Data           4  timer.o(.data)
+    USART2_rec_flag                          0x2000004c   Data           1  usart.o(.data)
+    USART2_rec_time                          0x2000004e   Data           2  usart.o(.data)
+    USART2_ZiJie_cnt                         0x20000050   Data           2  usart.o(.data)
+    USART2_ZiJie_cnt_temp                    0x20000052   Data           2  usart.o(.data)
+    usart2_irq_flag                          0x20000054   Data           1  usart.o(.data)
+    USART3_rec_flag                          0x20000055   Data           1  usart.o(.data)
+    USART3_rec_time                          0x20000056   Data           2  usart.o(.data)
+    USART3_ZiJie_cnt                         0x20000058   Data           2  usart.o(.data)
+    USART3_ZiJie_cnt_temp                    0x2000005a   Data           2  usart.o(.data)
+    ADC1_Value                               0x2000005c   Data           4  ntc.o(.data)
+    ADC2_Value                               0x20000060   Data           8  ntc.o(.data)
+    ExhalentSiphon                           0x20000068   Data           6  ntc.o(.data)
+    OuterCoil                                0x2000006e   Data           6  ntc.o(.data)
+    InnerDisk                                0x20000074   Data           6  ntc.o(.data)
+    LoopTemp1                                0x2000007a   Data           6  ntc.o(.data)
+    LoopTemp2                                0x20000080   Data           6  ntc.o(.data)
+    WaterFlow                                0x20000086   Data           8  waterflow.o(.data)
+    Pulse_cnt                                0x2000008e   Data           2  waterflow.o(.data)
+    TIM_TimeBaseStructure                    0x200000a8   Data          16  timer.o(.bss)
+    USART2_rec                               0x200000b8   Data         280  usart.o(.bss)
+    USART2_send                              0x200001d0   Data         150  usart.o(.bss)
+    USART3_rec                               0x20000266   Data         280  usart.o(.bss)
+    USART3_send                              0x2000037e   Data         150  usart.o(.bss)
+    Compressor                               0x20000414   Data          12  relay.o(.bss)
+    __libspace_start                         0x20000420   Data          96  libspace.o(.bss)
+    __temporary_stack_top$libspace           0x20000480   Data           0  libspace.o(.bss)
 
 
 
@@ -1957,173 +2025,199 @@ Memory Map of the image
 
   Image Entry point : 0x08010199
 
-  Load Region LR_IROM1 (Base: 0x08010000, Size: 0x00001bfc, Max: 0x00030000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08010000, Size: 0x00002418, Max: 0x00030000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08010000, Load base: 0x08010000, Size: 0x00001b80, Max: 0x00030000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08010000, Load base: 0x08010000, Size: 0x00002388, Max: 0x00030000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08010000   0x08010000   0x00000198   Data   RO            3    RESET               startup_n32g45x.o
-    0x08010198   0x08010198   0x00000008   Code   RO         5538  * !!!main             c_w.l(__main.o)
-    0x080101a0   0x080101a0   0x00000034   Code   RO         5697    !!!scatter          c_w.l(__scatter.o)
-    0x080101d4   0x080101d4   0x0000001a   Code   RO         5699    !!handler_copy      c_w.l(__scatter_copy.o)
+    0x08010198   0x08010198   0x00000008   Code   RO         5661  * !!!main             c_w.l(__main.o)
+    0x080101a0   0x080101a0   0x00000034   Code   RO         5820    !!!scatter          c_w.l(__scatter.o)
+    0x080101d4   0x080101d4   0x0000001a   Code   RO         5822    !!handler_copy      c_w.l(__scatter_copy.o)
     0x080101ee   0x080101ee   0x00000002   PAD
-    0x080101f0   0x080101f0   0x0000001c   Code   RO         5701    !!handler_zi        c_w.l(__scatter_zi.o)
-    0x0801020c   0x0801020c   0x00000002   Code   RO         5567    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
-    0x0801020e   0x0801020e   0x00000004   Code   RO         5573    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5576    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5579    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5581    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5583    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5586    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5588    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5590    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5592    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5594    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5596    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5598    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5600    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5602    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5604    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5606    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5610    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5612    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5614    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000000   Code   RO         5616    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
-    0x08010212   0x08010212   0x00000002   Code   RO         5617    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
-    0x08010214   0x08010214   0x00000002   Code   RO         5637    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
-    0x08010216   0x08010216   0x00000000   Code   RO         5650    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
-    0x08010216   0x08010216   0x00000000   Code   RO         5652    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
-    0x08010216   0x08010216   0x00000000   Code   RO         5655    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
-    0x08010216   0x08010216   0x00000000   Code   RO         5658    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
-    0x08010216   0x08010216   0x00000000   Code   RO         5660    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
-    0x08010216   0x08010216   0x00000000   Code   RO         5663    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
-    0x08010216   0x08010216   0x00000002   Code   RO         5664    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
-    0x08010218   0x08010218   0x00000000   Code   RO         5540    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
-    0x08010218   0x08010218   0x00000000   Code   RO         5544    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
-    0x08010218   0x08010218   0x00000006   Code   RO         5556    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
-    0x0801021e   0x0801021e   0x00000000   Code   RO         5546    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
-    0x0801021e   0x0801021e   0x00000004   Code   RO         5547    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
-    0x08010222   0x08010222   0x00000000   Code   RO         5549    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
-    0x08010222   0x08010222   0x00000008   Code   RO         5550    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
-    0x0801022a   0x0801022a   0x00000002   Code   RO         5571    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
-    0x0801022c   0x0801022c   0x00000000   Code   RO         5619    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
-    0x0801022c   0x0801022c   0x00000004   Code   RO         5620    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
-    0x08010230   0x08010230   0x00000006   Code   RO         5621    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
+    0x080101f0   0x080101f0   0x0000001c   Code   RO         5824    !!handler_zi        c_w.l(__scatter_zi.o)
+    0x0801020c   0x0801020c   0x00000002   Code   RO         5690    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x0801020e   0x0801020e   0x00000004   Code   RO         5696    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5699    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5702    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5704    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5706    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5709    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5711    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5713    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5715    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5717    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5719    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5721    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5723    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5725    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5727    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5729    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5733    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5735    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5737    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000000   Code   RO         5739    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
+    0x08010212   0x08010212   0x00000002   Code   RO         5740    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
+    0x08010214   0x08010214   0x00000002   Code   RO         5760    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
+    0x08010216   0x08010216   0x00000000   Code   RO         5773    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
+    0x08010216   0x08010216   0x00000000   Code   RO         5775    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
+    0x08010216   0x08010216   0x00000000   Code   RO         5778    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
+    0x08010216   0x08010216   0x00000000   Code   RO         5781    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
+    0x08010216   0x08010216   0x00000000   Code   RO         5783    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
+    0x08010216   0x08010216   0x00000000   Code   RO         5786    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
+    0x08010216   0x08010216   0x00000002   Code   RO         5787    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
+    0x08010218   0x08010218   0x00000000   Code   RO         5663    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
+    0x08010218   0x08010218   0x00000000   Code   RO         5667    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
+    0x08010218   0x08010218   0x00000006   Code   RO         5679    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
+    0x0801021e   0x0801021e   0x00000000   Code   RO         5669    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
+    0x0801021e   0x0801021e   0x00000004   Code   RO         5670    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
+    0x08010222   0x08010222   0x00000000   Code   RO         5672    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
+    0x08010222   0x08010222   0x00000008   Code   RO         5673    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
+    0x0801022a   0x0801022a   0x00000002   Code   RO         5694    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
+    0x0801022c   0x0801022c   0x00000000   Code   RO         5742    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
+    0x0801022c   0x0801022c   0x00000004   Code   RO         5743    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
+    0x08010230   0x08010230   0x00000006   Code   RO         5744    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
     0x08010236   0x08010236   0x00000002   PAD
     0x08010238   0x08010238   0x00000040   Code   RO            4    .text               startup_n32g45x.o
-    0x08010278   0x08010278   0x00000006   Code   RO         5536    .text               c_w.l(heapauxi.o)
-    0x0801027e   0x0801027e   0x0000004a   Code   RO         5558    .text               c_w.l(sys_stackheap_outer.o)
-    0x080102c8   0x080102c8   0x00000012   Code   RO         5560    .text               c_w.l(exit.o)
+    0x08010278   0x08010278   0x00000006   Code   RO         5659    .text               c_w.l(heapauxi.o)
+    0x0801027e   0x0801027e   0x0000004a   Code   RO         5681    .text               c_w.l(sys_stackheap_outer.o)
+    0x080102c8   0x080102c8   0x00000012   Code   RO         5683    .text               c_w.l(exit.o)
     0x080102da   0x080102da   0x00000002   PAD
-    0x080102dc   0x080102dc   0x00000008   Code   RO         5568    .text               c_w.l(libspace.o)
-    0x080102e4   0x080102e4   0x0000000c   Code   RO         5629    .text               c_w.l(sys_exit.o)
-    0x080102f0   0x080102f0   0x00000002   Code   RO         5640    .text               c_w.l(use_no_semi.o)
-    0x080102f2   0x080102f2   0x00000000   Code   RO         5642    .text               c_w.l(indicate_semi.o)
-    0x080102f2   0x080102f2   0x00000004   Code   RO         4803    i.BusFault_Handler  n32g45x_it.o
-    0x080102f6   0x080102f6   0x00000002   PAD
-    0x080102f8   0x080102f8   0x000000e0   Code   RO         5266    i.Close_Fun         mode_fun.o
-    0x080103d8   0x080103d8   0x0000002c   Code   RO         5120    i.Compressor_OFF    relay.o
-    0x08010404   0x08010404   0x0000002c   Code   RO         5121    i.Compressor_ON     relay.o
-    0x08010430   0x08010430   0x00000002   Code   RO         4804    i.DebugMon_Handler  n32g45x_it.o
-    0x08010432   0x08010432   0x00000002   PAD
-    0x08010434   0x08010434   0x000001f8   Code   RO         5267    i.Deforest_Fun      mode_fun.o
-    0x0801062c   0x0801062c   0x00000020   Code   RO         5493    i.EXTI0_IRQHandler  waterflow.o
-    0x0801064c   0x0801064c   0x0000000c   Code   RO         1899    i.EXTI_ClrITPendBit  n32g45x_exti.o
-    0x08010658   0x08010658   0x00000018   Code   RO         1903    i.EXTI_GetStatusFlag  n32g45x_exti.o
-    0x08010670   0x08010670   0x00000094   Code   RO         1904    i.EXTI_InitPeripheral  n32g45x_exti.o
-    0x08010704   0x08010704   0x00000018   Code   RO         1994    i.FLASH_Unlock      n32g45x_flash.o
-    0x0801071c   0x0801071c   0x00000014   Code   RO         5122    i.Fan_OFF           relay.o
-    0x08010730   0x08010730   0x00000014   Code   RO         5123    i.Fan_ON            relay.o
-    0x08010744   0x08010744   0x00000014   Code   RO         5124    i.FourWayValve_OFF  relay.o
-    0x08010758   0x08010758   0x00000014   Code   RO         5125    i.FourWayValve_ON   relay.o
-    0x0801076c   0x0801076c   0x00000040   Code   RO         2152    i.GPIO_ConfigEXTILine  n32g45x_gpio.o
-    0x080107ac   0x080107ac   0x00000116   Code   RO         2159    i.GPIO_InitPeripheral  n32g45x_gpio.o
-    0x080108c2   0x080108c2   0x00000004   Code   RO         2165    i.GPIO_ResetBits    n32g45x_gpio.o
-    0x080108c6   0x080108c6   0x00000004   Code   RO         2166    i.GPIO_SetBits      n32g45x_gpio.o
-    0x080108ca   0x080108ca   0x00000004   Code   RO         4805    i.HardFault_Handler  n32g45x_it.o
-    0x080108ce   0x080108ce   0x00000002   PAD
-    0x080108d0   0x080108d0   0x000000e4   Code   RO         5268    i.HeatCoolMode_Fun  mode_fun.o
-    0x080109b4   0x080109b4   0x00000004   Code   RO         4806    i.MemManage_Handler  n32g45x_it.o
-    0x080109b8   0x080109b8   0x00000002   Code   RO         4807    i.NMI_Handler       n32g45x_it.o
-    0x080109ba   0x080109ba   0x00000002   PAD
-    0x080109bc   0x080109bc   0x00000070   Code   RO          170    i.NVIC_Init         misc.o
-    0x08010a2c   0x08010a2c   0x00000014   Code   RO          171    i.NVIC_PriorityGroupConfig  misc.o
-    0x08010a40   0x08010a40   0x00000124   Code   RO         5269    i.Open_Fun          mode_fun.o
-    0x08010b64   0x08010b64   0x00000018   Code   RO         2900    i.RCC_ConfigPclk1   n32g45x_rcc.o
-    0x08010b7c   0x08010b7c   0x00000018   Code   RO         2905    i.RCC_ConfigSysclk  n32g45x_rcc.o
-    0x08010b94   0x08010b94   0x00000020   Code   RO         2912    i.RCC_EnableAPB1PeriphClk  n32g45x_rcc.o
-    0x08010bb4   0x08010bb4   0x00000020   Code   RO         2914    i.RCC_EnableAPB2PeriphClk  n32g45x_rcc.o
-    0x08010bd4   0x08010bd4   0x0000010c   Code   RO         2924    i.RCC_GetClocksFreqValue  n32g45x_rcc.o
-    0x08010ce0   0x08010ce0   0x00000010   Code   RO         2928    i.RCC_GetSysclkSrc  n32g45x_rcc.o
-    0x08010cf0   0x08010cf0   0x00000074   Code   RO         5326    i.Receive_with_Panel  _communicate_with_panel.o
-    0x08010d64   0x08010d64   0x00000088   Code   RO         5128    i.Relay_Init        relay.o
-    0x08010dec   0x08010dec   0x000000f0   Code   RO         5270    i.Run_Fun           mode_fun.o
-    0x08010edc   0x08010edc   0x00000002   Code   RO         4808    i.SVC_Handler       n32g45x_it.o
-    0x08010ede   0x08010ede   0x00000002   PAD
-    0x08010ee0   0x08010ee0   0x0000009c   Code   RO         5327    i.Send_to_Panel     _communicate_with_panel.o
-    0x08010f7c   0x08010f7c   0x000000f4   Code   RO           13    i.SetSysClock       system_n32g45x.o
-    0x08011070   0x08011070   0x00000054   Code   RO           14    i.SetVDDDBKTrim     system_n32g45x.o
-    0x080110c4   0x080110c4   0x00000094   Code   RO         5271    i.Standby_Fun       mode_fun.o
-    0x08011158   0x08011158   0x00000002   Code   RO         4809    i.SysTick_Handler   n32g45x_it.o
-    0x0801115a   0x0801115a   0x00000002   PAD
-    0x0801115c   0x0801115c   0x000000f4   Code   RO           16    i.SystemInit        system_n32g45x.o
-    0x08011250   0x08011250   0x00000160   Code   RO         4977    i.TIM6_IRQHandler   timer.o
-    0x080113b0   0x080113b0   0x00000006   Code   RO         3804    i.TIM_ClrIntPendingBit  n32g45x_tim.o
-    0x080113b6   0x080113b6   0x00000012   Code   RO         3826    i.TIM_ConfigInt     n32g45x_tim.o
-    0x080113c8   0x080113c8   0x00000006   Code   RO         3850    i.TIM_ConfigPrescaler  n32g45x_tim.o
-    0x080113ce   0x080113ce   0x00000016   Code   RO         3855    i.TIM_Enable        n32g45x_tim.o
-    0x080113e4   0x080113e4   0x00000022   Code   RO         3873    i.TIM_GetIntStatus  n32g45x_tim.o
-    0x08011406   0x08011406   0x0000001e   Code   RO         3885    i.TIM_InitTimBaseStruct  n32g45x_tim.o
-    0x08011424   0x08011424   0x00000158   Code   RO         3886    i.TIM_InitTimeBase  n32g45x_tim.o
-    0x0801157c   0x0801157c   0x0000007c   Code   RO         4978    i.Timer6_Init       timer.o
-    0x080115f8   0x080115f8   0x00000060   Code   RO         5015    i.USART2_IRQHandler  usart.o
-    0x08011658   0x08011658   0x00000094   Code   RO         5016    i.USART2_Init       usart.o
-    0x080116ec   0x080116ec   0x00000058   Code   RO         5017    i.USART3_IRQHandler  usart.o
-    0x08011744   0x08011744   0x00000090   Code   RO         5018    i.USART3_Init       usart.o
-    0x080117d4   0x080117d4   0x0000003c   Code   RO         5019    i.USART3_data_rec_update  usart.o
-    0x08011810   0x08011810   0x0000004a   Code   RO         4561    i.USART_ConfigInt   n32g45x_usart.o
-    0x0801185a   0x0801185a   0x00000018   Code   RO         4566    i.USART_Enable      n32g45x_usart.o
-    0x08011872   0x08011872   0x0000001a   Code   RO         4573    i.USART_GetFlagStatus  n32g45x_usart.o
-    0x0801188c   0x0801188c   0x00000054   Code   RO         4574    i.USART_GetIntStatus  n32g45x_usart.o
-    0x080118e0   0x080118e0   0x000000c8   Code   RO         4575    i.USART_Init        n32g45x_usart.o
-    0x080119a8   0x080119a8   0x0000000a   Code   RO         4576    i.USART_ReceiveData  n32g45x_usart.o
-    0x080119b2   0x080119b2   0x00000008   Code   RO         4578    i.USART_SendData    n32g45x_usart.o
-    0x080119ba   0x080119ba   0x00000058   Code   RO         5020    i.UartConfiguration  usart.o
-    0x08011a12   0x08011a12   0x00000004   Code   RO         4810    i.UsageFault_Handler  n32g45x_it.o
-    0x08011a16   0x08011a16   0x00000002   PAD
-    0x08011a18   0x08011a18   0x00000010   Code   RO         4742    i.WWDG_SetCnt       n32g45x_wwdg.o
-    0x08011a28   0x08011a28   0x0000006c   Code   RO         5495    i.WaterFlow_GPIO_Init  waterflow.o
-    0x08011a94   0x08011a94   0x00000014   Code   RO         5129    i.WaterPump_OFF     relay.o
-    0x08011aa8   0x08011aa8   0x00000014   Code   RO         5130    i.WaterPump_ON      relay.o
-    0x08011abc   0x08011abc   0x00000058   Code   RO         4869    i.main              main.o
-    0x08011b14   0x08011b14   0x0000000a   Code   RO         5627    x$fpl$fpinit        fz_wm.l(fpinit.o)
-    0x08011b1e   0x08011b1e   0x00000040   Data   RO         2932    .constdata          n32g45x_rcc.o
-    0x08011b5e   0x08011b5e   0x00000002   PAD
-    0x08011b60   0x08011b60   0x00000020   Data   RO         5695    Region$$Table       anon$$obj.o
+    0x080102dc   0x080102dc   0x00000008   Code   RO         5691    .text               c_w.l(libspace.o)
+    0x080102e4   0x080102e4   0x0000000c   Code   RO         5752    .text               c_w.l(sys_exit.o)
+    0x080102f0   0x080102f0   0x00000002   Code   RO         5763    .text               c_w.l(use_no_semi.o)
+    0x080102f2   0x080102f2   0x00000000   Code   RO         5765    .text               c_w.l(indicate_semi.o)
+    0x080102f2   0x080102f2   0x00000002   PAD
+    0x080102f4   0x080102f4   0x00000138   Code   RO         5424    i.ADC1_Init         ntc.o
+    0x0801042c   0x0801042c   0x0000016c   Code   RO         5425    i.ADC2_Init         ntc.o
+    0x08010598   0x08010598   0x0000000a   Code   RO          222    i.ADC_AHB_Clock_Mode_Config  n32g45x_adc.o
+    0x080105a2   0x080105a2   0x00000002   PAD
+    0x080105a4   0x080105a4   0x0000006c   Code   RO          228    i.ADC_ConfigClk     n32g45x_adc.o
+    0x08010610   0x08010610   0x000000c8   Code   RO          234    i.ADC_ConfigRegularChannel  n32g45x_adc.o
+    0x080106d8   0x080106d8   0x00000024   Code   RO          236    i.ADC_Enable        n32g45x_adc.o
+    0x080106fc   0x080106fc   0x00000016   Code   RO          238    i.ADC_EnableDMA     n32g45x_adc.o
+    0x08010712   0x08010712   0x00000016   Code   RO          243    i.ADC_EnableSoftwareStartConv  n32g45x_adc.o
+    0x08010728   0x08010728   0x0000001a   Code   RO          246    i.ADC_GetCalibrationStatus  n32g45x_adc.o
+    0x08010742   0x08010742   0x00000012   Code   RO          250    i.ADC_GetFlagStatusNew  n32g45x_adc.o
+    0x08010754   0x08010754   0x0000006c   Code   RO          255    i.ADC_Init          n32g45x_adc.o
+    0x080107c0   0x080107c0   0x00000012   Code   RO          257    i.ADC_InitStruct    n32g45x_adc.o
+    0x080107d2   0x080107d2   0x0000000a   Code   RO          258    i.ADC_PLL_Clock_Mode_Config  n32g45x_adc.o
+    0x080107dc   0x080107dc   0x0000001c   Code   RO          263    i.ADC_StartCalibration  n32g45x_adc.o
+    0x080107f8   0x080107f8   0x00000004   Code   RO         4803    i.BusFault_Handler  n32g45x_it.o
+    0x080107fc   0x080107fc   0x000000bc   Code   RO         4985    i.Close_Fun         mode_fun.o
+    0x080108b8   0x080108b8   0x00000020   Code   RO         5324    i.Compressor_OFF    relay.o
+    0x080108d8   0x080108d8   0x00000020   Code   RO         5325    i.Compressor_ON     relay.o
+    0x080108f8   0x080108f8   0x0000013c   Code   RO         5106    i.Cool_Fun          cool_mode.o
+    0x08010a34   0x08010a34   0x000001b4   Code   RO         1137    i.DMA_DeInit        n32g45x_dma.o
+    0x08010be8   0x08010be8   0x00000018   Code   RO         1138    i.DMA_EnableChannel  n32g45x_dma.o
+    0x08010c00   0x08010c00   0x0000003c   Code   RO         1142    i.DMA_Init          n32g45x_dma.o
+    0x08010c3c   0x08010c3c   0x0000001a   Code   RO         1145    i.DMA_StructInit    n32g45x_dma.o
+    0x08010c56   0x08010c56   0x00000002   Code   RO         4804    i.DebugMon_Handler  n32g45x_it.o
+    0x08010c58   0x08010c58   0x000000c8   Code   RO         5070    i.Deforest_Detect   deforest_mode.o
+    0x08010d20   0x08010d20   0x000000fc   Code   RO         5071    i.Deforest_Fun      deforest_mode.o
+    0x08010e1c   0x08010e1c   0x00000020   Code   RO         5610    i.EXTI0_IRQHandler  waterflow.o
+    0x08010e3c   0x08010e3c   0x0000000c   Code   RO         1899    i.EXTI_ClrITPendBit  n32g45x_exti.o
+    0x08010e48   0x08010e48   0x00000018   Code   RO         1903    i.EXTI_GetStatusFlag  n32g45x_exti.o
+    0x08010e60   0x08010e60   0x00000094   Code   RO         1904    i.EXTI_InitPeripheral  n32g45x_exti.o
+    0x08010ef4   0x08010ef4   0x00000018   Code   RO         1994    i.FLASH_Unlock      n32g45x_flash.o
+    0x08010f0c   0x08010f0c   0x00000014   Code   RO         5326    i.Fan_OFF           relay.o
+    0x08010f20   0x08010f20   0x00000014   Code   RO         5327    i.Fan_ON            relay.o
+    0x08010f34   0x08010f34   0x00000014   Code   RO         5328    i.FourWayValve_OFF  relay.o
+    0x08010f48   0x08010f48   0x00000014   Code   RO         5329    i.FourWayValve_ON   relay.o
+    0x08010f5c   0x08010f5c   0x00000040   Code   RO         2152    i.GPIO_ConfigEXTILine  n32g45x_gpio.o
+    0x08010f9c   0x08010f9c   0x00000116   Code   RO         2159    i.GPIO_InitPeripheral  n32g45x_gpio.o
+    0x080110b2   0x080110b2   0x00000004   Code   RO         2165    i.GPIO_ResetBits    n32g45x_gpio.o
+    0x080110b6   0x080110b6   0x00000004   Code   RO         2166    i.GPIO_SetBits      n32g45x_gpio.o
+    0x080110ba   0x080110ba   0x00000004   Code   RO         4805    i.HardFault_Handler  n32g45x_it.o
+    0x080110be   0x080110be   0x00000002   PAD
+    0x080110c0   0x080110c0   0x00000144   Code   RO         5130    i.Heat_Fun          heat_mode.o
+    0x08011204   0x08011204   0x00000004   Code   RO         4806    i.MemManage_Handler  n32g45x_it.o
+    0x08011208   0x08011208   0x00000060   Code   RO         4986    i.Mode_Init         mode_fun.o
+    0x08011268   0x08011268   0x00000002   Code   RO         4807    i.NMI_Handler       n32g45x_it.o
+    0x0801126a   0x0801126a   0x0000000c   Code   RO         5426    i.NTC_Init          ntc.o
+    0x08011276   0x08011276   0x00000002   PAD
+    0x08011278   0x08011278   0x00000070   Code   RO          170    i.NVIC_Init         misc.o
+    0x080112e8   0x080112e8   0x00000014   Code   RO          171    i.NVIC_PriorityGroupConfig  misc.o
+    0x080112fc   0x080112fc   0x0000004c   Code   RO         4987    i.Open_Fun          mode_fun.o
+    0x08011348   0x08011348   0x0000001c   Code   RO         2890    i.RCC_ConfigAdc1mClk  n32g45x_rcc.o
+    0x08011364   0x08011364   0x00000018   Code   RO         2891    i.RCC_ConfigAdcHclk  n32g45x_rcc.o
+    0x0801137c   0x0801137c   0x00000024   Code   RO         2892    i.RCC_ConfigAdcPllClk  n32g45x_rcc.o
+    0x080113a0   0x080113a0   0x00000018   Code   RO         2900    i.RCC_ConfigPclk1   n32g45x_rcc.o
+    0x080113b8   0x080113b8   0x00000018   Code   RO         2905    i.RCC_ConfigSysclk  n32g45x_rcc.o
+    0x080113d0   0x080113d0   0x00000020   Code   RO         2910    i.RCC_EnableAHBPeriphClk  n32g45x_rcc.o
+    0x080113f0   0x080113f0   0x00000020   Code   RO         2912    i.RCC_EnableAPB1PeriphClk  n32g45x_rcc.o
+    0x08011410   0x08011410   0x00000020   Code   RO         2914    i.RCC_EnableAPB2PeriphClk  n32g45x_rcc.o
+    0x08011430   0x08011430   0x0000010c   Code   RO         2924    i.RCC_GetClocksFreqValue  n32g45x_rcc.o
+    0x0801153c   0x0801153c   0x00000010   Code   RO         2928    i.RCC_GetSysclkSrc  n32g45x_rcc.o
+    0x0801154c   0x0801154c   0x00000074   Code   RO         5034    i.Receive_with_Panel  _communicate_with_panel.o
+    0x080115c0   0x080115c0   0x00000088   Code   RO         5332    i.Relay_Init        relay.o
+    0x08011648   0x08011648   0x00000002   Code   RO         4808    i.SVC_Handler       n32g45x_it.o
+    0x0801164a   0x0801164a   0x00000002   PAD
+    0x0801164c   0x0801164c   0x00000094   Code   RO         5035    i.Send_to_Panel     _communicate_with_panel.o
+    0x080116e0   0x080116e0   0x000000f4   Code   RO           13    i.SetSysClock       system_n32g45x.o
+    0x080117d4   0x080117d4   0x00000054   Code   RO           14    i.SetVDDDBKTrim     system_n32g45x.o
+    0x08011828   0x08011828   0x00000080   Code   RO         5154    i.Standby_Fun       standby_mode.o
+    0x080118a8   0x080118a8   0x00000054   Code   RO         4988    i.Start_Run         mode_fun.o
+    0x080118fc   0x080118fc   0x00000002   Code   RO         4809    i.SysTick_Handler   n32g45x_it.o
+    0x080118fe   0x080118fe   0x00000002   PAD
+    0x08011900   0x08011900   0x000000f4   Code   RO           16    i.SystemInit        system_n32g45x.o
+    0x080119f4   0x080119f4   0x00000168   Code   RO         5181    i.TIM6_IRQHandler   timer.o
+    0x08011b5c   0x08011b5c   0x00000006   Code   RO         3804    i.TIM_ClrIntPendingBit  n32g45x_tim.o
+    0x08011b62   0x08011b62   0x00000012   Code   RO         3826    i.TIM_ConfigInt     n32g45x_tim.o
+    0x08011b74   0x08011b74   0x00000006   Code   RO         3850    i.TIM_ConfigPrescaler  n32g45x_tim.o
+    0x08011b7a   0x08011b7a   0x00000016   Code   RO         3855    i.TIM_Enable        n32g45x_tim.o
+    0x08011b90   0x08011b90   0x00000022   Code   RO         3873    i.TIM_GetIntStatus  n32g45x_tim.o
+    0x08011bb2   0x08011bb2   0x0000001e   Code   RO         3885    i.TIM_InitTimBaseStruct  n32g45x_tim.o
+    0x08011bd0   0x08011bd0   0x00000158   Code   RO         3886    i.TIM_InitTimeBase  n32g45x_tim.o
+    0x08011d28   0x08011d28   0x0000003c   Code   RO         5427    i.Temp_get          ntc.o
+    0x08011d64   0x08011d64   0x0000007c   Code   RO         5182    i.Timer6_Init       timer.o
+    0x08011de0   0x08011de0   0x00000060   Code   RO         5219    i.USART2_IRQHandler  usart.o
+    0x08011e40   0x08011e40   0x00000094   Code   RO         5220    i.USART2_Init       usart.o
+    0x08011ed4   0x08011ed4   0x00000058   Code   RO         5221    i.USART3_IRQHandler  usart.o
+    0x08011f2c   0x08011f2c   0x00000090   Code   RO         5222    i.USART3_Init       usart.o
+    0x08011fbc   0x08011fbc   0x0000003c   Code   RO         5223    i.USART3_data_rec_update  usart.o
+    0x08011ff8   0x08011ff8   0x0000004a   Code   RO         4561    i.USART_ConfigInt   n32g45x_usart.o
+    0x08012042   0x08012042   0x00000018   Code   RO         4566    i.USART_Enable      n32g45x_usart.o
+    0x0801205a   0x0801205a   0x0000001a   Code   RO         4573    i.USART_GetFlagStatus  n32g45x_usart.o
+    0x08012074   0x08012074   0x00000054   Code   RO         4574    i.USART_GetIntStatus  n32g45x_usart.o
+    0x080120c8   0x080120c8   0x000000c8   Code   RO         4575    i.USART_Init        n32g45x_usart.o
+    0x08012190   0x08012190   0x0000000a   Code   RO         4576    i.USART_ReceiveData  n32g45x_usart.o
+    0x0801219a   0x0801219a   0x00000008   Code   RO         4578    i.USART_SendData    n32g45x_usart.o
+    0x080121a2   0x080121a2   0x00000058   Code   RO         5224    i.UartConfiguration  usart.o
+    0x080121fa   0x080121fa   0x00000004   Code   RO         4810    i.UsageFault_Handler  n32g45x_it.o
+    0x080121fe   0x080121fe   0x00000002   PAD
+    0x08012200   0x08012200   0x00000010   Code   RO         4742    i.WWDG_SetCnt       n32g45x_wwdg.o
+    0x08012210   0x08012210   0x0000006c   Code   RO         5612    i.WaterFlow_GPIO_Init  waterflow.o
+    0x0801227c   0x0801227c   0x0000001c   Code   RO         5333    i.WaterPump_OFF     relay.o
+    0x08012298   0x08012298   0x0000001c   Code   RO         5334    i.WaterPump_ON      relay.o
+    0x080122b4   0x080122b4   0x00000068   Code   RO         4869    i.main              main.o
+    0x0801231c   0x0801231c   0x0000000a   Code   RO         5750    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x08012326   0x08012326   0x00000040   Data   RO         2932    .constdata          n32g45x_rcc.o
+    0x08012366   0x08012366   0x00000002   PAD
+    0x08012368   0x08012368   0x00000020   Data   RO         5818    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08011b80, Size: 0x00001c48, Max: 0x00024000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08012388, Size: 0x00001c80, Max: 0x00024000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x08011b80   0x00000004   Data   RW           18    .data               system_n32g45x.o
-    0x20000004   0x08011b84   0x00000024   Data   RW         4980    .data               timer.o
-    0x20000028   0x08011ba8   0x00000010   Data   RW         5022    .data               usart.o
-    0x20000038   0x08011bb8   0x00000001   Data   RW         5131    .data               relay.o
-    0x20000039   0x08011bb9   0x00000001   PAD
-    0x2000003a   0x08011bba   0x00000011   Data   RW         5222    .data               ntc.o
-    0x2000004b   0x08011bcb   0x00000001   PAD
-    0x2000004c   0x08011bcc   0x00000022   Data   RW         5272    .data               mode_fun.o
-    0x2000006e   0x08011bee   0x00000007   Data   RW         5328    .data               _communicate_with_panel.o
-    0x20000075   0x08011bf5   0x00000001   PAD
-    0x20000076   0x08011bf6   0x00000004   Data   RW         5496    .data               waterflow.o
-    0x2000007a   0x08011bfa   0x00000002   PAD
-    0x2000007c        -       0x00000010   Zero   RW         4979    .bss                timer.o
-    0x2000008c        -       0x0000035c   Zero   RW         5021    .bss                usart.o
-    0x200003e8        -       0x00000060   Zero   RW         5569    .bss                c_w.l(libspace.o)
-    0x20000448        -       0x00000300   Zero   RW            2    HEAP                startup_n32g45x.o
-    0x20000748        -       0x00001500   Zero   RW            1    STACK               startup_n32g45x.o
+    0x20000000   0x08012388   0x00000004   Data   RW           18    .data               system_n32g45x.o
+    0x20000004   0x0801238c   0x00000019   Data   RW         4989    .data               mode_fun.o
+    0x2000001d   0x080123a5   0x00000007   Data   RW         5036    .data               _communicate_with_panel.o
+    0x20000024   0x080123ac   0x0000000a   Data   RW         5072    .data               deforest_mode.o
+    0x2000002e   0x080123b6   0x00000002   PAD
+    0x20000030   0x080123b8   0x0000001c   Data   RW         5184    .data               timer.o
+    0x2000004c   0x080123d4   0x00000010   Data   RW         5226    .data               usart.o
+    0x2000005c   0x080123e4   0x0000002a   Data   RW         5430    .data               ntc.o
+    0x20000086   0x0801240e   0x0000000a   Data   RW         5614    .data               waterflow.o
+    0x20000090        -       0x00000018   Zero   RW          265    .bss                n32g45x_adc.o
+    0x200000a8        -       0x00000010   Zero   RW         5183    .bss                timer.o
+    0x200000b8        -       0x0000035c   Zero   RW         5225    .bss                usart.o
+    0x20000414        -       0x0000000c   Zero   RW         5335    .bss                relay.o
+    0x20000420        -       0x00000060   Zero   RW         5692    .bss                c_w.l(libspace.o)
+    0x20000480        -       0x00000300   Zero   RW            2    HEAP                startup_n32g45x.o
+    0x20000780        -       0x00001500   Zero   RW            1    STACK               startup_n32g45x.o
 
 
 ==============================================================================
@@ -2133,30 +2227,36 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       272         64          0          7          0       1720   _communicate_with_panel.o
-        88         14          0          0          0        543   main.o
+       264         56          0          7          0       1720   _communicate_with_panel.o
+       316         38          0          0          0        763   cool_mode.o
+       452         72          0         10          0       1791   deforest_mode.o
+       324         44          0          0          0        767   heat_mode.o
+       104         20          0          0          0        551   main.o
        132         22          0          0          0       1875   misc.o
-      1636        234          0         34          0       5519   mode_fun.o
+       444         78          0         25          0       3184   mode_fun.o
+       606         32          0          0         24      11191   n32g45x_adc.o
+       546          8          0          0          0       5057   n32g45x_dma.o
        184         16          0          0          0       2531   n32g45x_exti.o
         24         12          0          0          0        583   n32g45x_flash.o
        350          4          0          0          0       4464   n32g45x_gpio.o
         24          0          0          0          0       3897   n32g45x_it.o
-       396         58         64          0          0       7849   n32g45x_rcc.o
+       516         80         64          0          0      10689   n32g45x_rcc.o
        460         30          0          0          0       5824   n32g45x_tim.o
        426         12          0          0          0       7042   n32g45x_usart.o
         16          6          0          0          0        614   n32g45x_wwdg.o
-         0          0          0         17          0        992   ntc.o
-       344         70          0          1          0       4978   relay.o
+       748         62          0         42          0       4264   ntc.o
+       336         68          0          0         12       5602   relay.o
+       128         14          0          0          0        650   standby_mode.o
         64         26        408          0       6144        960   startup_n32g45x.o
-       572         78          0          4          0     344413   system_n32g45x.o
-       476         78          0         36         16       2034   timer.o
+       572         78          0          4          0     376581   system_n32g45x.o
+       484         72          0         28         16       1929   timer.o
        624         80          0         16        860       5503   usart.o
-       140          8          0          4          0       1499   waterflow.o
+       140          8          0         10          0       1963   waterflow.o
 
     ----------------------------------------------------------------------
-      6242        812        506        124       7020     402840   Object Totals
+      8296        938        506        144       7056     459995   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        14          0          2          5          0          0   (incl. Padding)
+        12          0          2          2          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -2185,8 +2285,8 @@ Image component sizes
         10          0          0          0          0        116   fpinit.o
 
     ----------------------------------------------------------------------
-       292         16          0          0         96        700   Library Totals
-         6          0          0          0          0          0   (incl. Padding)
+       294         16          0          0         96        700   Library Totals
+         8          0          0          0          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -2196,7 +2296,7 @@ Image component sizes
         10          0          0          0          0        116   fz_wm.l
 
     ----------------------------------------------------------------------
-       292         16          0          0         96        700   Library Totals
+       294         16          0          0         96        700   Library Totals
 
     ----------------------------------------------------------------------
 
@@ -2205,15 +2305,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      6534        828        506        124       7116     396984   Grand Totals
-      6534        828        506        124       7116     396984   ELF Image Totals
-      6534        828        506        124          0          0   ROM Totals
+      8590        954        506        144       7152     451439   Grand Totals
+      8590        954        506        144       7152     451439   ELF Image Totals
+      8590        954        506        144          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                 7040 (   6.88kB)
-    Total RW  Size (RW Data + ZI Data)              7240 (   7.07kB)
-    Total ROM Size (Code + RO Data + RW Data)       7164 (   7.00kB)
+    Total RO  Size (Code + RO Data)                 9096 (   8.88kB)
+    Total RW  Size (RW Data + ZI Data)              7296 (   7.13kB)
+    Total ROM Size (Code + RO Data + RW Data)       9240 (   9.02kB)
 
 ==============================================================================
 

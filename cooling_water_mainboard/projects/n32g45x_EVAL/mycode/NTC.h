@@ -25,20 +25,35 @@
 #define Compressor_AD_Port                GPIOB
 #define Compressor_AD_Pin                 GPIO_PIN_1
 
+
+
+typedef struct
+{
+	u8 Error;
+	u16 Runtime;
+    u8 Temp_Index;
+}TempSensor_t;
+
+
+
 extern u16 ADC1_Value[2];
 extern u16 ADC2_Value[4];
 
 extern const unsigned long _5K_DianZu[150];
 extern const unsigned long _50K_DianZu[190];
-extern u8 ExhalentSiphonTemp_Index;         // 出水管温度表索引，实际温度需要-40
-extern u8 InnerDiskTemp_Index;         // 内盘温度表索引，实际温度需要-40
-extern u8 OuterCoilTemp_Index;         // 外盘管温度表索引，实际温度需要-40
-extern u8 LoopTemp1_Index;         // 环温NTC1温度表索引，实际温度需要-40
-extern u8 LoopTemp2_Index;         // 环温NTC2温度表索引，实际温度需要-40
+
+
+extern TempSensor_t ExhalentSiphon;
+extern TempSensor_t OuterCoil;
+extern TempSensor_t InnerDisk;
+extern TempSensor_t LoopTemp1;
+extern TempSensor_t LoopTemp2;
 
 
 
 void NTC_Init(void);
+u8 Temp_get_fun(const unsigned long *temp_table, u16 table_size, u16 ref_resistance, u16 adc_value);
+void Temp_get(void);
 
 #endif
 

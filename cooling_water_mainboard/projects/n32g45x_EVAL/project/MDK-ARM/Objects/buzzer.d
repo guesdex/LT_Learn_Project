@@ -50,3 +50,7 @@
 .\objects\buzzer.o: ..\..\mycode\WaterFlow.h
 .\objects\buzzer.o: ..\..\mycode\IAP.h
 .\objects\buzzer.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\buzzer.o: ..\..\mycode\Standby_Mode.h
+.\objects\buzzer.o: ..\..\mycode\Cool_Mode.h
+.\objects\buzzer.o: ..\..\mycode\Heat_Mode.h
+.\objects\buzzer.o: ..\..\mycode\Deforest_Mode.h

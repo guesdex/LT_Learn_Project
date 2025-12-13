@@ -11,8 +11,6 @@ u8 buzzer_on_flag = 0;
 u32 Pulse_cnt_ms = 0;   
 u32 Run_Time = 0;
 u32 Buzzer_time = 0;
-u32 CompressorClose_time = 180000;     // 压缩机关闭时间，关闭压缩机后等待180s再开启
-u32 CompressorOpen_time = 120000;      // 压缩机开启时间，开启压缩机后等待120s再关闭
 
 
 
@@ -103,13 +101,13 @@ void TIM6_IRQHandler(void)
             {
                 Buzzer_time++;
             }
-            if(CompressorClose_time < 1000000)
+            if(Compressor.Close_time < 1000000 && Compressor.Run_flag == 0)
             {
-                CompressorClose_time++;
+                Compressor.Close_time++;
             }
-            if(CompressorOpen_time < 1000000)
+            if(Compressor.Open_time < 1000000 && Compressor.Run_flag == 1)
             {
-                CompressorOpen_time++;
+                Compressor.Open_time++;
             }
         }
     }

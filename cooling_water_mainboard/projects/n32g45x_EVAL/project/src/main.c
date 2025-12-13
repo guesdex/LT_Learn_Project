@@ -1,7 +1,6 @@
 #include "main.h"
 
 
-u8 Relay_flag = 0;
 
 int main()
 {
@@ -12,6 +11,7 @@ int main()
 //    Buzzer_Init();
     Timer6_Init();
     
+    NTC_Init();
     Relay_Init();
     WaterFlow_GPIO_Init();
 
@@ -22,11 +22,12 @@ int main()
 
     FLASH_Unlock();             // 解锁FLASH编程擦除控制器
 
+    Compressor.Close_time = 180000;
     while(1)
     {
         USART3_data_rec_update();
         Receive_with_Panel();
-        Run_Fun();
+        Start_Run();
 
 
         if(Buzzer_time > 1000)

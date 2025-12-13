@@ -27,6 +27,17 @@
 #define Compressor_Pin                         GPIO_PIN_8
 
 
+typedef struct
+{
+    u8 Run_flag;  // 运行标志位
+    u32 Open_time; // 开启时间
+    u32 Close_time; // 关闭时间
+}Relay_t;
+
+extern Relay_t Compressor;
+
+
+
 void Relay_Init(void);
 void AirValve_ON(void);
 void AirValve_OFF(void);

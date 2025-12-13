@@ -1,5 +1,4 @@
 .\objects\ntc.o: ..\..\mycode\NTC.c
-.\objects\ntc.o: ..\inc\main.h
 .\objects\ntc.o: ..\..\..\..\firmware\CMSIS\device\n32g45x.h
 .\objects\ntc.o: ..\..\..\..\firmware\CMSIS\core\core_cm4.h
 .\objects\ntc.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -38,15 +37,4 @@
 .\objects\ntc.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h
 .\objects\ntc.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h
 .\objects\ntc.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h
-.\objects\ntc.o: ..\..\mycode\usart.h
-.\objects\ntc.o: ..\..\mycode\Relay.h
-.\objects\ntc.o: ..\..\mycode\delay.h
-.\objects\ntc.o: ..\..\mycode\Timer.h
 .\objects\ntc.o: ..\..\mycode\NTC.h
-.\objects\ntc.o: ..\..\mycode\Mode_Fun.h
-.\objects\ntc.o: ..\..\mycode\_Communicate_with_Panel.h
-.\objects\ntc.o: ..\..\mycode\Buzzer.h
-.\objects\ntc.o: ..\..\mycode\Flash_RD.h
-.\objects\ntc.o: ..\..\mycode\WaterFlow.h
-.\objects\ntc.o: ..\..\mycode\IAP.h
-.\objects\ntc.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

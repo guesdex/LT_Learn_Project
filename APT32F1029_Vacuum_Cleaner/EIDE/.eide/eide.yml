@@ -1,0 +1,102 @@
+version: "4.1"
+name: APT32F1029_Vacuum_Cleaner
+type: RISC-V
+deviceName: null
+packDir: null
+srcDirs:
+  - ../Source
+  - ../Source/mycode
+virtualFolder:
+  name: <virtual_root>
+  files: []
+  folders:
+    - name: User
+      files:
+        - path: ../Source/apt32f102_initial.c
+        - path: ../Source/apt32f102_interrupt.c
+        - path: ../Source/main.c
+      folders: []
+    - name: FWlib
+      files:
+        - path: ../Source/FWlib/apt32f102_adc.c
+        - path: ../Source/FWlib/apt32f102_bt.c
+        - path: ../Source/FWlib/apt32f102_coret.c
+        - path: ../Source/FWlib/apt32f102_countera.c
+        - path: ../Source/FWlib/apt32f102_crc.c
+        - path: ../Source/FWlib/apt32f102_ept.c
+        - path: ../Source/FWlib/apt32f102_et.c
+        - path: ../Source/FWlib/apt32f102_gpio.c
+        - path: ../Source/FWlib/apt32f102_gpt.c
+        - path: ../Source/FWlib/apt32f102_hwdiv.c
+        - path: ../Source/FWlib/apt32f102_i2c.c
+        - path: ../Source/FWlib/apt32f102_ifc.c
+        - path: ../Source/FWlib/apt32f102_iostring.c
+        - path: ../Source/FWlib/apt32f102_lpt.c
+        - path: ../Source/FWlib/apt32f102_rtc.c
+        - path: ../Source/FWlib/apt32f102_sio.c
+        - path: ../Source/FWlib/apt32f102_spi.c
+        - path: ../Source/FWlib/apt32f102_syscon.c
+        - path: ../Source/FWlib/apt32f102_tkey_parameter.c
+        - path: ../Source/FWlib/apt32f102_uart.c
+        - path: ../Source/FWlib/apt32f102_wwdt.c
+      folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: 3e7f61d4a9fff54ac7eb483e19e5b270
+targets:
+  Debug:
+    cppPreprocessAttrs:
+      defineList: []
+      incList:
+        - ../Source
+        - ../Source/include
+        - ../Source/arch
+        - ../Source/drivers
+        - ../Source/FWlib
+      libList:
+        - ../Source/include
+    excludeList: []
+    toolchain: RISCV_GCC
+    toolchainConfigMap:
+      RISCV_GCC:
+        linkerScriptPath: undefined.lds
+        options:
+          version: 2
+          afterBuildTasks: []
+          asm-compiler:
+            ASM_FLAGS: -Wl,-Bstatic
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            CXX_FLAGS: ""
+            C_FLAGS: -Wl,-Bstatic
+            language-c: c11
+            language-cpp: c++11
+            one-elf-section-per-data: true
+            one-elf-section-per-function: true
+            optimization: level-debug
+            warnings: all-warnings
+          global:
+            abi: ilp32
+            arch: rv32imac
+            code-model: medlow
+            misc-control: --specs=nosys.specs --specs=nano.specs
+            output-debug-info: enable
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            LD_FLAGS: -Wl,--cref -Wl,--no-relax -nostartfiles
+            LIB_FLAGS: ""
+            output-format: elf
+            remove-unused-input-sections: true
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+    uploader: JLink

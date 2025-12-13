@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Session Name="E:\07_git_STDLibs\APT32F102\Source\apt32f102.cdkws">
+  <int Value="1" Name="m_selectedTab"/>
+  <wxString Value="E:\07_git_STDLibs\APT32F102\Source\apt32f102.cdkws" Name="m_workspaceName"/>
+  <TabInfoArray Name="TabInfoArray">
+    <TabInfo>
+      <wxString Value="E:\07_git_STDLibs\APT32F102\Source\drivers\apt32f102.c" Name="FileName"/>
+      <wxString Value="apt32f102" Name="ProjectName"/>
+      <int Value="61" Name="FirstVisibleLine"/>
+      <int Value="88" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+    <TabInfo>
+      <wxString Value="E:\07_git_STDLibs\APT32F102\doc\APT32F102_Lib_Fix_Log.md" Name="FileName"/>
+      <wxString Value="apt32f102" Name="ProjectName"/>
+      <int Value="0" Name="FirstVisibleLine"/>
+      <int Value="4" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+    <TabInfo>
+      <wxString Value="E:\07_git_STDLibs\APT32F102\doc\APT32F102_TKLib_Version.md" Name="FileName"/>
+      <wxString Value="apt32f102" Name="ProjectName"/>
+      <int Value="0" Name="FirstVisibleLine"/>
+      <int Value="0" Name="CurrentLine"/>
+      <wxArrayString Name="Bookmarks"/>
+      <IntVector Name="CollapsedFolds"/>
+    </TabInfo>
+  </TabInfoArray>
+  <SerializedObject Name="m_breakpoints">
+    <long Value="0" Name="Count"/>
+  </SerializedObject>
+</Session>
