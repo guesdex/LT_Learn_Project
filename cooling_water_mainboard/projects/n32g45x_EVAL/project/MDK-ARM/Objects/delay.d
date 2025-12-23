@@ -1,5 +1,4 @@
-.\objects\delay.o: ..\..\bsp\src\delay.c
-.\objects\delay.o: ..\..\mycode\delay.h
+.\objects\delay.o: ..\..\mycode\delay.c
 .\objects\delay.o: ..\..\..\..\firmware\CMSIS\device\n32g45x.h
 .\objects\delay.o: ..\..\..\..\firmware\CMSIS\core\core_cm4.h
 .\objects\delay.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -38,3 +37,4 @@
 .\objects\delay.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_wwdg.h
 .\objects\delay.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\n32g45x_tsc.h
 .\objects\delay.o: ..\..\..\..\firmware\n32g45x_std_periph_driver\inc\misc.h
+.\objects\delay.o: ..\..\mycode\delay.h

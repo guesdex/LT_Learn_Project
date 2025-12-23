@@ -64,16 +64,20 @@ void systick_delay_us(u32 nus)
  */
 void systick_delay_ms(u16 nms)
 {                 
-    u32 temp;
-  SysTick_CLKSourceConfig(SysTick_CLKSource_HCLK);  //select system clock   
-    SysTick->LOAD=(u32)nms*((SystemCoreClock/1000000)*1000);//time relode(SysTick->LOAD is 24bit)
-    SysTick->VAL =0x00;           //clear timer value
-    SysTick->CTRL|=SysTick_CTRL_ENABLE_Msk ;          //Start countdown  
-    do
+//    u32 temp;
+//		SysTick_CLKSourceConfig(SysTick_CLKSource_HCLK);  //select system clock   
+//    SysTick->LOAD=(u32)nms*((SystemCoreClock/1000000)*1000);//time relode(SysTick->LOAD is 24bit)
+//    SysTick->VAL =0x00;           //clear timer value
+//    SysTick->CTRL|=SysTick_CTRL_ENABLE_Msk ;          //Start countdown  
+//    do
+//    {
+//        temp=SysTick->CTRL;
+//    }
+//    while(temp&0x01&&!(temp&(1<<16)));//wait for the time reach    
+//    SysTick->CTRL&=~SysTick_CTRL_ENABLE_Msk;       //close the count
+//    SysTick->VAL =0X00;       //clear timer value 
+    for(u16 i=0;i<nms;i++)
     {
-        temp=SysTick->CTRL;
-    }
-    while(temp&0x01&&!(temp&(1<<16)));//wait for the time reach    
-    SysTick->CTRL&=~SysTick_CTRL_ENABLE_Msk;       //close the count
-    SysTick->VAL =0X00;       //clear timer value               
+        systick_delay_us(1000);
+    } 	
 } 

@@ -134,10 +134,10 @@
             <RunIndependent>0</RunIndependent>
             <UpdateFlashBeforeDebugging>1</UpdateFlashBeforeDebugging>
             <Capability>1</Capability>
-            <DriverSelection>4099</DriverSelection>
+            <DriverSelection>4101</DriverSelection>
           </Flash1>
           <bUseTDR>0</bUseTDR>
-          <Flash2>BIN\CMSIS_AGDI.dll</Flash2>
+          <Flash2>STLink\ST-LINKIII-KEIL_SWO.dll</Flash2>
           <Flash3>"" ()</Flash3>
           <Flash4></Flash4>
           <pFcarmOut></pFcarmOut>
@@ -554,11 +554,6 @@
               <FilePath>..\src\main.c</FilePath>
             </File>
             <File>
-              <FileName>delay.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\bsp\src\delay.c</FilePath>
-            </File>
-            <File>
               <FileName>Mode_Fun.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\mycode\Mode_Fun.c</FilePath>
@@ -602,6 +597,11 @@
               <FileName>Standby_Mode.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\mycode\Standby_Mode.c</FilePath>
+            </File>
+            <File>
+              <FileName>delay.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mycode\delay.c</FilePath>
             </File>
           </Files>
         </Group>

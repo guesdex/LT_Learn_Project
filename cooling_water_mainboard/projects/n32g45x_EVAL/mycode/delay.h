@@ -1,43 +1,30 @@
-/*****************************************************************************
- * Copyright (c) 2019, Nations Technologies Inc.
- *
- * All rights reserved.
- * ****************************************************************************
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions are met:
- *
- * - Redistributions of source code must retain the above copyright notice,
- * this list of conditions and the disclaimer below.
- *
- * Nations' name may not be used to endorse or promote products derived from
- * this software without specific prior written permission.
- *
- * DISCLAIMER: THIS SOFTWARE IS PROVIDED BY NATIONS "AS IS" AND ANY EXPRESS OPT
- * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
- * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT ARE
- * DISCLAIMED. IN NO EVENT SHALL NATIONS BE LIABLE FOR ANY DIRECT, INDIRECT,
- * INCIDENTAL, SPECIAL, EXEMPLARY, OPT CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
- * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OPT SERVICES; LOSS OF USE, DATA,
- * OPT PROFITS; OPT BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
- * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OPT TORT (INCLUDING
- * NEGLIGENCE OPT OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
- * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- * ****************************************************************************/
-
-/**
- * @file delay.h
- * @author Nations
- * @version v1.0.0
- *
- * @copyright Copyright (c) 2019, Nations Technologies Inc. All rights reserved.
- */
+/************************************************************************************
+ * @file    	delay.h
+ * @brief   	系统延时头文件
+ * @author  	Jie
+ * @version 	1.0
+ * @date    	2025-12-15
+ * @note    	
+ ***********************************************************************************/
 #ifndef __DELAY_H__
 #define __DELAY_H__
-#include "n32g45x.h"
 
-void systick_delay_us(u32 nus);
-void systick_delay_ms(u16 nms);
-// void delay_us(u32 nus);
-// void delay_ms(u16 nms);
-#endif /* __DELAY_H__ */
+/***************************** 1. 包含头文件 ****************************************/
+
+
+/***************************** 2. 宏定义 ********************************************/
+#define DELAY_MAX_MS    50                  //最大延时时间：50ms
+
+/***************************** 3. 类型定义（typedef/枚举/结构体）**********************/
+
+
+/***************************** 4. 外部变量声明 ****************************************/
+
+
+/***************************** 5. 函数声明 ********************************************/
+void systick_delay_us(unsigned int nus);
+void systick_delay_ms(unsigned int nms);
+void systick_delay_s(unsigned int ns);
+
+#endif
+
