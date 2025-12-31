@@ -30,5 +30,7 @@
 .\objects\cv_detection.o: ..\..\firmware\n32g430_std_periph_driver\inc\n32g430_wwdg.h
 .\objects\cv_detection.o: ..\..\firmware\n32g430_std_periph_driver\inc\n32g430_beeper.h
 .\objects\cv_detection.o: ..\..\firmware\n32g430_std_periph_driver\inc\misc.h
+.\objects\cv_detection.o: ..\mycode\bsp_timer.h
 .\objects\cv_detection.o: ..\mycode\CV_Detection.h
 .\objects\cv_detection.o: ..\mycode\My_IIC.h
+.\objects\cv_detection.o: ..\mycode\LED.h

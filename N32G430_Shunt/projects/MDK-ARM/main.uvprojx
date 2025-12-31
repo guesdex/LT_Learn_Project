@@ -479,29 +479,54 @@
               <FilePath>.\main.c</FilePath>
             </File>
             <File>
-              <FileName>My_IIC.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\mycode\My_IIC.c</FilePath>
-            </File>
-            <File>
-              <FileName>My_IIC.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\mycode\My_IIC.h</FilePath>
-            </File>
-            <File>
               <FileName>main.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\main.h</FilePath>
             </File>
             <File>
-              <FileName>CV_Detection.c</FileName>
+              <FileName>zero_current_detect.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\mycode\CV_Detection.c</FilePath>
+              <FilePath>..\mycode\zero_current_detect.c</FilePath>
             </File>
             <File>
-              <FileName>CV_Detection.h</FileName>
+              <FileName>zero_current_detect.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\mycode\CV_Detection.h</FilePath>
+              <FilePath>..\mycode\zero_current_detect.h</FilePath>
+            </File>
+            <File>
+              <FileName>calibrate.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\mycode\calibrate.c</FilePath>
+            </File>
+            <File>
+              <FileName>calibrate.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\mycode\calibrate.h</FilePath>
+            </File>
+            <File>
+              <FileName>battery_detect.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\mycode\battery_detect.c</FilePath>
+            </File>
+            <File>
+              <FileName>led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\mycode\led.c</FilePath>
+            </File>
+            <File>
+              <FileName>sq52201_iic.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\mycode\sq52201_iic.c</FilePath>
+            </File>
+            <File>
+              <FileName>calibrate_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\mycode\calibrate_flash.c</FilePath>
+            </File>
+            <File>
+              <FileName>calibrate_flash.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\mycode\calibrate_flash.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -542,6 +567,11 @@
               <FileName>bsp_wwdg.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\mycode\bsp_wwdg.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\mycode\bsp_config.h</FilePath>
             </File>
           </Files>
         </Group>

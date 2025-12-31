@@ -30,8 +30,12 @@
 .\objects\main.o: ..\..\firmware\n32g430_std_periph_driver\inc\n32g430_wwdg.h
 .\objects\main.o: ..\..\firmware\n32g430_std_periph_driver\inc\n32g430_beeper.h
 .\objects\main.o: ..\..\firmware\n32g430_std_periph_driver\inc\misc.h
+.\objects\main.o: ..\mycode\bsp_wwdg.h
+.\objects\main.o: ..\mycode\bsp_config.h
 .\objects\main.o: ..\mycode\sys_delay.h
 .\objects\main.o: ..\mycode\bsp_usart.h
 .\objects\main.o: ..\mycode\bsp_timer.h
-.\objects\main.o: ..\mycode\My_IIC.h
-.\objects\main.o: ..\mycode\CV_Detection.h
+.\objects\main.o: ..\mycode\sq52201_iic.h
+.\objects\main.o: ..\mycode\battery_detect.h
+.\objects\main.o: ..\mycode\led.h
+.\objects\main.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h

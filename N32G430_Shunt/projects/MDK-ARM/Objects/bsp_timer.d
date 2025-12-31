@@ -30,4 +30,7 @@
 .\objects\bsp_timer.o: ..\..\firmware\n32g430_std_periph_driver\inc\n32g430_wwdg.h
 .\objects\bsp_timer.o: ..\..\firmware\n32g430_std_periph_driver\inc\n32g430_beeper.h
 .\objects\bsp_timer.o: ..\..\firmware\n32g430_std_periph_driver\inc\misc.h
+.\objects\bsp_timer.o: ..\mycode\bsp_config.h
 .\objects\bsp_timer.o: ..\mycode\bsp_timer.h
+.\objects\bsp_timer.o: ..\TIM_Src\timer_common.h
+.\objects\bsp_timer.o: ..\TIM_Src\BSTIM_common.h

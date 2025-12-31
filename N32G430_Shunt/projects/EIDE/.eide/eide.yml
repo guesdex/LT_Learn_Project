@@ -53,6 +53,7 @@ targets:
         - ../mycode
         - .cmsis/include
         - ../MDK-ARM/RTE/_N32g430
+        - ../TIM_Src
       libList: []
     excludeList:
       - <virtual_root>/FWLB/n32g430_i2c.c

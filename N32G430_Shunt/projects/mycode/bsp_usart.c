@@ -1,5 +1,6 @@
 #include "n32g430.h"
 #include "bsp_usart.h"
+#include "stdio.h"
 
 
 
@@ -73,7 +74,7 @@ void USARTz_Init(uint32_t BaudRate)
 
 
 
-void    USARTy_RCC_Configuration(void)
+void USARTy_RCC_Configuration(void)
 {
     /* Enable GPIO clock */
 	RCC_AHB_Peripheral_Clock_Enable(USARTy_GPIO_CLK);
@@ -139,11 +140,16 @@ void USARTy_Init(uint32_t BaudRate)
     /* Enable the USARTy and USARTz */
     USART_Enable(USARTy);
 }
-// int fputc(int ch, FILE* f)
-// {
-//     USART_Data_Send(USART2, (uint8_t)ch);
-//     while (USART_Flag_Status_Get(USART2, USART_FLAG_TXDE) == RESET);
 
-//     return (ch);
-// }
+
+
+
+
+
+int fputc(int ch, FILE* f)
+{
+    USART_Data_Send(USART2, (uint8_t)ch);
+
+    return (ch);
+}
 

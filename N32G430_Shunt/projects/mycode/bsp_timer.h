@@ -19,9 +19,14 @@
 
 
 /***************************** 4. 外部变量声明 ****************************************/
-
+extern __IO u32 test_count;
+extern __IO u32 CV_Detection_time;
+extern __IO u32 led_time;
+extern __IO u8 led_sw;
 
 /***************************** 5. 函数声明 ********************************************/
+void timer6_init(void);
+
 
 
 #endif

@@ -31,3 +31,4 @@
 .\objects\bsp_usart.o: ..\..\firmware\n32g430_std_periph_driver\inc\n32g430_beeper.h
 .\objects\bsp_usart.o: ..\..\firmware\n32g430_std_periph_driver\inc\misc.h
 .\objects\bsp_usart.o: ..\mycode\bsp_usart.h
+.\objects\bsp_usart.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
