@@ -37,8 +37,11 @@
 .\objects\ms32c001_it.o: ..\..\mycode\prj.h
 .\objects\ms32c001_it.o: ..\..\mycode\bsp_adc.h
 .\objects\ms32c001_it.o: ..\..\mycode\bsp_gpio.h
+.\objects\ms32c001_it.o: ..\..\mycode\bsp_iwdg.h
 .\objects\ms32c001_it.o: ..\..\mycode\key.h
 .\objects\ms32c001_it.o: ..\..\mycode\pwm_heat.h
 .\objects\ms32c001_it.o: ..\..\mycode\Power_Voltage_Lib.h
 .\objects\ms32c001_it.o: ..\..\mycode\charge.h
+.\objects\ms32c001_it.o: ..\..\mycode\read_1V2.h
 .\objects\ms32c001_it.o: ..\..\mycode\display.h
+.\objects\ms32c001_it.o: ..\..\mycode\bat_management.h

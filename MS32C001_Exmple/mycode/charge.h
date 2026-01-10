@@ -24,15 +24,18 @@
 
 #define PORT_CHRG_EN    GPIOA
 #define PIN_CHRG_EN     LL_GPIO_PIN_4
-#define CHARGE_EN       {LL_GPIO_SetPinMode(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_MODE_INPUT);LL_GPIO_SetPinPull(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_PULL_NO);}         // 开启充电，充电电流500mA
-#define CHARGE_DIS      {LL_GPIO_SetPinMode(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_MODE_OUTPUT);LL_GPIO_SetOutputPin(PORT_CHRG_EN, PIN_CHRG_EN);}                       // 关闭充电，
-#define CHARGE_NONE     {LL_GPIO_SetPinMode(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_MODE_OUTPUT);LL_GPIO_SetPinPull(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_PULL_DOWN);}      // 充电电流放大，可达到1.5A
+#define CHARGE_EN()       {LL_GPIO_SetPinMode(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_MODE_INPUT);LL_GPIO_SetPinPull(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_PULL_NO);}         // 开启充电，充电电流500mA
+#define CHARGE_DIS()      {LL_GPIO_SetPinMode(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_MODE_OUTPUT);LL_GPIO_SetOutputPin(PORT_CHRG_EN, PIN_CHRG_EN);}                       // 关闭充电，
+#define CHARGE_NONE()     {LL_GPIO_SetPinMode(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_MODE_OUTPUT);LL_GPIO_SetPinPull(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_PULL_DOWN);}      // 充电电流放大，可达到1.5A
+
+
+#define BAT_Level_MAX (sizeof(BAT_PERCENT_TAB)-1)   // 电池等级最大索引值
 
 /***************************** 3. 类型定义（typedef/枚举/结构体）**********************/
 
 
 /***************************** 4. 外部变量声明 ****************************************/
-
+extern const uint8_t BAT_PERCENT_TAB[21];       // 电池等级对应百分比表
 
 /***************************** 5. 函数声明 ********************************************/
 

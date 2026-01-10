@@ -4,6 +4,12 @@
 #include "pwm_heat.h"
 
 
+_mainFlag flag_Time1;
+uint8_t time_cnt_1ms = 0;
+uint8_t time_cnt_2ms = 0;
+uint8_t time_cnt_10ms = 0;
+
+
 /**
   * @brief  Configure TIM1.
   * @param  None
@@ -74,10 +80,6 @@ void APP_ConfigTIM14(void)
 }
 
 
-uint8_t time_cnt_1ms = 0;
-uint8_t time_cnt_10ms = 0;
-uint8_t time_1ms_flag = 0;
-uint8_t time_10ms_flag = 0;
 
 /**
   * @brief  TIM1 UPDATE interrupt handling callback program
@@ -89,16 +91,26 @@ void APP_UpdateCallback(void)           // 50us进一次
     My_Uart_TimerInt_Tx_Drv();
     PWM_Heat();
     if(time_cnt_1ms<0xff) time_cnt_1ms++;
+    if(time_cnt_2ms<0xff) time_cnt_2ms++;
     if(time_cnt_10ms<0xff) time_cnt_10ms++;
 }
 
 
+/**
+ * @brief  设置并清除时间标志位
+ * @param  None
+ * @retval None
+ * @note   1ms标志位：20次中断为1ms，2ms标志位：40次中断为1ms，10ms标志位：200次中断为1ms
+ * @warning 
+ */
 void Time_Set_and_Clear(void)
 {
-    time_1ms_flag=0;
-    time_10ms_flag=0;
-    if(time_cnt_1ms>=20) time_1ms_flag = 1;
-    if(time_cnt_10ms>=200) time_10ms_flag = 1;
+    F_TIME_1MS=0;
+    F_TIME_2MS=0;
+    F_TIME_10MS=0;
+    if(time_cnt_1ms>=20) time_cnt_1ms=0, F_TIME_1MS = 1;
+    if(time_cnt_2ms>=40) time_cnt_2ms=0, F_TIME_2MS = 1;
+    if(time_cnt_10ms>=200) time_cnt_10ms=0, F_TIME_10MS = 1;
 }
 
 

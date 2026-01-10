@@ -2,9 +2,6 @@
 #include "prj.h"
 
 
-#define PORT_UART_TX GPIOA
-#define PIN_UART_TX LL_GPIO_PIN_6
-
 void APP_GpioConfig(void)
 {
   /* Enable GPIOA clock */
@@ -48,11 +45,11 @@ void APP_GpioConfig(void)
 
 
   /* Configure UART_TX */
-  LL_GPIO_SetPinMode(PORT_UART_TX, PIN_UART_TX, LL_GPIO_MODE_OUTPUT);
+  LL_GPIO_SetPinMode(PORT_TEST_PIN, PIN_TEST_PIN, LL_GPIO_MODE_OUTPUT);
 
-  LL_GPIO_SetPinSpeed(PORT_UART_TX, PIN_UART_TX, LL_GPIO_SPEED_FREQ_VERY_HIGH);
+  LL_GPIO_SetPinSpeed(PORT_TEST_PIN, PIN_TEST_PIN, LL_GPIO_SPEED_FREQ_VERY_HIGH);
 
-  LL_GPIO_SetPinPull(PORT_UART_TX, PIN_UART_TX, LL_GPIO_PULL_UP);
+  LL_GPIO_SetPinPull(PORT_TEST_PIN, PIN_TEST_PIN, LL_GPIO_PULL_UP);
 
 
   /* Configure ADC1 */

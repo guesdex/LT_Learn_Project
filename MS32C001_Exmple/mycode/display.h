@@ -136,8 +136,43 @@ typedef union
     }Data_bit;
 }Data_t;
 
+
+typedef enum
+{
+    Dis_Index_OFF = 0,
+    Dis_Index_PowerUp,
+    Dis_Index_Swtich_On,
+    Dis_Index_Smoke,
+    Dis_Index_Smoke_Stop,
+    Dis_Index_Smoke_TimeOut,
+    Dis_Index_ChargerIn,
+    Dis_Index_ChargerOut,
+    Dis_Index_LowBat,
+    Dis_Index_Short,
+    Dis_Index_Open_Load,
+    Dis_Index_Error,
+    Dis_Index_Charge_OutMode,
+    Dis_Index_OutMode,
+    Dis_Index_Device_On,
+    Dis_Index_Device_Off,
+    Dis_Index_PreHeat,
+    Dis_Index_Discreet,
+    Dis_Index_OutMode_1,
+    Dis_Index_TEST_RGB,
+    Dis_Index_Smoke_TimeOut_1,
+}Dis_Index_Def;
+
+typedef enum
+{
+	DEVICE_OFF = 0,
+	DEVICE_ON,
+} Device_OnOff_Def;
+
+
 /***************************** 4. 外部变量声明 ****************************************/
 extern Data_t LED_Data[9];
+extern Dis_Index_Def Dis_Index;
+extern Device_OnOff_Def Device_OnOff;
 
 /***************************** 5. 函数声明 ********************************************/
 #define DIS_POINT_SHOW(x) {LED_POINT(_B,_4)=x;}

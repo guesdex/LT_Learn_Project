@@ -22,23 +22,59 @@ Dialog DLL:      TARMCM1.DLL V1.14.2.0
  
 <h2>Project:</h2>
 E:\LT\Learn_project\MS32C001_Exmple\Project\MDK-ARM\main.uvprojx
-Project File Date:  01/09/2026
+Project File Date:  01/10/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 6 (build 750)', folder: 'E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin'
 Build target 'Project'
-compiling bsp_gpio.c...
 compiling ms32c001_it.c...
-compiling main.c...
-compiling pwm_heat.c...
-compiling bsp_timer.c...
 compiling charge.c...
+..\..\mycode\charge.c(46): warning:  #174-D: expression has no effect
+          else F_CHARGE_IN == 1;
+..\..\mycode\charge.c(96): warning:  #223-D: function "Dis_Index_Set" declared implicitly
+              Dis_Index_Set(Dis_Index_ChargerIn,WorkTime_10mS_Cnt_SET_s(3));      // 上电时执行显示动画后，执行充电动�?3s
+..\..\mycode\charge.c(96): warning:  #223-D: function "WorkTime_10mS_Cnt_SET_s" declared implicitly
+              Dis_Index_Set(Dis_Index_ChargerIn,WorkTime_10mS_Cnt_SET_s(3));      // 上电时执行显示动画后，执行充电动�?3s
+..\..\mycode\charge.c(108): warning:  #223-D: function "Dis_Index_Set" declared implicitly
+              Dis_Index_Set(Dis_Index_ChargerOut,WorkTime_10mS_Cnt_SET_s(3));
+..\..\mycode\charge.c(108): warning:  #223-D: function "WorkTime_10mS_Cnt_SET_s" declared implicitly
+              Dis_Index_Set(Dis_Index_ChargerOut,WorkTime_10mS_Cnt_SET_s(3));
+..\..\mycode\charge.c(120): warning:  #223-D: function "Voltage_V_To_mV" declared implicitly
+  		if((CHARGE_STATUS_READ()==1)&&(Bat_Voltage_mV_Static>Voltage_V_To_mV(4.130)))       // 检测到充电完成且电池电压大�?4.130V
+..\..\mycode\charge.c: 6 warnings, 0 errors
+compiling key.c...
+..\..\mycode\key.c(46): warning:  #223-D: function "KEY_Read" declared implicitly
+  	if(KEY_Read()==0)                // 按键按下
+..\..\mycode\key.c(44): warning:  #177-D: variable "long_cnt"  was declared but never referenced
+  static uint8_t long_cnt=0;
+..\..\mycode\key.c: 2 warnings, 0 errors
+compiling bsp_gpio.c...
+compiling main.c...
+..\src\main.c(74): warning:  #177-D: variable "adc_value"  was declared but never referenced
+    uint16_t adc_value;
+..\src\main.c: 1 warning, 0 errors
 compiling bsp_usart.c...
+compiling bat_management.c...
+compiling bsp_timer.c...
+compiling display.c...
+compiling pwm_heat.c...
+..\..\mycode\pwm_heat.c(56): warning:  #223-D: function "PWM_Duty_Calculte_V_Avg" declared implicitly
+              PWM_Duty_Calc = PWM_Duty_Calculte_V_Avg(OUT_VOLTAGE_mv_1, Battery_Voltage_mV, DUTY_MAX);
+..\..\mycode\pwm_heat.c(45): warning:  #177-D: variable "AD_Voltage"  was declared but never referenced
+      uint16_t AD_Voltage;
+..\..\mycode\pwm_heat.c: 2 warnings, 0 errors
 linking...
-Program Size: Code=2932 RO-data=224 RW-data=48 ZI-data=1024  
-FromELF: creating hex file...
-After Build - User command #1: fromelf --bin -o "E:\LT\Learn_project\MS32C001_Exmple\Project\MDK-ARM\Objects\main.bin" "E:\LT\Learn_project\MS32C001_Exmple\Project\MDK-ARM\Objects\main.axf"
-".\Objects\main.axf" - 0 Error(s), 0 Warning(s).
+.\Objects\main.axf: Error: L6218E: Undefined symbol time_2ms_flag (referred from main.o).
+.\Objects\main.axf: Error: L6218E: Undefined symbol flag_2 (referred from display.o).
+.\Objects\main.axf: Error: L6218E: Undefined symbol KEY_Read (referred from key.o).
+.\Objects\main.axf: Error: L6218E: Undefined symbol flag_3 (referred from key.o).
+.\Objects\main.axf: Error: L6218E: Undefined symbol PWM_Duty_Calculte_V_Avg (referred from pwm_heat.o).
+.\Objects\main.axf: Error: L6218E: Undefined symbol Voltage_V_To_mV (referred from charge.o).
+.\Objects\main.axf: Error: L6218E: Undefined symbol WorkTime_10mS_Cnt_SET_s (referred from charge.o).
+Not enough information to list image symbols.
+Not enough information to list load addresses in the image map.
+Finished: 2 information, 0 warning and 7 error messages.
+".\Objects\main.axf" - 7 Error(s), 11 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -52,6 +88,7 @@ Package Vendor: MS
   E:\LT\Soft\Keil_v5\ARM\PACK\MS\MS32C0xx_DFP\1.0.2\Device\Include
 
 <h2>Collection of Component Files used:</h2>
+Target not created.
 Build Time Elapsed:  00:00:02
 </pre>
 </body>

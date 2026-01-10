@@ -463,6 +463,36 @@
               <FileType>5</FileType>
               <FilePath>..\..\mycode\charge.h</FilePath>
             </File>
+            <File>
+              <FileName>read_1V2.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mycode\read_1V2.c</FilePath>
+            </File>
+            <File>
+              <FileName>read_1V2.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\mycode\read_1V2.h</FilePath>
+            </File>
+            <File>
+              <FileName>function.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mycode\function.c</FilePath>
+            </File>
+            <File>
+              <FileName>function.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\mycode\function.h</FilePath>
+            </File>
+            <File>
+              <FileName>bat_management.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mycode\bat_management.c</FilePath>
+            </File>
+            <File>
+              <FileName>bat_management.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\mycode\bat_management.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -562,6 +592,16 @@
               <FileName>bsp_gpio.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\mycode\bsp_gpio.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_iwdg.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\mycode\bsp_iwdg.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_iwdg.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\mycode\bsp_iwdg.h</FilePath>
             </File>
           </Files>
         </Group>

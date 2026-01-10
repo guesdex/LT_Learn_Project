@@ -160,7 +160,7 @@ uint32_t buff1;
  * @note        PWM占空比 = 目标功率/最大功率*最大占空比
  * @warning 
  */
-uint16_t PWM_Duty_Calculte(uint16_t Target_Power_mW, uint16_t Max_Power_mW, uint16_t Max_Duty)
+uint16_t PWM_Duty_Calculate(uint16_t Target_Power_mW, uint16_t Max_Power_mW, uint16_t Max_Duty)
 {
 uint32_t buff;
 
@@ -184,7 +184,7 @@ uint32_t buff;
  * @note        PWM占空比（电压平均值） = 目标电压/最大电压*最大占空比
  * @warning 
  */
-uint16_t PWM_Duty_Calculte_V_Avg(uint16_t Target_Voltage_mV, uint16_t Max_Voltage_mV, uint16_t Max_Duty)
+uint16_t PWM_Duty_Calculate_V_Avg(uint16_t Target_Voltage_mV, uint16_t Max_Voltage_mV, uint16_t Max_Duty)
 {
 uint32_t buff;
 
@@ -200,7 +200,7 @@ uint32_t buff;
 
 
 /**
- * @brief   	计算PWM占空比（电压RMS值）
+ * @brief   	计算PWM占空比（电压RMS值，均方根）
  * @param   	Target_Voltage_mV：目标电压（mV）
  * @param   	Max_Voltage_mV：最大电压（mV）
  * @param   	Max_Duty：最大占空比
@@ -208,7 +208,7 @@ uint32_t buff;
  * @note        PWM占空比（电压RMS值） = 目标电压（RMS值）/最大电压（RMS值）*最大占空比
  * @warning 
  */
-uint16_t PWM_Duty_Calculte_V_RMS(uint16_t Target_Voltage_mV, uint16_t Max_Voltage_mV, uint16_t Max_Duty)
+uint16_t PWM_Duty_Calculate_V_RMS(uint16_t Target_Voltage_mV, uint16_t Max_Voltage_mV, uint16_t Max_Duty)
 {
 uint32_t buff;
 

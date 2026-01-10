@@ -1,5 +1,5 @@
 #include "main.h"
-#include "display.h"
+#include "prj.h"
 
 
 
@@ -251,5 +251,142 @@ void Dis_Dig_Number(uint8_t data)
     }
 }
 
+
+Dis_Index_Def Dis_Index;
+uint16_t Dis_TimeCnt;
+uint8_t Display_Step;
+Device_OnOff_Def Device_OnOff = DEVICE_OFF;
+
+void Dis_Index_Set(Dis_Index_Def index_mode, uint16_t worktime)
+{
+    Dis_Index = index_mode;
+    Dis_TimeCnt = worktime;
+    Display_Step = 0;
+}
+
+
+#define WorkTime_10mS_Cnt_SET_S(x) (uint16_t)(x*100)        // 10ms进入一次，x秒为转换的工作时间
+
+void DisplayFunction(void)
+{
+    if(Dis_TimeCnt)Dis_TimeCnt--;
+
+    switch(Dis_Index)
+    {
+        case Dis_Index_OFF:
+        {
+            Dis_All_Set(0);
+
+            if(F_CHARGE_IN_ACT)
+            {
+                Dis_Index_Set(Dis_Index_ChargerIn, WorkTime_10mS_Cnt_SET_S(0.5));
+            }
+        }
+        break;
+        case Dis_Index_PowerUp:
+        {
+            
+        }
+        break;
+        case Dis_Index_Swtich_On:
+        {
+			if(Dis_TimeCnt==0)
+			{
+				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+			}
+        }
+        break;
+        case Dis_Index_Smoke:
+        {
+            
+        }
+        break;
+        case Dis_Index_Smoke_Stop:
+        {
+            
+        }
+        break;
+        case Dis_Index_Smoke_TimeOut:
+        {
+            
+        }
+        break;
+        case Dis_Index_ChargerIn:
+        {
+            
+        }
+        break;
+        case Dis_Index_ChargerOut:
+        {
+            
+        }
+        break;
+        case Dis_Index_LowBat:
+        {
+            
+        }
+        break;
+        case Dis_Index_Short:
+        {
+            
+        }
+        break;
+        case Dis_Index_Open_Load:
+        {
+            
+        }
+        break;
+        case Dis_Index_Error:
+        {
+            
+        }
+        break;
+        case Dis_Index_Charge_OutMode:
+        {
+            
+        }
+        break;
+        case Dis_Index_OutMode:
+        {
+            
+        }
+        break;
+        case Dis_Index_Device_On:
+        {
+            
+        }
+        break;
+        case Dis_Index_Device_Off:
+        {
+
+        }
+        break;
+        case Dis_Index_PreHeat:
+        {
+            
+        }
+        break;
+        case Dis_Index_Discreet:
+        {
+            
+        }
+        break;
+        case Dis_Index_OutMode_1:
+        {
+
+        }
+        break;
+        case Dis_Index_TEST_RGB:
+        {
+            
+        }
+        break;
+        case Dis_Index_Smoke_TimeOut_1:
+        {
+            
+        }
+        break;
+    }
+}
 
 

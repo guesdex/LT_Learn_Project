@@ -36,8 +36,11 @@
 .\objects\bsp_gpio.o: ..\..\mycode\prj.h
 .\objects\bsp_gpio.o: ..\..\mycode\bsp_adc.h
 .\objects\bsp_gpio.o: ..\..\mycode\bsp_gpio.h
+.\objects\bsp_gpio.o: ..\..\mycode\bsp_iwdg.h
 .\objects\bsp_gpio.o: ..\..\mycode\key.h
 .\objects\bsp_gpio.o: ..\..\mycode\pwm_heat.h
 .\objects\bsp_gpio.o: ..\..\mycode\Power_Voltage_Lib.h
 .\objects\bsp_gpio.o: ..\..\mycode\charge.h
+.\objects\bsp_gpio.o: ..\..\mycode\read_1V2.h
 .\objects\bsp_gpio.o: ..\..\mycode\display.h
+.\objects\bsp_gpio.o: ..\..\mycode\bat_management.h

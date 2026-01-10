@@ -20,13 +20,14 @@
 
 /***************************** 4. 外部变量声明 ****************************************/
 extern uint8_t time_1ms_flag;
+extern uint8_t time_2ms_flag;
 extern uint8_t time_10ms_flag;
 
 
 /***************************** 5. 函数声明 ********************************************/
 void APP_ConfigTIM1(void);
 void APP_ConfigTIM14(void);
-
+void Time_Set_and_Clear(void);
 
 #endif
 

@@ -31,8 +31,21 @@ typedef enum
     OUT_SW_5,
 }OUT_SW_t;
 
-/***************************** 4. 外部变量声明 ****************************************/
+typedef enum
+{
+	HEAT_STEP_OFF = 0,
+	HEAT_STEP_CHK_R,
+	HEAT_STEP_CHK_R_ON,
+	HEAT_STEP_CHK_R1,
+	HEAT_STEP_CHK_R2,
+	HEAT_STEP_CHK_R3,
+	HEAT_STEP_PWM,
+	HEAT_STEP_OPEN,
+	HEAT_STEP_SHORT,
+} Heater_STEP;
 
+/***************************** 4. 外部变量声明 ****************************************/
+extern Heater_STEP HeatStep;
 
 /***************************** 5. 函数声明 ********************************************/
 void PWM_Heat_Init(void);

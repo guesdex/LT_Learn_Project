@@ -39,9 +39,9 @@ uint16_t Load_mR_Calculate(uint16_t ADC_R);
 uint16_t Power_mW_Max_Calculate(uint16_t _mV, uint16_t _mR);
 uint16_t Power_mW_Max_Calculate_ADC(uint16_t ADC_V, uint16_t ADC_R);
 //计算输出占空比
-uint16_t PWM_Duty_Calculte(uint16_t Target_Power_mW, uint16_t Max_Power_mW, uint16_t Max_Duty);
-uint16_t PWM_Duty_Calculte_V_Avg(uint16_t Target_Voltage_mV, uint16_t Max_Voltage_mV, uint16_t Max_Duty);
-uint16_t PWM_Duty_Calculte_V_RMS(uint16_t Target_Voltage_mV, uint16_t Max_Voltage_mV, uint16_t Max_Duty);
+uint16_t PWM_Duty_Calculate(uint16_t Target_Power_mW, uint16_t Max_Power_mW, uint16_t Max_Duty);
+uint16_t PWM_Duty_Calculate_V_Avg(uint16_t Target_Voltage_mV, uint16_t Max_Voltage_mV, uint16_t Max_Duty);
+uint16_t PWM_Duty_Calculate_V_RMS(uint16_t Target_Voltage_mV, uint16_t Max_Voltage_mV, uint16_t Max_Duty);
 
 #endif
 

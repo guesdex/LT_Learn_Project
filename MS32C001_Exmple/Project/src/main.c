@@ -66,48 +66,46 @@ int main(void)
 	/* Configure PWM */
   PWM_Heat_Init();
 	
-	Key_Init();
+	KEY_PIN_ExitConfig();
   
+  /* Configure IWDG */
+//  APP_IwdgConfig();     // 调试时关闭
+
   uint16_t adc_value;
   OUT_SW_t out_sw;
+  uint16_t time_cnt;
   while (1)
   {
-    // Time_Set_and_Clear();
-		adc_value = APP_AdcConvert(LL_ADC_CHANNEL_VREFINT);
-    uint32_t vref_analog_voltage = Bat_Voltage_mV_Calculate(adc_value);
-    test_data[0]=vref_analog_voltage>>24;
-    test_data[1]=vref_analog_voltage>>16;
-    test_data[2]=vref_analog_voltage>>8;
-    test_data[3]=vref_analog_voltage;
-   if(key_flag)
-   {
-      // my_uart_send_data(test_data[0]);
-      // my_uart_send_data(test_data[1]);
-      // my_uart_send_data(test_data[2]);
-      // my_uart_send_data(test_data[3]);
+    Time_Set_and_Clear();
+//		adc_value = APP_AdcConvert(LL_ADC_CHANNEL_VREFINT);
+//    uint32_t vref_analog_voltage = Bat_Voltage_mV_Calculate(adc_value);
+//    test_data[0]=vref_analog_voltage>>24;
+//    test_data[1]=vref_analog_voltage>>16;
+//    test_data[2]=vref_analog_voltage>>8;
+//    test_data[3]=vref_analog_voltage;
+    if(key_flag)
+    {
       my_uart_send_data1(test_data, 4); 
       key_flag = 0;
 	  }
-    // if(time_10ms_flag)
-    // {
-    //   Key_Function();
-    // }
-    // if(usart_send_flag)
-    // {
-    //   usart_send_flag = 0;
-    //   my_uart_send_data(test_data[0]);
-    //   my_uart_send_data(test_data[1]);
-    //   my_uart_send_data(test_data[2]);
-    //   my_uart_send_data(test_data[3]);
-    // }
-    out_sw = OUT_SW_4;
+    if(time_2ms_flag)
+    {
+      LL_IWDG_ReloadCounter(IWDG);
+    }
+    if(F_TIME_10MS)
+    {
+      time_cnt++;
+      if(time_cnt>=100)
+      {
+        time_cnt=0;
+        if(++out_sw > OUT_SW_4)
+        {
+          out_sw = OUT_SW_NONE;
+        }
+      }
+    }
     PWM_Out(out_sw);
-    delay_ms(50);
-    out_sw = OUT_SW_NONE;
-    PWM_Out(out_sw);
-    delay_ms(50);
   }
-
 }
 
 

@@ -36,8 +36,11 @@
 .\objects\bsp_timer.o: ..\..\mycode\bsp_usart.h
 .\objects\bsp_timer.o: ..\..\mycode\bsp_adc.h
 .\objects\bsp_timer.o: ..\..\mycode\bsp_gpio.h
+.\objects\bsp_timer.o: ..\..\mycode\bsp_iwdg.h
 .\objects\bsp_timer.o: ..\..\mycode\key.h
 .\objects\bsp_timer.o: ..\..\mycode\pwm_heat.h
 .\objects\bsp_timer.o: ..\..\mycode\Power_Voltage_Lib.h
 .\objects\bsp_timer.o: ..\..\mycode\charge.h
+.\objects\bsp_timer.o: ..\..\mycode\read_1V2.h
 .\objects\bsp_timer.o: ..\..\mycode\display.h
+.\objects\bsp_timer.o: ..\..\mycode\bat_management.h

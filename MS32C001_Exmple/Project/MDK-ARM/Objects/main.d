@@ -38,8 +38,11 @@
 .\objects\main.o: ..\..\mycode\prj.h
 .\objects\main.o: ..\..\mycode\bsp_adc.h
 .\objects\main.o: ..\..\mycode\bsp_gpio.h
+.\objects\main.o: ..\..\mycode\bsp_iwdg.h
 .\objects\main.o: ..\..\mycode\key.h
 .\objects\main.o: ..\..\mycode\pwm_heat.h
 .\objects\main.o: ..\..\mycode\Power_Voltage_Lib.h
 .\objects\main.o: ..\..\mycode\charge.h
+.\objects\main.o: ..\..\mycode\read_1V2.h
 .\objects\main.o: ..\..\mycode\display.h
+.\objects\main.o: ..\..\mycode\bat_management.h

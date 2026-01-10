@@ -25,7 +25,7 @@
 extern volatile uint8_t key_flag;
 
 /***************************** 5. 函数声明 ********************************************/
-void Key_Init(void);
+void KEY_PIN_ExitConfig(void);
 void Key_Function(void);
 
 

@@ -1,12 +1,12 @@
 #include "main.h"
-#include "key.h"
+#include "prj.h"
 
 
 volatile uint8_t key_flag = 0;
 
-void Key_Init()
+void KEY_PIN_ExitConfig()
 {
-    LL_EXTI_InitTypeDef EXTI_InitStruct;
+    LL_EXTI_InitTypeDef EXTI_InitStruct={0};
     /* Enable GPIOA clock */
     LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOA);
 
@@ -35,30 +35,39 @@ void Key_Init()
 }
 
 
-extern uint8_t test_data[5];
-uint8_t key_press_cnt = 0;
-extern uint8_t usart_send_flag;
-void Key_Function()
+
+uint8_t Presscnt=0;
+
+void Key_Function(void)
 {
-    if(key_press_cnt)
-    {
-        key_press_cnt = 0;
-        usart_send_flag =1;
-    }
-    static int8_t cnt=0;
-    if(KEY_READ() == 0)
-    {
-        if(cnt<3) cnt++;
-        else
-        {
-            key_press_cnt=1;
-        }
-    }
-    else
-    {
-        if(cnt)cnt--;
-    }
+static uint8_t cnt=0;
+static uint8_t long_cnt=0;
 
+	if(KEY_Read()==0)                // 按键按下
+	{
+		if(cnt<3)cnt++;                 // 消抖
+		else
+		{
+			if(F_KEY1_ACT==0)           // 按键刚按下
+			{
+				F_KEY1_ACT=1;           // 设置按键活动状态
 
+                key_flag=1;
+			}
+		}
+	}
+	else
+	{
+		if(cnt)cnt--;           
+		else
+		{
+			if(F_KEY1_ACT==1)           // 按键刚松开
+			{
+				F_KEY1_ACT=0;
+
+			}
+		}
+	}
 }
+
 

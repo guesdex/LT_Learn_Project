@@ -36,9 +36,12 @@
 .\objects\bsp_usart.o: ..\..\mycode\bsp_usart.h
 .\objects\bsp_usart.o: ..\..\mycode\bsp_adc.h
 .\objects\bsp_usart.o: ..\..\mycode\bsp_gpio.h
+.\objects\bsp_usart.o: ..\..\mycode\bsp_iwdg.h
 .\objects\bsp_usart.o: ..\..\mycode\key.h
 .\objects\bsp_usart.o: ..\..\mycode\pwm_heat.h
 .\objects\bsp_usart.o: ..\..\mycode\Power_Voltage_Lib.h
 .\objects\bsp_usart.o: ..\..\mycode\charge.h
+.\objects\bsp_usart.o: ..\..\mycode\read_1V2.h
 .\objects\bsp_usart.o: ..\..\mycode\display.h
+.\objects\bsp_usart.o: ..\..\mycode\bat_management.h
 .\objects\bsp_usart.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

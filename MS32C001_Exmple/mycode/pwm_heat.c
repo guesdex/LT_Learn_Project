@@ -1,7 +1,5 @@
 #include "main.h"
-#include "pwm_heat.h"
-#include "bsp_adc.h"
-#include "Power_Voltage_Lib.h"
+#include "prj.h"
 
 
 
@@ -25,7 +23,7 @@ void PWM_Heat_Init(void)
 
 uint16_t Battery_Voltage_mV;
 uint16_t PWM_Duty_Calc;
-
+Heater_STEP HeatStep;
 
 
 #define ADC1_CHANNEL LL_ADC_CHANNEL_3
@@ -46,8 +44,8 @@ void PWM_Out(OUT_SW_t out_sw)
     uint16_t AD_Ref;
     uint16_t AD_Voltage;
     AD_Ref = APP_AdcConvert(LL_ADC_CHANNEL_VREFINT);
-    AD_Voltage = APP_AdcConvert(ADC1_CHANNEL);
-    Battery_Voltage_mV = Voltage_mV_Calculate(AD_Ref, AD_Voltage);
+    // AD_Voltage = APP_AdcConvert(ADC1_CHANNEL);
+    Battery_Voltage_mV = Bat_Voltage_mV_Calculate(AD_Ref);
 
     switch(out_sw)
     {

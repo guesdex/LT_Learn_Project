@@ -8,6 +8,9 @@
 ".\objects\pwm_heat.o"
 ".\objects\power_voltage_lib.o"
 ".\objects\charge.o"
+".\objects\read_1v2.o"
+".\objects\function.o"
+".\objects\bat_management.o"
 ".\objects\ms32c001xx_ll_start_kit.o"
 ".\objects\ms32c001_hal.o"
 ".\objects\ms32c001_hal_cortex.o"
@@ -24,6 +27,7 @@
 ".\objects\bsp_usart.o"
 ".\objects\sys_delay.o"
 ".\objects\bsp_gpio.o"
+".\objects\bsp_iwdg.o"
 --library_type=microlib --strict --scatter ".\Objects\main.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers
