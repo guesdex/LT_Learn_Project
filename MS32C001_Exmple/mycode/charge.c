@@ -43,7 +43,7 @@ void Charge_In_Detect(void)
     if(CHARGE_READ() == 1)
     {
         if(cnt < 30)cnt++;
-        else F_CHARGE_IN == 1;
+        else F_CHARGE_IN = 1;
     }
     else
     {
@@ -55,7 +55,6 @@ void Charge_In_Detect(void)
 #define FULL_DIS_T 1030
 #define FULL_MAX_T 42000//48000//8分钟//60000//
 uint8_t Dis_Charge_Step;
-uint8_t BAT_Level;
 
 
 void Charge_Funtion(void)
@@ -72,7 +71,7 @@ void Charge_Funtion(void)
 		//faultcnt=0;
 		fullcnt=0;
 		//full_dis_cnt=FULL_MAX_T;
-		CHARGE_DIS();
+//		CHARGE_DIS();
 		return;
 	}
 
@@ -93,7 +92,7 @@ void Charge_Funtion(void)
 
             if(Dis_Index == Dis_Index_PowerUp) return;      // 上电时执行显示动画期间，不执行抽烟
 
-            Dis_Index_Set(Dis_Index_ChargerIn,WorkTime_10mS_Cnt_SET_s(3));      // 上电时执行显示动画后，执行充电动画3s
+            Dis_Index_Set(Dis_Index_ChargerIn,WorkTime_10mS_Cnt_SET_S(3));      // 上电时执行显示动画后，执行充电动画3s
             F_BAT_UPDATE_OFF = 1;
             Dis_Charge_Step = 0;
             fullcnt = 0;
@@ -105,7 +104,7 @@ void Charge_Funtion(void)
         {
             F_CHARGE_IN_ACT = 0;
             if(Dis_Index == Dis_Index_ChargerIn)
-            Dis_Index_Set(Dis_Index_ChargerOut,WorkTime_10mS_Cnt_SET_s(3));
+            Dis_Index_Set(Dis_Index_ChargerOut,WorkTime_10mS_Cnt_SET_S(5));
             Dis_Charge_Step = 0;
         }
         fullcnt = 0;
@@ -120,7 +119,7 @@ void Charge_Funtion(void)
 		if((CHARGE_STATUS_READ()==1)&&(Bat_Voltage_mV_Static>Voltage_V_To_mV(4.130)))       // 检测到充电完成且电池电压大于4.130V
 		//if((CHG_STATUS_Read()==1)&&(Bat_Voltage_Static_AD<AD_VCC_mV_TO_Vref(4135)))
 		{
-				i=1;
+			i=1;
 		}
 		
 		if(i)

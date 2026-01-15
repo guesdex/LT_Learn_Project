@@ -112,17 +112,31 @@ void TIM14_IRQHandler(void)
 	}
 }
 
+// /**
+//   * @brief This function handles EXTI0_1 interrupt.
+//   */
+// void EXTI0_1_IRQHandler(void)
+// {
+//   /* Handle EXTI interrupt request */
+//   if(LL_EXTI_IsActiveFlag(LL_EXTI_LINE_0))
+//   {
+//     LL_EXTI_ClearFlag(LL_EXTI_LINE_0);
+//     key_flag = 1;
+//   }
+// }
+
+
 /**
-  * @brief This function handles EXTI0_1 interrupt.
+  * @brief  This function handles LPTIM1 interrupt request.
   */
-void EXTI0_1_IRQHandler(void)
+void LPTIM1_IRQHandler(void)
 {
-  /* Handle EXTI interrupt request */
-  if(LL_EXTI_IsActiveFlag(LL_EXTI_LINE_0))
-  {
-    LL_EXTI_ClearFlag(LL_EXTI_LINE_0);
-    key_flag = 1;
-  }
+	if(LL_LPTIM_IsActiveFlag_ARRM(LPTIM) == 1)
+	{
+		LL_LPTIM_ClearFLAG_ARRM(LPTIM);
+
+		FLPTIMEOUT = 1;
+	}
 }
 
 /************************ (C) COPYRIGHT MS *****END OF FILE******************/

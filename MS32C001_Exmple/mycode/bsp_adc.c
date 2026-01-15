@@ -1,4 +1,5 @@
 #include "main.h"
+#include "sys_delay.h"
 #include "bsp_adc.h"
 
 
@@ -13,6 +14,9 @@ void APP_AdcConfig(void)
 
   // /* Configure PA7 pin in analog input mode */
   // LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_3, LL_GPIO_MODE_ANALOG);
+  LL_GPIO_SetPinMode(PORT_ADC1, PIN_ADC1, LL_GPIO_MODE_ANALOG);
+
+  LL_GPIO_SetPinPull(PORT_ADC1, PIN_ADC1, LL_GPIO_PULL_NO);
 
   /* Set ADC clock to pclk/4 */
   LL_ADC_SetClock(ADC1, LL_ADC_CLOCK_SYNC_PCLK_DIV4);

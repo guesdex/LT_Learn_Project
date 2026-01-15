@@ -25,6 +25,8 @@
 .\objects\charge.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\charge.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_adc.h
 .\objects\charge.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
+.\objects\charge.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_lptim.h
+.\objects\charge.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\charge.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_iwdg.h
 .\objects\charge.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\charge.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_tim.h
@@ -32,6 +34,7 @@
 .\objects\charge.o: ..\..\mycode\prj.h
 .\objects\charge.o: ..\..\mycode\bsp_timer.h
 .\objects\charge.o: ..\..\mycode\sys_delay.h
+.\objects\charge.o: ..\..\mycode\bsp_lptim.h
 .\objects\charge.o: ..\..\mycode\bsp_usart.h
 .\objects\charge.o: ..\..\mycode\prj.h
 .\objects\charge.o: ..\..\mycode\bsp_adc.h
@@ -44,3 +47,5 @@
 .\objects\charge.o: ..\..\mycode\read_1V2.h
 .\objects\charge.o: ..\..\mycode\display.h
 .\objects\charge.o: ..\..\mycode\bat_management.h
+.\objects\charge.o: ..\..\mycode\sleep.h
+.\objects\charge.o: ..\..\mycode\function.h

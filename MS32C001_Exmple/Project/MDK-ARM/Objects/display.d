@@ -25,6 +25,8 @@
 .\objects\display.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\display.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_adc.h
 .\objects\display.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
+.\objects\display.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_lptim.h
+.\objects\display.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\display.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_iwdg.h
 .\objects\display.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\display.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_tim.h
@@ -32,6 +34,7 @@
 .\objects\display.o: ..\..\mycode\prj.h
 .\objects\display.o: ..\..\mycode\bsp_timer.h
 .\objects\display.o: ..\..\mycode\sys_delay.h
+.\objects\display.o: ..\..\mycode\bsp_lptim.h
 .\objects\display.o: ..\..\mycode\bsp_usart.h
 .\objects\display.o: ..\..\mycode\prj.h
 .\objects\display.o: ..\..\mycode\bsp_adc.h
@@ -44,3 +47,5 @@
 .\objects\display.o: ..\..\mycode\read_1V2.h
 .\objects\display.o: ..\..\mycode\display.h
 .\objects\display.o: ..\..\mycode\bat_management.h
+.\objects\display.o: ..\..\mycode\sleep.h
+.\objects\display.o: ..\..\mycode\function.h

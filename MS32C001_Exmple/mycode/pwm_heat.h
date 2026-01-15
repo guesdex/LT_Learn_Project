@@ -23,13 +23,13 @@
 /***************************** 3. 类型定义（typedef/枚举/结构体）**********************/
 typedef enum
 {
-    OUT_SW_NONE = 0,
-    OUT_SW_1,
-    OUT_SW_2,
-    OUT_SW_3,
-    OUT_SW_4,
-    OUT_SW_5,
-}OUT_SW_t;
+	OUT_MODE_1=0,
+	OUT_MODE_2,
+	OUT_MODE_3,
+	OUT_MODE_4,
+	OUT_MODE_5,
+	OUT_MODE_6,
+} Out_Mode_Def;
 
 typedef enum
 {
@@ -45,12 +45,20 @@ typedef enum
 } Heater_STEP;
 
 /***************************** 4. 外部变量声明 ****************************************/
+extern Out_Mode_Def Out_Mode;
 extern Heater_STEP HeatStep;
+extern uint16_t Smoke_Time;
+
 
 /***************************** 5. 函数声明 ********************************************/
-void PWM_Heat_Init(void);
-void PWM_Heat(void);
-void PWM_Out(OUT_SW_t out_sw);
+void Heat_PWM_Init(void);
+void Heat_PWM_Drv(void);
+void Heat_PWM_Out(Out_Mode_Def Out_Mode);
+void Heat_Function(void);
+void PWM_ALL_Off(void);
+void Load_AD_Function(void);
+void Data_Download_Short(void);
+void Goto_Short_Set(void);
 
 #endif
 

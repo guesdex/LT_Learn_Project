@@ -52,42 +52,42 @@ GPIOC:1
 
 #define PORT_LED2    GPIOB
 #define PIN_LED2     LL_GPIO_PIN_2
-#define GPIO_MODE_OUTPUT_PIN_LED2  GPIO_MODE_OUTPUT_PIN_0
+#define GPIO_MODE_OUTPUT_PIN_LED2  GPIO_MODE_OUTPUT_PIN_2
 #define LED_2_PIN_H()      LL_GPIO_SetOutputPin(PORT_LED2, PIN_LED2);
 #define LED_2_PIN_L()      LL_GPIO_ResetOutputPin(PORT_LED2, PIN_LED2);
 #define LED_2_SET_OUT()    PORT_LED2->MODER |= GPIO_MODE_OUTPUT_PIN_LED2;
 
 #define PORT_LED3    GPIOB
 #define PIN_LED3     LL_GPIO_PIN_1
-#define GPIO_MODE_OUTPUT_PIN_LED3  GPIO_MODE_OUTPUT_PIN_2
+#define GPIO_MODE_OUTPUT_PIN_LED3  GPIO_MODE_OUTPUT_PIN_1
 #define LED_3_PIN_H()      LL_GPIO_SetOutputPin(PORT_LED3, PIN_LED3);
 #define LED_3_PIN_L()      LL_GPIO_ResetOutputPin(PORT_LED3, PIN_LED3);
 #define LED_3_SET_OUT()    PORT_LED3->MODER |= GPIO_MODE_OUTPUT_PIN_LED3;
 
 #define PORT_LED4    GPIOB
 #define PIN_LED4     LL_GPIO_PIN_0
-#define GPIO_MODE_OUTPUT_PIN_LED4  GPIO_MODE_OUTPUT_PIN_1
+#define GPIO_MODE_OUTPUT_PIN_LED4  GPIO_MODE_OUTPUT_PIN_0
 #define LED_4_PIN_H()      LL_GPIO_SetOutputPin(PORT_LED4, PIN_LED4);
 #define LED_4_PIN_L()      LL_GPIO_ResetOutputPin(PORT_LED4, PIN_LED4);
 #define LED_4_SET_OUT()    PORT_LED4->MODER |= GPIO_MODE_OUTPUT_PIN_LED4;
 
 #define PORT_LED5    GPIOA
 #define PIN_LED5     LL_GPIO_PIN_0
-#define GPIO_MODE_OUTPUT_PIN_LED5  GPIO_MODE_OUTPUT_PIN_3
+#define GPIO_MODE_OUTPUT_PIN_LED5  GPIO_MODE_OUTPUT_PIN_0
 #define LED_5_PIN_H()      LL_GPIO_SetOutputPin(PORT_LED5, PIN_LED5);
 #define LED_5_PIN_L()      LL_GPIO_ResetOutputPin(PORT_LED5, PIN_LED5);
 #define LED_5_SET_OUT()    PORT_LED5->MODER |= GPIO_MODE_OUTPUT_PIN_LED5;
 
 #define PORT_LED6    GPIOC
 #define PIN_LED6     LL_GPIO_PIN_1
-#define GPIO_MODE_OUTPUT_PIN_LED6  GPIO_MODE_OUTPUT_PIN_6
+#define GPIO_MODE_OUTPUT_PIN_LED6  GPIO_MODE_OUTPUT_PIN_1
 #define LED_6_PIN_H()      LL_GPIO_SetOutputPin(PORT_LED6, PIN_LED6);
 #define LED_6_PIN_L()      LL_GPIO_ResetOutputPin(PORT_LED6, PIN_LED6);
 #define LED_6_SET_OUT()    PORT_LED6->MODER |= GPIO_MODE_OUTPUT_PIN_LED6;
 
 #define PORT_LED7    GPIOB
 #define PIN_LED7     LL_GPIO_PIN_7
-#define GPIO_MODE_OUTPUT_PIN_LED7  GPIO_MODE_OUTPUT_PIN_5
+#define GPIO_MODE_OUTPUT_PIN_LED7  GPIO_MODE_OUTPUT_PIN_7
 #define LED_7_PIN_H()      LL_GPIO_SetOutputPin(PORT_LED7, PIN_LED7);
 #define LED_7_PIN_L()      LL_GPIO_ResetOutputPin(PORT_LED7, PIN_LED7);
 #define LED_7_SET_OUT()    PORT_LED7->MODER |= GPIO_MODE_OUTPUT_PIN_LED7;
@@ -118,6 +118,8 @@ GPIOC:1
 #define DIS_DUTY_188    10          // 设置数码管占空比
 #define DIS_DUTY_BAT    10          // 设置电池图标占空比
 
+
+#define Voltage_V_To_mV(x)	(uint16_t)(x*1000)
 
 /***************************** 3. 类型定义（typedef/枚举/结构体）**********************/
 typedef union
@@ -173,17 +175,25 @@ typedef enum
 extern Data_t LED_Data[9];
 extern Dis_Index_Def Dis_Index;
 extern Device_OnOff_Def Device_OnOff;
+extern uint16_t Dis_TimeCnt;
+extern uint8_t Display_Step;
 
 /***************************** 5. 函数声明 ********************************************/
 #define DIS_POINT_SHOW(x) {LED_POINT(_B,_4)=x;}
 #define DIS_FIRE_SHOW(x) {LED_POINT(_C,_4)=x;}
-#define DIS_S_SHOW(x) {LED_POINT(_D,_3)=x;}
+#define DIS_S_SHOW(x) {LED_POINT(_D,_4)=x;}
 #define DIS_V_SHOW(x) {LED_POINT(_E,_4)=x;}
-#define DIS_GREEN_SHOW(x) {LED_POINT(_A,_5)=x;LED_POINT(_B,_5)=x;LED_POINT(_C,_5)=x;LED_POINT(_D,_5)=x;}
-#define DIS_YELLOW_SHOW(x) {LED_POINT(_E,_5)=x;LED_POINT(_A,_6)=x;LED_POINT(_B,_6)=x;LED_POINT(_C,_6)=x;}
-#define DIS_RED_SHOW(x) {LED_POINT(_D,_6)=x;LED_POINT(_E,_6)=x;LED_POINT(_A,_7)=x;LED_POINT(_B,_7)=x;}
+#define DIS_LEVEL3_SHOW(x) {LED_POINT(_A,_5)=x;LED_POINT(_B,_5)=x;LED_POINT(_C,_5)=x;LED_POINT(_D,_5)=x;}
+#define DIS_LEVEL2_SHOW(x) {LED_POINT(_E,_5)=x;LED_POINT(_A,_6)=x;LED_POINT(_B,_6)=x;LED_POINT(_C,_6)=x;}
+#define DIS_LEVEL1_SHOW(x) {LED_POINT(_D,_6)=x;LED_POINT(_E,_6)=x;LED_POINT(_A,_7)=x;LED_POINT(_B,_7)=x;}
 #define DIS_LIGHTNING_SHOW(x) {LED_POINT(_C,_7)=x;LED_POINT(_D,_7)=x;LED_POINT(_E,_7)=x;}
+
+void APP_ConfigDISPLAY(void);
+void LED_Drv(void);
+void LED_PIN_ALL_Input(void);
 void Dis_Dig_Number(unsigned char number);
+void DisplayFunction(void);
+void Dis_Index_Set(Dis_Index_Def index_mode, uint16_t worktime);
 
 #endif
 

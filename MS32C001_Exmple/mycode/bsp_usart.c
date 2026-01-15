@@ -5,6 +5,23 @@
 
 uint8_t Tx_Buff[Tx_Buff_MAX]={0xaa,0xbb,0xcc,0xdd,0xff};
 volatile uint8_t Tx_Length;
+
+
+void APP_ConfigUSART(void)
+{
+    /* Enable GPIOA clock */
+    LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOA);
+
+	LL_GPIO_SetPinMode(PORT_TEST_PIN, PIN_TEST_PIN, LL_GPIO_MODE_OUTPUT);
+
+	LL_GPIO_SetPinSpeed(PORT_TEST_PIN, PIN_TEST_PIN, LL_GPIO_SPEED_FREQ_VERY_HIGH);
+
+	LL_GPIO_SetPinPull(PORT_TEST_PIN, PIN_TEST_PIN, LL_GPIO_PULL_UP);
+
+}
+
+
+
 void My_Uart_TimerInt_Tx_Drv(void)
 {
 //1、注意要选择合适的IO口作串口输出脚并作相应的初始化

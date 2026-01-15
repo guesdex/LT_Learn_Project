@@ -47,7 +47,7 @@ extern "C" {
 #include "ms32c001_ll_gpio.h"
 #include "ms32c001_ll_exti.h"
 #include "ms32c001_ll_adc.h"
-
+#include "ms32c001_ll_lptim.h"
 #include "ms32c001_ll_iwdg.h"
 #include "ms32c001_ll_tim.h"
 

@@ -39,8 +39,6 @@
 /* Private user code ---------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
 /* Private function prototypes -----------------------------------------------*/
-uint8_t test_data[5] = {0x55, 0x55, 0x55, 0x55, 0x55};
-uint8_t usart_send_flag = 0;
 
 /**
   * @brief  Main program.
@@ -49,63 +47,38 @@ uint8_t usart_send_flag = 0;
   */
 int main(void)
 {
+	/* 开SYSCFG和PWR时钟 */
+	LL_APB1_GRP2_EnableClock(LL_APB1_GRP2_PERIPH_SYSCFG);
+	LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_PWR);
+	////////////////////////////////////
+	LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOA);
 
   /* Configure Systemclock */
   APP_SystemClockConfig();
   SysTick_Init(24000000);
-	
-  /* Configure GPIO */
+
+  delay_ms(3000);
+
   APP_GpioConfig();
-  
-  /* Set TIM1 to up counter mode */
+
+  APP_ConfigDISPLAY();
+
   APP_ConfigTIM1();
 
-  /* Configure ADC */
-  APP_AdcInit();
-	
-	/* Configure PWM */
-  PWM_Heat_Init();
-	
-	KEY_PIN_ExitConfig();
-  
-  /* Configure IWDG */
-//  APP_IwdgConfig();     // 调试时关闭
+  APP_ConfigLPTIMOneShot();
 
-  uint16_t adc_value;
-  OUT_SW_t out_sw;
-  uint16_t time_cnt;
-  while (1)
-  {
-    Time_Set_and_Clear();
-//		adc_value = APP_AdcConvert(LL_ADC_CHANNEL_VREFINT);
-//    uint32_t vref_analog_voltage = Bat_Voltage_mV_Calculate(adc_value);
-//    test_data[0]=vref_analog_voltage>>24;
-//    test_data[1]=vref_analog_voltage>>16;
-//    test_data[2]=vref_analog_voltage>>8;
-//    test_data[3]=vref_analog_voltage;
-    if(key_flag)
-    {
-      my_uart_send_data1(test_data, 4); 
-      key_flag = 0;
-	  }
-    if(time_2ms_flag)
-    {
-      LL_IWDG_ReloadCounter(IWDG);
-    }
-    if(F_TIME_10MS)
-    {
-      time_cnt++;
-      if(time_cnt>=100)
-      {
-        time_cnt=0;
-        if(++out_sw > OUT_SW_4)
-        {
-          out_sw = OUT_SW_NONE;
-        }
-      }
-    }
-    PWM_Out(out_sw);
-  }
+  APP_AdcInit();
+
+  // APP_ConfigUSART();
+
+  Heat_PWM_Init();
+
+  APP_ConfigKEY();
+
+  //  APP_IwdgConfig();     // 调试时关闭
+
+  my_main();
+
 }
 
 

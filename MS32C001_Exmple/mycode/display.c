@@ -3,17 +3,49 @@
 
 
 
-
-
 Data_t LED_Data[9];
 
 /* 共阴码 0~9，A~F，1代表数码管对应bit点亮，0熄灭 */
 const static unsigned char num_table[] = 
 {
-    0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x07,
-    0x7f, 0x6f, 0x77, 0x7c, 0x39, 0x5e, 0x79, 0x71, 0x00,
+    0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x07, 0x7f, 0x6f, 
+    0x77, 0x7c, 0x39, 0x5e, 0x79, 0x71, 0x00,
 };
 
+
+
+void APP_ConfigDISPLAY(void)
+{
+    /* Enable GPIOA clock */
+    LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOA);
+    LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOB);
+    LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOC);
+
+    /* Configure LED1-LED7*/
+    LL_GPIO_SetPinMode(PORT_LED1, PIN_LED1, LL_GPIO_MODE_ALTERNATE);
+    LL_GPIO_SetPinMode(PORT_LED2, PIN_LED2, LL_GPIO_MODE_ALTERNATE);
+    LL_GPIO_SetPinMode(PORT_LED3, PIN_LED3, LL_GPIO_MODE_ALTERNATE);
+    LL_GPIO_SetPinMode(PORT_LED4, PIN_LED4, LL_GPIO_MODE_ALTERNATE);
+    LL_GPIO_SetPinMode(PORT_LED5, PIN_LED5, LL_GPIO_MODE_ALTERNATE);
+    LL_GPIO_SetPinMode(PORT_LED6, PIN_LED6, LL_GPIO_MODE_ALTERNATE);
+    LL_GPIO_SetPinMode(PORT_LED7, PIN_LED7, LL_GPIO_MODE_ALTERNATE);
+
+    LL_GPIO_SetPinSpeed(PORT_LED1, PIN_LED1, LL_GPIO_SPEED_FREQ_VERY_HIGH);
+    LL_GPIO_SetPinSpeed(PORT_LED2, PIN_LED2, LL_GPIO_SPEED_FREQ_VERY_HIGH);
+    LL_GPIO_SetPinSpeed(PORT_LED3, PIN_LED3, LL_GPIO_SPEED_FREQ_VERY_HIGH);
+    LL_GPIO_SetPinSpeed(PORT_LED4, PIN_LED4, LL_GPIO_SPEED_FREQ_VERY_HIGH);
+    LL_GPIO_SetPinSpeed(PORT_LED5, PIN_LED5, LL_GPIO_SPEED_FREQ_VERY_HIGH);
+    LL_GPIO_SetPinSpeed(PORT_LED6, PIN_LED6, LL_GPIO_SPEED_FREQ_VERY_HIGH);
+    LL_GPIO_SetPinSpeed(PORT_LED7, PIN_LED7, LL_GPIO_SPEED_FREQ_VERY_HIGH);
+
+    LL_GPIO_SetPinPull(PORT_LED1, PIN_LED1, LL_GPIO_PULL_NO);
+    LL_GPIO_SetPinPull(PORT_LED2, PIN_LED2, LL_GPIO_PULL_NO);
+    LL_GPIO_SetPinPull(PORT_LED3, PIN_LED3, LL_GPIO_PULL_NO);
+    LL_GPIO_SetPinPull(PORT_LED4, PIN_LED4, LL_GPIO_PULL_NO);
+    LL_GPIO_SetPinPull(PORT_LED5, PIN_LED5, LL_GPIO_PULL_NO);
+    LL_GPIO_SetPinPull(PORT_LED6, PIN_LED6, LL_GPIO_PULL_NO);
+    LL_GPIO_SetPinPull(PORT_LED7, PIN_LED7, LL_GPIO_PULL_NO);
+}
 
 
 void LED_PIN_ALL_Input(void)
@@ -41,6 +73,8 @@ void LED_Drv(void)
     if(++cnt<3) return;             // 降低LED执行频率
     cnt = 0;
 
+    if(F_HEAT_CHK_R) return;        // 检测期间禁用LED
+
     LED_PIN_ALL_Input();            // 先将所有LED引脚设置为输入模式,确保高阻态
 
     led_drv_step++;
@@ -67,12 +101,12 @@ void LED_Drv(void)
         {
             if(DIS_DUTY_188 > dutycnt)
             {
-                if(LED_POINT(_A,_2)){LED_1_SET_OUT();LED_1_PIN_L();}
-                if(LED_POINT(_B,_2)){LED_3_SET_OUT();LED_3_PIN_L();}
-                if(LED_POINT(_C,_2)){LED_4_SET_OUT();LED_4_PIN_L();}
-                if(LED_POINT(_D,_2)){LED_5_SET_OUT();LED_5_PIN_L();}
-                if(LED_POINT(_E,_2)){LED_6_SET_OUT();LED_6_PIN_L();}
-                if(LED_POINT(_F,_2)){LED_7_SET_OUT();LED_7_PIN_L();}
+                if(LED_POINT(_A,_2)){LED_1_SET_OUT();LED_1_PIN_H();}
+                if(LED_POINT(_B,_2)){LED_3_SET_OUT();LED_3_PIN_H();}
+                if(LED_POINT(_C,_2)){LED_4_SET_OUT();LED_4_PIN_H();}
+                if(LED_POINT(_D,_2)){LED_5_SET_OUT();LED_5_PIN_H();}
+                if(LED_POINT(_E,_2)){LED_6_SET_OUT();LED_6_PIN_H();}
+                if(LED_POINT(_F,_2)){LED_7_SET_OUT();LED_7_PIN_H();}
 
                 LED_2_SET_OUT();LED_2_PIN_L();
             }
@@ -82,8 +116,9 @@ void LED_Drv(void)
         {
             if(DIS_DUTY_188 > dutycnt)
             {
-                if(LED_POINT(_B,_3)){LED_1_SET_OUT();LED_1_PIN_H();}
-                if(LED_POINT(_C,_3)){LED_2_SET_OUT();LED_2_PIN_H();}
+                if(LED_POINT(_A,_3)){LED_1_SET_OUT();LED_1_PIN_H();}
+                if(LED_POINT(_B,_3)){LED_2_SET_OUT();LED_2_PIN_H();}
+                if(LED_POINT(_C,_3)){LED_4_SET_OUT();LED_4_PIN_H();}
                 if(LED_POINT(_D,_3)){LED_5_SET_OUT();LED_5_PIN_H();}
                 if(LED_POINT(_E,_3)){LED_6_SET_OUT();LED_6_PIN_H();}
                 if(LED_POINT(_F,_3)){LED_7_SET_OUT();LED_7_PIN_H();}
@@ -100,7 +135,7 @@ void LED_Drv(void)
             }
             if(LED_POINT(_B,_4)){LED_2_SET_OUT();LED_2_PIN_H();}
             if(LED_POINT(_C,_4)){LED_3_SET_OUT();LED_3_PIN_H();}
-            if(LED_POINT(_D,_4)){LED_4_SET_OUT();LED_4_PIN_H();}
+            if(LED_POINT(_D,_4)){LED_5_SET_OUT();LED_5_PIN_H();}
             if(LED_POINT(_E,_4)){LED_6_SET_OUT();LED_6_PIN_H();}
             if(LED_POINT(_F,_4)){LED_7_SET_OUT();LED_7_PIN_H();}
 
@@ -150,6 +185,7 @@ void LED_Drv(void)
 
                 LED_7_SET_OUT();LED_7_PIN_L();
             }
+            led_drv_step=0;//注意最后一段之后置0
         }
         break;
         default:    
@@ -157,6 +193,16 @@ void LED_Drv(void)
         break;
     }
 }
+
+
+
+
+
+/*************************************************************************************************************************/
+#define LowBat_Cnt_MAX 50
+
+uint8_t Display_Step;
+uint16_t Display_Step_Cnt;
 
 
 
@@ -201,7 +247,7 @@ void Dis_Dig_ShiWei(uint8_t data)
     if(i&0x01){LED_POINT(_A,_1) = 1;}
     else{LED_POINT(_A,_1) = 0;}
     if(i&0x02){LED_POINT(_B,_1) = 1;}
-    else{LED_POINT(_D,_2) = 0;}
+    else{LED_POINT(_B,_1) = 0;}
     if(i&0x04){LED_POINT(_C,_1) = 1;}
     else{LED_POINT(_C,_1) = 0;}
     if(i&0x08){LED_POINT(_D,_1) = 1;}
@@ -252,9 +298,469 @@ void Dis_Dig_Number(uint8_t data)
 }
 
 
+void Dis_Bat_Level(uint8_t persenctage)
+{
+    if(persenctage >= 75)
+    {
+        DIS_LEVEL3_SHOW(1);
+        DIS_LEVEL2_SHOW(1);
+        DIS_LEVEL1_SHOW(1);
+    }
+    else if(persenctage >= 50)
+    {
+        DIS_LEVEL3_SHOW(0);
+        DIS_LEVEL2_SHOW(1);
+        DIS_LEVEL1_SHOW(1);
+    }
+    else if(persenctage >= 25)
+    {
+        DIS_LEVEL3_SHOW(0);
+        DIS_LEVEL2_SHOW(0);
+        DIS_LEVEL1_SHOW(1);
+    }
+    else
+    {
+        DIS_LEVEL3_SHOW(0);
+        DIS_LEVEL2_SHOW(0);
+        DIS_LEVEL1_SHOW(0);
+    }
+    DIS_LIGHTNING_SHOW(1);
+}
+
+
+
+
+uint8_t Dis_Device_On(void)
+{
+uint8_t i;
+
+	i=0;
+	switch(Display_Step)
+	{
+		case 0:
+		{
+			Dis_All_Set(0);
+			Display_Step_Cnt=0;
+			Display_Step++;
+		}
+		break;
+		case 1:
+		{
+			Dis_All_Set(0xff);
+			if(++Display_Step_Cnt>=100)//300)
+			{
+				Display_Step_Cnt=0;
+				Display_Step++;
+			}
+		}
+		break;
+		case 2:
+		{
+			if(++Display_Step_Cnt>=100)//300)
+			{
+				Display_Step_Cnt=0;
+				Display_Step++;
+				i=1;
+			}
+		}
+		break;
+		default:
+		{//常亮2S
+			if(++Display_Step_Cnt>=200)
+			{
+				Display_Step_Cnt=0;
+				Display_Step++;
+
+				i=1;
+			}
+		}
+		break;
+	}
+	return i;
+}
+
+uint8_t Dis_Device_Off(void)
+{
+uint8_t i;
+
+	i=0;
+	switch(Display_Step)
+	{
+		case 0:
+		{
+			Dis_All_Set(0xff);
+			Display_Step_Cnt=0;
+			Display_Step++;
+		}
+		break;
+		case 1:
+		{
+			Dis_All_Set(0xff);
+			if(++Display_Step_Cnt>=100)
+			{
+				Display_Step_Cnt=0;
+				Display_Step++;
+
+				i=1;
+			}
+		}
+		break;
+		
+		default:
+		{
+			Display_Step_Cnt=0;
+			Display_Step=0;
+
+			i=1;
+		}
+		break;
+	}
+	return i;
+}
+
+void Dis_PowerUp(void)
+{
+    Dis_All_Set(0xff);
+}
+
+
+
+
+uint8_t Dis_LowBat(void)
+{
+    uint8_t i = 0;
+
+    switch(Display_Step)
+    {
+        case 0:
+        {
+            Dis_All_Set(0x00);
+            Display_Step_Cnt = 0;
+            Display_Step++;
+        }
+        break;
+        case 1:
+        {
+            Display_Step_Cnt++;
+			if     (Display_Step_Cnt<1*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(0);}
+			else if(Display_Step_Cnt<2*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(1);}
+			else if(Display_Step_Cnt<3*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(0);}
+			else if(Display_Step_Cnt<4*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(1);}
+			else if(Display_Step_Cnt<5*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(0);}
+			else if(Display_Step_Cnt<6*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(1);}
+			else if(Display_Step_Cnt<7*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(0);}
+			else if(Display_Step_Cnt<8*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(1);}
+			else if(Display_Step_Cnt<9*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(0);}
+			else if(Display_Step_Cnt<10*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(1);}
+			else if(Display_Step_Cnt<11*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(0);}
+			else if(Display_Step_Cnt<12*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(1);}
+			else if(Display_Step_Cnt<13*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(0);}
+			else if(Display_Step_Cnt<14*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(1);}
+			else if(Display_Step_Cnt<15*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(0);}
+			else if(Display_Step_Cnt<16*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(1);}
+			else if(Display_Step_Cnt<17*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(0);}
+			else if(Display_Step_Cnt<18*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(1);}
+			else if(Display_Step_Cnt<19*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(0);}
+			else if(Display_Step_Cnt<20*LowBat_Cnt_MAX){DIS_LIGHTNING_SHOW(1);}
+			else {Dis_All_Set(0x00);i=1;}
+        }
+        break;
+    }
+    return i;
+}
+
+void Dis_OutMode(void)
+{
+    switch (Display_Step)
+    {
+        case 0:
+        {
+            Dis_All_Set(0x00);
+            Display_Step++;
+        }
+        break;
+        case 1:
+        {
+            switch (Out_Mode)
+            {
+                case OUT_MODE_1:
+                        Dis_Dig_GeWei(2);
+                        Dis_Dig_ShiWei(2);
+                    break;
+                case OUT_MODE_2:
+                        Dis_Dig_GeWei(5);
+                        Dis_Dig_ShiWei(2);
+                    break;
+                case OUT_MODE_3:
+                        Dis_Dig_GeWei(8);
+                        Dis_Dig_ShiWei(2);
+                    break;
+                case OUT_MODE_4:
+                        Dis_Dig_GeWei(2);
+                        Dis_Dig_ShiWei(3);
+                    break;
+                case OUT_MODE_5:
+                        Dis_Dig_GeWei(6);
+                        Dis_Dig_ShiWei(3);
+                    break;
+
+                default:
+                    break;
+            }
+        }
+        break;
+    default:
+        break;
+    }
+
+    DIS_POINT_SHOW(1);
+    DIS_V_SHOW(1);
+}
+
+void Dis_Switch_On(void)
+{
+    Dis_OutMode();
+    Dis_Bat_Level(BAT_PERCENT_TAB[BAT_Level]);
+}
+
+#define Smoke_Cnt_MAX 200
+uint8_t smoke_time_shiwei;
+uint8_t smoke_time_gewei;
+void Dis_Smoke(void)
+{
+    uint16_t smoke_time1 = Smoke_Time / 10;
+    smoke_time_shiwei = smoke_time1 / 10;
+    smoke_time_gewei = smoke_time1 % 10;
+
+    switch(Display_Step)
+    {
+        case 0:
+        {
+            Dis_All_Set(0x00);
+            Display_Step_Cnt = 0;
+            Display_Step++;
+        }
+        break;
+        case 1:
+        {
+            Display_Step_Cnt++;
+            if(Display_Step_Cnt<1*Smoke_Cnt_MAX){DIS_LEVEL1_SHOW(1);DIS_LEVEL2_SHOW(0);DIS_LEVEL3_SHOW(0);}
+			else if(Display_Step_Cnt<2*Smoke_Cnt_MAX){DIS_LEVEL1_SHOW(0);DIS_LEVEL2_SHOW(1);DIS_LEVEL3_SHOW(0);}
+			else if(Display_Step_Cnt<3*Smoke_Cnt_MAX){DIS_LEVEL1_SHOW(0);DIS_LEVEL2_SHOW(0);DIS_LEVEL3_SHOW(1);}
+            else {Dis_All_Set(0x00);Display_Step_Cnt = 0;}
+
+            Dis_Dig_ShiWei(smoke_time_shiwei);
+            Dis_Dig_GeWei(smoke_time_gewei);
+
+            DIS_S_SHOW(1);
+
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+void Dis_Smoke_Stop(void)
+{
+    Smoke_Time = 0;
+    DIS_LEVEL1_SHOW(0);
+    DIS_LEVEL2_SHOW(0);
+    DIS_LEVEL3_SHOW(0);
+    Display_Step = 0;
+}
+
+
+void Dis_Smoke_TimeOut(void)
+{
+    switch (Display_Step)
+    {
+        case 0:
+        {
+            Dis_All_Set(0x00);
+            Display_Step++;
+        }
+        break;
+        case 1:
+        {
+            Dis_Dig_GeWei(1);
+            Dis_Dig_ShiWei(14);
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+
+void Dis_PreHeat(void)
+{
+    uint8_t PreHeat_Cnt = Dis_TimeCnt / 10;
+    uint8_t shiwei = PreHeat_Cnt / 10;
+    uint8_t gewei = PreHeat_Cnt % 10;
+
+    switch (Display_Step)
+    {
+        case 0:
+        {
+            Dis_All_Set(0x00);
+            Display_Step++;
+        }
+            break;
+        case 1:
+        {
+            Dis_Dig_ShiWei(shiwei);
+            Dis_Dig_GeWei(gewei);
+        }
+        break;
+    default:
+        break;
+    }
+    DIS_POINT_SHOW(1);
+    DIS_S_SHOW(1);
+    DIS_FIRE_SHOW(1);
+}
+
+
+void Dis_ChargerIn(void)
+{
+    switch (Display_Step)
+    {
+        case 0:
+        {
+            Dis_All_Set(0x00);
+            Display_Step++;
+            Dis_Charge_Step=0;
+        }
+            break;
+        case 1:
+        {
+			if(Dis_Charge_Step<2)
+			{
+				if(++Display_Step_Cnt>=100)
+					Display_Step_Cnt=0;
+				
+				if(BAT_PERCENT_TAB[BAT_Level]==100)
+				{
+					Dis_Bat_Level(100);
+				}
+				else if(BAT_PERCENT_TAB[BAT_Level]>=76)
+				{
+					if(Display_Step_Cnt<50){DIS_LEVEL3_SHOW(0);}
+					else{DIS_LEVEL3_SHOW(1);}
+					DIS_LEVEL2_SHOW(1);
+					DIS_LEVEL1_SHOW(1);
+					DIS_LIGHTNING_SHOW(1);
+				}
+				else if(BAT_PERCENT_TAB[BAT_Level]>=51)
+				{
+					DIS_LEVEL3_SHOW(0);
+					if(Display_Step_Cnt<50){DIS_LEVEL2_SHOW(0);}
+					else{DIS_LEVEL2_SHOW(1);}
+					DIS_LEVEL1_SHOW(1);
+					DIS_LIGHTNING_SHOW(1);
+				}
+				else if(BAT_PERCENT_TAB[BAT_Level]>=26)
+				{
+					DIS_LEVEL3_SHOW(0);
+					DIS_LEVEL2_SHOW(0);
+					if(Display_Step_Cnt<50){DIS_LEVEL1_SHOW(0);}
+					else{DIS_LEVEL1_SHOW(1);}
+					DIS_LIGHTNING_SHOW(1);
+				}
+				else
+				{
+					DIS_LEVEL3_SHOW(0);
+					DIS_LEVEL2_SHOW(0);
+					DIS_LEVEL1_SHOW(0);
+					if(Display_Step_Cnt<50){DIS_LIGHTNING_SHOW(0);}
+					else{DIS_LIGHTNING_SHOW(1);}
+				}
+			}
+			else if(Dis_Charge_Step==2)
+			{
+				Dis_Bat_Level(BAT_PERCENT_TAB[BAT_Level]);
+			}
+			else //if(Dis_Charge_Step==3)
+			{
+				Dis_All_Set(0x00);
+			}
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+void Dis_ChargerOut(void)
+{
+    switch (Display_Step)
+    {
+        case 0:
+        {
+            Dis_All_Set(0x00);
+            Display_Step++;
+            // Dis_Charge_Cnt=0;
+        }
+            break;
+        case 1:
+        {
+            Dis_Bat_Level(BAT_PERCENT_TAB[BAT_Level]);
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+
+void Dis_Short(void)
+{
+    switch (Display_Step)
+    {
+        case 0:
+        {
+            Dis_All_Set(0x00);
+            Display_Step++;
+        }
+            break;
+        case 1:
+        {
+            Dis_Dig_GeWei(2);
+            Dis_Dig_ShiWei(14);
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+void Dis_Open_Load(void)
+{
+    switch (Display_Step)
+    {
+        case 0:
+        {
+            Dis_All_Set(0x00);
+            Display_Step++;
+        }
+            break;
+        case 1:
+        {
+            Dis_Dig_GeWei(3);
+            Dis_Dig_ShiWei(14);
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+
+
 Dis_Index_Def Dis_Index;
 uint16_t Dis_TimeCnt;
-uint8_t Display_Step;
+
 Device_OnOff_Def Device_OnOff = DEVICE_OFF;
 
 void Dis_Index_Set(Dis_Index_Def index_mode, uint16_t worktime)
@@ -265,7 +771,7 @@ void Dis_Index_Set(Dis_Index_Def index_mode, uint16_t worktime)
 }
 
 
-#define WorkTime_10mS_Cnt_SET_S(x) (uint16_t)(x*100)        // 10ms进入一次，x秒为转换的工作时间
+void Dis_Index_TEST(void);
 
 void DisplayFunction(void)
 {
@@ -276,7 +782,7 @@ void DisplayFunction(void)
         case Dis_Index_OFF:
         {
             Dis_All_Set(0);
-
+            Display_Step = 0;
             if(F_CHARGE_IN_ACT)
             {
                 Dis_Index_Set(Dis_Index_ChargerIn, WorkTime_10mS_Cnt_SET_S(0.5));
@@ -285,11 +791,17 @@ void DisplayFunction(void)
         break;
         case Dis_Index_PowerUp:
         {
-            
+            Dis_PowerUp();
+            if(Dis_TimeCnt==0)
+			{
+				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0.1));        // 显示清零
+                BAT_Level_PowerUp_Delay(AD_1V2_16ms);
+			}
         }
         break;
         case Dis_Index_Swtich_On:
         {
+            Dis_Switch_On();
 			if(Dis_TimeCnt==0)
 			{
 				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
@@ -298,42 +810,80 @@ void DisplayFunction(void)
         break;
         case Dis_Index_Smoke:
         {
-            
+            Dis_TimeCnt = WorkTime_10mS_Cnt_SET_S(2);
+            Dis_Smoke();
+            if(Dis_TimeCnt==0)
+			{
+				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+			}
         }
         break;
         case Dis_Index_Smoke_Stop:
         {
-            
+            Dis_Smoke_Stop();
+            if(Dis_TimeCnt==0)
+			{
+				Dis_Index_Set(Dis_Index_Swtich_On,WorkTime_10mS_Cnt_SET_S(2));
+			}
         }
         break;
         case Dis_Index_Smoke_TimeOut:
         {
-            
+            Dis_Smoke_TimeOut();
+            if(Dis_TimeCnt==0)
+			{
+				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));
+			}
         }
         break;
         case Dis_Index_ChargerIn:
         {
-            
+            Dis_ChargerIn();
+            if(Dis_TimeCnt==0)
+			{
+
+			}
         }
         break;
         case Dis_Index_ChargerOut:
         {
-            
+            Dis_ChargerOut();
+            if(Dis_TimeCnt==0)
+            {
+                Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+                F_BAT_UPDATE_OFF=0;
+            }
         }
         break;
         case Dis_Index_LowBat:
         {
-            
+            Dis_TimeCnt = WorkTime_10mS_Cnt_SET_S(1);
+            if(Dis_LowBat())
+            {
+                Dis_TimeCnt = 0;
+            }
+            if(Dis_TimeCnt==0)
+			{
+				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+			}
         }
         break;
         case Dis_Index_Short:
         {
-            
+            Dis_Short();
+            if(Dis_TimeCnt==0)
+			{
+				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+			}
         }
         break;
         case Dis_Index_Open_Load:
         {
-            
+            Dis_Open_Load();
+            if(Dis_TimeCnt==0)
+			{
+				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+			}
         }
         break;
         case Dis_Index_Error:
@@ -343,27 +893,55 @@ void DisplayFunction(void)
         break;
         case Dis_Index_Charge_OutMode:
         {
-            
+            Dis_Index_Set(Dis_Index_OutMode, WorkTime_10mS_Cnt_SET_S(2));
         }
         break;
         case Dis_Index_OutMode:
         {
-            
+            Dis_OutMode();
+            if(Dis_TimeCnt==0)
+			{
+				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+			}
         }
         break;
         case Dis_Index_Device_On:
         {
-            
+            Dis_TimeCnt = WorkTime_10mS_Cnt_SET_S(1);
+            if(Dis_Device_On())
+            {
+                Dis_TimeCnt = 0;
+            }
+            if(Dis_TimeCnt==0)
+			{
+				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+			}
         }
         break;
         case Dis_Index_Device_Off:
         {
-
+            Dis_TimeCnt = WorkTime_10mS_Cnt_SET_S(1);
+            if(Dis_Device_Off())
+            {
+                Dis_TimeCnt = 0;
+            }
+            if(Dis_TimeCnt==0)
+			{
+				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+			}
         }
         break;
         case Dis_Index_PreHeat:
         {
-            
+            Dis_PreHeat();
+            if(Dis_TimeCnt==0)
+			{
+                F_PRE_HEAT = 0;
+                F_HEAT_ON = 0;
+                HeatStep = HEAT_STEP_OFF;
+                PWM_ALL_Off();
+				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+			}
         }
         break;
         case Dis_Index_Discreet:
@@ -378,7 +956,11 @@ void DisplayFunction(void)
         break;
         case Dis_Index_TEST_RGB:
         {
-            
+            Dis_Index_TEST();
+            if(Dis_TimeCnt==0)
+            {
+                Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+            }
         }
         break;
         case Dis_Index_Smoke_TimeOut_1:

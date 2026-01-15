@@ -25,6 +25,8 @@
 .\objects\read_1v2.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\read_1v2.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_adc.h
 .\objects\read_1v2.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
+.\objects\read_1v2.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_lptim.h
+.\objects\read_1v2.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\read_1v2.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_iwdg.h
 .\objects\read_1v2.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\read_1v2.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_tim.h

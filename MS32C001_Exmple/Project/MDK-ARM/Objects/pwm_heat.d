@@ -25,6 +25,8 @@
 .\objects\pwm_heat.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\pwm_heat.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_adc.h
 .\objects\pwm_heat.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
+.\objects\pwm_heat.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_lptim.h
+.\objects\pwm_heat.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\pwm_heat.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_iwdg.h
 .\objects\pwm_heat.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\pwm_heat.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_tim.h
@@ -32,6 +34,7 @@
 .\objects\pwm_heat.o: ..\..\mycode\prj.h
 .\objects\pwm_heat.o: ..\..\mycode\bsp_timer.h
 .\objects\pwm_heat.o: ..\..\mycode\sys_delay.h
+.\objects\pwm_heat.o: ..\..\mycode\bsp_lptim.h
 .\objects\pwm_heat.o: ..\..\mycode\bsp_usart.h
 .\objects\pwm_heat.o: ..\..\mycode\prj.h
 .\objects\pwm_heat.o: ..\..\mycode\bsp_adc.h
@@ -44,3 +47,5 @@
 .\objects\pwm_heat.o: ..\..\mycode\read_1V2.h
 .\objects\pwm_heat.o: ..\..\mycode\display.h
 .\objects\pwm_heat.o: ..\..\mycode\bat_management.h
+.\objects\pwm_heat.o: ..\..\mycode\sleep.h
+.\objects\pwm_heat.o: ..\..\mycode\function.h

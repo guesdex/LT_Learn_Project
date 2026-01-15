@@ -25,6 +25,8 @@
 .\objects\bsp_usart.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\bsp_usart.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_adc.h
 .\objects\bsp_usart.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
+.\objects\bsp_usart.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_lptim.h
+.\objects\bsp_usart.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\bsp_usart.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_iwdg.h
 .\objects\bsp_usart.o: ..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h
 .\objects\bsp_usart.o: ..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_tim.h
@@ -33,6 +35,7 @@
 .\objects\bsp_usart.o: ..\..\mycode\prj.h
 .\objects\bsp_usart.o: ..\..\mycode\bsp_timer.h
 .\objects\bsp_usart.o: ..\..\mycode\sys_delay.h
+.\objects\bsp_usart.o: ..\..\mycode\bsp_lptim.h
 .\objects\bsp_usart.o: ..\..\mycode\bsp_usart.h
 .\objects\bsp_usart.o: ..\..\mycode\bsp_adc.h
 .\objects\bsp_usart.o: ..\..\mycode\bsp_gpio.h
@@ -44,4 +47,6 @@
 .\objects\bsp_usart.o: ..\..\mycode\read_1V2.h
 .\objects\bsp_usart.o: ..\..\mycode\display.h
 .\objects\bsp_usart.o: ..\..\mycode\bat_management.h
+.\objects\bsp_usart.o: ..\..\mycode\sleep.h
+.\objects\bsp_usart.o: ..\..\mycode\function.h
 .\objects\bsp_usart.o: E:\LT\Soft\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

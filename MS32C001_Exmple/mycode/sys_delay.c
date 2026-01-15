@@ -208,4 +208,23 @@ void systick_delay_s(unsigned int ns)
 #endif
 
 
+/**
+  * @brief  微秒延时函数
+  * @param  Delay；延时值
+  * @retval 无
+  */
+void APP_uDelay(uint32_t Delay)
+{
+	uint32_t temp;
+	SysTick->LOAD=Delay*(24000000/1000000);
+	SysTick->VAL=0x00;
+	SysTick->CTRL|=SysTick_CTRL_ENABLE_Msk;
+	do
+	{
+		temp=SysTick->CTRL;
+	}
+	while((temp&0x01)&&!(temp&(1<<16)));
+	SysTick->CTRL=0x00;
+	SysTick->VAL =0x00;
+}
 

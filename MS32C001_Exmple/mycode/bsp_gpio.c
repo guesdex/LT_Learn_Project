@@ -7,6 +7,7 @@ void APP_GpioConfig(void)
   /* Enable GPIOA clock */
   LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOA);
   LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOB);
+  LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOC);
 
   /* Configure LED1-LED7*/
   LL_GPIO_SetPinMode(PORT_LED1, PIN_LED1, LL_GPIO_MODE_ALTERNATE);
@@ -75,6 +76,5 @@ void APP_GpioConfig(void)
   /* Configure MIC */
   LL_GPIO_SetPinMode(PORT_MIC, PIN_MIC, LL_GPIO_MODE_INPUT);
   LL_GPIO_SetPinPull(PORT_MIC, PIN_MIC, LL_GPIO_PULL_NO);
-
 }
 

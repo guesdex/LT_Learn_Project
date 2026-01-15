@@ -15,8 +15,8 @@
 /***************************** 2. 宏定义 ********************************************/
 #define NOP()  __asm("nop")
 
-#define PORT_TEST_PIN GPIOB//GPIOA
-#define PIN_TEST_PIN  LL_GPIO_PIN_3//LL_GPIO_PIN_5
+#define PORT_TEST_PIN GPIOA//GPIOA
+#define PIN_TEST_PIN  LL_GPIO_PIN_6//LL_GPIO_PIN_5
 #define TEST_PIN_H() LL_GPIO_SetOutputPin(PORT_TEST_PIN,PIN_TEST_PIN)
 #define TEST_PIN_L() LL_GPIO_ResetOutputPin(PORT_TEST_PIN,PIN_TEST_PIN)
 #define PIN_TX_H() TEST_PIN_H()
@@ -33,8 +33,9 @@ extern volatile uint8_t Tx_Length;
 
 
 /***************************** 5. 函数声明 ********************************************/
+void APP_ConfigUSART(void);
 void My_Uart_TimerInt_Tx_Drv(void);
-void  my_uart_send_data1(uint8_t *data, uint8_t size);
+void my_uart_send_data1(uint8_t *data, uint8_t size);
 void my_uart_send_string(char *str);
 void my_uart_send_data(uint8_t data);
 

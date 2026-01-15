@@ -12,6 +12,7 @@
 /***************************** 1. 包含头文件 ****************************************/
 #include "bsp_timer.h"
 #include "sys_delay.h"
+#include "bsp_lptim.h"
 #include "bsp_usart.h"
 #include "bsp_adc.h"
 #include "bsp_gpio.h"
@@ -23,6 +24,8 @@
 #include "read_1V2.h"
 #include "display.h"
 #include "bat_management.h"
+#include "sleep.h"
+#include "function.h"
 
 
 /***************************** 2. 宏定义 ********************************************/

@@ -44,5 +44,7 @@ void systick_delay_us(unsigned int nus);
 void systick_delay_ms(unsigned int nms);
 void systick_delay_s(unsigned int ns);
 
+void APP_uDelay(uint32_t Delay);
+
 #endif
 

@@ -2,6 +2,7 @@
 #include "bsp_timer.h"
 #include "bsp_usart.h"
 #include "pwm_heat.h"
+#include "display.h"
 
 
 _mainFlag flag_Time1;
@@ -89,7 +90,8 @@ void APP_ConfigTIM14(void)
 void APP_UpdateCallback(void)           // 50us进一次
 {
     My_Uart_TimerInt_Tx_Drv();
-    PWM_Heat();
+    Heat_PWM_Drv();
+    LED_Drv();
     if(time_cnt_1ms<0xff) time_cnt_1ms++;
     if(time_cnt_2ms<0xff) time_cnt_2ms++;
     if(time_cnt_10ms<0xff) time_cnt_10ms++;
