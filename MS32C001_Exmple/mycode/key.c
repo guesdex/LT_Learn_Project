@@ -2,8 +2,6 @@
 #include "prj.h"
 
 
-volatile uint8_t key_flag = 0;
-
 void APP_ConfigKEY(void)
 {
     /* Enable GPIOA clock */
@@ -18,10 +16,11 @@ void APP_ConfigKEY(void)
 }
 
 
+/************************************************************************************************************************************/
 
 uint8_t Presscnt=0;			// 按键按下次数
 uint8_t Presstime=0;		// 按键记忆时间
-uint8_t testflag = 0;
+
 uint32_t Short_Reset_Flag __attribute__ ((at(0x200005D0)));
 uint16_t Preheat_Timecnt;
 
@@ -32,7 +31,6 @@ extern uint8_t smoke_test_flag;
 void Key_Function(void)
 {
 static uint8_t cnt=0;
-static uint8_t long_cnt=0;
 
 /* 按键处理 */
 	if(Presstime)
@@ -48,12 +46,21 @@ static uint8_t long_cnt=0;
 			{
 				if(Presscnt == 1)
 				{
-					// Dis_Index_Set(Dis_Index_Swtich_On, WorkTime_10mS_Cnt_SET_S(2));
-					smoke_test_flag = !smoke_test_flag;
+					if(F_DEVICE_ON_OFF==DEVICE_ON)	
+					{
+						if(F_PRE_HEAT)
+						{
+							F_PRE_HEAT = 0;
+						}
+						else
+						{
+							Dis_Index_Set(Dis_Index_Swtich_On, WorkTime_10mS_Cnt_SET_S(2));
+						}
+					}
 				}
 				else if(Presscnt == 2)
 				{
-					if(F_DEVICE_ON_OFF==DEVICE_ON)
+					if(F_DEVICE_ON_OFF==DEVICE_ON)				// 屏幕开机状态
 					{
 						if(HeatStep == HEAT_STEP_OFF)
 						{
@@ -65,15 +72,15 @@ static uint8_t long_cnt=0;
 							F_PUFF_MIC = 0;
 							// Dis_Index_Set(Dis_Index_LowBat, WorkTime_10mS_Cnt_SET_S(10));
 							Preheat_Timecnt=0;
-							Short_Reset_Flag=(uint32_t)(Reset_Value_Short);
+							Short_Reset_Flag=(uint32_t)(Reset_Value_Short);			// 短路重载标志
 						}
 					}
 				}
-				else if(Presscnt == 3)
+				else if(Presscnt == 3)			// 切换功率
 				{
 					if(F_DEVICE_ON_OFF == DEVICE_ON)
 					{
-						if(Dis_Index == Dis_Index_Smoke)
+						if(Dis_Index == Dis_Index_Smoke)			// 吸烟时无法切换
 						{
 
 						}
@@ -86,7 +93,10 @@ static uint8_t long_cnt=0;
 				}
 				else if(Presscnt == 4)
 				{
-
+					if(F_DEVICE_ON_OFF==DEVICE_ON)	
+					{
+						smoke_test_flag = !smoke_test_flag;
+					}
 				}
 			}
 
@@ -120,12 +130,12 @@ static uint8_t long_cnt=0;
 					{
 
 					}
-					else
+					else				// 非充电状态下，才能开关机
 					{
-						F_DEVICE_ON_OFF = !F_DEVICE_ON_OFF;
+						F_DEVICE_ON_OFF = !F_DEVICE_ON_OFF;						// 开关状态切换
 						if(F_DEVICE_ON_OFF)
 						{
-							Dis_Index_Set(Dis_Index_Device_On, WorkTime_10mS_Cnt_SET_S(1));
+							Dis_Index_Set(Dis_Index_Device_On, WorkTime_10mS_Cnt_SET_S(2));
 						}
 						else
 						{
@@ -141,7 +151,7 @@ static uint8_t long_cnt=0;
 
 				if(Dis_Index == Dis_Index_PreHeat)	// 预热状态下，有按键按下，直接结束
 				{
-					Dis_Index_Set(Dis_Index_Device_Off, WorkTime_10mS_Cnt_SET_S(0));
+					Dis_Index_Set(Dis_Index_OFF, WorkTime_10mS_Cnt_SET_S(0));
 				}
 				else
 				{

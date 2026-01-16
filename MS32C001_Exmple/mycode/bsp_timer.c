@@ -89,7 +89,7 @@ void APP_ConfigTIM14(void)
   */
 void APP_UpdateCallback(void)           // 50us进一次
 {
-    My_Uart_TimerInt_Tx_Drv();
+    // My_Uart_TimerInt_Tx_Drv();
     Heat_PWM_Drv();
     LED_Drv();
     if(time_cnt_1ms<0xff) time_cnt_1ms++;

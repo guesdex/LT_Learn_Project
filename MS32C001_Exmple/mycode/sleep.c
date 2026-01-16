@@ -277,13 +277,13 @@ void Sleep_Function(void)
     KEY_PIN_ExtiConfig();
     USB_IN_PIN_ExtiConfig();
 
-    APP_GpioConfig();
+    APP_GpioConfig();			// 恢复GPIO配置
 
 	APP_AdcInit();
 
     /* 唤醒之后失能LPTIM */
 	LL_LPTIM_Disable(LPTIM1);
-	APP_ConfigTIM1();	//基时
+	APP_ConfigTIM1();	//基础定时器配置
 
 	/////////////////////////
 	F_HEAT_ON=0;

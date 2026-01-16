@@ -18,7 +18,7 @@ void Heat_PWM_Init(void)
     LL_GPIO_SetPinSpeed(PORT_PWM, PIN_PWM, LL_GPIO_SPEED_FREQ_VERY_HIGH);
 
     /* Default (after reset) is no pull */
-    LL_GPIO_SetPinPull(PORT_PWM, PIN_PWM, LL_GPIO_PULL_DOWN);
+    LL_GPIO_SetPinPull(PORT_PWM, PIN_PWM, LL_GPIO_PULL_UP);
 }
 
 
@@ -151,8 +151,8 @@ uint8_t smoke_test_flag = 0;
 void Puff_Function(void)
 {
     static uint8_t timecnt;
-    // if(MIC_READ() == 0)         // 检测到吸烟动作
-    if(smoke_test_flag)
+    if(MIC_READ())         // 检测到吸烟动作
+//    if(smoke_test_flag)
     {
         if(++timecnt < 3);
         else
@@ -286,8 +286,8 @@ void Goto_Short_Set(void)
 const uint16_t TARGET_TAB_[]={2200+40+90,2500+40+80,2800+40+80,3200+40+65,3600+40+25};      // 目标功率表
 #define PREHART_POWER (1700+VoltageOffset+100)          // 预热模式功率
 
-#define LOAD_OPEN_DETECT_IO 0
-#define LOAD_SHORT_DETECT_IO 0
+#define LOAD_OPEN_DETECT_IO 1
+#define LOAD_SHORT_DETECT_IO 1
 //3.6V->0.36R:3843;0.6R:3950;0.26R:3738;0R:501
 #define LOW_OR_SHORT_AD_CHECK_R 3865//3850//3930//3950//3960//4096//
 
@@ -401,7 +401,7 @@ void Heat_Function(void)
             }
 #endif
             Buff_mV = Bat_Voltage_mV_Static;
-            Heat_PWM_Duty=PWM_Duty_Calculate_V_Avg(target_power_buff, Buff_mV, Heat_PWM_Duty_MAX);
+            Heat_PWM_Duty=PWM_Duty_Calculate_V_RMS(target_power_buff, Buff_mV, Heat_PWM_Duty_MAX);
 
             F_HEAT_CHK_R = 0;   // 检测完毕
         }
@@ -437,7 +437,7 @@ void Heat_Function(void)
 				}
 				else if(pwmstep==2)
 				{
-					Heat_PWM_Duty=PWM_Duty_Calculate_V_Avg(target_power_buff, Buff_mV_1, Heat_PWM_Duty_MAX);
+					Heat_PWM_Duty=PWM_Duty_Calculate_V_RMS(target_power_buff, Buff_mV_1, Heat_PWM_Duty_MAX);
 				}
 				else
 				{

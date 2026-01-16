@@ -330,92 +330,44 @@ void Dis_Bat_Level(uint8_t persenctage)
 
 
 
-uint8_t Dis_Device_On(void)
+void Dis_Device_On(void)
 {
-uint8_t i;
-
-	i=0;
 	switch(Display_Step)
 	{
 		case 0:
 		{
 			Dis_All_Set(0);
-			Display_Step_Cnt=0;
 			Display_Step++;
 		}
 		break;
 		case 1:
 		{
 			Dis_All_Set(0xff);
-			if(++Display_Step_Cnt>=100)//300)
-			{
-				Display_Step_Cnt=0;
-				Display_Step++;
-			}
-		}
-		break;
-		case 2:
-		{
-			if(++Display_Step_Cnt>=100)//300)
-			{
-				Display_Step_Cnt=0;
-				Display_Step++;
-				i=1;
-			}
 		}
 		break;
 		default:
-		{//常亮2S
-			if(++Display_Step_Cnt>=200)
-			{
-				Display_Step_Cnt=0;
-				Display_Step++;
-
-				i=1;
-			}
-		}
-		break;
+		    break;
 	}
-	return i;
 }
 
-uint8_t Dis_Device_Off(void)
+void Dis_Device_Off(void)
 {
-uint8_t i;
-
-	i=0;
 	switch(Display_Step)
 	{
 		case 0:
 		{
-			Dis_All_Set(0xff);
-			Display_Step_Cnt=0;
+			Dis_All_Set(0x00);
 			Display_Step++;
 		}
 		break;
 		case 1:
 		{
 			Dis_All_Set(0xff);
-			if(++Display_Step_Cnt>=100)
-			{
-				Display_Step_Cnt=0;
-				Display_Step++;
-
-				i=1;
-			}
 		}
 		break;
-		
 		default:
-		{
-			Display_Step_Cnt=0;
-			Display_Step=0;
-
-			i=1;
-		}
-		break;
+		    break;
 	}
-	return i;
 }
 
 void Dis_PowerUp(void)
@@ -567,7 +519,6 @@ void Dis_Smoke_Stop(void)
     DIS_LEVEL1_SHOW(0);
     DIS_LEVEL2_SHOW(0);
     DIS_LEVEL3_SHOW(0);
-    Display_Step = 0;
 }
 
 
@@ -781,8 +732,7 @@ void DisplayFunction(void)
     {
         case Dis_Index_OFF:
         {
-            Dis_All_Set(0);
-            Display_Step = 0;
+            Dis_All_Set(0x00);
             if(F_CHARGE_IN_ACT)
             {
                 Dis_Index_Set(Dis_Index_ChargerIn, WorkTime_10mS_Cnt_SET_S(0.5));
@@ -907,11 +857,7 @@ void DisplayFunction(void)
         break;
         case Dis_Index_Device_On:
         {
-            Dis_TimeCnt = WorkTime_10mS_Cnt_SET_S(1);
-            if(Dis_Device_On())
-            {
-                Dis_TimeCnt = 0;
-            }
+            Dis_Device_On();
             if(Dis_TimeCnt==0)
 			{
 				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
@@ -920,11 +866,7 @@ void DisplayFunction(void)
         break;
         case Dis_Index_Device_Off:
         {
-            Dis_TimeCnt = WorkTime_10mS_Cnt_SET_S(1);
-            if(Dis_Device_Off())
-            {
-                Dis_TimeCnt = 0;
-            }
+            Dis_Device_Off();
             if(Dis_TimeCnt==0)
 			{
 				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零

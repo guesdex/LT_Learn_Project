@@ -28,8 +28,8 @@ Section Cross References
     main.o(i.main) refers to bsp_gpio.o(i.APP_GpioConfig) for APP_GpioConfig
     main.o(i.main) refers to display.o(i.APP_ConfigDISPLAY) for APP_ConfigDISPLAY
     main.o(i.main) refers to bsp_timer.o(i.APP_ConfigTIM1) for APP_ConfigTIM1
-    main.o(i.main) refers to bsp_lptim.o(i.APP_ConfigLPTIMOneShot) for APP_ConfigLPTIMOneShot
     main.o(i.main) refers to bsp_adc.o(i.APP_AdcInit) for APP_AdcInit
+    main.o(i.main) refers to bsp_lptim.o(i.APP_ConfigLPTIMOneShot) for APP_ConfigLPTIMOneShot
     main.o(i.main) refers to pwm_heat.o(i.Heat_PWM_Init) for Heat_PWM_Init
     main.o(i.main) refers to key.o(i.APP_ConfigKEY) for APP_ConfigKEY
     main.o(i.main) refers to function.o(i.my_main) for my_main
@@ -45,13 +45,13 @@ Section Cross References
     display.o(i.Dis_ChargerIn) refers to display.o(i.Dis_Bat_Level) for Dis_Bat_Level
     display.o(i.Dis_ChargerIn) refers to display.o(.data) for .data
     display.o(i.Dis_ChargerIn) refers to charge.o(.data) for Dis_Charge_Step
-    display.o(i.Dis_ChargerIn) refers to charge.o(.constdata) for BAT_PERCENT_TAB
+    display.o(i.Dis_ChargerIn) refers to bat_management.o(.constdata) for BAT_PERCENT_TAB
     display.o(i.Dis_ChargerIn) refers to bat_management.o(.data) for BAT_Level
     display.o(i.Dis_ChargerIn) refers to display.o(.bss) for .bss
     display.o(i.Dis_ChargerOut) refers to display.o(i.Dis_Bat_Level) for Dis_Bat_Level
     display.o(i.Dis_ChargerOut) refers to display.o(i.Dis_All_Set) for Dis_All_Set
     display.o(i.Dis_ChargerOut) refers to display.o(.data) for .data
-    display.o(i.Dis_ChargerOut) refers to charge.o(.constdata) for BAT_PERCENT_TAB
+    display.o(i.Dis_ChargerOut) refers to bat_management.o(.constdata) for BAT_PERCENT_TAB
     display.o(i.Dis_ChargerOut) refers to bat_management.o(.data) for BAT_Level
     display.o(i.Dis_Device_Off) refers to display.o(i.Dis_All_Set) for Dis_All_Set
     display.o(i.Dis_Device_Off) refers to display.o(.data) for .data
@@ -102,14 +102,13 @@ Section Cross References
     display.o(i.Dis_Smoke) refers to display.o(.bss) for .bss
     display.o(i.Dis_Smoke_Stop) refers to pwm_heat.o(.data) for Smoke_Time
     display.o(i.Dis_Smoke_Stop) refers to display.o(.bss) for .bss
-    display.o(i.Dis_Smoke_Stop) refers to display.o(.data) for .data
     display.o(i.Dis_Smoke_TimeOut) refers to display.o(i.Dis_Dig_GeWei) for Dis_Dig_GeWei
     display.o(i.Dis_Smoke_TimeOut) refers to display.o(i.Dis_Dig_ShiWei) for Dis_Dig_ShiWei
     display.o(i.Dis_Smoke_TimeOut) refers to display.o(i.Dis_All_Set) for Dis_All_Set
     display.o(i.Dis_Smoke_TimeOut) refers to display.o(.data) for .data
     display.o(i.Dis_Switch_On) refers to display.o(i.Dis_OutMode) for Dis_OutMode
     display.o(i.Dis_Switch_On) refers to display.o(i.Dis_Bat_Level) for Dis_Bat_Level
-    display.o(i.Dis_Switch_On) refers to charge.o(.constdata) for BAT_PERCENT_TAB
+    display.o(i.Dis_Switch_On) refers to bat_management.o(.constdata) for BAT_PERCENT_TAB
     display.o(i.Dis_Switch_On) refers to bat_management.o(.data) for BAT_Level
     display.o(i.DisplayFunction) refers to display.o(i.__ARM_common_switch8) for __ARM_common_switch8
     display.o(i.DisplayFunction) refers to display.o(i.Dis_All_Set) for Dis_All_Set
@@ -140,13 +139,14 @@ Section Cross References
     display.o(i.LED_Drv) refers to display.o(.data) for .data
     display.o(i.LED_Drv) refers to function.o(.data) for flag_1
     display.o(i.LED_Drv) refers to display.o(.bss) for .bss
-    key.o(i.Key_Function) refers to pwm_heat.o(i.PWM_ALL_Off) for PWM_ALL_Off
     key.o(i.Key_Function) refers to display.o(i.Dis_Index_Set) for Dis_Index_Set
+    key.o(i.Key_Function) refers to pwm_heat.o(i.PWM_ALL_Off) for PWM_ALL_Off
     key.o(i.Key_Function) refers to key.o(.data) for .data
     key.o(i.Key_Function) refers to function.o(.data) for flag_1
     key.o(i.Key_Function) refers to display.o(.data) for Dis_Index
-    key.o(i.Key_Function) refers to pwm_heat.o(.data) for smoke_test_flag
+    key.o(i.Key_Function) refers to pwm_heat.o(.data) for HeatStep
     key.o(i.Key_Function) refers to key.o(.ARM.__AT_0x200005D0) for .ARM.__AT_0x200005D0
+    key.o(i.Key_Function) refers to pwm_heat.o(.data) for smoke_test_flag
     key.o(i.Key_Function) refers to sleep.o(.data) for sleeptime
     pwm_heat.o(i.Data_Backup_Short) refers to bat_management.o(.data) for BAT_Level
     pwm_heat.o(i.Data_Backup_Short) refers to pwm_heat.o(.ARM.__AT_0x200005D8) for .ARM.__AT_0x200005D8
@@ -172,10 +172,14 @@ Section Cross References
     pwm_heat.o(i.Heat_Function) refers to display.o(i.Dis_Index_Set) for Dis_Index_Set
     pwm_heat.o(i.Heat_Function) refers to display.o(i.LED_PIN_ALL_Input) for LED_PIN_ALL_Input
     pwm_heat.o(i.Heat_Function) refers to sys_delay.o(i.delay_us) for delay_us
-    pwm_heat.o(i.Heat_Function) refers to bsp_adc.o(i.APP_AdcConvert) for APP_AdcConvert
-    pwm_heat.o(i.Heat_Function) refers to pwm_heat.o(i.LL_GPIO_SetPinOutputType) for LL_GPIO_SetPinOutputType
+    pwm_heat.o(i.Heat_Function) refers to pwm_heat.o(i.LL_GPIO_SetPinMode) for LL_GPIO_SetPinMode
     pwm_heat.o(i.Heat_Function) refers to pwm_heat.o(i.LL_GPIO_SetPinPull) for LL_GPIO_SetPinPull
-    pwm_heat.o(i.Heat_Function) refers to power_voltage_lib.o(i.PWM_Duty_Calculate_V_Avg) for PWM_Duty_Calculate_V_Avg
+    pwm_heat.o(i.Heat_Function) refers to pwm_heat.o(i.LL_GPIO_SetPinOutputType) for LL_GPIO_SetPinOutputType
+    pwm_heat.o(i.Heat_Function) refers to pwm_heat.o(i.LL_GPIO_IsInputPinSet) for LL_GPIO_IsInputPinSet
+    pwm_heat.o(i.Heat_Function) refers to pwm_heat.o(i.Goto_Open_Set) for Goto_Open_Set
+    pwm_heat.o(i.Heat_Function) refers to bsp_adc.o(i.APP_AdcConvert) for APP_AdcConvert
+    pwm_heat.o(i.Heat_Function) refers to pwm_heat.o(i.Goto_Short_Set) for Goto_Short_Set
+    pwm_heat.o(i.Heat_Function) refers to power_voltage_lib.o(i.PWM_Duty_Calculate_V_RMS) for PWM_Duty_Calculate_V_RMS
     pwm_heat.o(i.Heat_Function) refers to power_voltage_lib.o(i.Voltage_mV_Calculate_1) for Voltage_mV_Calculate_1
     pwm_heat.o(i.Heat_Function) refers to pwm_heat.o(.data) for .data
     pwm_heat.o(i.Heat_Function) refers to function.o(.data) for flag_1
@@ -187,6 +191,7 @@ Section Cross References
     pwm_heat.o(i.Heat_PWM_Drv) refers to pwm_heat.o(i.LL_GPIO_SetPinPull) for LL_GPIO_SetPinPull
     pwm_heat.o(i.Heat_PWM_Drv) refers to function.o(.data) for flag_1
     pwm_heat.o(i.Heat_PWM_Drv) refers to pwm_heat.o(.data) for .data
+    pwm_heat.o(i.Heat_PWM_Init) refers to pwm_heat.o(i.LL_GPIO_SetPinMode) for LL_GPIO_SetPinMode
     pwm_heat.o(i.Heat_PWM_Init) refers to pwm_heat.o(i.LL_GPIO_SetPinPull) for LL_GPIO_SetPinPull
     pwm_heat.o(i.Load_AD_Function) refers to bsp_adc.o(i.APP_AdcConvert) for APP_AdcConvert
     pwm_heat.o(i.Load_AD_Function) refers to pwm_heat.o(i.Goto_Short_Set) for Goto_Short_Set
@@ -197,10 +202,11 @@ Section Cross References
     pwm_heat.o(i.PWM_ALL_Off) refers to pwm_heat.o(i.LL_GPIO_SetPinPull) for LL_GPIO_SetPinPull
     pwm_heat.o(i.PWM_ALL_Off) refers to pwm_heat.o(.data) for .data
     pwm_heat.o(i.PWM_ALL_Off) refers to function.o(.data) for flag_1
+    pwm_heat.o(i.Puff_Function) refers to pwm_heat.o(i.LL_GPIO_IsInputPinSet) for LL_GPIO_IsInputPinSet
     pwm_heat.o(i.Puff_Function) refers to display.o(i.Dis_Index_Set) for Dis_Index_Set
     pwm_heat.o(i.Puff_Function) refers to pwm_heat.o(i.PWM_ALL_Off) for PWM_ALL_Off
-    pwm_heat.o(i.Puff_Function) refers to pwm_heat.o(.data) for .data
     pwm_heat.o(i.Puff_Function) refers to display.o(.data) for Dis_Index
+    pwm_heat.o(i.Puff_Function) refers to pwm_heat.o(.data) for .data
     pwm_heat.o(i.Puff_Function) refers to function.o(.data) for flag_1
     power_voltage_lib.o(i.Bat_Voltage_mV_Calculate) refers to uidiv.o(.text) for __aeabi_uidivmod
     power_voltage_lib.o(i.Load_mR_Calculate) refers to uidiv.o(.text) for __aeabi_uidivmod
@@ -212,6 +218,7 @@ Section Cross References
     power_voltage_lib.o(i.Voltage_mV_Calculate) refers to uidiv.o(.text) for __aeabi_uidivmod
     power_voltage_lib.o(i.Voltage_mV_Calculate_1) refers to uidiv.o(.text) for __aeabi_uidivmod
     charge.o(i.Charge_Funtion) refers to charge.o(i.Charge_In_Detect) for Charge_In_Detect
+    charge.o(i.Charge_Funtion) refers to charge.o(i.LL_GPIO_SetPinMode) for LL_GPIO_SetPinMode
     charge.o(i.Charge_Funtion) refers to display.o(i.Dis_Index_Set) for Dis_Index_Set
     charge.o(i.Charge_Funtion) refers to charge.o(i.LL_GPIO_IsInputPinSet) for LL_GPIO_IsInputPinSet
     charge.o(i.Charge_Funtion) refers to pwm_heat.o(.data) for HeatStep
@@ -408,7 +415,6 @@ Section Cross References
     bsp_timer.o(i.APP_ConfigTIM14) refers to memseta.o(.text) for __aeabi_memclr4
     bsp_timer.o(i.APP_ConfigTIM14) refers to ms32c001_ll_tim.o(i.LL_TIM_Init) for LL_TIM_Init
     bsp_timer.o(i.APP_ConfigTIM14) refers to bsp_timer.o(i.NVIC_SetPriority) for NVIC_SetPriority
-    bsp_timer.o(i.APP_UpdateCallback) refers to bsp_usart.o(i.My_Uart_TimerInt_Tx_Drv) for My_Uart_TimerInt_Tx_Drv
     bsp_timer.o(i.APP_UpdateCallback) refers to pwm_heat.o(i.Heat_PWM_Drv) for Heat_PWM_Drv
     bsp_timer.o(i.APP_UpdateCallback) refers to display.o(i.LED_Drv) for LED_Drv
     bsp_timer.o(i.APP_UpdateCallback) refers to bsp_timer.o(.data) for .data
@@ -489,18 +495,15 @@ Removing Unused input sections from the image.
     Removing display.o(.data), (1 bytes).
     Removing key.o(.rev16_text), (4 bytes).
     Removing key.o(.revsh_text), (4 bytes).
-    Removing key.o(.data), (1 bytes).
-    Removing key.o(.data), (1 bytes).
     Removing pwm_heat.o(.rev16_text), (4 bytes).
     Removing pwm_heat.o(.revsh_text), (4 bytes).
-    Removing pwm_heat.o(i.Goto_Open_Set), (48 bytes).
     Removing pwm_heat.o(.data), (2 bytes).
     Removing power_voltage_lib.o(.rev16_text), (4 bytes).
     Removing power_voltage_lib.o(.revsh_text), (4 bytes).
     Removing power_voltage_lib.o(i.Bat_Voltage_mV_Calculate), (16 bytes).
     Removing power_voltage_lib.o(i.Load_mR_Calculate), (28 bytes).
     Removing power_voltage_lib.o(i.PWM_Duty_Calculate), (20 bytes).
-    Removing power_voltage_lib.o(i.PWM_Duty_Calculate_V_RMS), (32 bytes).
+    Removing power_voltage_lib.o(i.PWM_Duty_Calculate_V_Avg), (20 bytes).
     Removing power_voltage_lib.o(i.Power_mW_Max_Calculate), (12 bytes).
     Removing power_voltage_lib.o(i.Power_mW_Max_Calculate_ADC), (52 bytes).
     Removing power_voltage_lib.o(i.Voltage_mV_Calculate), (22 bytes).
@@ -668,6 +671,7 @@ Removing Unused input sections from the image.
     Removing bsp_usart.o(i.APP_ConfigUSART), (60 bytes).
     Removing bsp_usart.o(i.CheckSumCaculate_Plus), (24 bytes).
     Removing bsp_usart.o(i.CheckSumCaculate_Xor), (22 bytes).
+    Removing bsp_usart.o(i.My_Uart_TimerInt_Tx_Drv), (116 bytes).
     Removing bsp_usart.o(i.Nop_Delay_us), (26 bytes).
     Removing bsp_usart.o(i.my_uart_is_send_done), (20 bytes).
     Removing bsp_usart.o(i.my_uart_send_data), (32 bytes).
@@ -692,7 +696,7 @@ Removing Unused input sections from the image.
     Removing depilogue.o(.text), (190 bytes).
     Removing depilogue.o(i.__ARM_clz), (46 bytes).
 
-220 unused section(s) (total 8661 bytes) removed from the image.
+218 unused section(s) (total 8715 bytes) removed from the image.
 
 ==============================================================================
 
@@ -703,19 +707,19 @@ Image Symbol Table
     Symbol Name                              Value     Ov Type        Size  Object(Section)
 
     ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
@@ -727,8 +731,8 @@ Image Symbol Table
     ../fplib/microlib/fpadd.c                0x00000000   Number         0  dadd.o ABSOLUTE
     ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  depilogue.o ABSOLUTE
     ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  fepilogue.o ABSOLUTE
-    ../fplib/microlib/fpflt.c                0x00000000   Number         0  ffltui.o ABSOLUTE
     ../fplib/microlib/fpflt.c                0x00000000   Number         0  dfltui.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  ffltui.o ABSOLUTE
     ../fplib/microlib/fpmul.c                0x00000000   Number         0  dmul.o ABSOLUTE
     ..\..\Drivers\BSP\MS32C001xx_Start_Kit\ms32c001xx_ll_Start_Kit.c 0x00000000   Number         0  ms32c001xx_ll_start_kit.o ABSOLUTE
     ..\..\Drivers\MS32C001_HAL_Driver\Src\ms32c001_hal.c 0x00000000   Number         0  ms32c001_hal.o ABSOLUTE
@@ -812,140 +816,146 @@ Image Symbol Table
     i.AD_1V2_Function                        0x08000164   Section        0  bat_management.o(i.AD_1V2_Function)
     i.APP_AdcCalibrate                       0x080001c8   Section        0  bsp_adc.o(i.APP_AdcCalibrate)
     i.APP_AdcConfig                          0x080001f8   Section        0  bsp_adc.o(i.APP_AdcConfig)
-    i.APP_AdcConvert                         0x080002a4   Section        0  bsp_adc.o(i.APP_AdcConvert)
-    i.APP_AdcInit                            0x08000340   Section        0  bsp_adc.o(i.APP_AdcInit)
-    i.APP_ConfigDISPLAY                      0x0800034c   Section        0  display.o(i.APP_ConfigDISPLAY)
-    i.APP_ConfigKEY                          0x08000444   Section        0  key.o(i.APP_ConfigKEY)
-    i.APP_ConfigLPTIMOneShot                 0x08000474   Section        0  bsp_lptim.o(i.APP_ConfigLPTIMOneShot)
-    i.APP_ConfigTIM1                         0x08000524   Section        0  bsp_timer.o(i.APP_ConfigTIM1)
-    i.APP_GpioConfig                         0x08000584   Section        0  bsp_gpio.o(i.APP_GpioConfig)
-    i.APP_PwrEnterStopMode                   0x08000730   Section        0  sleep.o(i.APP_PwrEnterStopMode)
-    i.APP_SystemClockConfig                  0x08000778   Section        0  main.o(i.APP_SystemClockConfig)
-    i.APP_UpdateCallback                     0x080007cc   Section        0  bsp_timer.o(i.APP_UpdateCallback)
-    i.APP_uDelay                             0x08000800   Section        0  sys_delay.o(i.APP_uDelay)
-    i.BAT_Level_Detect                       0x08000828   Section        0  bat_management.o(i.BAT_Level_Detect)
-    i.BAT_Level_PowerUp_Delay                0x080009b8   Section        0  bat_management.o(i.BAT_Level_PowerUp_Delay)
-    i.Bcd2ToByte                             0x08000a08   Section        0  read_1v2.o(i.Bcd2ToByte)
-    Bcd2ToByte                               0x08000a09   Thumb Code    16  read_1v2.o(i.Bcd2ToByte)
-    i.Charge_Funtion                         0x08000a18   Section        0  charge.o(i.Charge_Funtion)
-    i.Charge_In_Detect                       0x08000b74   Section        0  charge.o(i.Charge_In_Detect)
-    i.Data_Backup_Short                      0x08000bc0   Section        0  pwm_heat.o(i.Data_Backup_Short)
-    i.Data_Download_Short                    0x08000bfc   Section        0  pwm_heat.o(i.Data_Download_Short)
-    i.DelayTime                              0x08000c40   Section        0  system_ms32c001.o(i.DelayTime)
-    DelayTime                                0x08000c41   Thumb Code    20  system_ms32c001.o(i.DelayTime)
-    i.Dis_All_Set                            0x08000c58   Section        0  display.o(i.Dis_All_Set)
-    i.Dis_Bat_Level                          0x08000c6c   Section        0  display.o(i.Dis_Bat_Level)
-    i.Dis_ChargerIn                          0x08000d40   Section        0  display.o(i.Dis_ChargerIn)
-    i.Dis_ChargerOut                         0x08000f30   Section        0  display.o(i.Dis_ChargerOut)
-    i.Dis_Device_Off                         0x08000f68   Section        0  display.o(i.Dis_Device_Off)
-    i.Dis_Device_On                          0x08000fb8   Section        0  display.o(i.Dis_Device_On)
-    i.Dis_Dig_GeWei                          0x08001028   Section        0  display.o(i.Dis_Dig_GeWei)
-    i.Dis_Dig_ShiWei                         0x080010d0   Section        0  display.o(i.Dis_Dig_ShiWei)
-    i.Dis_Index_Set                          0x08001178   Section        0  display.o(i.Dis_Index_Set)
-    i.Dis_Index_TEST                         0x08001188   Section        0  function.o(i.Dis_Index_TEST)
-    i.Dis_LowBat                             0x0800118c   Section        0  display.o(i.Dis_LowBat)
-    i.Dis_Open_Load                          0x0800132c   Section        0  display.o(i.Dis_Open_Load)
-    i.Dis_OutMode                            0x0800135c   Section        0  display.o(i.Dis_OutMode)
-    i.Dis_PowerUp                            0x080013ec   Section        0  display.o(i.Dis_PowerUp)
-    i.Dis_PreHeat                            0x080013f8   Section        0  display.o(i.Dis_PreHeat)
-    i.Dis_Short                              0x08001450   Section        0  display.o(i.Dis_Short)
-    i.Dis_Smoke                              0x08001480   Section        0  display.o(i.Dis_Smoke)
-    i.Dis_Smoke_Stop                         0x080015a4   Section        0  display.o(i.Dis_Smoke_Stop)
-    i.Dis_Smoke_TimeOut                      0x080015f4   Section        0  display.o(i.Dis_Smoke_TimeOut)
-    i.Dis_Switch_On                          0x08001620   Section        0  display.o(i.Dis_Switch_On)
-    i.DisplayFunction                        0x0800163c   Section        0  display.o(i.DisplayFunction)
-    i.Goto_Short_Set                         0x0800180c   Section        0  pwm_heat.o(i.Goto_Short_Set)
-    i.HardFault_Handler                      0x0800183c   Section        0  ms32c001_it.o(i.HardFault_Handler)
-    i.Heat_Function                          0x08001840   Section        0  pwm_heat.o(i.Heat_Function)
-    i.Heat_PWM_Drv                           0x08001a00   Section        0  pwm_heat.o(i.Heat_PWM_Drv)
-    i.Heat_PWM_Init                          0x08001ab8   Section        0  pwm_heat.o(i.Heat_PWM_Init)
-    i.KEY_PIN_ExtiConfig                     0x08001af4   Section        0  sleep.o(i.KEY_PIN_ExtiConfig)
-    i.Key_Function                           0x08001b40   Section        0  key.o(i.Key_Function)
-    i.LED_Drv                                0x08001d0c   Section        0  display.o(i.LED_Drv)
-    i.LED_PIN_ALL_Input                      0x08002098   Section        0  display.o(i.LED_PIN_ALL_Input)
-    i.LL_ADC_Reset                           0x080020c8   Section        0  sleep.o(i.LL_ADC_Reset)
-    LL_ADC_Reset                             0x080020c9   Thumb Code    20  sleep.o(i.LL_ADC_Reset)
-    i.LL_APB1_GRP1_EnableClock               0x080020e0   Section        0  sleep.o(i.LL_APB1_GRP1_EnableClock)
-    LL_APB1_GRP1_EnableClock                 0x080020e1   Thumb Code    18  sleep.o(i.LL_APB1_GRP1_EnableClock)
-    i.LL_APB1_GRP2_EnableClock               0x080020f8   Section        0  bsp_timer.o(i.LL_APB1_GRP2_EnableClock)
-    LL_APB1_GRP2_EnableClock                 0x080020f9   Thumb Code    18  bsp_timer.o(i.LL_APB1_GRP2_EnableClock)
-    i.LL_EXTI_Init                           0x08002110   Section        0  ms32c001_ll_exti.o(i.LL_EXTI_Init)
-    i.LL_EXTI_SetEXTISource                  0x080021cc   Section        0  sleep.o(i.LL_EXTI_SetEXTISource)
-    LL_EXTI_SetEXTISource                    0x080021cd   Thumb Code    30  sleep.o(i.LL_EXTI_SetEXTISource)
-    i.LL_GPIO_Init                           0x080021f0   Section        0  ms32c001_ll_gpio.o(i.LL_GPIO_Init)
-    i.LL_GPIO_IsInputPinSet                  0x08002298   Section        0  charge.o(i.LL_GPIO_IsInputPinSet)
-    LL_GPIO_IsInputPinSet                    0x08002299   Thumb Code    14  charge.o(i.LL_GPIO_IsInputPinSet)
-    i.LL_GPIO_IsInputPinSet                  0x080022a6   Section        0  sleep.o(i.LL_GPIO_IsInputPinSet)
-    LL_GPIO_IsInputPinSet                    0x080022a7   Thumb Code    14  sleep.o(i.LL_GPIO_IsInputPinSet)
-    i.LL_GPIO_SetPinMode                     0x080022b4   Section        0  display.o(i.LL_GPIO_SetPinMode)
-    LL_GPIO_SetPinMode                       0x080022b5   Thumb Code    20  display.o(i.LL_GPIO_SetPinMode)
-    i.LL_GPIO_SetPinMode                     0x080022c8   Section        0  bsp_gpio.o(i.LL_GPIO_SetPinMode)
-    LL_GPIO_SetPinMode                       0x080022c9   Thumb Code    20  bsp_gpio.o(i.LL_GPIO_SetPinMode)
-    i.LL_GPIO_SetPinOutputType               0x080022dc   Section        0  pwm_heat.o(i.LL_GPIO_SetPinOutputType)
-    LL_GPIO_SetPinOutputType                 0x080022dd   Thumb Code    12  pwm_heat.o(i.LL_GPIO_SetPinOutputType)
-    i.LL_GPIO_SetPinPull                     0x080022e8   Section        0  display.o(i.LL_GPIO_SetPinPull)
-    LL_GPIO_SetPinPull                       0x080022e9   Thumb Code    20  display.o(i.LL_GPIO_SetPinPull)
-    i.LL_GPIO_SetPinPull                     0x080022fc   Section        0  pwm_heat.o(i.LL_GPIO_SetPinPull)
-    LL_GPIO_SetPinPull                       0x080022fd   Thumb Code    20  pwm_heat.o(i.LL_GPIO_SetPinPull)
-    i.LL_GPIO_SetPinPull                     0x08002310   Section        0  sleep.o(i.LL_GPIO_SetPinPull)
-    LL_GPIO_SetPinPull                       0x08002311   Thumb Code    20  sleep.o(i.LL_GPIO_SetPinPull)
-    i.LL_GPIO_SetPinPull                     0x08002324   Section        0  bsp_gpio.o(i.LL_GPIO_SetPinPull)
-    LL_GPIO_SetPinPull                       0x08002325   Thumb Code    20  bsp_gpio.o(i.LL_GPIO_SetPinPull)
-    i.LL_GPIO_SetPinSpeed                    0x08002338   Section        0  display.o(i.LL_GPIO_SetPinSpeed)
-    LL_GPIO_SetPinSpeed                      0x08002339   Thumb Code    20  display.o(i.LL_GPIO_SetPinSpeed)
-    i.LL_GPIO_SetPinSpeed                    0x0800234c   Section        0  bsp_gpio.o(i.LL_GPIO_SetPinSpeed)
-    LL_GPIO_SetPinSpeed                      0x0800234d   Thumb Code    20  bsp_gpio.o(i.LL_GPIO_SetPinSpeed)
-    i.LL_IOP_GRP1_EnableClock                0x08002360   Section        0  display.o(i.LL_IOP_GRP1_EnableClock)
-    LL_IOP_GRP1_EnableClock                  0x08002361   Thumb Code    18  display.o(i.LL_IOP_GRP1_EnableClock)
-    i.LL_IOP_GRP1_EnableClock                0x08002378   Section        0  sleep.o(i.LL_IOP_GRP1_EnableClock)
-    LL_IOP_GRP1_EnableClock                  0x08002379   Thumb Code    18  sleep.o(i.LL_IOP_GRP1_EnableClock)
-    i.LL_IOP_GRP1_EnableClock                0x08002390   Section        0  bsp_gpio.o(i.LL_IOP_GRP1_EnableClock)
-    LL_IOP_GRP1_EnableClock                  0x08002391   Thumb Code    18  bsp_gpio.o(i.LL_IOP_GRP1_EnableClock)
-    i.LL_Init1msTick                         0x080023a8   Section        0  ms32c001_ll_utils.o(i.LL_Init1msTick)
-    i.LL_SetSystemCoreClock                  0x080023c8   Section        0  ms32c001_ll_utils.o(i.LL_SetSystemCoreClock)
-    i.LL_TIM_Init                            0x080023d4   Section        0  ms32c001_ll_tim.o(i.LL_TIM_Init)
-    i.LL_mDelay                              0x08002424   Section        0  ms32c001_ll_utils.o(i.LL_mDelay)
-    i.LPTIM1_IRQHandler                      0x08002448   Section        0  ms32c001_it.o(i.LPTIM1_IRQHandler)
-    i.Load_AD_Function                       0x0800246c   Section        0  pwm_heat.o(i.Load_AD_Function)
-    i.MIC_PIN_ExtiConfig                     0x080024fc   Section        0  sleep.o(i.MIC_PIN_ExtiConfig)
-    i.My_Uart_TimerInt_Tx_Drv                0x0800254c   Section        0  bsp_usart.o(i.My_Uart_TimerInt_Tx_Drv)
-    i.NMI_Handler                            0x080025c0   Section        0  ms32c001_it.o(i.NMI_Handler)
-    i.NVIC_SetPriority                       0x080025c4   Section        0  bsp_timer.o(i.NVIC_SetPriority)
-    NVIC_SetPriority                         0x080025c5   Thumb Code    60  bsp_timer.o(i.NVIC_SetPriority)
-    i.NVIC_SetPriority                       0x08002608   Section        0  sys_delay.o(i.NVIC_SetPriority)
-    NVIC_SetPriority                         0x08002609   Thumb Code    60  sys_delay.o(i.NVIC_SetPriority)
-    i.PWM_ALL_Off                            0x0800264c   Section        0  pwm_heat.o(i.PWM_ALL_Off)
-    i.PWM_Duty_Calculate_V_Avg               0x08002684   Section        0  power_voltage_lib.o(i.PWM_Duty_Calculate_V_Avg)
-    i.PendSV_Handler                         0x08002698   Section        0  ms32c001_it.o(i.PendSV_Handler)
-    i.Puff_Function                          0x0800269c   Section        0  pwm_heat.o(i.Puff_Function)
-    i.Ram_Init                               0x08002744   Section        0  function.o(i.Ram_Init)
-    i.Read_1V2_mV                            0x080027d4   Section        0  read_1v2.o(i.Read_1V2_mV)
-    i.SVC_Handler                            0x0800281c   Section        0  ms32c001_it.o(i.SVC_Handler)
-    i.Sleep_Function                         0x08002820   Section        0  sleep.o(i.Sleep_Function)
-    i.SysTick_Handler                        0x08002a90   Section        0  sys_delay.o(i.SysTick_Handler)
-    i.SysTick_Init                           0x08002aa0   Section        0  sys_delay.o(i.SysTick_Init)
-    i.SystemInit                             0x08002af4   Section        0  system_ms32c001.o(i.SystemInit)
-    i.TIM14_IRQHandler                       0x08002b3c   Section        0  ms32c001_it.o(i.TIM14_IRQHandler)
-    i.TIM1_BRK_UP_TRG_COM_IRQHandler         0x08002b60   Section        0  ms32c001_it.o(i.TIM1_BRK_UP_TRG_COM_IRQHandler)
-    i.Time_Set_and_Clear                     0x08002b88   Section        0  bsp_timer.o(i.Time_Set_and_Clear)
-    i.USB_IN_PIN_ExtiConfig                  0x08002bd4   Section        0  sleep.o(i.USB_IN_PIN_ExtiConfig)
-    i.Voltage_mV_Calculate_1                 0x08002c20   Section        0  power_voltage_lib.o(i.Voltage_mV_Calculate_1)
-    i.__ARM_common_ll_muluu                  0x08002c32   Section        0  sys_delay.o(i.__ARM_common_ll_muluu)
-    i.__ARM_common_switch8                   0x08002c62   Section        0  display.o(i.__ARM_common_switch8)
-    i.__scatterload_copy                     0x08002c7c   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x08002c8a   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x08002c8c   Section       14  handlers.o(i.__scatterload_zeroinit)
-    i.delay_ms                               0x08002c9a   Section        0  sys_delay.o(i.delay_ms)
-    i.delay_us                               0x08002cb0   Section        0  sys_delay.o(i.delay_us)
-    i.get_current_timestamp                  0x08002cd0   Section        0  sys_delay.o(i.get_current_timestamp)
-    i.get_current_timestamp_us               0x08002cdc   Section        0  sys_delay.o(i.get_current_timestamp_us)
-    i.main                                   0x08002d18   Section        0  main.o(i.main)
-    i.my_main                                0x08002d8c   Section        0  function.o(i.my_main)
-    .constdata                               0x08002de4   Section       17  display.o(.constdata)
-    num_table                                0x08002de4   Data          17  display.o(.constdata)
-    .constdata                               0x08002df6   Section       10  pwm_heat.o(.constdata)
-    .constdata                               0x08002e00   Section       21  charge.o(.constdata)
-    .constdata                               0x08002e16   Section       92  bat_management.o(.constdata)
+    i.APP_AdcConvert                         0x080002a0   Section        0  bsp_adc.o(i.APP_AdcConvert)
+    i.APP_AdcInit                            0x0800033c   Section        0  bsp_adc.o(i.APP_AdcInit)
+    i.APP_ConfigDISPLAY                      0x08000348   Section        0  display.o(i.APP_ConfigDISPLAY)
+    i.APP_ConfigKEY                          0x08000440   Section        0  key.o(i.APP_ConfigKEY)
+    i.APP_ConfigLPTIMOneShot                 0x08000470   Section        0  bsp_lptim.o(i.APP_ConfigLPTIMOneShot)
+    i.APP_ConfigTIM1                         0x08000520   Section        0  bsp_timer.o(i.APP_ConfigTIM1)
+    i.APP_GpioConfig                         0x08000580   Section        0  bsp_gpio.o(i.APP_GpioConfig)
+    i.APP_PwrEnterStopMode                   0x0800073c   Section        0  sleep.o(i.APP_PwrEnterStopMode)
+    i.APP_SystemClockConfig                  0x08000784   Section        0  main.o(i.APP_SystemClockConfig)
+    i.APP_UpdateCallback                     0x080007d8   Section        0  bsp_timer.o(i.APP_UpdateCallback)
+    i.APP_uDelay                             0x08000808   Section        0  sys_delay.o(i.APP_uDelay)
+    i.BAT_Level_Detect                       0x08000830   Section        0  bat_management.o(i.BAT_Level_Detect)
+    i.BAT_Level_PowerUp_Delay                0x080009c0   Section        0  bat_management.o(i.BAT_Level_PowerUp_Delay)
+    i.Bcd2ToByte                             0x08000a10   Section        0  read_1v2.o(i.Bcd2ToByte)
+    Bcd2ToByte                               0x08000a11   Thumb Code    16  read_1v2.o(i.Bcd2ToByte)
+    i.Charge_Funtion                         0x08000a20   Section        0  charge.o(i.Charge_Funtion)
+    i.Charge_In_Detect                       0x08000b90   Section        0  charge.o(i.Charge_In_Detect)
+    i.Data_Backup_Short                      0x08000bdc   Section        0  pwm_heat.o(i.Data_Backup_Short)
+    i.Data_Download_Short                    0x08000c18   Section        0  pwm_heat.o(i.Data_Download_Short)
+    i.DelayTime                              0x08000c5c   Section        0  system_ms32c001.o(i.DelayTime)
+    DelayTime                                0x08000c5d   Thumb Code    20  system_ms32c001.o(i.DelayTime)
+    i.Dis_All_Set                            0x08000c74   Section        0  display.o(i.Dis_All_Set)
+    i.Dis_Bat_Level                          0x08000c88   Section        0  display.o(i.Dis_Bat_Level)
+    i.Dis_ChargerIn                          0x08000d5c   Section        0  display.o(i.Dis_ChargerIn)
+    i.Dis_ChargerOut                         0x08000f4c   Section        0  display.o(i.Dis_ChargerOut)
+    i.Dis_Device_Off                         0x08000f84   Section        0  display.o(i.Dis_Device_Off)
+    i.Dis_Device_On                          0x08000fac   Section        0  display.o(i.Dis_Device_On)
+    i.Dis_Dig_GeWei                          0x08000fd4   Section        0  display.o(i.Dis_Dig_GeWei)
+    i.Dis_Dig_ShiWei                         0x0800107c   Section        0  display.o(i.Dis_Dig_ShiWei)
+    i.Dis_Index_Set                          0x08001124   Section        0  display.o(i.Dis_Index_Set)
+    i.Dis_Index_TEST                         0x08001134   Section        0  function.o(i.Dis_Index_TEST)
+    i.Dis_LowBat                             0x08001138   Section        0  display.o(i.Dis_LowBat)
+    i.Dis_Open_Load                          0x080012d8   Section        0  display.o(i.Dis_Open_Load)
+    i.Dis_OutMode                            0x08001308   Section        0  display.o(i.Dis_OutMode)
+    i.Dis_PowerUp                            0x08001398   Section        0  display.o(i.Dis_PowerUp)
+    i.Dis_PreHeat                            0x080013a4   Section        0  display.o(i.Dis_PreHeat)
+    i.Dis_Short                              0x080013fc   Section        0  display.o(i.Dis_Short)
+    i.Dis_Smoke                              0x0800142c   Section        0  display.o(i.Dis_Smoke)
+    i.Dis_Smoke_Stop                         0x08001550   Section        0  display.o(i.Dis_Smoke_Stop)
+    i.Dis_Smoke_TimeOut                      0x08001598   Section        0  display.o(i.Dis_Smoke_TimeOut)
+    i.Dis_Switch_On                          0x080015c4   Section        0  display.o(i.Dis_Switch_On)
+    i.DisplayFunction                        0x080015e0   Section        0  display.o(i.DisplayFunction)
+    i.Goto_Open_Set                          0x0800179c   Section        0  pwm_heat.o(i.Goto_Open_Set)
+    i.Goto_Short_Set                         0x080017cc   Section        0  pwm_heat.o(i.Goto_Short_Set)
+    i.HardFault_Handler                      0x080017fc   Section        0  ms32c001_it.o(i.HardFault_Handler)
+    i.Heat_Function                          0x08001800   Section        0  pwm_heat.o(i.Heat_Function)
+    i.Heat_PWM_Drv                           0x08001a64   Section        0  pwm_heat.o(i.Heat_PWM_Drv)
+    i.Heat_PWM_Init                          0x08001b1c   Section        0  pwm_heat.o(i.Heat_PWM_Init)
+    i.KEY_PIN_ExtiConfig                     0x08001b58   Section        0  sleep.o(i.KEY_PIN_ExtiConfig)
+    i.Key_Function                           0x08001ba4   Section        0  key.o(i.Key_Function)
+    i.LED_Drv                                0x08001d90   Section        0  display.o(i.LED_Drv)
+    i.LED_PIN_ALL_Input                      0x0800211c   Section        0  display.o(i.LED_PIN_ALL_Input)
+    i.LL_ADC_Reset                           0x0800214c   Section        0  sleep.o(i.LL_ADC_Reset)
+    LL_ADC_Reset                             0x0800214d   Thumb Code    20  sleep.o(i.LL_ADC_Reset)
+    i.LL_APB1_GRP1_EnableClock               0x08002164   Section        0  sleep.o(i.LL_APB1_GRP1_EnableClock)
+    LL_APB1_GRP1_EnableClock                 0x08002165   Thumb Code    18  sleep.o(i.LL_APB1_GRP1_EnableClock)
+    i.LL_APB1_GRP2_EnableClock               0x0800217c   Section        0  bsp_timer.o(i.LL_APB1_GRP2_EnableClock)
+    LL_APB1_GRP2_EnableClock                 0x0800217d   Thumb Code    18  bsp_timer.o(i.LL_APB1_GRP2_EnableClock)
+    i.LL_EXTI_Init                           0x08002194   Section        0  ms32c001_ll_exti.o(i.LL_EXTI_Init)
+    i.LL_EXTI_SetEXTISource                  0x08002250   Section        0  sleep.o(i.LL_EXTI_SetEXTISource)
+    LL_EXTI_SetEXTISource                    0x08002251   Thumb Code    30  sleep.o(i.LL_EXTI_SetEXTISource)
+    i.LL_GPIO_Init                           0x08002274   Section        0  ms32c001_ll_gpio.o(i.LL_GPIO_Init)
+    i.LL_GPIO_IsInputPinSet                  0x0800231c   Section        0  pwm_heat.o(i.LL_GPIO_IsInputPinSet)
+    LL_GPIO_IsInputPinSet                    0x0800231d   Thumb Code    14  pwm_heat.o(i.LL_GPIO_IsInputPinSet)
+    i.LL_GPIO_IsInputPinSet                  0x0800232a   Section        0  charge.o(i.LL_GPIO_IsInputPinSet)
+    LL_GPIO_IsInputPinSet                    0x0800232b   Thumb Code    14  charge.o(i.LL_GPIO_IsInputPinSet)
+    i.LL_GPIO_IsInputPinSet                  0x08002338   Section        0  sleep.o(i.LL_GPIO_IsInputPinSet)
+    LL_GPIO_IsInputPinSet                    0x08002339   Thumb Code    14  sleep.o(i.LL_GPIO_IsInputPinSet)
+    i.LL_GPIO_SetPinMode                     0x08002346   Section        0  display.o(i.LL_GPIO_SetPinMode)
+    LL_GPIO_SetPinMode                       0x08002347   Thumb Code    20  display.o(i.LL_GPIO_SetPinMode)
+    i.LL_GPIO_SetPinMode                     0x0800235a   Section        0  pwm_heat.o(i.LL_GPIO_SetPinMode)
+    LL_GPIO_SetPinMode                       0x0800235b   Thumb Code    20  pwm_heat.o(i.LL_GPIO_SetPinMode)
+    i.LL_GPIO_SetPinMode                     0x0800236e   Section        0  charge.o(i.LL_GPIO_SetPinMode)
+    LL_GPIO_SetPinMode                       0x0800236f   Thumb Code    20  charge.o(i.LL_GPIO_SetPinMode)
+    i.LL_GPIO_SetPinMode                     0x08002382   Section        0  bsp_gpio.o(i.LL_GPIO_SetPinMode)
+    LL_GPIO_SetPinMode                       0x08002383   Thumb Code    20  bsp_gpio.o(i.LL_GPIO_SetPinMode)
+    i.LL_GPIO_SetPinOutputType               0x08002396   Section        0  pwm_heat.o(i.LL_GPIO_SetPinOutputType)
+    LL_GPIO_SetPinOutputType                 0x08002397   Thumb Code    12  pwm_heat.o(i.LL_GPIO_SetPinOutputType)
+    i.LL_GPIO_SetPinPull                     0x080023a2   Section        0  display.o(i.LL_GPIO_SetPinPull)
+    LL_GPIO_SetPinPull                       0x080023a3   Thumb Code    20  display.o(i.LL_GPIO_SetPinPull)
+    i.LL_GPIO_SetPinPull                     0x080023b6   Section        0  pwm_heat.o(i.LL_GPIO_SetPinPull)
+    LL_GPIO_SetPinPull                       0x080023b7   Thumb Code    20  pwm_heat.o(i.LL_GPIO_SetPinPull)
+    i.LL_GPIO_SetPinPull                     0x080023ca   Section        0  sleep.o(i.LL_GPIO_SetPinPull)
+    LL_GPIO_SetPinPull                       0x080023cb   Thumb Code    20  sleep.o(i.LL_GPIO_SetPinPull)
+    i.LL_GPIO_SetPinPull                     0x080023de   Section        0  bsp_gpio.o(i.LL_GPIO_SetPinPull)
+    LL_GPIO_SetPinPull                       0x080023df   Thumb Code    20  bsp_gpio.o(i.LL_GPIO_SetPinPull)
+    i.LL_GPIO_SetPinSpeed                    0x080023f2   Section        0  display.o(i.LL_GPIO_SetPinSpeed)
+    LL_GPIO_SetPinSpeed                      0x080023f3   Thumb Code    20  display.o(i.LL_GPIO_SetPinSpeed)
+    i.LL_GPIO_SetPinSpeed                    0x08002406   Section        0  bsp_gpio.o(i.LL_GPIO_SetPinSpeed)
+    LL_GPIO_SetPinSpeed                      0x08002407   Thumb Code    20  bsp_gpio.o(i.LL_GPIO_SetPinSpeed)
+    i.LL_IOP_GRP1_EnableClock                0x0800241c   Section        0  display.o(i.LL_IOP_GRP1_EnableClock)
+    LL_IOP_GRP1_EnableClock                  0x0800241d   Thumb Code    18  display.o(i.LL_IOP_GRP1_EnableClock)
+    i.LL_IOP_GRP1_EnableClock                0x08002434   Section        0  sleep.o(i.LL_IOP_GRP1_EnableClock)
+    LL_IOP_GRP1_EnableClock                  0x08002435   Thumb Code    18  sleep.o(i.LL_IOP_GRP1_EnableClock)
+    i.LL_IOP_GRP1_EnableClock                0x0800244c   Section        0  bsp_gpio.o(i.LL_IOP_GRP1_EnableClock)
+    LL_IOP_GRP1_EnableClock                  0x0800244d   Thumb Code    18  bsp_gpio.o(i.LL_IOP_GRP1_EnableClock)
+    i.LL_Init1msTick                         0x08002464   Section        0  ms32c001_ll_utils.o(i.LL_Init1msTick)
+    i.LL_SetSystemCoreClock                  0x08002484   Section        0  ms32c001_ll_utils.o(i.LL_SetSystemCoreClock)
+    i.LL_TIM_Init                            0x08002490   Section        0  ms32c001_ll_tim.o(i.LL_TIM_Init)
+    i.LL_mDelay                              0x080024e0   Section        0  ms32c001_ll_utils.o(i.LL_mDelay)
+    i.LPTIM1_IRQHandler                      0x08002504   Section        0  ms32c001_it.o(i.LPTIM1_IRQHandler)
+    i.Load_AD_Function                       0x08002528   Section        0  pwm_heat.o(i.Load_AD_Function)
+    i.MIC_PIN_ExtiConfig                     0x080025b8   Section        0  sleep.o(i.MIC_PIN_ExtiConfig)
+    i.NMI_Handler                            0x08002608   Section        0  ms32c001_it.o(i.NMI_Handler)
+    i.NVIC_SetPriority                       0x0800260c   Section        0  bsp_timer.o(i.NVIC_SetPriority)
+    NVIC_SetPriority                         0x0800260d   Thumb Code    60  bsp_timer.o(i.NVIC_SetPriority)
+    i.NVIC_SetPriority                       0x08002650   Section        0  sys_delay.o(i.NVIC_SetPriority)
+    NVIC_SetPriority                         0x08002651   Thumb Code    60  sys_delay.o(i.NVIC_SetPriority)
+    i.PWM_ALL_Off                            0x08002694   Section        0  pwm_heat.o(i.PWM_ALL_Off)
+    i.PWM_Duty_Calculate_V_RMS               0x080026cc   Section        0  power_voltage_lib.o(i.PWM_Duty_Calculate_V_RMS)
+    i.PendSV_Handler                         0x080026ec   Section        0  ms32c001_it.o(i.PendSV_Handler)
+    i.Puff_Function                          0x080026f0   Section        0  pwm_heat.o(i.Puff_Function)
+    i.Ram_Init                               0x080027a8   Section        0  function.o(i.Ram_Init)
+    i.Read_1V2_mV                            0x08002838   Section        0  read_1v2.o(i.Read_1V2_mV)
+    i.SVC_Handler                            0x08002880   Section        0  ms32c001_it.o(i.SVC_Handler)
+    i.Sleep_Function                         0x08002884   Section        0  sleep.o(i.Sleep_Function)
+    i.SysTick_Handler                        0x08002af4   Section        0  sys_delay.o(i.SysTick_Handler)
+    i.SysTick_Init                           0x08002b04   Section        0  sys_delay.o(i.SysTick_Init)
+    i.SystemInit                             0x08002b58   Section        0  system_ms32c001.o(i.SystemInit)
+    i.TIM14_IRQHandler                       0x08002ba0   Section        0  ms32c001_it.o(i.TIM14_IRQHandler)
+    i.TIM1_BRK_UP_TRG_COM_IRQHandler         0x08002bc4   Section        0  ms32c001_it.o(i.TIM1_BRK_UP_TRG_COM_IRQHandler)
+    i.Time_Set_and_Clear                     0x08002bec   Section        0  bsp_timer.o(i.Time_Set_and_Clear)
+    i.USB_IN_PIN_ExtiConfig                  0x08002c38   Section        0  sleep.o(i.USB_IN_PIN_ExtiConfig)
+    i.Voltage_mV_Calculate_1                 0x08002c84   Section        0  power_voltage_lib.o(i.Voltage_mV_Calculate_1)
+    i.__ARM_common_ll_muluu                  0x08002c96   Section        0  sys_delay.o(i.__ARM_common_ll_muluu)
+    i.__ARM_common_switch8                   0x08002cc6   Section        0  display.o(i.__ARM_common_switch8)
+    i.__scatterload_copy                     0x08002ce0   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x08002cee   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x08002cf0   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i.delay_ms                               0x08002cfe   Section        0  sys_delay.o(i.delay_ms)
+    i.delay_us                               0x08002d14   Section        0  sys_delay.o(i.delay_us)
+    i.get_current_timestamp                  0x08002d34   Section        0  sys_delay.o(i.get_current_timestamp)
+    i.get_current_timestamp_us               0x08002d40   Section        0  sys_delay.o(i.get_current_timestamp_us)
+    i.main                                   0x08002d7c   Section        0  main.o(i.main)
+    i.my_main                                0x08002df0   Section        0  function.o(i.my_main)
+    .constdata                               0x08002e48   Section       17  display.o(.constdata)
+    num_table                                0x08002e48   Data          17  display.o(.constdata)
+    .constdata                               0x08002e5a   Section       10  pwm_heat.o(.constdata)
+    .constdata                               0x08002e64   Section       92  bat_management.o(.constdata)
+    .constdata                               0x08002ec0   Section       21  bat_management.o(.constdata)
     .data                                    0x20000000   Section        4  system_ms32c001.o(.data)
     .data                                    0x20000004   Section       12  display.o(.data)
     led_drv_step                             0x20000004   Data           1  display.o(.data)
@@ -954,31 +964,32 @@ Image Symbol Table
     .data                                    0x20000010   Section        6  key.o(.data)
     cnt                                      0x20000012   Data           1  key.o(.data)
     .data                                    0x20000016   Section       20  pwm_heat.o(.data)
-    timecnt                                  0x20000018   Data           1  pwm_heat.o(.data)
-    pwmstep                                  0x20000019   Data           1  pwm_heat.o(.data)
-    .data                                    0x2000002a   Section        6  charge.o(.data)
-    cnt                                      0x2000002a   Data           1  charge.o(.data)
-    fullcnt                                  0x2000002c   Data           2  charge.o(.data)
-    full_dis_cnt                             0x2000002e   Data           2  charge.o(.data)
-    .data                                    0x20000030   Section        8  read_1v2.o(.data)
-    .data                                    0x20000038   Section        6  function.o(.data)
-    .data                                    0x2000003e   Section       32  bat_management.o(.data)
-    cnt                                      0x2000003e   Data           1  bat_management.o(.data)
-    Discharge_T                              0x2000003f   Data           1  bat_management.o(.data)
-    adbuff                                   0x20000042   Data           2  bat_management.o(.data)
-    DisCharge_Timecnt                        0x20000044   Data           2  bat_management.o(.data)
-    Charge_Timecnt                           0x20000046   Data           2  bat_management.o(.data)
-    BuffTab                                  0x20000056   Data           8  bat_management.o(.data)
-    .data                                    0x20000060   Section        8  sleep.o(.data)
-    .data                                    0x20000068   Section        4  bsp_timer.o(.data)
-    .data                                    0x2000006c   Section       20  bsp_usart.o(.data)
-    step                                     0x2000006c   Data           1  bsp_usart.o(.data)
-    bit_                                     0x2000006d   Data           1  bsp_usart.o(.data)
-    Tx_Cnt                                   0x2000006e   Data           1  bsp_usart.o(.data)
-    .data                                    0x20000080   Section        8  sys_delay.o(.data)
-    systick_counter                          0x20000080   Data           4  sys_delay.o(.data)
-    systick_frequency                        0x20000084   Data           4  sys_delay.o(.data)
-    .bss                                     0x20000088   Section        9  display.o(.bss)
+    timecnt                                  0x20000017   Data           1  pwm_heat.o(.data)
+    pwmstep                                  0x20000018   Data           1  pwm_heat.o(.data)
+    .data                                    0x2000002a   Section        1  pwm_heat.o(.data)
+    .data                                    0x2000002c   Section        6  charge.o(.data)
+    cnt                                      0x2000002c   Data           1  charge.o(.data)
+    fullcnt                                  0x2000002e   Data           2  charge.o(.data)
+    full_dis_cnt                             0x20000030   Data           2  charge.o(.data)
+    .data                                    0x20000034   Section        8  read_1v2.o(.data)
+    .data                                    0x2000003c   Section        6  function.o(.data)
+    .data                                    0x20000042   Section       32  bat_management.o(.data)
+    cnt                                      0x20000042   Data           1  bat_management.o(.data)
+    Discharge_T                              0x20000043   Data           1  bat_management.o(.data)
+    adbuff                                   0x20000046   Data           2  bat_management.o(.data)
+    DisCharge_Timecnt                        0x20000048   Data           2  bat_management.o(.data)
+    Charge_Timecnt                           0x2000004a   Data           2  bat_management.o(.data)
+    BuffTab                                  0x2000005a   Data           8  bat_management.o(.data)
+    .data                                    0x20000064   Section        8  sleep.o(.data)
+    .data                                    0x2000006c   Section        4  bsp_timer.o(.data)
+    .data                                    0x20000070   Section       20  bsp_usart.o(.data)
+    step                                     0x20000070   Data           1  bsp_usart.o(.data)
+    bit_                                     0x20000071   Data           1  bsp_usart.o(.data)
+    Tx_Cnt                                   0x20000072   Data           1  bsp_usart.o(.data)
+    .data                                    0x20000084   Section        8  sys_delay.o(.data)
+    systick_counter                          0x20000084   Data           4  sys_delay.o(.data)
+    systick_frequency                        0x20000088   Data           4  sys_delay.o(.data)
+    .bss                                     0x2000008c   Section        9  display.o(.bss)
     STACK                                    0x20000098   Section     1024  startup_ms32c001xx.o(STACK)
     .ARM.__AT_0x200005D0                     0x200005d0   Section        4  key.o(.ARM.__AT_0x200005D0)
     .ARM.__AT_0x200005D8                     0x200005d8   Section        4  pwm_heat.o(.ARM.__AT_0x200005D8)
@@ -1028,99 +1039,99 @@ Image Symbol Table
     __scatterload_rt2                        0x08000141   Thumb Code     0  init.o(.text)
     AD_1V2_Function                          0x08000165   Thumb Code    88  bat_management.o(i.AD_1V2_Function)
     APP_AdcCalibrate                         0x080001c9   Thumb Code    42  bsp_adc.o(i.APP_AdcCalibrate)
-    APP_AdcConfig                            0x080001f9   Thumb Code   160  bsp_adc.o(i.APP_AdcConfig)
-    APP_AdcConvert                           0x080002a5   Thumb Code   138  bsp_adc.o(i.APP_AdcConvert)
-    APP_AdcInit                              0x08000341   Thumb Code    12  bsp_adc.o(i.APP_AdcInit)
-    APP_ConfigDISPLAY                        0x0800034d   Thumb Code   240  display.o(i.APP_ConfigDISPLAY)
-    APP_ConfigKEY                            0x08000445   Thumb Code    42  key.o(i.APP_ConfigKEY)
-    APP_ConfigLPTIMOneShot                   0x08000475   Thumb Code   160  bsp_lptim.o(i.APP_ConfigLPTIMOneShot)
-    APP_ConfigTIM1                           0x08000525   Thumb Code    86  bsp_timer.o(i.APP_ConfigTIM1)
-    APP_GpioConfig                           0x08000585   Thumb Code   420  bsp_gpio.o(i.APP_GpioConfig)
-    APP_PwrEnterStopMode                     0x08000731   Thumb Code    62  sleep.o(i.APP_PwrEnterStopMode)
-    APP_SystemClockConfig                    0x08000779   Thumb Code    76  main.o(i.APP_SystemClockConfig)
-    APP_UpdateCallback                       0x080007cd   Thumb Code    48  bsp_timer.o(i.APP_UpdateCallback)
-    APP_uDelay                               0x08000801   Thumb Code    36  sys_delay.o(i.APP_uDelay)
-    BAT_Level_Detect                         0x08000829   Thumb Code   346  bat_management.o(i.BAT_Level_Detect)
-    BAT_Level_PowerUp_Delay                  0x080009b9   Thumb Code    64  bat_management.o(i.BAT_Level_PowerUp_Delay)
-    Charge_Funtion                           0x08000a19   Thumb Code   304  charge.o(i.Charge_Funtion)
-    Charge_In_Detect                         0x08000b75   Thumb Code    68  charge.o(i.Charge_In_Detect)
-    Data_Backup_Short                        0x08000bc1   Thumb Code    40  pwm_heat.o(i.Data_Backup_Short)
-    Data_Download_Short                      0x08000bfd   Thumb Code    46  pwm_heat.o(i.Data_Download_Short)
-    Dis_All_Set                              0x08000c59   Thumb Code    16  display.o(i.Dis_All_Set)
-    Dis_Bat_Level                            0x08000c6d   Thumb Code   206  display.o(i.Dis_Bat_Level)
-    Dis_ChargerIn                            0x08000d41   Thumb Code   474  display.o(i.Dis_ChargerIn)
-    Dis_ChargerOut                           0x08000f31   Thumb Code    42  display.o(i.Dis_ChargerOut)
-    Dis_Device_Off                           0x08000f69   Thumb Code    74  display.o(i.Dis_Device_Off)
-    Dis_Device_On                            0x08000fb9   Thumb Code   108  display.o(i.Dis_Device_On)
-    Dis_Dig_GeWei                            0x08001029   Thumb Code   158  display.o(i.Dis_Dig_GeWei)
-    Dis_Dig_ShiWei                           0x080010d1   Thumb Code   160  display.o(i.Dis_Dig_ShiWei)
-    Dis_Index_Set                            0x08001179   Thumb Code    12  display.o(i.Dis_Index_Set)
-    Dis_Index_TEST                           0x08001189   Thumb Code     2  function.o(i.Dis_Index_TEST)
-    Dis_LowBat                               0x0800118d   Thumb Code   398  display.o(i.Dis_LowBat)
-    Dis_Open_Load                            0x0800132d   Thumb Code    42  display.o(i.Dis_Open_Load)
-    Dis_OutMode                              0x0800135d   Thumb Code   132  display.o(i.Dis_OutMode)
-    Dis_PowerUp                              0x080013ed   Thumb Code    10  display.o(i.Dis_PowerUp)
-    Dis_PreHeat                              0x080013f9   Thumb Code    78  display.o(i.Dis_PreHeat)
-    Dis_Short                                0x08001451   Thumb Code    42  display.o(i.Dis_Short)
-    Dis_Smoke                                0x08001481   Thumb Code   280  display.o(i.Dis_Smoke)
-    Dis_Smoke_Stop                           0x080015a5   Thumb Code    66  display.o(i.Dis_Smoke_Stop)
-    Dis_Smoke_TimeOut                        0x080015f5   Thumb Code    40  display.o(i.Dis_Smoke_TimeOut)
-    Dis_Switch_On                            0x08001621   Thumb Code    20  display.o(i.Dis_Switch_On)
-    DisplayFunction                          0x0800163d   Thumb Code   438  display.o(i.DisplayFunction)
-    Goto_Short_Set                           0x0800180d   Thumb Code    40  pwm_heat.o(i.Goto_Short_Set)
-    HardFault_Handler                        0x0800183d   Thumb Code     2  ms32c001_it.o(i.HardFault_Handler)
-    Heat_Function                            0x08001841   Thumb Code   402  pwm_heat.o(i.Heat_Function)
-    Heat_PWM_Drv                             0x08001a01   Thumb Code   170  pwm_heat.o(i.Heat_PWM_Drv)
-    Heat_PWM_Init                            0x08001ab9   Thumb Code    54  pwm_heat.o(i.Heat_PWM_Init)
-    KEY_PIN_ExtiConfig                       0x08001af5   Thumb Code    74  sleep.o(i.KEY_PIN_ExtiConfig)
-    Key_Function                             0x08001b41   Thumb Code   410  key.o(i.Key_Function)
-    LED_Drv                                  0x08001d0d   Thumb Code   888  display.o(i.LED_Drv)
-    LED_PIN_ALL_Input                        0x08002099   Thumb Code    34  display.o(i.LED_PIN_ALL_Input)
-    LL_EXTI_Init                             0x08002111   Thumb Code   182  ms32c001_ll_exti.o(i.LL_EXTI_Init)
-    LL_GPIO_Init                             0x080021f1   Thumb Code   168  ms32c001_ll_gpio.o(i.LL_GPIO_Init)
-    LL_Init1msTick                           0x080023a9   Thumb Code    26  ms32c001_ll_utils.o(i.LL_Init1msTick)
-    LL_SetSystemCoreClock                    0x080023c9   Thumb Code     6  ms32c001_ll_utils.o(i.LL_SetSystemCoreClock)
-    LL_TIM_Init                              0x080023d5   Thumb Code    72  ms32c001_ll_tim.o(i.LL_TIM_Init)
-    LL_mDelay                                0x08002425   Thumb Code    30  ms32c001_ll_utils.o(i.LL_mDelay)
-    LPTIM1_IRQHandler                        0x08002449   Thumb Code    28  ms32c001_it.o(i.LPTIM1_IRQHandler)
-    Load_AD_Function                         0x0800246d   Thumb Code   118  pwm_heat.o(i.Load_AD_Function)
-    MIC_PIN_ExtiConfig                       0x080024fd   Thumb Code    72  sleep.o(i.MIC_PIN_ExtiConfig)
-    My_Uart_TimerInt_Tx_Drv                  0x0800254d   Thumb Code   112  bsp_usart.o(i.My_Uart_TimerInt_Tx_Drv)
-    NMI_Handler                              0x080025c1   Thumb Code     2  ms32c001_it.o(i.NMI_Handler)
-    PWM_ALL_Off                              0x0800264d   Thumb Code    48  pwm_heat.o(i.PWM_ALL_Off)
-    PWM_Duty_Calculate_V_Avg                 0x08002685   Thumb Code    20  power_voltage_lib.o(i.PWM_Duty_Calculate_V_Avg)
-    PendSV_Handler                           0x08002699   Thumb Code     2  ms32c001_it.o(i.PendSV_Handler)
-    Puff_Function                            0x0800269d   Thumb Code   152  pwm_heat.o(i.Puff_Function)
-    Ram_Init                                 0x08002745   Thumb Code   114  function.o(i.Ram_Init)
-    Read_1V2_mV                              0x080027d5   Thumb Code    64  read_1v2.o(i.Read_1V2_mV)
-    SVC_Handler                              0x0800281d   Thumb Code     2  ms32c001_it.o(i.SVC_Handler)
-    Sleep_Function                           0x08002821   Thumb Code   560  sleep.o(i.Sleep_Function)
-    SysTick_Handler                          0x08002a91   Thumb Code    10  sys_delay.o(i.SysTick_Handler)
-    SysTick_Init                             0x08002aa1   Thumb Code    72  sys_delay.o(i.SysTick_Init)
-    SystemInit                               0x08002af5   Thumb Code    54  system_ms32c001.o(i.SystemInit)
-    TIM14_IRQHandler                         0x08002b3d   Thumb Code    30  ms32c001_it.o(i.TIM14_IRQHandler)
-    TIM1_BRK_UP_TRG_COM_IRQHandler           0x08002b61   Thumb Code    36  ms32c001_it.o(i.TIM1_BRK_UP_TRG_COM_IRQHandler)
-    Time_Set_and_Clear                       0x08002b89   Thumb Code    72  bsp_timer.o(i.Time_Set_and_Clear)
-    USB_IN_PIN_ExtiConfig                    0x08002bd5   Thumb Code    72  sleep.o(i.USB_IN_PIN_ExtiConfig)
-    Voltage_mV_Calculate_1                   0x08002c21   Thumb Code    18  power_voltage_lib.o(i.Voltage_mV_Calculate_1)
-    __ARM_common_ll_muluu                    0x08002c33   Thumb Code    48  sys_delay.o(i.__ARM_common_ll_muluu)
-    __ARM_common_switch8                     0x08002c63   Thumb Code    26  display.o(i.__ARM_common_switch8)
-    __scatterload_copy                       0x08002c7d   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x08002c8b   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x08002c8d   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    delay_ms                                 0x08002c9b   Thumb Code    22  sys_delay.o(i.delay_ms)
-    delay_us                                 0x08002cb1   Thumb Code    30  sys_delay.o(i.delay_us)
-    get_current_timestamp                    0x08002cd1   Thumb Code     6  sys_delay.o(i.get_current_timestamp)
-    get_current_timestamp_us                 0x08002cdd   Thumb Code    46  sys_delay.o(i.get_current_timestamp_us)
-    main                                     0x08002d19   Thumb Code   102  main.o(i.main)
-    my_main                                  0x08002d8d   Thumb Code    72  function.o(i.my_main)
-    TARGET_TAB_                              0x08002df6   Data          10  pwm_heat.o(.constdata)
-    BAT_PERCENT_TAB                          0x08002e00   Data          21  charge.o(.constdata)
-    Discharge_time_Cnt_MAX                   0x08002e16   Data           8  bat_management.o(.constdata)
-    BAT_PERCENT_TAB_CHARGE_mV                0x08002e1e   Data          42  bat_management.o(.constdata)
-    BAT_PERCENT_TAB_DISCHARGE_mV             0x08002e48   Data          42  bat_management.o(.constdata)
-    Region$$Table$$Base                      0x08002e74   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08002e94   Number         0  anon$$obj.o(Region$$Table)
+    APP_AdcConfig                            0x080001f9   Thumb Code   156  bsp_adc.o(i.APP_AdcConfig)
+    APP_AdcConvert                           0x080002a1   Thumb Code   138  bsp_adc.o(i.APP_AdcConvert)
+    APP_AdcInit                              0x0800033d   Thumb Code    12  bsp_adc.o(i.APP_AdcInit)
+    APP_ConfigDISPLAY                        0x08000349   Thumb Code   240  display.o(i.APP_ConfigDISPLAY)
+    APP_ConfigKEY                            0x08000441   Thumb Code    42  key.o(i.APP_ConfigKEY)
+    APP_ConfigLPTIMOneShot                   0x08000471   Thumb Code   160  bsp_lptim.o(i.APP_ConfigLPTIMOneShot)
+    APP_ConfigTIM1                           0x08000521   Thumb Code    86  bsp_timer.o(i.APP_ConfigTIM1)
+    APP_GpioConfig                           0x08000581   Thumb Code   434  bsp_gpio.o(i.APP_GpioConfig)
+    APP_PwrEnterStopMode                     0x0800073d   Thumb Code    62  sleep.o(i.APP_PwrEnterStopMode)
+    APP_SystemClockConfig                    0x08000785   Thumb Code    76  main.o(i.APP_SystemClockConfig)
+    APP_UpdateCallback                       0x080007d9   Thumb Code    44  bsp_timer.o(i.APP_UpdateCallback)
+    APP_uDelay                               0x08000809   Thumb Code    36  sys_delay.o(i.APP_uDelay)
+    BAT_Level_Detect                         0x08000831   Thumb Code   346  bat_management.o(i.BAT_Level_Detect)
+    BAT_Level_PowerUp_Delay                  0x080009c1   Thumb Code    64  bat_management.o(i.BAT_Level_PowerUp_Delay)
+    Charge_Funtion                           0x08000a21   Thumb Code   324  charge.o(i.Charge_Funtion)
+    Charge_In_Detect                         0x08000b91   Thumb Code    68  charge.o(i.Charge_In_Detect)
+    Data_Backup_Short                        0x08000bdd   Thumb Code    40  pwm_heat.o(i.Data_Backup_Short)
+    Data_Download_Short                      0x08000c19   Thumb Code    46  pwm_heat.o(i.Data_Download_Short)
+    Dis_All_Set                              0x08000c75   Thumb Code    16  display.o(i.Dis_All_Set)
+    Dis_Bat_Level                            0x08000c89   Thumb Code   206  display.o(i.Dis_Bat_Level)
+    Dis_ChargerIn                            0x08000d5d   Thumb Code   474  display.o(i.Dis_ChargerIn)
+    Dis_ChargerOut                           0x08000f4d   Thumb Code    42  display.o(i.Dis_ChargerOut)
+    Dis_Device_Off                           0x08000f85   Thumb Code    36  display.o(i.Dis_Device_Off)
+    Dis_Device_On                            0x08000fad   Thumb Code    36  display.o(i.Dis_Device_On)
+    Dis_Dig_GeWei                            0x08000fd5   Thumb Code   158  display.o(i.Dis_Dig_GeWei)
+    Dis_Dig_ShiWei                           0x0800107d   Thumb Code   160  display.o(i.Dis_Dig_ShiWei)
+    Dis_Index_Set                            0x08001125   Thumb Code    12  display.o(i.Dis_Index_Set)
+    Dis_Index_TEST                           0x08001135   Thumb Code     2  function.o(i.Dis_Index_TEST)
+    Dis_LowBat                               0x08001139   Thumb Code   398  display.o(i.Dis_LowBat)
+    Dis_Open_Load                            0x080012d9   Thumb Code    42  display.o(i.Dis_Open_Load)
+    Dis_OutMode                              0x08001309   Thumb Code   132  display.o(i.Dis_OutMode)
+    Dis_PowerUp                              0x08001399   Thumb Code    10  display.o(i.Dis_PowerUp)
+    Dis_PreHeat                              0x080013a5   Thumb Code    78  display.o(i.Dis_PreHeat)
+    Dis_Short                                0x080013fd   Thumb Code    42  display.o(i.Dis_Short)
+    Dis_Smoke                                0x0800142d   Thumb Code   280  display.o(i.Dis_Smoke)
+    Dis_Smoke_Stop                           0x08001551   Thumb Code    62  display.o(i.Dis_Smoke_Stop)
+    Dis_Smoke_TimeOut                        0x08001599   Thumb Code    40  display.o(i.Dis_Smoke_TimeOut)
+    Dis_Switch_On                            0x080015c5   Thumb Code    20  display.o(i.Dis_Switch_On)
+    DisplayFunction                          0x080015e1   Thumb Code   420  display.o(i.DisplayFunction)
+    Goto_Open_Set                            0x0800179d   Thumb Code    40  pwm_heat.o(i.Goto_Open_Set)
+    Goto_Short_Set                           0x080017cd   Thumb Code    40  pwm_heat.o(i.Goto_Short_Set)
+    HardFault_Handler                        0x080017fd   Thumb Code     2  ms32c001_it.o(i.HardFault_Handler)
+    Heat_Function                            0x08001801   Thumb Code   562  pwm_heat.o(i.Heat_Function)
+    Heat_PWM_Drv                             0x08001a65   Thumb Code   170  pwm_heat.o(i.Heat_PWM_Drv)
+    Heat_PWM_Init                            0x08001b1d   Thumb Code    56  pwm_heat.o(i.Heat_PWM_Init)
+    KEY_PIN_ExtiConfig                       0x08001b59   Thumb Code    74  sleep.o(i.KEY_PIN_ExtiConfig)
+    Key_Function                             0x08001ba5   Thumb Code   444  key.o(i.Key_Function)
+    LED_Drv                                  0x08001d91   Thumb Code   888  display.o(i.LED_Drv)
+    LED_PIN_ALL_Input                        0x0800211d   Thumb Code    34  display.o(i.LED_PIN_ALL_Input)
+    LL_EXTI_Init                             0x08002195   Thumb Code   182  ms32c001_ll_exti.o(i.LL_EXTI_Init)
+    LL_GPIO_Init                             0x08002275   Thumb Code   168  ms32c001_ll_gpio.o(i.LL_GPIO_Init)
+    LL_Init1msTick                           0x08002465   Thumb Code    26  ms32c001_ll_utils.o(i.LL_Init1msTick)
+    LL_SetSystemCoreClock                    0x08002485   Thumb Code     6  ms32c001_ll_utils.o(i.LL_SetSystemCoreClock)
+    LL_TIM_Init                              0x08002491   Thumb Code    72  ms32c001_ll_tim.o(i.LL_TIM_Init)
+    LL_mDelay                                0x080024e1   Thumb Code    30  ms32c001_ll_utils.o(i.LL_mDelay)
+    LPTIM1_IRQHandler                        0x08002505   Thumb Code    28  ms32c001_it.o(i.LPTIM1_IRQHandler)
+    Load_AD_Function                         0x08002529   Thumb Code   118  pwm_heat.o(i.Load_AD_Function)
+    MIC_PIN_ExtiConfig                       0x080025b9   Thumb Code    72  sleep.o(i.MIC_PIN_ExtiConfig)
+    NMI_Handler                              0x08002609   Thumb Code     2  ms32c001_it.o(i.NMI_Handler)
+    PWM_ALL_Off                              0x08002695   Thumb Code    48  pwm_heat.o(i.PWM_ALL_Off)
+    PWM_Duty_Calculate_V_RMS                 0x080026cd   Thumb Code    32  power_voltage_lib.o(i.PWM_Duty_Calculate_V_RMS)
+    PendSV_Handler                           0x080026ed   Thumb Code     2  ms32c001_it.o(i.PendSV_Handler)
+    Puff_Function                            0x080026f1   Thumb Code   162  pwm_heat.o(i.Puff_Function)
+    Ram_Init                                 0x080027a9   Thumb Code   114  function.o(i.Ram_Init)
+    Read_1V2_mV                              0x08002839   Thumb Code    64  read_1v2.o(i.Read_1V2_mV)
+    SVC_Handler                              0x08002881   Thumb Code     2  ms32c001_it.o(i.SVC_Handler)
+    Sleep_Function                           0x08002885   Thumb Code   560  sleep.o(i.Sleep_Function)
+    SysTick_Handler                          0x08002af5   Thumb Code    10  sys_delay.o(i.SysTick_Handler)
+    SysTick_Init                             0x08002b05   Thumb Code    72  sys_delay.o(i.SysTick_Init)
+    SystemInit                               0x08002b59   Thumb Code    54  system_ms32c001.o(i.SystemInit)
+    TIM14_IRQHandler                         0x08002ba1   Thumb Code    30  ms32c001_it.o(i.TIM14_IRQHandler)
+    TIM1_BRK_UP_TRG_COM_IRQHandler           0x08002bc5   Thumb Code    36  ms32c001_it.o(i.TIM1_BRK_UP_TRG_COM_IRQHandler)
+    Time_Set_and_Clear                       0x08002bed   Thumb Code    72  bsp_timer.o(i.Time_Set_and_Clear)
+    USB_IN_PIN_ExtiConfig                    0x08002c39   Thumb Code    72  sleep.o(i.USB_IN_PIN_ExtiConfig)
+    Voltage_mV_Calculate_1                   0x08002c85   Thumb Code    18  power_voltage_lib.o(i.Voltage_mV_Calculate_1)
+    __ARM_common_ll_muluu                    0x08002c97   Thumb Code    48  sys_delay.o(i.__ARM_common_ll_muluu)
+    __ARM_common_switch8                     0x08002cc7   Thumb Code    26  display.o(i.__ARM_common_switch8)
+    __scatterload_copy                       0x08002ce1   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x08002cef   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x08002cf1   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    delay_ms                                 0x08002cff   Thumb Code    22  sys_delay.o(i.delay_ms)
+    delay_us                                 0x08002d15   Thumb Code    30  sys_delay.o(i.delay_us)
+    get_current_timestamp                    0x08002d35   Thumb Code     6  sys_delay.o(i.get_current_timestamp)
+    get_current_timestamp_us                 0x08002d41   Thumb Code    46  sys_delay.o(i.get_current_timestamp_us)
+    main                                     0x08002d7d   Thumb Code   102  main.o(i.main)
+    my_main                                  0x08002df1   Thumb Code    72  function.o(i.my_main)
+    TARGET_TAB_                              0x08002e5a   Data          10  pwm_heat.o(.constdata)
+    Discharge_time_Cnt_MAX                   0x08002e64   Data           8  bat_management.o(.constdata)
+    BAT_PERCENT_TAB_CHARGE_mV                0x08002e6c   Data          42  bat_management.o(.constdata)
+    BAT_PERCENT_TAB_DISCHARGE_mV             0x08002e96   Data          42  bat_management.o(.constdata)
+    BAT_PERCENT_TAB                          0x08002ec0   Data          21  bat_management.o(.constdata)
+    Region$$Table$$Base                      0x08002ed8   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08002ef8   Number         0  anon$$obj.o(Region$$Table)
     SystemCoreClock                          0x20000000   Data           4  system_ms32c001.o(.data)
     Display_Step                             0x20000007   Data           1  display.o(.data)
     smoke_time_shiwei                        0x20000008   Data           1  display.o(.data)
@@ -1132,36 +1143,36 @@ Image Symbol Table
     Presstime                                0x20000011   Data           1  key.o(.data)
     Preheat_Timecnt                          0x20000014   Data           2  key.o(.data)
     Heat_PWM_Cnt                             0x20000016   Data           1  pwm_heat.o(.data)
-    smoke_test_flag                          0x20000017   Data           1  pwm_heat.o(.data)
-    HeatStep                                 0x2000001a   Data           1  pwm_heat.o(.data)
-    Out_Mode                                 0x2000001b   Data           1  pwm_heat.o(.data)
-    Heat_PWM_Duty_Buff                       0x2000001c   Data           1  pwm_heat.o(.data)
-    Heat_PWM_Duty                            0x2000001d   Data           1  pwm_heat.o(.data)
+    HeatStep                                 0x20000019   Data           1  pwm_heat.o(.data)
+    Out_Mode                                 0x2000001a   Data           1  pwm_heat.o(.data)
+    Heat_PWM_Duty_Buff                       0x2000001b   Data           1  pwm_heat.o(.data)
+    Heat_PWM_Duty                            0x2000001c   Data           1  pwm_heat.o(.data)
     Smoke_Time                               0x2000001e   Data           2  pwm_heat.o(.data)
     Buff_mV_1                                0x20000020   Data           2  pwm_heat.o(.data)
     Load1_AD_tab                             0x20000022   Data           8  pwm_heat.o(.data)
-    Dis_Charge_Step                          0x2000002b   Data           1  charge.o(.data)
-    _Vref_mV                                 0x20000030   Data           2  read_1v2.o(.data)
-    vref                                     0x20000034   Data           4  read_1v2.o(.data)
-    flag_1                                   0x20000038   Data           1  function.o(.data)
-    flag_2                                   0x20000039   Data           1  function.o(.data)
-    flag_3                                   0x2000003a   Data           1  function.o(.data)
-    time_cnt                                 0x2000003c   Data           2  function.o(.data)
-    BAT_Level                                0x20000040   Data           1  bat_management.o(.data)
-    Discharge_Update_Cnt                     0x20000041   Data           1  bat_management.o(.data)
-    AD_1V2_16ms                              0x20000048   Data           2  bat_management.o(.data)
-    Bat_Voltage_Static_AD                    0x2000004a   Data           2  bat_management.o(.data)
-    Bat_Voltage_mV_Static                    0x2000004c   Data           2  bat_management.o(.data)
-    Discharge_time_Cnt                       0x2000004e   Data           8  bat_management.o(.data)
-    FLPTIMEOUT                               0x20000060   Data           1  sleep.o(.data)
-    sleeptime                                0x20000064   Data           4  sleep.o(.data)
-    time_cnt_1ms                             0x20000068   Data           1  bsp_timer.o(.data)
-    time_cnt_2ms                             0x20000069   Data           1  bsp_timer.o(.data)
-    time_cnt_10ms                            0x2000006a   Data           1  bsp_timer.o(.data)
-    flag_Time1                               0x2000006b   Data           1  bsp_timer.o(.data)
-    Tx_Length                                0x2000006f   Data           1  bsp_usart.o(.data)
-    Tx_Buff                                  0x20000070   Data          16  bsp_usart.o(.data)
-    LED_Data                                 0x20000088   Data           9  display.o(.bss)
+    smoke_test_flag                          0x2000002a   Data           1  pwm_heat.o(.data)
+    Dis_Charge_Step                          0x2000002d   Data           1  charge.o(.data)
+    _Vref_mV                                 0x20000034   Data           2  read_1v2.o(.data)
+    vref                                     0x20000038   Data           4  read_1v2.o(.data)
+    flag_1                                   0x2000003c   Data           1  function.o(.data)
+    flag_2                                   0x2000003d   Data           1  function.o(.data)
+    flag_3                                   0x2000003e   Data           1  function.o(.data)
+    time_cnt                                 0x20000040   Data           2  function.o(.data)
+    BAT_Level                                0x20000044   Data           1  bat_management.o(.data)
+    Discharge_Update_Cnt                     0x20000045   Data           1  bat_management.o(.data)
+    AD_1V2_16ms                              0x2000004c   Data           2  bat_management.o(.data)
+    Bat_Voltage_Static_AD                    0x2000004e   Data           2  bat_management.o(.data)
+    Bat_Voltage_mV_Static                    0x20000050   Data           2  bat_management.o(.data)
+    Discharge_time_Cnt                       0x20000052   Data           8  bat_management.o(.data)
+    FLPTIMEOUT                               0x20000064   Data           1  sleep.o(.data)
+    sleeptime                                0x20000068   Data           4  sleep.o(.data)
+    time_cnt_1ms                             0x2000006c   Data           1  bsp_timer.o(.data)
+    time_cnt_2ms                             0x2000006d   Data           1  bsp_timer.o(.data)
+    time_cnt_10ms                            0x2000006e   Data           1  bsp_timer.o(.data)
+    flag_Time1                               0x2000006f   Data           1  bsp_timer.o(.data)
+    Tx_Length                                0x20000073   Data           1  bsp_usart.o(.data)
+    Tx_Buff                                  0x20000074   Data          16  bsp_usart.o(.data)
+    LED_Data                                 0x2000008c   Data           9  display.o(.bss)
     __initial_sp                             0x20000498   Data           0  startup_ms32c001xx.o(STACK)
     Short_Reset_Flag                         0x200005d0   Data           4  key.o(.ARM.__AT_0x200005D0)
     BAT_Level_Reset                          0x200005d8   Data           4  pwm_heat.o(.ARM.__AT_0x200005D8)
@@ -1175,177 +1186,183 @@ Memory Map of the image
 
   Image Entry point : 0x080000c1
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00002f1c, Max: 0x00004800, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00002f84, Max: 0x00004800, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00002e94, Max: 0x00004800, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00002ef8, Max: 0x00004800, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x000000c0   Data   RO            3    RESET               startup_ms32c001xx.o
-    0x080000c0   0x080000c0   0x00000000   Code   RO         2281  * .ARM.Collect$$$$00000000  mc_p.l(entry.o)
-    0x080000c0   0x080000c0   0x00000004   Code   RO         2302    .ARM.Collect$$$$00000001  mc_p.l(entry2.o)
-    0x080000c4   0x080000c4   0x00000004   Code   RO         2305    .ARM.Collect$$$$00000004  mc_p.l(entry5.o)
-    0x080000c8   0x080000c8   0x00000000   Code   RO         2307    .ARM.Collect$$$$00000008  mc_p.l(entry7b.o)
-    0x080000c8   0x080000c8   0x00000000   Code   RO         2309    .ARM.Collect$$$$0000000A  mc_p.l(entry8b.o)
-    0x080000c8   0x080000c8   0x00000008   Code   RO         2310    .ARM.Collect$$$$0000000B  mc_p.l(entry9a.o)
-    0x080000d0   0x080000d0   0x00000000   Code   RO         2312    .ARM.Collect$$$$0000000D  mc_p.l(entry10a.o)
-    0x080000d0   0x080000d0   0x00000000   Code   RO         2314    .ARM.Collect$$$$0000000F  mc_p.l(entry11a.o)
-    0x080000d0   0x080000d0   0x00000004   Code   RO         2303    .ARM.Collect$$$$00002712  mc_p.l(entry2.o)
+    0x080000c0   0x080000c0   0x00000000   Code   RO         2298  * .ARM.Collect$$$$00000000  mc_p.l(entry.o)
+    0x080000c0   0x080000c0   0x00000004   Code   RO         2319    .ARM.Collect$$$$00000001  mc_p.l(entry2.o)
+    0x080000c4   0x080000c4   0x00000004   Code   RO         2322    .ARM.Collect$$$$00000004  mc_p.l(entry5.o)
+    0x080000c8   0x080000c8   0x00000000   Code   RO         2324    .ARM.Collect$$$$00000008  mc_p.l(entry7b.o)
+    0x080000c8   0x080000c8   0x00000000   Code   RO         2326    .ARM.Collect$$$$0000000A  mc_p.l(entry8b.o)
+    0x080000c8   0x080000c8   0x00000008   Code   RO         2327    .ARM.Collect$$$$0000000B  mc_p.l(entry9a.o)
+    0x080000d0   0x080000d0   0x00000000   Code   RO         2329    .ARM.Collect$$$$0000000D  mc_p.l(entry10a.o)
+    0x080000d0   0x080000d0   0x00000000   Code   RO         2331    .ARM.Collect$$$$0000000F  mc_p.l(entry11a.o)
+    0x080000d0   0x080000d0   0x00000004   Code   RO         2320    .ARM.Collect$$$$00002712  mc_p.l(entry2.o)
     0x080000d4   0x080000d4   0x0000001c   Code   RO            4    .text               startup_ms32c001xx.o
-    0x080000f0   0x080000f0   0x0000002c   Code   RO         2284    .text               mc_p.l(uidiv.o)
-    0x0800011c   0x0800011c   0x00000024   Code   RO         2286    .text               mc_p.l(memseta.o)
-    0x08000140   0x08000140   0x00000024   Code   RO         2327    .text               mc_p.l(init.o)
-    0x08000164   0x08000164   0x00000064   Code   RO          810    i.AD_1V2_Function   bat_management.o
-    0x080001c8   0x080001c8   0x00000030   Code   RO         1920    i.APP_AdcCalibrate  bsp_adc.o
-    0x080001f8   0x080001f8   0x000000ac   Code   RO         1921    i.APP_AdcConfig     bsp_adc.o
-    0x080002a4   0x080002a4   0x0000009c   Code   RO         1922    i.APP_AdcConvert    bsp_adc.o
-    0x08000340   0x08000340   0x0000000c   Code   RO         1924    i.APP_AdcInit       bsp_adc.o
-    0x0800034c   0x0800034c   0x000000f8   Code   RO          287    i.APP_ConfigDISPLAY  display.o
-    0x08000444   0x08000444   0x00000030   Code   RO          488    i.APP_ConfigKEY     key.o
-    0x08000474   0x08000474   0x000000b0   Code   RO         2251    i.APP_ConfigLPTIMOneShot  bsp_lptim.o
-    0x08000524   0x08000524   0x00000060   Code   RO         1973    i.APP_ConfigTIM1    bsp_timer.o
-    0x08000584   0x08000584   0x000001ac   Code   RO         2182    i.APP_GpioConfig    bsp_gpio.o
-    0x08000730   0x08000730   0x00000048   Code   RO          849    i.APP_PwrEnterStopMode  sleep.o
-    0x08000778   0x08000778   0x00000054   Code   RO           74    i.APP_SystemClockConfig  main.o
-    0x080007cc   0x080007cc   0x00000034   Code   RO         1975    i.APP_UpdateCallback  bsp_timer.o
-    0x08000800   0x08000800   0x00000028   Code   RO         2114    i.APP_uDelay        sys_delay.o
-    0x08000828   0x08000828   0x00000190   Code   RO          811    i.BAT_Level_Detect  bat_management.o
-    0x080009b8   0x080009b8   0x00000050   Code   RO          812    i.BAT_Level_PowerUp_Delay  bat_management.o
-    0x08000a08   0x08000a08   0x00000010   Code   RO          730    i.Bcd2ToByte        read_1v2.o
-    0x08000a18   0x08000a18   0x0000015c   Code   RO          692    i.Charge_Funtion    charge.o
-    0x08000b74   0x08000b74   0x0000004c   Code   RO          693    i.Charge_In_Detect  charge.o
-    0x08000bc0   0x08000bc0   0x0000003c   Code   RO          527    i.Data_Backup_Short  pwm_heat.o
-    0x08000bfc   0x08000bfc   0x00000044   Code   RO          528    i.Data_Download_Short  pwm_heat.o
-    0x08000c40   0x08000c40   0x00000018   Code   RO           12    i.DelayTime         system_ms32c001.o
-    0x08000c58   0x08000c58   0x00000014   Code   RO          288    i.Dis_All_Set       display.o
-    0x08000c6c   0x08000c6c   0x000000d4   Code   RO          289    i.Dis_Bat_Level     display.o
-    0x08000d40   0x08000d40   0x000001f0   Code   RO          290    i.Dis_ChargerIn     display.o
-    0x08000f30   0x08000f30   0x00000038   Code   RO          291    i.Dis_ChargerOut    display.o
-    0x08000f68   0x08000f68   0x00000050   Code   RO          292    i.Dis_Device_Off    display.o
-    0x08000fb8   0x08000fb8   0x00000070   Code   RO          293    i.Dis_Device_On     display.o
-    0x08001028   0x08001028   0x000000a8   Code   RO          295    i.Dis_Dig_GeWei     display.o
-    0x080010d0   0x080010d0   0x000000a8   Code   RO          297    i.Dis_Dig_ShiWei    display.o
-    0x08001178   0x08001178   0x00000010   Code   RO          298    i.Dis_Index_Set     display.o
-    0x08001188   0x08001188   0x00000002   Code   RO          767    i.Dis_Index_TEST    function.o
-    0x0800118a   0x0800118a   0x00000002   PAD
-    0x0800118c   0x0800118c   0x000001a0   Code   RO          299    i.Dis_LowBat        display.o
-    0x0800132c   0x0800132c   0x00000030   Code   RO          300    i.Dis_Open_Load     display.o
-    0x0800135c   0x0800135c   0x00000090   Code   RO          301    i.Dis_OutMode       display.o
-    0x080013ec   0x080013ec   0x0000000a   Code   RO          302    i.Dis_PowerUp       display.o
-    0x080013f6   0x080013f6   0x00000002   PAD
-    0x080013f8   0x080013f8   0x00000058   Code   RO          303    i.Dis_PreHeat       display.o
-    0x08001450   0x08001450   0x00000030   Code   RO          304    i.Dis_Short         display.o
-    0x08001480   0x08001480   0x00000124   Code   RO          305    i.Dis_Smoke         display.o
-    0x080015a4   0x080015a4   0x00000050   Code   RO          306    i.Dis_Smoke_Stop    display.o
-    0x080015f4   0x080015f4   0x0000002c   Code   RO          307    i.Dis_Smoke_TimeOut  display.o
-    0x08001620   0x08001620   0x0000001c   Code   RO          308    i.Dis_Switch_On     display.o
-    0x0800163c   0x0800163c   0x000001d0   Code   RO          309    i.DisplayFunction   display.o
-    0x0800180c   0x0800180c   0x00000030   Code   RO          530    i.Goto_Short_Set    pwm_heat.o
-    0x0800183c   0x0800183c   0x00000002   Code   RO          216    i.HardFault_Handler  ms32c001_it.o
-    0x0800183e   0x0800183e   0x00000002   PAD
-    0x08001840   0x08001840   0x000001c0   Code   RO          531    i.Heat_Function     pwm_heat.o
-    0x08001a00   0x08001a00   0x000000b8   Code   RO          532    i.Heat_PWM_Drv      pwm_heat.o
-    0x08001ab8   0x08001ab8   0x0000003c   Code   RO          533    i.Heat_PWM_Init     pwm_heat.o
-    0x08001af4   0x08001af4   0x0000004a   Code   RO          850    i.KEY_PIN_ExtiConfig  sleep.o
-    0x08001b3e   0x08001b3e   0x00000002   PAD
-    0x08001b40   0x08001b40   0x000001cc   Code   RO          489    i.Key_Function      key.o
-    0x08001d0c   0x08001d0c   0x0000038c   Code   RO          310    i.LED_Drv           display.o
-    0x08002098   0x08002098   0x00000030   Code   RO          311    i.LED_PIN_ALL_Input  display.o
-    0x080020c8   0x080020c8   0x00000018   Code   RO          851    i.LL_ADC_Reset      sleep.o
-    0x080020e0   0x080020e0   0x00000018   Code   RO          852    i.LL_APB1_GRP1_EnableClock  sleep.o
-    0x080020f8   0x080020f8   0x00000018   Code   RO         1976    i.LL_APB1_GRP2_EnableClock  bsp_timer.o
-    0x08002110   0x08002110   0x000000bc   Code   RO         1611    i.LL_EXTI_Init      ms32c001_ll_exti.o
-    0x080021cc   0x080021cc   0x00000024   Code   RO          853    i.LL_EXTI_SetEXTISource  sleep.o
-    0x080021f0   0x080021f0   0x000000a8   Code   RO         1646    i.LL_GPIO_Init      ms32c001_ll_gpio.o
-    0x08002298   0x08002298   0x0000000e   Code   RO          694    i.LL_GPIO_IsInputPinSet  charge.o
-    0x080022a6   0x080022a6   0x0000000e   Code   RO          854    i.LL_GPIO_IsInputPinSet  sleep.o
-    0x080022b4   0x080022b4   0x00000014   Code   RO          312    i.LL_GPIO_SetPinMode  display.o
-    0x080022c8   0x080022c8   0x00000014   Code   RO         2183    i.LL_GPIO_SetPinMode  bsp_gpio.o
-    0x080022dc   0x080022dc   0x0000000c   Code   RO          534    i.LL_GPIO_SetPinOutputType  pwm_heat.o
-    0x080022e8   0x080022e8   0x00000014   Code   RO          313    i.LL_GPIO_SetPinPull  display.o
-    0x080022fc   0x080022fc   0x00000014   Code   RO          535    i.LL_GPIO_SetPinPull  pwm_heat.o
-    0x08002310   0x08002310   0x00000014   Code   RO          855    i.LL_GPIO_SetPinPull  sleep.o
-    0x08002324   0x08002324   0x00000014   Code   RO         2184    i.LL_GPIO_SetPinPull  bsp_gpio.o
-    0x08002338   0x08002338   0x00000014   Code   RO          314    i.LL_GPIO_SetPinSpeed  display.o
-    0x0800234c   0x0800234c   0x00000014   Code   RO         2185    i.LL_GPIO_SetPinSpeed  bsp_gpio.o
-    0x08002360   0x08002360   0x00000018   Code   RO          315    i.LL_IOP_GRP1_EnableClock  display.o
-    0x08002378   0x08002378   0x00000018   Code   RO          856    i.LL_IOP_GRP1_EnableClock  sleep.o
-    0x08002390   0x08002390   0x00000018   Code   RO         2186    i.LL_IOP_GRP1_EnableClock  bsp_gpio.o
-    0x080023a8   0x080023a8   0x00000020   Code   RO         1876    i.LL_Init1msTick    ms32c001_ll_utils.o
-    0x080023c8   0x080023c8   0x0000000c   Code   RO         1878    i.LL_SetSystemCoreClock  ms32c001_ll_utils.o
-    0x080023d4   0x080023d4   0x00000050   Code   RO         1754    i.LL_TIM_Init       ms32c001_ll_tim.o
-    0x08002424   0x08002424   0x00000024   Code   RO         1879    i.LL_mDelay         ms32c001_ll_utils.o
-    0x08002448   0x08002448   0x00000024   Code   RO          217    i.LPTIM1_IRQHandler  ms32c001_it.o
-    0x0800246c   0x0800246c   0x00000090   Code   RO          536    i.Load_AD_Function  pwm_heat.o
-    0x080024fc   0x080024fc   0x00000050   Code   RO          857    i.MIC_PIN_ExtiConfig  sleep.o
-    0x0800254c   0x0800254c   0x00000074   Code   RO         2040    i.My_Uart_TimerInt_Tx_Drv  bsp_usart.o
-    0x080025c0   0x080025c0   0x00000002   Code   RO          218    i.NMI_Handler       ms32c001_it.o
-    0x080025c2   0x080025c2   0x00000002   PAD
-    0x080025c4   0x080025c4   0x00000044   Code   RO         1977    i.NVIC_SetPriority  bsp_timer.o
-    0x08002608   0x08002608   0x00000044   Code   RO         2115    i.NVIC_SetPriority  sys_delay.o
-    0x0800264c   0x0800264c   0x00000038   Code   RO          537    i.PWM_ALL_Off       pwm_heat.o
-    0x08002684   0x08002684   0x00000014   Code   RO          627    i.PWM_Duty_Calculate_V_Avg  power_voltage_lib.o
-    0x08002698   0x08002698   0x00000002   Code   RO          219    i.PendSV_Handler    ms32c001_it.o
-    0x0800269a   0x0800269a   0x00000002   PAD
-    0x0800269c   0x0800269c   0x000000a8   Code   RO          538    i.Puff_Function     pwm_heat.o
-    0x08002744   0x08002744   0x00000090   Code   RO          768    i.Ram_Init          function.o
-    0x080027d4   0x080027d4   0x00000048   Code   RO          731    i.Read_1V2_mV       read_1v2.o
-    0x0800281c   0x0800281c   0x00000002   Code   RO          220    i.SVC_Handler       ms32c001_it.o
-    0x0800281e   0x0800281e   0x00000002   PAD
-    0x08002820   0x08002820   0x00000270   Code   RO          858    i.Sleep_Function    sleep.o
-    0x08002a90   0x08002a90   0x00000010   Code   RO         2116    i.SysTick_Handler   sys_delay.o
-    0x08002aa0   0x08002aa0   0x00000054   Code   RO         2117    i.SysTick_Init      sys_delay.o
-    0x08002af4   0x08002af4   0x00000048   Code   RO           14    i.SystemInit        system_ms32c001.o
-    0x08002b3c   0x08002b3c   0x00000024   Code   RO          221    i.TIM14_IRQHandler  ms32c001_it.o
-    0x08002b60   0x08002b60   0x00000028   Code   RO          222    i.TIM1_BRK_UP_TRG_COM_IRQHandler  ms32c001_it.o
-    0x08002b88   0x08002b88   0x0000004c   Code   RO         1978    i.Time_Set_and_Clear  bsp_timer.o
-    0x08002bd4   0x08002bd4   0x0000004c   Code   RO          859    i.USB_IN_PIN_ExtiConfig  sleep.o
-    0x08002c20   0x08002c20   0x00000012   Code   RO          632    i.Voltage_mV_Calculate_1  power_voltage_lib.o
-    0x08002c32   0x08002c32   0x00000030   Code   RO         2172    i.__ARM_common_ll_muluu  sys_delay.o
-    0x08002c62   0x08002c62   0x0000001a   Code   RO          472    i.__ARM_common_switch8  display.o
-    0x08002c7c   0x08002c7c   0x0000000e   Code   RO         2333    i.__scatterload_copy  mc_p.l(handlers.o)
-    0x08002c8a   0x08002c8a   0x00000002   Code   RO         2334    i.__scatterload_null  mc_p.l(handlers.o)
-    0x08002c8c   0x08002c8c   0x0000000e   Code   RO         2335    i.__scatterload_zeroinit  mc_p.l(handlers.o)
-    0x08002c9a   0x08002c9a   0x00000016   Code   RO         2118    i.delay_ms          sys_delay.o
-    0x08002cb0   0x08002cb0   0x0000001e   Code   RO         2119    i.delay_us          sys_delay.o
-    0x08002cce   0x08002cce   0x00000002   PAD
-    0x08002cd0   0x08002cd0   0x0000000c   Code   RO         2120    i.get_current_timestamp  sys_delay.o
-    0x08002cdc   0x08002cdc   0x0000003c   Code   RO         2121    i.get_current_timestamp_us  sys_delay.o
-    0x08002d18   0x08002d18   0x00000074   Code   RO           75    i.main              main.o
-    0x08002d8c   0x08002d8c   0x00000058   Code   RO          769    i.my_main           function.o
-    0x08002de4   0x08002de4   0x00000011   Data   RO          317    .constdata          display.o
-    0x08002df5   0x08002df5   0x00000001   PAD
-    0x08002df6   0x08002df6   0x0000000a   Data   RO          541    .constdata          pwm_heat.o
-    0x08002e00   0x08002e00   0x00000015   Data   RO          695    .constdata          charge.o
-    0x08002e15   0x08002e15   0x00000001   PAD
-    0x08002e16   0x08002e16   0x0000005c   Data   RO          813    .constdata          bat_management.o
-    0x08002e72   0x08002e72   0x00000002   PAD
-    0x08002e74   0x08002e74   0x00000020   Data   RO         2331    Region$$Table       anon$$obj.o
+    0x080000f0   0x080000f0   0x0000002c   Code   RO         2301    .text               mc_p.l(uidiv.o)
+    0x0800011c   0x0800011c   0x00000024   Code   RO         2303    .text               mc_p.l(memseta.o)
+    0x08000140   0x08000140   0x00000024   Code   RO         2344    .text               mc_p.l(init.o)
+    0x08000164   0x08000164   0x00000064   Code   RO          826    i.AD_1V2_Function   bat_management.o
+    0x080001c8   0x080001c8   0x00000030   Code   RO         1937    i.APP_AdcCalibrate  bsp_adc.o
+    0x080001f8   0x080001f8   0x000000a8   Code   RO         1938    i.APP_AdcConfig     bsp_adc.o
+    0x080002a0   0x080002a0   0x0000009c   Code   RO         1939    i.APP_AdcConvert    bsp_adc.o
+    0x0800033c   0x0800033c   0x0000000c   Code   RO         1941    i.APP_AdcInit       bsp_adc.o
+    0x08000348   0x08000348   0x000000f8   Code   RO          287    i.APP_ConfigDISPLAY  display.o
+    0x08000440   0x08000440   0x00000030   Code   RO          488    i.APP_ConfigKEY     key.o
+    0x08000470   0x08000470   0x000000b0   Code   RO         2268    i.APP_ConfigLPTIMOneShot  bsp_lptim.o
+    0x08000520   0x08000520   0x00000060   Code   RO         1990    i.APP_ConfigTIM1    bsp_timer.o
+    0x08000580   0x08000580   0x000001bc   Code   RO         2199    i.APP_GpioConfig    bsp_gpio.o
+    0x0800073c   0x0800073c   0x00000048   Code   RO          866    i.APP_PwrEnterStopMode  sleep.o
+    0x08000784   0x08000784   0x00000054   Code   RO           74    i.APP_SystemClockConfig  main.o
+    0x080007d8   0x080007d8   0x00000030   Code   RO         1992    i.APP_UpdateCallback  bsp_timer.o
+    0x08000808   0x08000808   0x00000028   Code   RO         2131    i.APP_uDelay        sys_delay.o
+    0x08000830   0x08000830   0x00000190   Code   RO          827    i.BAT_Level_Detect  bat_management.o
+    0x080009c0   0x080009c0   0x00000050   Code   RO          828    i.BAT_Level_PowerUp_Delay  bat_management.o
+    0x08000a10   0x08000a10   0x00000010   Code   RO          746    i.Bcd2ToByte        read_1v2.o
+    0x08000a20   0x08000a20   0x00000170   Code   RO          701    i.Charge_Funtion    charge.o
+    0x08000b90   0x08000b90   0x0000004c   Code   RO          702    i.Charge_In_Detect  charge.o
+    0x08000bdc   0x08000bdc   0x0000003c   Code   RO          525    i.Data_Backup_Short  pwm_heat.o
+    0x08000c18   0x08000c18   0x00000044   Code   RO          526    i.Data_Download_Short  pwm_heat.o
+    0x08000c5c   0x08000c5c   0x00000018   Code   RO           12    i.DelayTime         system_ms32c001.o
+    0x08000c74   0x08000c74   0x00000014   Code   RO          288    i.Dis_All_Set       display.o
+    0x08000c88   0x08000c88   0x000000d4   Code   RO          289    i.Dis_Bat_Level     display.o
+    0x08000d5c   0x08000d5c   0x000001f0   Code   RO          290    i.Dis_ChargerIn     display.o
+    0x08000f4c   0x08000f4c   0x00000038   Code   RO          291    i.Dis_ChargerOut    display.o
+    0x08000f84   0x08000f84   0x00000028   Code   RO          292    i.Dis_Device_Off    display.o
+    0x08000fac   0x08000fac   0x00000028   Code   RO          293    i.Dis_Device_On     display.o
+    0x08000fd4   0x08000fd4   0x000000a8   Code   RO          295    i.Dis_Dig_GeWei     display.o
+    0x0800107c   0x0800107c   0x000000a8   Code   RO          297    i.Dis_Dig_ShiWei    display.o
+    0x08001124   0x08001124   0x00000010   Code   RO          298    i.Dis_Index_Set     display.o
+    0x08001134   0x08001134   0x00000002   Code   RO          783    i.Dis_Index_TEST    function.o
+    0x08001136   0x08001136   0x00000002   PAD
+    0x08001138   0x08001138   0x000001a0   Code   RO          299    i.Dis_LowBat        display.o
+    0x080012d8   0x080012d8   0x00000030   Code   RO          300    i.Dis_Open_Load     display.o
+    0x08001308   0x08001308   0x00000090   Code   RO          301    i.Dis_OutMode       display.o
+    0x08001398   0x08001398   0x0000000a   Code   RO          302    i.Dis_PowerUp       display.o
+    0x080013a2   0x080013a2   0x00000002   PAD
+    0x080013a4   0x080013a4   0x00000058   Code   RO          303    i.Dis_PreHeat       display.o
+    0x080013fc   0x080013fc   0x00000030   Code   RO          304    i.Dis_Short         display.o
+    0x0800142c   0x0800142c   0x00000124   Code   RO          305    i.Dis_Smoke         display.o
+    0x08001550   0x08001550   0x00000048   Code   RO          306    i.Dis_Smoke_Stop    display.o
+    0x08001598   0x08001598   0x0000002c   Code   RO          307    i.Dis_Smoke_TimeOut  display.o
+    0x080015c4   0x080015c4   0x0000001c   Code   RO          308    i.Dis_Switch_On     display.o
+    0x080015e0   0x080015e0   0x000001bc   Code   RO          309    i.DisplayFunction   display.o
+    0x0800179c   0x0800179c   0x00000030   Code   RO          527    i.Goto_Open_Set     pwm_heat.o
+    0x080017cc   0x080017cc   0x00000030   Code   RO          528    i.Goto_Short_Set    pwm_heat.o
+    0x080017fc   0x080017fc   0x00000002   Code   RO          216    i.HardFault_Handler  ms32c001_it.o
+    0x080017fe   0x080017fe   0x00000002   PAD
+    0x08001800   0x08001800   0x00000264   Code   RO          529    i.Heat_Function     pwm_heat.o
+    0x08001a64   0x08001a64   0x000000b8   Code   RO          530    i.Heat_PWM_Drv      pwm_heat.o
+    0x08001b1c   0x08001b1c   0x0000003c   Code   RO          531    i.Heat_PWM_Init     pwm_heat.o
+    0x08001b58   0x08001b58   0x0000004a   Code   RO          867    i.KEY_PIN_ExtiConfig  sleep.o
+    0x08001ba2   0x08001ba2   0x00000002   PAD
+    0x08001ba4   0x08001ba4   0x000001ec   Code   RO          489    i.Key_Function      key.o
+    0x08001d90   0x08001d90   0x0000038c   Code   RO          310    i.LED_Drv           display.o
+    0x0800211c   0x0800211c   0x00000030   Code   RO          311    i.LED_PIN_ALL_Input  display.o
+    0x0800214c   0x0800214c   0x00000018   Code   RO          868    i.LL_ADC_Reset      sleep.o
+    0x08002164   0x08002164   0x00000018   Code   RO          869    i.LL_APB1_GRP1_EnableClock  sleep.o
+    0x0800217c   0x0800217c   0x00000018   Code   RO         1993    i.LL_APB1_GRP2_EnableClock  bsp_timer.o
+    0x08002194   0x08002194   0x000000bc   Code   RO         1628    i.LL_EXTI_Init      ms32c001_ll_exti.o
+    0x08002250   0x08002250   0x00000024   Code   RO          870    i.LL_EXTI_SetEXTISource  sleep.o
+    0x08002274   0x08002274   0x000000a8   Code   RO         1663    i.LL_GPIO_Init      ms32c001_ll_gpio.o
+    0x0800231c   0x0800231c   0x0000000e   Code   RO          532    i.LL_GPIO_IsInputPinSet  pwm_heat.o
+    0x0800232a   0x0800232a   0x0000000e   Code   RO          703    i.LL_GPIO_IsInputPinSet  charge.o
+    0x08002338   0x08002338   0x0000000e   Code   RO          871    i.LL_GPIO_IsInputPinSet  sleep.o
+    0x08002346   0x08002346   0x00000014   Code   RO          312    i.LL_GPIO_SetPinMode  display.o
+    0x0800235a   0x0800235a   0x00000014   Code   RO          533    i.LL_GPIO_SetPinMode  pwm_heat.o
+    0x0800236e   0x0800236e   0x00000014   Code   RO          704    i.LL_GPIO_SetPinMode  charge.o
+    0x08002382   0x08002382   0x00000014   Code   RO         2200    i.LL_GPIO_SetPinMode  bsp_gpio.o
+    0x08002396   0x08002396   0x0000000c   Code   RO          534    i.LL_GPIO_SetPinOutputType  pwm_heat.o
+    0x080023a2   0x080023a2   0x00000014   Code   RO          313    i.LL_GPIO_SetPinPull  display.o
+    0x080023b6   0x080023b6   0x00000014   Code   RO          535    i.LL_GPIO_SetPinPull  pwm_heat.o
+    0x080023ca   0x080023ca   0x00000014   Code   RO          872    i.LL_GPIO_SetPinPull  sleep.o
+    0x080023de   0x080023de   0x00000014   Code   RO         2201    i.LL_GPIO_SetPinPull  bsp_gpio.o
+    0x080023f2   0x080023f2   0x00000014   Code   RO          314    i.LL_GPIO_SetPinSpeed  display.o
+    0x08002406   0x08002406   0x00000014   Code   RO         2202    i.LL_GPIO_SetPinSpeed  bsp_gpio.o
+    0x0800241a   0x0800241a   0x00000002   PAD
+    0x0800241c   0x0800241c   0x00000018   Code   RO          315    i.LL_IOP_GRP1_EnableClock  display.o
+    0x08002434   0x08002434   0x00000018   Code   RO          873    i.LL_IOP_GRP1_EnableClock  sleep.o
+    0x0800244c   0x0800244c   0x00000018   Code   RO         2203    i.LL_IOP_GRP1_EnableClock  bsp_gpio.o
+    0x08002464   0x08002464   0x00000020   Code   RO         1893    i.LL_Init1msTick    ms32c001_ll_utils.o
+    0x08002484   0x08002484   0x0000000c   Code   RO         1895    i.LL_SetSystemCoreClock  ms32c001_ll_utils.o
+    0x08002490   0x08002490   0x00000050   Code   RO         1771    i.LL_TIM_Init       ms32c001_ll_tim.o
+    0x080024e0   0x080024e0   0x00000024   Code   RO         1896    i.LL_mDelay         ms32c001_ll_utils.o
+    0x08002504   0x08002504   0x00000024   Code   RO          217    i.LPTIM1_IRQHandler  ms32c001_it.o
+    0x08002528   0x08002528   0x00000090   Code   RO          536    i.Load_AD_Function  pwm_heat.o
+    0x080025b8   0x080025b8   0x00000050   Code   RO          874    i.MIC_PIN_ExtiConfig  sleep.o
+    0x08002608   0x08002608   0x00000002   Code   RO          218    i.NMI_Handler       ms32c001_it.o
+    0x0800260a   0x0800260a   0x00000002   PAD
+    0x0800260c   0x0800260c   0x00000044   Code   RO         1994    i.NVIC_SetPriority  bsp_timer.o
+    0x08002650   0x08002650   0x00000044   Code   RO         2132    i.NVIC_SetPriority  sys_delay.o
+    0x08002694   0x08002694   0x00000038   Code   RO          537    i.PWM_ALL_Off       pwm_heat.o
+    0x080026cc   0x080026cc   0x00000020   Code   RO          637    i.PWM_Duty_Calculate_V_RMS  power_voltage_lib.o
+    0x080026ec   0x080026ec   0x00000002   Code   RO          219    i.PendSV_Handler    ms32c001_it.o
+    0x080026ee   0x080026ee   0x00000002   PAD
+    0x080026f0   0x080026f0   0x000000b8   Code   RO          538    i.Puff_Function     pwm_heat.o
+    0x080027a8   0x080027a8   0x00000090   Code   RO          784    i.Ram_Init          function.o
+    0x08002838   0x08002838   0x00000048   Code   RO          747    i.Read_1V2_mV       read_1v2.o
+    0x08002880   0x08002880   0x00000002   Code   RO          220    i.SVC_Handler       ms32c001_it.o
+    0x08002882   0x08002882   0x00000002   PAD
+    0x08002884   0x08002884   0x00000270   Code   RO          875    i.Sleep_Function    sleep.o
+    0x08002af4   0x08002af4   0x00000010   Code   RO         2133    i.SysTick_Handler   sys_delay.o
+    0x08002b04   0x08002b04   0x00000054   Code   RO         2134    i.SysTick_Init      sys_delay.o
+    0x08002b58   0x08002b58   0x00000048   Code   RO           14    i.SystemInit        system_ms32c001.o
+    0x08002ba0   0x08002ba0   0x00000024   Code   RO          221    i.TIM14_IRQHandler  ms32c001_it.o
+    0x08002bc4   0x08002bc4   0x00000028   Code   RO          222    i.TIM1_BRK_UP_TRG_COM_IRQHandler  ms32c001_it.o
+    0x08002bec   0x08002bec   0x0000004c   Code   RO         1995    i.Time_Set_and_Clear  bsp_timer.o
+    0x08002c38   0x08002c38   0x0000004c   Code   RO          876    i.USB_IN_PIN_ExtiConfig  sleep.o
+    0x08002c84   0x08002c84   0x00000012   Code   RO          641    i.Voltage_mV_Calculate_1  power_voltage_lib.o
+    0x08002c96   0x08002c96   0x00000030   Code   RO         2189    i.__ARM_common_ll_muluu  sys_delay.o
+    0x08002cc6   0x08002cc6   0x0000001a   Code   RO          472    i.__ARM_common_switch8  display.o
+    0x08002ce0   0x08002ce0   0x0000000e   Code   RO         2350    i.__scatterload_copy  mc_p.l(handlers.o)
+    0x08002cee   0x08002cee   0x00000002   Code   RO         2351    i.__scatterload_null  mc_p.l(handlers.o)
+    0x08002cf0   0x08002cf0   0x0000000e   Code   RO         2352    i.__scatterload_zeroinit  mc_p.l(handlers.o)
+    0x08002cfe   0x08002cfe   0x00000016   Code   RO         2135    i.delay_ms          sys_delay.o
+    0x08002d14   0x08002d14   0x0000001e   Code   RO         2136    i.delay_us          sys_delay.o
+    0x08002d32   0x08002d32   0x00000002   PAD
+    0x08002d34   0x08002d34   0x0000000c   Code   RO         2137    i.get_current_timestamp  sys_delay.o
+    0x08002d40   0x08002d40   0x0000003c   Code   RO         2138    i.get_current_timestamp_us  sys_delay.o
+    0x08002d7c   0x08002d7c   0x00000074   Code   RO           75    i.main              main.o
+    0x08002df0   0x08002df0   0x00000058   Code   RO          785    i.my_main           function.o
+    0x08002e48   0x08002e48   0x00000011   Data   RO          317    .constdata          display.o
+    0x08002e59   0x08002e59   0x00000001   PAD
+    0x08002e5a   0x08002e5a   0x0000000a   Data   RO          541    .constdata          pwm_heat.o
+    0x08002e64   0x08002e64   0x0000005c   Data   RO          829    .constdata          bat_management.o
+    0x08002ec0   0x08002ec0   0x00000015   Data   RO          830    .constdata          bat_management.o
+    0x08002ed5   0x08002ed5   0x00000003   PAD
+    0x08002ed8   0x08002ed8   0x00000020   Data   RO         2348    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08002e94, Size: 0x000005e0, Max: 0x00000600, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08002ef8, Size: 0x000005e0, Max: 0x00000600, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x08002e94   0x00000004   Data   RW           17    .data               system_ms32c001.o
-    0x20000004   0x08002e98   0x0000000c   Data   RW          319    .data               display.o
-    0x20000010   0x08002ea4   0x00000006   Data   RW          492    .data               key.o
-    0x20000016   0x08002eaa   0x00000014   Data   RW          542    .data               pwm_heat.o
-    0x2000002a   0x08002ebe   0x00000006   Data   RW          696    .data               charge.o
-    0x20000030   0x08002ec4   0x00000008   Data   RW          733    .data               read_1v2.o
-    0x20000038   0x08002ecc   0x00000006   Data   RW          770    .data               function.o
-    0x2000003e   0x08002ed2   0x00000020   Data   RW          814    .data               bat_management.o
-    0x2000005e   0x08002ef2   0x00000002   PAD
-    0x20000060   0x08002ef4   0x00000008   Data   RW          860    .data               sleep.o
-    0x20000068   0x08002efc   0x00000004   Data   RW         1979    .data               bsp_timer.o
-    0x2000006c   0x08002f00   0x00000014   Data   RW         2046    .data               bsp_usart.o
-    0x20000080   0x08002f14   0x00000008   Data   RW         2122    .data               sys_delay.o
-    0x20000088        -       0x00000009   Zero   RW          316    .bss                display.o
-    0x20000091   0x08002f1c   0x00000007   PAD
+    0x20000000   0x08002ef8   0x00000004   Data   RW           17    .data               system_ms32c001.o
+    0x20000004   0x08002efc   0x0000000c   Data   RW          319    .data               display.o
+    0x20000010   0x08002f08   0x00000006   Data   RW          491    .data               key.o
+    0x20000016   0x08002f0e   0x00000014   Data   RW          542    .data               pwm_heat.o
+    0x2000002a   0x08002f22   0x00000001   Data   RW          543    .data               pwm_heat.o
+    0x2000002b   0x08002f23   0x00000001   PAD
+    0x2000002c   0x08002f24   0x00000006   Data   RW          705    .data               charge.o
+    0x20000032   0x08002f2a   0x00000002   PAD
+    0x20000034   0x08002f2c   0x00000008   Data   RW          749    .data               read_1v2.o
+    0x2000003c   0x08002f34   0x00000006   Data   RW          786    .data               function.o
+    0x20000042   0x08002f3a   0x00000020   Data   RW          831    .data               bat_management.o
+    0x20000062   0x08002f5a   0x00000002   PAD
+    0x20000064   0x08002f5c   0x00000008   Data   RW          877    .data               sleep.o
+    0x2000006c   0x08002f64   0x00000004   Data   RW         1996    .data               bsp_timer.o
+    0x20000070   0x08002f68   0x00000014   Data   RW         2063    .data               bsp_usart.o
+    0x20000084   0x08002f7c   0x00000008   Data   RW         2139    .data               sys_delay.o
+    0x2000008c        -       0x00000009   Zero   RW          316    .bss                display.o
+    0x20000095   0x08002f84   0x00000003   PAD
     0x20000098        -       0x00000400   Zero   RW            1    STACK               startup_ms32c001xx.o
-    0x20000498   0x08002f1c   0x00000138   PAD
+    0x20000498   0x08002f84   0x00000138   PAD
     0x200005d0        -       0x00000004   Zero   RW          490    .ARM.__AT_0x200005D0  key.o
-    0x200005d4   0x08002f1c   0x00000004   PAD
+    0x200005d4   0x08002f84   0x00000004   PAD
     0x200005d8        -       0x00000004   Zero   RW          539    .ARM.__AT_0x200005D8  pwm_heat.o
     0x200005dc        -       0x00000004   Zero   RW          540    .ARM.__AT_0x200005DC  pwm_heat.o
 
@@ -1357,24 +1374,24 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       580         82         92         32          0       3517   bat_management.o
-       388         36          0          0          0      30978   bsp_adc.o
-       512         14          0          0          0       6593   bsp_gpio.o
+       580         82        113         32          0       3341   bat_management.o
+       384         36          0          0          0      30946   bsp_adc.o
+       528         16          0          0          0       6781   bsp_gpio.o
        176         16          0          0          0      21285   bsp_lptim.o
-       316         32          0          4          0      35703   bsp_timer.o
-       116          4          0         20          0       1734   bsp_usart.o
-       438         52         21          6          0       2610   charge.o
-      4304        282         17         12          9      31032   display.o
+       312         32          0          4          0      35699   bsp_timer.o
+         0          0          0         20          0       1662   bsp_usart.o
+       478         52          0          6          0       6774   charge.o
+      4164        274         17         12          9      30768   display.o
        234         46          0          6          0       5545   function.o
-       508         56          0          6          4       6417   key.o
-       200         22          0          0          0      12055   main.o
+       540         54          0          6          4       6025   key.o
+       200         22          0          0          0      12059   main.o
        120         18          0          0          0      28073   ms32c001_it.o
        188          6          0          0          0       6107   ms32c001_ll_exti.o
        168          0          0          0          0       6915   ms32c001_ll_gpio.o
         80          8          0          0          0      26866   ms32c001_ll_tim.o
         80         18          0          0          0       4037   ms32c001_ll_utils.o
-        38          0          0          0          0       1344   power_voltage_lib.o
-      1268        166         10         20          8      13218   pwm_heat.o
+        50          0          0          0          0       1368   power_voltage_lib.o
+      1530        182         10         21          8      14830   pwm_heat.o
         88          8          0          8          0       1246   read_1v2.o
       1068        108          0          8          0      74293   sleep.o
         28          8        192          0       1024        620   startup_ms32c001xx.o
@@ -1382,9 +1399,9 @@ Image component sizes
         96         22          0          4          0     107700   system_ms32c001.o
 
     ----------------------------------------------------------------------
-     11390       1054        368        136       1368     439187   Object Totals
+     11490       1058        368        140       1364     444239   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        16          0          4          2        323          0   (incl. Padding)
+        18          0          4          5        319          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -1423,15 +1440,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     11556       1070        368        136       1368     435047   Grand Totals
-     11556       1070        368        136       1368     435047   ELF Image Totals
-     11556       1070        368        136          0          0   ROM Totals
+     11656       1074        368        140       1364     439967   Grand Totals
+     11656       1074        368        140       1364     439967   ELF Image Totals
+     11656       1074        368        140          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                11924 (  11.64kB)
+    Total RO  Size (Code + RO Data)                12024 (  11.74kB)
     Total RW  Size (RW Data + ZI Data)              1504 (   1.47kB)
-    Total ROM Size (Code + RO Data + RW Data)      12060 (  11.78kB)
+    Total ROM Size (Code + RO Data + RW Data)      12164 (  11.88kB)
 
 ==============================================================================
 

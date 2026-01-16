@@ -4,29 +4,8 @@
 
 
 
-const uint8_t BAT_PERCENT_TAB[21] = {
-	0,
-	5,
-	10,
-	15,
-	20,
-	25,
-	30,
-	35,
-	40,
-	45,
-	50,
-	55,
-	60,
-	65,
-	70,
-	75,
-	80,
-	85,
-	90,
-	95,
-	100,//99,//
-};
+uint8_t Dis_Charge_Step;		// 充电状态步骤
+
 
 
 
@@ -52,11 +31,15 @@ void Charge_In_Detect(void)
     }
 }
 
-#define FULL_DIS_T 1030
-#define FULL_MAX_T 42000//48000//8分钟//60000//
-uint8_t Dis_Charge_Step;
 
 
+/**
+ * @brief  充电功能函数
+ * @param  None
+ * @retval None
+ * @note   充电功能函数，用于检测充电头是否插入，插入与拔出的动画显示，以及充电是否完成
+ * @warning  None
+ */
 void Charge_Funtion(void)
 {
     uint8_t i;
@@ -71,7 +54,7 @@ void Charge_Funtion(void)
 		//faultcnt=0;
 		fullcnt=0;
 		//full_dis_cnt=FULL_MAX_T;
-//		CHARGE_DIS();
+		CHARGE_DIS();					// 没有电池时需要注释掉，不然板子掉电会复位
 		return;
 	}
 
@@ -79,9 +62,11 @@ void Charge_Funtion(void)
     
     if(Dis_Index == Dis_Index_PowerUp) return;      // 上电时执行显示动画期间，不执行充电功能
 
+
+	/* 充电头插入与拔出后显示操作 */
     if(F_CHARGE_IN)
     {
-        if(F_CHARGE_IN_ACT == 0)
+        if(F_CHARGE_IN_ACT == 0)				// 刚插入后操作
         {
             F_CHARGE_IN_ACT = 1;
 
@@ -90,9 +75,9 @@ void Charge_Funtion(void)
                 F_DEVICE_ON_OFF = DEVICE_ON;
             }
 
-            if(Dis_Index == Dis_Index_PowerUp) return;      // 上电时执行显示动画期间，不执行抽烟
+            if(Dis_Index == Dis_Index_PowerUp) return;      // 上电时执行显示动画期间，不显示充电
 
-            Dis_Index_Set(Dis_Index_ChargerIn,WorkTime_10mS_Cnt_SET_S(3));      // 上电时执行显示动画后，执行充电动画3s
+            Dis_Index_Set(Dis_Index_ChargerIn,WorkTime_10mS_Cnt_SET_S(3));      // 上电时执行显示动画后，执行充电动画
             F_BAT_UPDATE_OFF = 1;
             Dis_Charge_Step = 0;
             fullcnt = 0;
@@ -100,7 +85,7 @@ void Charge_Funtion(void)
     }
     else
     {
-        if(F_CHARGE_IN_ACT == 1)
+        if(F_CHARGE_IN_ACT == 1)				// 充电头刚拔出后操作
         {
             F_CHARGE_IN_ACT = 0;
             if(Dis_Index == Dis_Index_ChargerIn)
@@ -110,6 +95,7 @@ void Charge_Funtion(void)
         fullcnt = 0;
     }
 
+	/* 充电头插入后，检测充电是否完成 */
 	if(F_CHARGE_IN_ACT)
 	{
 		i=0;

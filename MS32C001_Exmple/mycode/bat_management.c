@@ -3,14 +3,44 @@
 
 
 
-#define Discharge_Update_Cnt_MAX 26//29//31//36//32//38
-#define Discharge_Update_Cnt_MIN 21//19//21//22
-#define Discharge_Update_Cnt_MAX_level_0 60//88//64
-#define Discharge_time_Cnt_Num 4
-
 const uint16_t Discharge_time_Cnt_MAX[Discharge_time_Cnt_Num]={99,170,103,420};//{99,128,103,400};//{99,117,159,472};//
 uint16_t Discharge_time_Cnt[Discharge_time_Cnt_Num];
+static uint16_t BuffTab[4];
+uint16_t AD_1V2_16ms;
+uint16_t volatile Bat_Voltage_Static_AD;             // 参考电压的AD转换值
+uint16_t volatile Bat_Voltage_mV_Static;             // 电源电压的实际电压值（mV）
 
+volatile uint8_t BAT_Level;
+uint8_t Discharge_Update_Cnt;
+
+
+/* 电池电压百分比表 */
+const uint8_t BAT_PERCENT_TAB[21] = {
+	0,
+	5,
+	10,
+	15,
+	20,
+	25,
+	30,
+	35,
+	40,
+	45,
+	50,
+	55,
+	60,
+	65,
+	70,
+	75,
+	80,
+	85,
+	90,
+	95,
+	100,//99,//
+};
+
+
+/* 电池电压比较表（充电状态） */
 const uint16_t	BAT_PERCENT_TAB_CHARGE_mV[21] = {
 	(3350),//0
 	(3630),//5
@@ -35,6 +65,9 @@ const uint16_t	BAT_PERCENT_TAB_CHARGE_mV[21] = {
 	(4200),//100
 };
 
+
+
+/* 电池电压比较表（放电状态） */
 const uint16_t	BAT_PERCENT_TAB_DISCHARGE_mV[21] = {
 	(3300),//0
 	(3630),//5
@@ -59,13 +92,6 @@ const uint16_t	BAT_PERCENT_TAB_DISCHARGE_mV[21] = {
 	(4090),//100
 };
 
-static uint16_t BuffTab[4];
-uint16_t AD_1V2_16ms;
-uint16_t volatile Bat_Voltage_Static_AD;             // 参考电压的AD转换值
-uint16_t volatile Bat_Voltage_mV_Static;             // 电源电压的实际电压值（mV）
-
-volatile uint8_t BAT_Level;
-uint8_t Discharge_Update_Cnt;
 
 
 /**
@@ -112,15 +138,20 @@ uint16_t buffad;
 }
 
 
+
+
+/**
+ * @brief   	根据电源电压计算电池电量等级
+ * @param   	AD_reference：电源电压的AD转换值
+ * @retval  	BAT_Level：电池电量等级
+ * @note        根据电源电压的AD转换值，计算电池电量等级，用于上电时的初始电量检测
+ * @warning     无
+ */
 void BAT_Level_PowerUp_Delay(uint16_t AD_reference)
 {
 uint8_t i;
 uint16_t buff;
 
-	//if(F_POWERUP_LEVEL_ACT==1)return;
-	//F_POWERUP_LEVEL_ACT=1;
-
-	
 	buff=Voltage_mV_Calculate_1(AD_reference, AD_MAX_, _Vref_mV);
 	for(i=0;i<BAT_Level_MAX;i++)
 	{
@@ -145,17 +176,18 @@ uint16_t buff;
 }
 
 
-
+/**
+ * @brief   	根据电源电压计算电池电量等级
+ * @param   	None
+ * @retval  	BAT_Level：电池电量等级
+ * @note        根据电源电压的实际电压值（mV），计算电池电量等级，用于充电状态和放电状态
+ * @warning     无
+ */
 void BAT_Level_Detect(void)
 {
 static uint16_t DisCharge_Timecnt=0,Charge_Timecnt=0;
 static uint8_t Discharge_T;
-#define Bat_Percent_CHG_TimeCnt 2000//1000
 uint8_t i;
-//static uint16_t Bat_Voltage_mV_Static_buff=0;
-uint8_t Discharge_Update_Cnt_MIN_;
-uint8_t bat_level_buff;
-#define CHG_Step_CNT_MAX 1000//11500//11200//12500//
 uint16_t CHG_Step_CNT_MAX_;
 
 //	if(Bat_Voltage_Static_AD>AD_VCC_mV_TO_Vref(2500))//无论什么模式如果电压过低，则电量置0
@@ -170,6 +202,7 @@ uint16_t CHG_Step_CNT_MAX_;
 
 		if(HeatStep==HEAT_STEP_PWM) return;//如果充电状态时有吸烟，则电量不做递增检测
 
+		/* 充电状态下，根据电池电压递增电池电量等级 */
 		if(Bat_Voltage_mV_Static>=Voltage_V_To_mV(3.500))
 		{
 			if(Charge_Timecnt<0xffff)Charge_Timecnt++;
@@ -181,7 +214,7 @@ uint16_t CHG_Step_CNT_MAX_;
 				if(BAT_Level<BAT_Level_MAX-1)
 				{
 					//if((Bat_Voltage_mV_Static-Bat_Voltage_mV_Static_buff)>Voltage_V_To_mV(0.020))
-					if(Bat_Voltage_mV_Static>=BAT_PERCENT_TAB_CHARGE_mV[BAT_Level])
+					if(Bat_Voltage_mV_Static>=BAT_PERCENT_TAB_CHARGE_mV[BAT_Level])			// 与电池电压比较表中的电压值比较
 					{
 						//Bat_Voltage_mV_Static_buff=Bat_Voltage_mV_Static;
 						
@@ -191,20 +224,20 @@ uint16_t CHG_Step_CNT_MAX_;
 				}
 				else if(BAT_Level==(BAT_Level_MAX-1))
 				{
-					if(Bat_Voltage_mV_Static>=Voltage_V_To_mV(4.200))//(4.230))
+					if(Bat_Voltage_mV_Static>=Voltage_V_To_mV(4.200))//(4.230))			// 大于一定电压电量满电
 					{
 						BAT_Level = BAT_Level_MAX;
 						Charge_Timecnt=0;
 					}
 					else if(Bat_Voltage_mV_Static>=Voltage_V_To_mV(4.140))
 					{
-						if(Charge_Timecnt >= (CHG_Step_CNT_MAX+18000))//36000)
+						if(Charge_Timecnt >= (CHG_Step_CNT_MAX+18000))//36000)		// 充电状态下，电池电压超过4.140V，且充电时间超过18000ms，认为电池满电
 						{
 							BAT_Level = BAT_Level_MAX;
 							Charge_Timecnt=0;
 						}
 					}
-					else
+					else				// 充电状态下，电池电压低于4.140V，且充电时间超过48000ms，认为电池满电
 					{
 						if(Charge_Timecnt >= (48000))//36000)
 						{
@@ -224,20 +257,15 @@ uint16_t CHG_Step_CNT_MAX_;
 		{
 			Charge_Timecnt=0;
 		}
-		//满电100%放在充电功能里
-		//if(F_CHARGE_FULL)
-		//	BAT_Percentage=100;
-
-		//F_BAT_UPDATE_OFF=1;
 	}
+
+	/* 没有充电头插入时，根据电池电压递减电池电量等级 */
 	else
 	{
 		Charge_Timecnt=0;
-		//Bat_Voltage_mV_Static_buff=0;
 
-//		if(Bat_Voltage_Static_AD>AD_VCC_mV_TO_Vref(2500))//无论什么模式如果电压过低，则电量置0
-//			BAT_Level=0;
 
+		/* 吸烟输出模式下，检测电池电压是否过低 */
 		if(HeatStep==HEAT_STEP_PWM)
 		{
 			DisCharge_Timecnt=0;
@@ -246,11 +274,7 @@ uint16_t CHG_Step_CNT_MAX_;
 			//在吸烟的时候如果电压突然过低，则电量置0
 			//if(Bat_Voltage_Static_AD>AD_VCC_mV_TO_Vref(3000))
 			if(Bat_Voltage_mV_Static<Voltage_V_To_mV(3.000))
-			//if(AD_1V2_16ms>AD_VCC_mV_TO_Vref(3200))
 				BAT_Level=0;
-
-			//if(BAT_Level==4)
-			//	BAT_Level=3;
 
 			i=0xff;
 			if(F_PRE_HEAT==1)
@@ -297,14 +321,14 @@ uint16_t CHG_Step_CNT_MAX_;
 			}
 
 			if(DisCharge_Timecnt<300)DisCharge_Timecnt++;
-			else
+			else	// 每时间间隔直接用判断电池电压判断电量，小于电压表中的电压值，则电量减1%
 			{
 				if(BAT_Level>1)
 				{
 					if(Bat_Voltage_mV_Static<BAT_PERCENT_TAB_DISCHARGE_mV[BAT_Level])
 					{
-						if(++Discharge_T>=0xff)//23)//26)
-						{//如果抽吸时间较长，则直接更新电量
+						if(++Discharge_T>=0xff)
+						{
 							Discharge_T=0;
 							//Discharge_Update_Cnt=0;
 							if(BAT_Level>1)BAT_Level--;

@@ -64,10 +64,11 @@ int main(void)
   APP_ConfigDISPLAY();
 
   APP_ConfigTIM1();
+	
+	APP_AdcInit();
 
   APP_ConfigLPTIMOneShot();
 
-  APP_AdcInit();
 
   // APP_ConfigUSART();
 
@@ -75,7 +76,7 @@ int main(void)
 
   APP_ConfigKEY();
 
-  //  APP_IwdgConfig();     // 调试时关闭
+//  APP_IwdgConfig();     // 调试时关闭
 
   my_main();
 
