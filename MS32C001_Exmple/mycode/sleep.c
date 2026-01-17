@@ -193,8 +193,11 @@ void Sleep_Function(void)
     CHARGE_NONE();              // 低功耗模式下, 设置充电引脚为输入模式，下拉电阻
     PWM_HEAT_OFF();
 
-	LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PULL_NO);
-	// LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_6, LL_GPIO_MODE_INPUT);
+	/* 对调试引脚设置 */
+//		LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_6, LL_GPIO_MODE_INPUT);
+//		LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PULL_DOWN);
+		LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_6, LL_GPIO_MODE_ANALOG);
+		LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PULL_NO);
 
     LL_ADC_Reset(ADC1);         // 重置ADC1
     LL_ADC_Disable(ADC1);       // 禁用ADC1
@@ -204,8 +207,8 @@ void Sleep_Function(void)
     KEY_PIN_ExtiConfig();       // 配置KEY引脚为外部中断
     USB_IN_PIN_ExtiConfig();    // 配置USB_IN引脚为外部中断
 
-	LL_TIM_DisableCounter(TIM14);
-	LL_TIM_DisableCounter(TIM1);
+		LL_TIM_DisableCounter(TIM14);
+		LL_TIM_DisableCounter(TIM1);
 
     if(KEY_READ() == 0)
     {
@@ -270,7 +273,9 @@ void Sleep_Function(void)
     LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOA);
     LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOB);
 
-	LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PULL_UP);
+	/* 调试引脚设置配置 */
+		LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_6, LL_GPIO_MODE_ALTERNATE);
+		LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PULL_UP);
 
     MIC_PIN_ExtiConfig();           // 重新配置中断
     KEY_PIN_ExtiConfig();
@@ -281,7 +286,7 @@ void Sleep_Function(void)
 	APP_AdcInit();
 
 	APP_IwdgConfig();
-	
+
     /* 唤醒之后失能LPTIM */
 	LL_LPTIM_Disable(LPTIM1);
 	APP_ConfigTIM1();	//基础定时器配置

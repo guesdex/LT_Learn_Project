@@ -248,7 +248,7 @@ void BAT_Level_Detect(void)
 			Charge_Timecnt = 0;
 		}
 	}
-#if 0		// 和上面相同，只是在电量小于95%，检测时间更短
+#if 0		// 和上面相同，只是在电量小于95%期间，检测时间更短
 	if(Bat_Voltage_mV_Static >= Voltage_V_To_mV(3.500))
 	{
 		if(Charge_Timecnt < 0xffff) Charge_Timecnt++;
