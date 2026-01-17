@@ -26,7 +26,7 @@
 #define PIN_CHRG_EN     LL_GPIO_PIN_4
 #define CHARGE_EN()       {LL_GPIO_SetPinMode(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_MODE_INPUT);LL_GPIO_SetPinPull(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_PULL_NO);}         // 开启充电，充电电流500mA
 #define CHARGE_DIS()      {LL_GPIO_SetPinMode(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_MODE_OUTPUT);LL_GPIO_SetOutputPin(PORT_CHRG_EN, PIN_CHRG_EN);}                       // 关闭充电，
-#define CHARGE_NONE()     {LL_GPIO_SetPinMode(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_MODE_OUTPUT);LL_GPIO_SetPinPull(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_PULL_DOWN);}      // 充电电流放大，可达到1.5A
+#define CHARGE_NONE()     {LL_GPIO_SetPinMode(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_MODE_INPUT);LL_GPIO_SetPinPull(PORT_CHRG_EN, PIN_CHRG_EN, LL_GPIO_PULL_DOWN);}      // 进入低功耗前设置该引脚，能进入低功耗就代表没有充电或者充电完成，这时没有充电电流
 
 
 #define FULL_DIS_T 1030

@@ -17,8 +17,6 @@ void Ram_Init(void);
 
 void my_main()
 {
-    Read_1V2_mV();
-
     Ram_Init();
 
     while (1)

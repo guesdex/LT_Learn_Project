@@ -22,13 +22,13 @@ void APP_ConfigDISPLAY(void)
     LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOC);
 
     /* Configure LED1-LED7*/
-    LL_GPIO_SetPinMode(PORT_LED1, PIN_LED1, LL_GPIO_MODE_ALTERNATE);
-    LL_GPIO_SetPinMode(PORT_LED2, PIN_LED2, LL_GPIO_MODE_ALTERNATE);
-    LL_GPIO_SetPinMode(PORT_LED3, PIN_LED3, LL_GPIO_MODE_ALTERNATE);
-    LL_GPIO_SetPinMode(PORT_LED4, PIN_LED4, LL_GPIO_MODE_ALTERNATE);
-    LL_GPIO_SetPinMode(PORT_LED5, PIN_LED5, LL_GPIO_MODE_ALTERNATE);
-    LL_GPIO_SetPinMode(PORT_LED6, PIN_LED6, LL_GPIO_MODE_ALTERNATE);
-    LL_GPIO_SetPinMode(PORT_LED7, PIN_LED7, LL_GPIO_MODE_ALTERNATE);
+    LL_GPIO_SetPinMode(PORT_LED1, PIN_LED1, LL_GPIO_MODE_INPUT);
+    LL_GPIO_SetPinMode(PORT_LED2, PIN_LED2, LL_GPIO_MODE_INPUT);
+    LL_GPIO_SetPinMode(PORT_LED3, PIN_LED3, LL_GPIO_MODE_INPUT);
+    LL_GPIO_SetPinMode(PORT_LED4, PIN_LED4, LL_GPIO_MODE_INPUT);
+    LL_GPIO_SetPinMode(PORT_LED5, PIN_LED5, LL_GPIO_MODE_INPUT);
+    LL_GPIO_SetPinMode(PORT_LED6, PIN_LED6, LL_GPIO_MODE_INPUT);
+    LL_GPIO_SetPinMode(PORT_LED7, PIN_LED7, LL_GPIO_MODE_INPUT);
 
     LL_GPIO_SetPinSpeed(PORT_LED1, PIN_LED1, LL_GPIO_SPEED_FREQ_VERY_HIGH);
     LL_GPIO_SetPinSpeed(PORT_LED2, PIN_LED2, LL_GPIO_SPEED_FREQ_VERY_HIGH);
@@ -55,6 +55,12 @@ void LED_PIN_ALL_Input(void)
     GPIOC->MODER &= GPIOC_ALL_INPUT_MASK;
 }
 
+void LED_PIN_ALL_ANALOG(void)
+{
+    GPIOA->MODER |= GPIOA_ALL_ANALOG_MASK;
+    GPIOB->MODER |= GPIOB_ALL_ANALOG_MASK;
+    GPIOC->MODER |= GPIOC_ALL_ANALOG_MASK;
+}
 
 
 /**
@@ -544,24 +550,33 @@ void Dis_Smoke_TimeOut(void)
 }
 
 
-void Dis_PreHeat(void)
+#define PreHeat_Cnt_MAX 200
+uint8_t Dis_PreHeat(void)
 {
-    uint8_t PreHeat_Cnt = Dis_TimeCnt / 10;
-    uint8_t shiwei = PreHeat_Cnt / 10;
-    uint8_t gewei = PreHeat_Cnt % 10;
+    uint8_t i = 0;
+    uint16_t preheat_time;
+    uint8_t shiwei;
+    uint8_t gewei;
 
     switch (Display_Step)
     {
         case 0:
         {
             Dis_All_Set(0x00);
+            Display_Step_Cnt = WorkTime_10mS_Cnt_SET_S(6.1);
             Display_Step++;
         }
             break;
         case 1:
         {
+            Display_Step_Cnt--;
+
+            preheat_time = Display_Step_Cnt / 10;
+            shiwei = preheat_time / 10;
+            gewei = preheat_time % 10;
             Dis_Dig_ShiWei(shiwei);
             Dis_Dig_GeWei(gewei);
+            if(preheat_time==0){i=1;}
         }
         break;
     default:
@@ -570,6 +585,7 @@ void Dis_PreHeat(void)
     DIS_POINT_SHOW(1);
     DIS_S_SHOW(1);
     DIS_FIRE_SHOW(1);
+		return i;
 }
 
 
@@ -875,7 +891,11 @@ void DisplayFunction(void)
         break;
         case Dis_Index_PreHeat:
         {
-            Dis_PreHeat();
+            Dis_TimeCnt = WorkTime_10mS_Cnt_SET_S(1);
+            if(Dis_PreHeat())
+            {
+                Dis_TimeCnt = 0;
+            }
             if(Dis_TimeCnt==0)
 			{
                 F_PRE_HEAT = 0;

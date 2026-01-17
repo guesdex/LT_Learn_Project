@@ -3,11 +3,11 @@
 <title>Static Call Graph - [.\Objects\main.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\main.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Fri Jan 16 08:59:08 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Sat Jan 17 11:34:28 2026
 <BR><P>
-<H3>Maximum Stack Usage =        112 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
+<H3>Maximum Stack Usage =        100 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
-main &rArr; my_main &rArr; Load_AD_Function &rArr; APP_AdcConvert &rArr; delay_us &rArr; get_current_timestamp_us &rArr; __ARM_common_ll_muluu
+main &rArr; my_main &rArr; Sleep_Function &rArr; USB_IN_PIN_ExtiConfig &rArr; LL_GPIO_Init
 <P>
 <H3>
 Mutually Recursive functions
@@ -45,7 +45,7 @@ Global Symbols
 <P><STRONG><a name="[12]"></a>__main</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry.o(.ARM.Collect$$$$00000000))
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(.text)
 </UL>
-<P><STRONG><a name="[7f]"></a>_main_stk</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry2.o(.ARM.Collect$$$$00000001))
+<P><STRONG><a name="[7d]"></a>_main_stk</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry2.o(.ARM.Collect$$$$00000001))
 
 <P><STRONG><a name="[13]"></a>_main_scatterload</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry5.o(.ARM.Collect$$$$00000004))
 <BR><BR>[Calls]<UL><LI><a href="#[14]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
@@ -55,15 +55,15 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[14]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
 </UL>
 
-<P><STRONG><a name="[80]"></a>_main_clock</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry7b.o(.ARM.Collect$$$$00000008))
+<P><STRONG><a name="[7e]"></a>_main_clock</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry7b.o(.ARM.Collect$$$$00000008))
 
-<P><STRONG><a name="[81]"></a>_main_cpp_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry8b.o(.ARM.Collect$$$$0000000A))
+<P><STRONG><a name="[7f]"></a>_main_cpp_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry8b.o(.ARM.Collect$$$$0000000A))
 
-<P><STRONG><a name="[82]"></a>_main_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry9a.o(.ARM.Collect$$$$0000000B))
+<P><STRONG><a name="[80]"></a>_main_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry9a.o(.ARM.Collect$$$$0000000B))
 
-<P><STRONG><a name="[83]"></a>__rt_final_cpp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry10a.o(.ARM.Collect$$$$0000000D))
+<P><STRONG><a name="[81]"></a>__rt_final_cpp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry10a.o(.ARM.Collect$$$$0000000D))
 
-<P><STRONG><a name="[84]"></a>__rt_final_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry11a.o(.ARM.Collect$$$$0000000F))
+<P><STRONG><a name="[82]"></a>__rt_final_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry11a.o(.ARM.Collect$$$$0000000F))
 
 <P><STRONG><a name="[0]"></a>Reset_Handler</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, startup_ms32c001xx.o(.text))
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(RESET)
@@ -93,7 +93,7 @@ Global Symbols
 <P><STRONG><a name="[d]"></a>TIM1_CC_IRQHandler</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, startup_ms32c001xx.o(.text))
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(RESET)
 </UL>
-<P><STRONG><a name="[85]"></a>__aeabi_uidiv</STRONG> (Thumb, 0 bytes, Stack size 12 bytes, uidiv.o(.text), UNUSED)
+<P><STRONG><a name="[83]"></a>__aeabi_uidiv</STRONG> (Thumb, 0 bytes, Stack size 12 bytes, uidiv.o(.text), UNUSED)
 
 <P><STRONG><a name="[4c]"></a>__aeabi_uidivmod</STRONG> (Thumb, 44 bytes, Stack size 12 bytes, uidiv.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = __aeabi_uidivmod
@@ -105,7 +105,6 @@ Global Symbols
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SysTick_Init
 <LI><a href="#[33]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_Init1msTick
 <LI><a href="#[6a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Read_1V2_mV
-<LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_current_timestamp_us
 </UL>
 
 <P><STRONG><a name="[16]"></a>__aeabi_memset</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
@@ -113,9 +112,9 @@ Global Symbols
 <LI><a href="#[15]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
 </UL>
 
-<P><STRONG><a name="[86]"></a>__aeabi_memset4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[84]"></a>__aeabi_memset4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
-<P><STRONG><a name="[87]"></a>__aeabi_memset8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[85]"></a>__aeabi_memset8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
 <P><STRONG><a name="[15]"></a>__aeabi_memclr</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 <BR><BR>[Calls]<UL><LI><a href="#[16]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
@@ -128,7 +127,7 @@ Global Symbols
 <LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;KEY_PIN_ExtiConfig
 </UL>
 
-<P><STRONG><a name="[88]"></a>__aeabi_memclr8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[86]"></a>__aeabi_memclr8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
 <P><STRONG><a name="[17]"></a>_memset$wrapper</STRONG> (Thumb, 18 bytes, Stack size 8 bytes, memseta.o(.text), UNUSED)
 <BR><BR>[Calls]<UL><LI><a href="#[16]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
@@ -140,15 +139,15 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[13]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_main_scatterload
 </UL>
 
-<P><STRONG><a name="[89]"></a>__scatterload_rt2</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, init.o(.text), UNUSED)
+<P><STRONG><a name="[87]"></a>__scatterload_rt2</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, init.o(.text), UNUSED)
 
 <P><STRONG><a name="[19]"></a>AD_1V2_Function</STRONG> (Thumb, 88 bytes, Stack size 16 bytes, bat_management.o(i.AD_1V2_Function))
-<BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = AD_1V2_Function &rArr; APP_AdcConvert &rArr; delay_us &rArr; get_current_timestamp_us &rArr; __ARM_common_ll_muluu
+<BR><BR>[Stack]<UL><LI>Max Depth = 36<LI>Call Chain = AD_1V2_Function &rArr; Voltage_mV_Calculate_1 &rArr; __aeabi_uidivmod
 </UL>
 <BR>[Calls]<UL><LI><a href="#[1b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Voltage_mV_Calculate_1
 <LI><a href="#[1a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_AdcConvert
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
+<BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
 </UL>
 
 <P><STRONG><a name="[1c]"></a>APP_AdcCalibrate</STRONG> (Thumb, 42 bytes, Stack size 8 bytes, bsp_adc.o(i.APP_AdcCalibrate))
@@ -166,9 +165,9 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[1a]"></a>APP_AdcConvert</STRONG> (Thumb, 138 bytes, Stack size 16 bytes, bsp_adc.o(i.APP_AdcConvert))
-<BR><BR>[Stack]<UL><LI>Max Depth = 80<LI>Call Chain = APP_AdcConvert &rArr; delay_us &rArr; get_current_timestamp_us &rArr; __ARM_common_ll_muluu
+<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = APP_AdcConvert
 </UL>
-<BR>[Calls]<UL><LI><a href="#[1e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
+<BR>[Calls]<UL><LI><a href="#[1e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_uDelay
 </UL>
 <BR>[Called By]<UL><LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Load_AD_Function
 <LI><a href="#[57]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Heat_Function
@@ -196,13 +195,13 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[10]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[7b]"></a>APP_ConfigKEY</STRONG> (Thumb, 42 bytes, Stack size 8 bytes, key.o(i.APP_ConfigKEY))
+<P><STRONG><a name="[79]"></a>APP_ConfigKEY</STRONG> (Thumb, 42 bytes, Stack size 8 bytes, key.o(i.APP_ConfigKEY))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = APP_ConfigKEY
 </UL>
 <BR>[Called By]<UL><LI><a href="#[10]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[7a]"></a>APP_ConfigLPTIMOneShot</STRONG> (Thumb, 160 bytes, Stack size 20 bytes, bsp_lptim.o(i.APP_ConfigLPTIMOneShot))
+<P><STRONG><a name="[78]"></a>APP_ConfigLPTIMOneShot</STRONG> (Thumb, 160 bytes, Stack size 20 bytes, bsp_lptim.o(i.APP_ConfigLPTIMOneShot))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = APP_ConfigLPTIMOneShot
 </UL>
 <BR>[Called By]<UL><LI><a href="#[10]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -259,14 +258,16 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIM1_BRK_UP_TRG_COM_IRQHandler
 </UL>
 
-<P><STRONG><a name="[6e]"></a>APP_uDelay</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, sys_delay.o(i.APP_uDelay))
-<BR><BR>[Called By]<UL><LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Function
+<P><STRONG><a name="[1e]"></a>APP_uDelay</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, sys_delay.o(i.APP_uDelay))
+<BR><BR>[Called By]<UL><LI><a href="#[1a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_AdcConvert
+<LI><a href="#[57]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Heat_Function
+<LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Function
 </UL>
 
-<P><STRONG><a name="[7e]"></a>BAT_Level_Detect</STRONG> (Thumb, 346 bytes, Stack size 12 bytes, bat_management.o(i.BAT_Level_Detect))
+<P><STRONG><a name="[7c]"></a>BAT_Level_Detect</STRONG> (Thumb, 250 bytes, Stack size 12 bytes, bat_management.o(i.BAT_Level_Detect))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = BAT_Level_Detect
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
+<BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
 </UL>
 
 <P><STRONG><a name="[38]"></a>BAT_Level_PowerUp_Delay</STRONG> (Thumb, 64 bytes, Stack size 8 bytes, bat_management.o(i.BAT_Level_PowerUp_Delay))
@@ -285,7 +286,7 @@ Global Symbols
 <LI><a href="#[3c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Dis_Index_Set
 <LI><a href="#[3a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Charge_In_Detect
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
+<BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
 </UL>
 
 <P><STRONG><a name="[3a]"></a>Charge_In_Detect</STRONG> (Thumb, 68 bytes, Stack size 8 bytes, charge.o(i.Charge_In_Detect))
@@ -437,7 +438,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[51]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DisplayFunction
 </UL>
 
-<P><STRONG><a name="[4b]"></a>Dis_PreHeat</STRONG> (Thumb, 78 bytes, Stack size 16 bytes, display.o(i.Dis_PreHeat))
+<P><STRONG><a name="[4b]"></a>Dis_PreHeat</STRONG> (Thumb, 102 bytes, Stack size 16 bytes, display.o(i.Dis_PreHeat))
 <BR><BR>[Stack]<UL><LI>Max Depth = 36<LI>Call Chain = Dis_PreHeat &rArr; Dis_Dig_GeWei
 </UL>
 <BR>[Calls]<UL><LI><a href="#[47]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Dis_Dig_ShiWei
@@ -494,7 +495,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[51]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DisplayFunction
 </UL>
 
-<P><STRONG><a name="[51]"></a>DisplayFunction</STRONG> (Thumb, 420 bytes, Stack size 24 bytes, display.o(i.DisplayFunction))
+<P><STRONG><a name="[51]"></a>DisplayFunction</STRONG> (Thumb, 428 bytes, Stack size 24 bytes, display.o(i.DisplayFunction))
 <BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = DisplayFunction &rArr; Dis_Smoke &rArr; Dis_Dig_GeWei
 </UL>
 <BR>[Calls]<UL><LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;PWM_ALL_Off
@@ -518,7 +519,7 @@ Global Symbols
 <LI><a href="#[3e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Dis_ChargerIn
 <LI><a href="#[3f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Dis_All_Set
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
+<BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
 </UL>
 
 <P><STRONG><a name="[55]"></a>Goto_Open_Set</STRONG> (Thumb, 40 bytes, Stack size 8 bytes, pwm_heat.o(i.Goto_Open_Set))
@@ -549,11 +550,11 @@ Global Symbols
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(RESET)
 </UL>
 <P><STRONG><a name="[57]"></a>Heat_Function</STRONG> (Thumb, 562 bytes, Stack size 24 bytes, pwm_heat.o(i.Heat_Function))
-<BR><BR>[Stack]<UL><LI>Max Depth = 104<LI>Call Chain = Heat_Function &rArr; APP_AdcConvert &rArr; delay_us &rArr; get_current_timestamp_us &rArr; __ARM_common_ll_muluu
+<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = Heat_Function &rArr; Puff_Function &rArr; PWM_ALL_Off &rArr; LL_GPIO_SetPinPull
 </UL>
-<BR>[Calls]<UL><LI><a href="#[1e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
-<LI><a href="#[1b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Voltage_mV_Calculate_1
+<BR>[Calls]<UL><LI><a href="#[1b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Voltage_mV_Calculate_1
 <LI><a href="#[5f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;PWM_Duty_Calculate_V_RMS
+<LI><a href="#[1e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_uDelay
 <LI><a href="#[1a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_AdcConvert
 <LI><a href="#[58]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Puff_Function
 <LI><a href="#[56]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Goto_Short_Set
@@ -567,7 +568,7 @@ Global Symbols
 <LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED_PIN_ALL_Input
 <LI><a href="#[3c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Dis_Index_Set
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
+<BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
 </UL>
 
 <P><STRONG><a name="[36]"></a>Heat_PWM_Drv</STRONG> (Thumb, 170 bytes, Stack size 16 bytes, pwm_heat.o(i.Heat_PWM_Drv))
@@ -579,7 +580,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[35]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_UpdateCallback
 </UL>
 
-<P><STRONG><a name="[60]"></a>Heat_PWM_Init</STRONG> (Thumb, 56 bytes, Stack size 16 bytes, pwm_heat.o(i.Heat_PWM_Init))
+<P><STRONG><a name="[60]"></a>Heat_PWM_Init</STRONG> (Thumb, 44 bytes, Stack size 16 bytes, pwm_heat.o(i.Heat_PWM_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = Heat_PWM_Init &rArr; LL_GPIO_SetPinPull
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_GPIO_SetPinPull
@@ -600,13 +601,13 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Function
 </UL>
 
-<P><STRONG><a name="[66]"></a>Key_Function</STRONG> (Thumb, 444 bytes, Stack size 24 bytes, key.o(i.Key_Function))
+<P><STRONG><a name="[66]"></a>Key_Function</STRONG> (Thumb, 450 bytes, Stack size 24 bytes, key.o(i.Key_Function))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = Key_Function &rArr; PWM_ALL_Off &rArr; LL_GPIO_SetPinPull
 </UL>
 <BR>[Calls]<UL><LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;PWM_ALL_Off
 <LI><a href="#[3c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Dis_Index_Set
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
+<BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
 </UL>
 
 <P><STRONG><a name="[37]"></a>LED_Drv</STRONG> (Thumb, 888 bytes, Stack size 20 bytes, display.o(i.LED_Drv))
@@ -618,10 +619,13 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[35]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_UpdateCallback
 </UL>
 
+<P><STRONG><a name="[6e]"></a>LED_PIN_ALL_ANALOG</STRONG> (Thumb, 34 bytes, Stack size 0 bytes, display.o(i.LED_PIN_ALL_ANALOG))
+<BR><BR>[Called By]<UL><LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Function
+</UL>
+
 <P><STRONG><a name="[5a]"></a>LED_PIN_ALL_Input</STRONG> (Thumb, 34 bytes, Stack size 0 bytes, display.o(i.LED_PIN_ALL_Input))
 <BR><BR>[Called By]<UL><LI><a href="#[57]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Heat_Function
 <LI><a href="#[37]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED_Drv
-<LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Function
 </UL>
 
 <P><STRONG><a name="[64]"></a>LL_EXTI_Init</STRONG> (Thumb, 182 bytes, Stack size 8 bytes, ms32c001_ll_exti.o(i.LL_EXTI_Init))
@@ -668,12 +672,12 @@ Global Symbols
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(RESET)
 </UL>
 <P><STRONG><a name="[67]"></a>Load_AD_Function</STRONG> (Thumb, 118 bytes, Stack size 24 bytes, pwm_heat.o(i.Load_AD_Function))
-<BR><BR>[Stack]<UL><LI>Max Depth = 104<LI>Call Chain = Load_AD_Function &rArr; APP_AdcConvert &rArr; delay_us &rArr; get_current_timestamp_us &rArr; __ARM_common_ll_muluu
+<BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = Load_AD_Function &rArr; Goto_Short_Set &rArr; PWM_ALL_Off &rArr; LL_GPIO_SetPinPull
 </UL>
 <BR>[Calls]<UL><LI><a href="#[1a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_AdcConvert
 <LI><a href="#[56]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Goto_Short_Set
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
+<BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
 </UL>
 
 <P><STRONG><a name="[68]"></a>MIC_PIN_ExtiConfig</STRONG> (Thumb, 72 bytes, Stack size 48 bytes, sleep.o(i.MIC_PIN_ExtiConfig))
@@ -718,7 +722,7 @@ Global Symbols
 <P><STRONG><a name="[4]"></a>PendSV_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, ms32c001_it.o(i.PendSV_Handler))
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(RESET)
 </UL>
-<P><STRONG><a name="[58]"></a>Puff_Function</STRONG> (Thumb, 162 bytes, Stack size 24 bytes, pwm_heat.o(i.Puff_Function))
+<P><STRONG><a name="[58]"></a>Puff_Function</STRONG> (Thumb, 180 bytes, Stack size 24 bytes, pwm_heat.o(i.Puff_Function))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = Puff_Function &rArr; PWM_ALL_Off &rArr; LL_GPIO_SetPinPull
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_GPIO_IsInputPinSet
@@ -737,7 +741,7 @@ Global Symbols
 <LI><a href="#[3c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Dis_Index_Set
 <LI><a href="#[6a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Read_1V2_mV
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
+<BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
 </UL>
 
 <P><STRONG><a name="[6a]"></a>Read_1V2_mV</STRONG> (Thumb, 64 bytes, Stack size 16 bytes, read_1v2.o(i.Read_1V2_mV))
@@ -746,23 +750,22 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[6c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Bcd2ToByte
 <LI><a href="#[4c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
-<LI><a href="#[69]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Ram_Init
+<BR>[Called By]<UL><LI><a href="#[69]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Ram_Init
 </UL>
 
 <P><STRONG><a name="[3]"></a>SVC_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, ms32c001_it.o(i.SVC_Handler))
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(RESET)
 </UL>
-<P><STRONG><a name="[6d]"></a>Sleep_Function</STRONG> (Thumb, 560 bytes, Stack size 24 bytes, sleep.o(i.Sleep_Function))
+<P><STRONG><a name="[6d]"></a>Sleep_Function</STRONG> (Thumb, 508 bytes, Stack size 24 bytes, sleep.o(i.Sleep_Function))
 <BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = Sleep_Function &rArr; USB_IN_PIN_ExtiConfig &rArr; LL_GPIO_Init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;PWM_ALL_Off
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED_PIN_ALL_Input
+<BR>[Calls]<UL><LI><a href="#[1e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_uDelay
+<LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;PWM_ALL_Off
+<LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED_PIN_ALL_ANALOG
 <LI><a href="#[2b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_GpioConfig
 <LI><a href="#[26]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_ConfigTIM1
 <LI><a href="#[1f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_AdcInit
 <LI><a href="#[32]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_SystemClockConfig
-<LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_uDelay
 <LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USB_IN_PIN_ExtiConfig
 <LI><a href="#[68]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MIC_PIN_ExtiConfig
 <LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;KEY_PIN_ExtiConfig
@@ -773,7 +776,7 @@ Global Symbols
 <LI><a href="#[31]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_APB1_GRP1_EnableClock
 <LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LL_ADC_Reset
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
+<BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
 </UL>
 
 <P><STRONG><a name="[5]"></a>SysTick_Handler</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, sys_delay.o(i.SysTick_Handler))
@@ -805,10 +808,10 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_ms32c001xx.o(RESET)
 </UL>
-<P><STRONG><a name="[7d]"></a>Time_Set_and_Clear</STRONG> (Thumb, 72 bytes, Stack size 8 bytes, bsp_timer.o(i.Time_Set_and_Clear))
+<P><STRONG><a name="[7b]"></a>Time_Set_and_Clear</STRONG> (Thumb, 72 bytes, Stack size 8 bytes, bsp_timer.o(i.Time_Set_and_Clear))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = Time_Set_and_Clear
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
+<BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
 </UL>
 
 <P><STRONG><a name="[71]"></a>USB_IN_PIN_ExtiConfig</STRONG> (Thumb, 72 bytes, Stack size 48 bytes, sleep.o(i.USB_IN_PIN_ExtiConfig))
@@ -833,12 +836,6 @@ Global Symbols
 <LI><a href="#[19]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AD_1V2_Function
 </UL>
 
-<P><STRONG><a name="[79]"></a>__ARM_common_ll_muluu</STRONG> (Thumb, 48 bytes, Stack size 24 bytes, sys_delay.o(i.__ARM_common_ll_muluu))
-<BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = __ARM_common_ll_muluu
-</UL>
-<BR>[Called By]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_current_timestamp_us
-</UL>
-
 <P><STRONG><a name="[49]"></a>__ARM_common_switch8</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, display.o(i.__ARM_common_switch8))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = __ARM_common_switch8
 </UL>
@@ -847,11 +844,11 @@ Global Symbols
 <LI><a href="#[48]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Dis_OutMode
 </UL>
 
-<P><STRONG><a name="[8a]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
+<P><STRONG><a name="[88]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
 
-<P><STRONG><a name="[8b]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_null), UNUSED)
+<P><STRONG><a name="[89]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_null), UNUSED)
 
-<P><STRONG><a name="[8c]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
+<P><STRONG><a name="[8a]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
 
 <P><STRONG><a name="[76]"></a>delay_ms</STRONG> (Thumb, 22 bytes, Stack size 4 bytes, sys_delay.o(i.delay_ms))
 <BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = delay_ms
@@ -861,58 +858,39 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[10]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[1e]"></a>delay_us</STRONG> (Thumb, 30 bytes, Stack size 24 bytes, sys_delay.o(i.delay_us))
-<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = delay_us &rArr; get_current_timestamp_us &rArr; __ARM_common_ll_muluu
-</UL>
-<BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_current_timestamp_us
-</UL>
-<BR>[Called By]<UL><LI><a href="#[1a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_AdcConvert
-<LI><a href="#[57]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Heat_Function
-</UL>
-
 <P><STRONG><a name="[77]"></a>get_current_timestamp</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, sys_delay.o(i.get_current_timestamp))
 <BR><BR>[Called By]<UL><LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_ms
 </UL>
 
-<P><STRONG><a name="[78]"></a>get_current_timestamp_us</STRONG> (Thumb, 46 bytes, Stack size 16 bytes, sys_delay.o(i.get_current_timestamp_us))
-<BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = get_current_timestamp_us &rArr; __ARM_common_ll_muluu
-</UL>
-<BR>[Calls]<UL><LI><a href="#[4c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod
-<LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_ll_muluu
-</UL>
-<BR>[Called By]<UL><LI><a href="#[1e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
-</UL>
-
 <P><STRONG><a name="[10]"></a>main</STRONG> (Thumb, 102 bytes, Stack size 8 bytes, main.o(i.main))
-<BR><BR>[Stack]<UL><LI>Max Depth = 112<LI>Call Chain = main &rArr; my_main &rArr; Load_AD_Function &rArr; APP_AdcConvert &rArr; delay_us &rArr; get_current_timestamp_us &rArr; __ARM_common_ll_muluu
+<BR><BR>[Stack]<UL><LI>Max Depth = 100<LI>Call Chain = main &rArr; my_main &rArr; Sleep_Function &rArr; USB_IN_PIN_ExtiConfig &rArr; LL_GPIO_Init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
+<BR>[Calls]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;my_main
 <LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_ms
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SysTick_Init
 <LI><a href="#[60]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Heat_PWM_Init
 <LI><a href="#[2b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_GpioConfig
 <LI><a href="#[26]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_ConfigTIM1
-<LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_ConfigLPTIMOneShot
-<LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_ConfigKEY
+<LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_ConfigLPTIMOneShot
+<LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_ConfigKEY
 <LI><a href="#[21]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_ConfigDISPLAY
 <LI><a href="#[1f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_AdcInit
 <LI><a href="#[32]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;APP_SystemClockConfig
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> entry9a.o(.ARM.Collect$$$$0000000B)
 </UL>
-<P><STRONG><a name="[7c]"></a>my_main</STRONG> (Thumb, 72 bytes, Stack size 0 bytes, function.o(i.my_main))
-<BR><BR>[Stack]<UL><LI>Max Depth = 104<LI>Call Chain = my_main &rArr; Load_AD_Function &rArr; APP_AdcConvert &rArr; delay_us &rArr; get_current_timestamp_us &rArr; __ARM_common_ll_muluu
+<P><STRONG><a name="[7a]"></a>my_main</STRONG> (Thumb, 68 bytes, Stack size 0 bytes, function.o(i.my_main))
+<BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = my_main &rArr; Sleep_Function &rArr; USB_IN_PIN_ExtiConfig &rArr; LL_GPIO_Init
 </UL>
 <BR>[Calls]<UL><LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Load_AD_Function
 <LI><a href="#[57]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Heat_Function
 <LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Key_Function
 <LI><a href="#[51]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DisplayFunction
-<LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Time_Set_and_Clear
+<LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Time_Set_and_Clear
 <LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Sleep_Function
-<LI><a href="#[7e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BAT_Level_Detect
+<LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BAT_Level_Detect
 <LI><a href="#[19]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AD_1V2_Function
 <LI><a href="#[69]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Ram_Init
-<LI><a href="#[6a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Read_1V2_mV
 <LI><a href="#[39]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Charge_Funtion
 </UL>
 <BR>[Called By]<UL><LI><a href="#[10]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main

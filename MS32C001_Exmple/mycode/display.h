@@ -24,6 +24,17 @@ GPIOC:1
 #define GPIOB_ALL_INPUT_MASK    0xffff3cc0
 #define GPIOC_ALL_INPUT_MASK    0xfffffff3
 
+/* 所有LED引脚设置为模拟模式
+GPIOA:0 
+GPIOB:0 1 2 4 7 
+GPIOC:1
+11：模拟模式
+*/
+#define GPIOA_ALL_ANALOG_MASK    0x00000001
+#define GPIOB_ALL_ANALOG_MASK    0x0000c33f
+#define GPIOC_ALL_ANALOG_MASK    0x0000000c
+
+
 /* LED引脚设置为输出模式 */
 #define GPIO_MODE_OUTPUT_PIN_0  (0x00000001<<0)
 #define GPIO_MODE_OUTPUT_PIN_1  (0x00000001<<2)
@@ -191,6 +202,7 @@ extern uint8_t Display_Step;
 void APP_ConfigDISPLAY(void);
 void LED_Drv(void);
 void LED_PIN_ALL_Input(void);
+void LED_PIN_ALL_ANALOG(void);
 void Dis_Dig_Number(unsigned char number);
 void DisplayFunction(void);
 void Dis_Index_Set(Dis_Index_Def index_mode, uint16_t worktime);

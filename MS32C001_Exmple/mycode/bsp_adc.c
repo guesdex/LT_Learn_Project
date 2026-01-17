@@ -141,7 +141,7 @@ uint32_t APP_AdcConvert(uint32_t channel)
   /* Enable ADC */
   // APP_AdcEnable();
   LL_ADC_Enable(ADC1);      // APP_AdcEnable()的中延时太长了，改成微秒级
-  delay_us(10);
+  APP_uDelay(10);
 
   /* Start ADC conversion */
   LL_ADC_REG_StartConversion(ADC1);

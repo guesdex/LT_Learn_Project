@@ -14,9 +14,6 @@ void Heat_PWM_Init(void)
     /* Configure PA5 in output mode */
     LL_GPIO_SetPinMode(PORT_PWM, PIN_PWM, LL_GPIO_MODE_OUTPUT);
 
-    /* Configure GPIO speed in very high speed */
-    LL_GPIO_SetPinSpeed(PORT_PWM, PIN_PWM, LL_GPIO_SPEED_FREQ_VERY_HIGH);
-
     /* Default (after reset) is no pull */
     LL_GPIO_SetPinPull(PORT_PWM, PIN_PWM, LL_GPIO_PULL_UP);
 }
@@ -163,6 +160,9 @@ void Puff_Function(void)
 
                 if(Dis_Index == Dis_Index_PowerUp) return;  // 上电期间不能抽烟
                 if(Dis_Index == Dis_Index_Short) return;    // 短路提示时不能抽烟
+                if(F_DEVICE_ON_OFF == DEVICE_OFF) return;    // 设备关闭时不能抽烟
+
+                if((Dis_Index == Dis_Index_Device_On)&&(Display_Step < 2)) return; // 有动画显示期间不能抽烟
 
                 if(Dis_Index != Dis_Index_Smoke)    // 如果已经在抽吸，不重复执行
                 {
@@ -348,14 +348,14 @@ void Heat_Function(void)
             F_HEAT_CHK_R = 1;
 
             LED_PIN_ALL_Input();        // 隔离LED驱动,避免对短路/开路检测的干扰,在LED_Drv中也有检测标志位判断,在检测期间不会驱动LED
-            delay_us(200);
+            APP_uDelay(200);
 
 #if(LOAD_OPEN_DETECT_IO)        // 是否开启开路检测
 
             LL_GPIO_SetPinMode(PORT_ADC1, PIN_ADC1, LL_GPIO_MODE_INPUT);        // 对检测IO设置上拉输入
             LL_GPIO_SetPinPull(PORT_ADC1, PIN_ADC1, LL_GPIO_PULL_UP);
             PWM_HEAT_OFF();         // 关闭PWM输出
-            delay_us(500);
+            APP_uDelay(500);
             if(LL_GPIO_IsInputPinSet(PORT_ADC1, PIN_ADC1))      // 开路检测,有负载的话会拉低IO
             {
                 Goto_Open_Set();
@@ -368,7 +368,7 @@ void Heat_Function(void)
 
 #endif
 
-            delay_us(100);
+            APP_uDelay(100);
             PWM_HEAT_ON();         // 开启PWM输出
             APP_AdcConvert(ADC1_CHANNEL);   // 利用转换来延时
             Load1_AD_tab[0] = APP_AdcConvert(ADC1_CHANNEL);

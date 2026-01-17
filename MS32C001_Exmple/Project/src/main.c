@@ -55,6 +55,7 @@ int main(void)
 
   /* Configure Systemclock */
   APP_SystemClockConfig();
+
   SysTick_Init(24000000);
 
   delay_ms(3000);

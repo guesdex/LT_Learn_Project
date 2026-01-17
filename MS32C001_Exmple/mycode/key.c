@@ -32,6 +32,9 @@ void Key_Function(void)
 {
 static uint8_t cnt=0;
 
+
+	if((Dis_Index==Dis_Index_Device_On)&&(Display_Step<2))return;//如果还在显示开机则按键不处理
+	if((Dis_Index==Dis_Index_Smoke))return;
 /* 按键处理 */
 	if(Presstime)
 	{
@@ -67,7 +70,7 @@ static uint8_t cnt=0;
 							F_HEAT_ON = 1;
 							HeatStep = HEAT_STEP_OFF;
 							PWM_ALL_Off();
-							Dis_Index_Set(Dis_Index_PreHeat, WorkTime_10mS_Cnt_SET_S(6));
+							Dis_Index_Set(Dis_Index_PreHeat, WorkTime_10mS_Cnt_SET_S(2));
 							F_PRE_HEAT = 1;
 							F_PUFF_MIC = 0;
 							// Dis_Index_Set(Dis_Index_LowBat, WorkTime_10mS_Cnt_SET_S(10));
@@ -176,7 +179,7 @@ static uint8_t cnt=0;
 		if(cnt)cnt--;           
 		else
 		{
-			if(F_KEY1_ACT==1)           // 按键第一次松开
+			if(F_KEY1_ACT==1)           // 按键刚松开
 			{
 				F_KEY1_ACT=0;
 

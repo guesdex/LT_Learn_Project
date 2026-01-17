@@ -183,22 +183,18 @@ void Sleep_Function(void)
     LL_RCC_SetAHBPrescaler(LL_RCC_SYSCLK_DIV_1);       // 设置AHB预分频为1
 
     LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_HSISYS);    // 设置系统时钟源为HSISYS
-    while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_HSISYS)
+    while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSISYS)
     {
         // 等待系统时钟源切换完成
     }
 
-    LED_PIN_ALL_Input();
-    LL_GPIO_SetPinPull(PORT_LED1, PIN_LED1, LL_GPIO_PULL_DOWN);
-    LL_GPIO_SetPinPull(PORT_LED2, PIN_LED2, LL_GPIO_PULL_DOWN);
-    LL_GPIO_SetPinPull(PORT_LED3, PIN_LED3, LL_GPIO_PULL_DOWN);
-    LL_GPIO_SetPinPull(PORT_LED4, PIN_LED4, LL_GPIO_PULL_DOWN);
-    LL_GPIO_SetPinPull(PORT_LED5, PIN_LED5, LL_GPIO_PULL_DOWN);
-    LL_GPIO_SetPinPull(PORT_LED6, PIN_LED6, LL_GPIO_PULL_DOWN);
-    LL_GPIO_SetPinPull(PORT_LED7, PIN_LED7, LL_GPIO_PULL_DOWN);
+    LED_PIN_ALL_ANALOG();		// 所有LED引脚设置为模拟模式
 
-    CHARGE_NONE();              // 低功耗模式下, 供电模式
+    CHARGE_NONE();              // 低功耗模式下, 设置充电引脚为输入模式，下拉电阻
     PWM_HEAT_OFF();
+
+	LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PULL_NO);
+	// LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_6, LL_GPIO_MODE_INPUT);
 
     LL_ADC_Reset(ADC1);         // 重置ADC1
     LL_ADC_Disable(ADC1);       // 禁用ADC1
@@ -213,7 +209,7 @@ void Sleep_Function(void)
 
     if(KEY_READ() == 0)
     {
-        LL_GPIO_SetPinPull(PORT_KEY, PIN_KEY, LL_GPIO_PULL_NO);     // 如果睡眠时按键是按下的，则去除按键内部上拉电阻
+        LL_GPIO_SetPinPull(PORT_KEY, PIN_KEY, LL_GPIO_PULL_NO);     // 如果睡眠时按键是按下的，则去除按键内部上拉电阻，如果此时仍然保存上拉电阻，会形成电流回路(VCC->上拉电阻->按键->GND)，这个回路会持续消耗电流，增加功耗
     }
 
     /* 配置LPTIM1, 并定时喂狗 */
@@ -230,6 +226,8 @@ void Sleep_Function(void)
 		LL_LPTIM_SetAutoReload(LPTIM1,125);//251);//1S
 
         i=0;
+
+		//防止刚好进入这个睡眠函数后，充电器插入，导致没有充电的反应，这里增加一个查看充电口状态是否与睡眠前不一致
         if(F_CHARGE_IN)
         {
 			if(CHARGE_READ() == 0)
@@ -272,6 +270,7 @@ void Sleep_Function(void)
     LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOA);
     LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOB);
 
+	LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PULL_UP);
 
     MIC_PIN_ExtiConfig();           // 重新配置中断
     KEY_PIN_ExtiConfig();
@@ -281,6 +280,8 @@ void Sleep_Function(void)
 
 	APP_AdcInit();
 
+	APP_IwdgConfig();
+	
     /* 唤醒之后失能LPTIM */
 	LL_LPTIM_Disable(LPTIM1);
 	APP_ConfigTIM1();	//基础定时器配置

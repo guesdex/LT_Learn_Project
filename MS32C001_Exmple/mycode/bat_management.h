@@ -15,7 +15,7 @@
 /***************************** 2. 宏定义 ********************************************/
 #define Discharge_time_Cnt_Num 4
 #define AD_CH_1V2 LL_ADC_CHANNEL_VREFINT    // 1.2V参考电压通道
-#define CHG_Step_CNT_MAX 1000//11500//11200//12500//
+#define CHG_STEP_CNT_MAX 1000//11500//11200//12500//
 #define Bat_Percent_CHG_TimeCnt 2000//1000
 
 #define BAT_Level_MAX (sizeof(BAT_PERCENT_TAB)-1)   // 电池等级最大索引值
