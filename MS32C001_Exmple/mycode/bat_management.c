@@ -188,6 +188,7 @@ void BAT_Level_Detect(void)
 {
 	static uint16_t Charge_Timecnt = 0;
 	static uint16_t DisCharge_Timecnt = 0;
+	static uint16_t DisCharge_T = 0;
 	uint16_t CHG_STEP_CNT_MAX_;
 
 	static uint8_t DisCharge_Updata_Cnt = 0;
@@ -195,6 +196,7 @@ void BAT_Level_Detect(void)
 	if(F_CHARGE_IN)
 	{
 		DisCharge_Timecnt = 0;
+		DisCharge_T = 0;
 
 		if(HeatStep == HEAT_STEP_PWM) return;	// 当充电状态有吸烟，电量不增加
 
@@ -389,22 +391,22 @@ void BAT_Level_Detect(void)
 #endif
 
 			/* 直接根据电压值来判断是否需要减电，检测时间也固定 */
-			if(DisCharge_Timecnt<0xffff)DisCharge_Timecnt++;
+			if(DisCharge_Timecnt<300)DisCharge_Timecnt++;
 			else
 			{
 				if(BAT_Level > 1)
 				{
 					if(Bat_Voltage_mV_Static < BAT_PERCENT_TAB_DISCHARGE_mV[BAT_Level])
 					{
-						if(DisCharge_Timecnt >= 0xff)
+						if(DisCharge_T >= 0xff)
 						{
-							DisCharge_Timecnt = 0;
+							DisCharge_T = 0;
 							if(BAT_Level > 1) BAT_Level--;
 						}
 					}
 					else
 					{
-						DisCharge_Timecnt = 0;
+						DisCharge_T = 0;
 					}
 				}
 				else	// 1%到0%，根据电压过低来判断

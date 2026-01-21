@@ -303,7 +303,7 @@ I (..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_tim.h)(0x66B44A1B)
 I (..\..\mycode\read_1V2.h)(0x6960ACA6)
 F (..\..\mycode\read_1V2.h)(0x6960ACA6)()
 F (..\..\mycode\function.h)(0x6965F96E)()
-F (..\..\mycode\function.c)(0x696A3A02)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O1 --apcs=interwork --split_sections -I ..\..\Drivers\MS32C001_HAL_Driver\Inc -I ..\..\mycode -I ..\inc -I ..\..\Drivers\CMSIS\Device\MS32C0xx\Include -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\BSP\MS32C001xx_Start_Kit-I.\RTE\_Project-IE:\LT\Soft\Keil_v5\ARM\PACK\MS\MS32C0xx_DFP\1.0.2\Device\Include-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -D_RTE_ -DMS32C001x4 -DUSE_FULL_LL_DRIVER-o .\objects\function.o --omf_browse .\objects\function.crf --depend .\objects\function.d)
+F (..\..\mycode\function.c)(0x696E2817)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O1 --apcs=interwork --split_sections -I ..\..\Drivers\MS32C001_HAL_Driver\Inc -I ..\..\mycode -I ..\inc -I ..\..\Drivers\CMSIS\Device\MS32C0xx\Include -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\BSP\MS32C001xx_Start_Kit-I.\RTE\_Project-IE:\LT\Soft\Keil_v5\ARM\PACK\MS\MS32C0xx_DFP\1.0.2\Device\Include-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -D_RTE_ -DMS32C001x4 -DUSE_FULL_LL_DRIVER-o .\objects\function.o --omf_browse .\objects\function.crf --depend .\objects\function.d)
 I (..\inc\main.h)(0x6964B6E5)
 I (..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_rcc.h)(0x66B48844)
 I (..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h)(0x66B44A1B)
@@ -342,7 +342,7 @@ I (..\..\mycode\display.h)(0x696AF292)
 I (..\..\mycode\bat_management.h)(0x696AF745)
 I (..\..\mycode\sleep.h)(0x69683DD6)
 I (..\..\mycode\function.h)(0x6965F96E)
-F (..\..\mycode\bat_management.c)(0x696B543D)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O1 --apcs=interwork --split_sections -I ..\..\Drivers\MS32C001_HAL_Driver\Inc -I ..\..\mycode -I ..\inc -I ..\..\Drivers\CMSIS\Device\MS32C0xx\Include -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\BSP\MS32C001xx_Start_Kit-I.\RTE\_Project-IE:\LT\Soft\Keil_v5\ARM\PACK\MS\MS32C0xx_DFP\1.0.2\Device\Include-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -D_RTE_ -DMS32C001x4 -DUSE_FULL_LL_DRIVER-o .\objects\bat_management.o --omf_browse .\objects\bat_management.crf --depend .\objects\bat_management.d)
+F (..\..\mycode\bat_management.c)(0x696F703E)(--c99 -c --cpu Cortex-M0+ -D__MICROLIB -g -O1 --apcs=interwork --split_sections -I ..\..\Drivers\MS32C001_HAL_Driver\Inc -I ..\..\mycode -I ..\inc -I ..\..\Drivers\CMSIS\Device\MS32C0xx\Include -I ..\..\Drivers\CMSIS\Include -I ..\..\Drivers\BSP\MS32C001xx_Start_Kit-I.\RTE\_Project-IE:\LT\Soft\Keil_v5\ARM\PACK\MS\MS32C0xx_DFP\1.0.2\Device\Include-IE:\LT\Soft\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="530" -D_RTE_ -DMS32C001x4 -DUSE_FULL_LL_DRIVER-o .\objects\bat_management.o --omf_browse .\objects\bat_management.crf --depend .\objects\bat_management.d)
 I (..\inc\main.h)(0x6964B6E5)
 I (..\..\Drivers\MS32C001_HAL_Driver\Inc\ms32c001_ll_rcc.h)(0x66B48844)
 I (..\..\Drivers\CMSIS\Device\MS32C0xx\Include\ms32c0xx.h)(0x66B44A1B)

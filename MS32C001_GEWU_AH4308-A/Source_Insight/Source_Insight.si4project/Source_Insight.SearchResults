@@ -1,0 +1,7 @@
+---- Voltage_mV_Calculate_1 Matches (6 in 4 files) ----
+AD_1V2_Function in bat_management.c (mycode) : 	//	Bat_Voltage_mV_16ms=Voltage_mV_Calculate_1(adbuff, AD_MAX_, _Vref_mV);
+AD_1V2_Function in bat_management.c (mycode) : 		Bat_Voltage_mV_Static=Voltage_mV_Calculate_1(adbuff, AD_MAX_, _Vref_mV);        // 计算电源电压（mV）
+BAT_Level_PowerUp_Delay in bat_management.c (mycode) : 	buff=Voltage_mV_Calculate_1(AD_reference, AD_MAX_, _Vref_mV);
+Power_Voltage_Lib.c (mycode) line 57 : uint16_t Voltage_mV_Calculate_1(uint16_t AD_Ref, uint16_t AD_Voltage, uint16_t Vref_mV_)
+Power_Voltage_Lib.h (mycode) line 33 : uint16_t Voltage_mV_Calculate_1(uint16_t AD_Ref, uint16_t AD_Voltage, uint16_t Vref_mV_);
+Heat_Function in pwm_heat.c (mycode) : 					Buff_mV_1=Voltage_mV_Calculate_1(Bat_Voltage_Static_AD, buff1, _Vref_mV);

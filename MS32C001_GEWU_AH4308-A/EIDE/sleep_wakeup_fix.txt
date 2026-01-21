@@ -1,0 +1,78 @@
+# 睡眠模式无法唤醒问题修复方案
+
+## 问题分析
+系统进入睡眠模式后无法被按键唤醒，经过分析代码发现以下问题：
+
+### 1. LPTIM1 中断处理函数错误
+在 `Project/src/ms32c001_it.c` 文件中，`LPTIM1_IRQHandler` 函数使用了错误的外设参数 `LPTIM`，应该是 `LPTIM1`。这个错误会导致 LPTIM1 中断无法正确触发，从而使系统无法从睡眠模式唤醒。
+
+### 2. 修复方法
+
+#### 修复 LPTIM1 中断处理函数
+打开文件 `Project/src/ms32c001_it.c`，找到 `LPTIM1_IRQHandler` 函数，将其中的 `LPTIM` 替换为 `LPTIM1`：
+
+```c
+void LPTIM1_IRQHandler(void)
+{
+	if(LL_LPTIM_IsActiveFlag_ARRM(LPTIM1) == 1)
+	{
+		LL_LPTIM_ClearFLAG_ARRM(LPTIM1);
+
+		FLPTIMEOUT = 1;
+	}
+}
+```
+
+#### 验证按键 EXTI 配置（已正确配置）
+检查 `mycode/sleep.c` 文件中的 `KEY_PIN_ExtiConfig` 函数，确认以下配置正确：
+- PA1 引脚配置为输入模式，带内部上拉
+- EXTI 线 1 配置为事件模式，上升沿和下降沿触发
+- EXTI 源配置为 PA1
+
+```c
+void KEY_PIN_ExtiConfig(void)
+{
+	/* Enable GPIO clock */
+	LL_IOP_GRP1_EnableClock (LL_IOP_GRP1_PERIPH_GPIOA);
+
+	LL_GPIO_InitTypeDef GPIO_InitStruct = {0};
+	/* Choose Pin */
+	GPIO_InitStruct.Pin = LL_GPIO_PIN_1;
+	/* Choose input mode */
+	GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
+	/* Choose pull up */
+	GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;
+	/* Initialze GPIO */
+	LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+	LL_EXTI_InitTypeDef EXTI_InitStruct = {0};
+	/* Enable EXTI */
+	EXTI_InitStruct.Line = LL_EXTI_LINE_1;
+	EXTI_InitStruct.LineCommand = ENABLE;
+	/* Event mode */
+	EXTI_InitStruct.Mode = LL_EXTI_MODE_EVENT;
+	/* Trigger Falling Mode */
+	EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING;
+	/* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct  */
+	LL_EXTI_Init(&EXTI_InitStruct);
+
+	/* Configure the EXTI interrupt input */
+	LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTA,LL_EXTI_CONFIG_LINE1);
+}
+```
+
+## 修复原理
+1. 当系统进入睡眠模式后，会等待外部事件或中断来唤醒
+2. LPTIM1 用于定时喂狗，同时也可以作为唤醒源
+3. 按键通过 EXTI 事件触发唤醒
+4. 修复 LPTIM1 中断处理函数后，LPTIM1 可以正确触发中断，从而唤醒系统
+
+## 操作步骤
+1. 打开 `Project/src/ms32c001_it.c` 文件
+2. 找到 `LPTIM1_IRQHandler` 函数
+3. 将函数中的 `LPTIM` 替换为 `LPTIM1`
+4. 重新编译程序
+5. 烧录到设备中进行测试
+
+## 预期效果
+修复后，系统进入睡眠模式后，可以通过按键或 LPTIM1 中断正确唤醒。
