@@ -1,0 +1,200 @@
+C51 COMPILER V9.54   CHARGE                                                                01/23/2026 15:18:21 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE CHARGE
+OBJECT MODULE PLACED IN .\Objects\charge.obj
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\charge.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers;..
+                    -\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\charge.lst) TABS(2) OBJECT(.\Objects\charge.obj)
+
+line level    source
+
+   1          #include "main.h"
+   2          #include "prj.h"
+   3          #include "charge.h"
+   4          
+   5          
+   6          
+   7          uint8_t Dis_Charge_Step;    // 充电状态步骤
+   8          
+   9          
+  10          
+  11          
+  12          /**
+  13           * @brief  充电头检测函数
+  14           * @param  None
+  15           * @retval None
+  16           * @note   充电头检测函数，用于检测充电头是否插入
+  17           * @warning  None
+  18           */
+  19          void Charge_In_Detect(void)
+  20          {
+  21   1          static int8_t cnt;
+  22   1          if(USB_CON == 1)
+  23   1          {
+  24   2              if(cnt < 30)cnt++;
+  25   2              else F_CHARGE_IN = 1;
+  26   2          }
+  27   1          else
+  28   1          {
+  29   2              if(cnt)cnt--;
+  30   2              else F_CHARGE_IN = 0;
+  31   2          }
+  32   1      }
+  33          
+  34          
+  35          
+  36          /**
+  37           * @brief  充电功能函数
+  38           * @param  None
+  39           * @retval None
+  40           * @note   充电功能函数，用于检测充电头是否插入，插入与拔出的动画显示，以�
+             -�充电是否完成
+  41           * @warning  None
+  42           */
+  43          void Charge_Funtion(void)
+  44          {
+  45   1          uint8_t i;
+  46   1          static uint16_t fullcnt = 0;            // 充电检测完成计数
+  47   1          static uint16_t full_dis_cnt = 0;       // 充电显示完成计数，递减，到0时，充电完成
+  48   1      
+  49   1          Charge_In_Detect();
+  50   1      
+  51   1        // //if(Dis_Index==Dis_Index_Smoke)
+  52   1        // if(HeatStep==HEAT_STEP_PWM)         // 如果在加热状态，不执行充电功能
+  53   1        // {
+C51 COMPILER V9.54   CHARGE                                                                01/23/2026 15:18:21 PAGE 2   
+
+  54   1        //  //faultcnt=0;
+  55   1        //  fullcnt=0;
+  56   1        //  //full_dis_cnt=FULL_MAX_T;
+  57   1        //  CHARGE_DIS();         // 没有电池时需要注释掉，不然板子掉电会复位
+  58   1        //  return;
+  59   1        // }
+  60   1      
+  61   1        // CHARGE_EN();
+  62   1          
+  63   1          if(Dis_Index == Dis_Index_PowerUp) return;      // 上电时执行显示动画期间，不执行充电
+             -功能
+  64   1      
+  65   1      
+  66   1        /* 充电头插入与拔出后显示操作 */
+  67   1          if(F_CHARGE_IN)
+  68   1          {
+  69   2              if(F_CHARGE_IN_ACT == 0)        // 刚插入后操作
+  70   2              {
+  71   3                  F_CHARGE_IN_ACT = 1;
+  72   3      
+  73   3                  if(F_DEVICE_ON_OFF==DEVICE_OFF)         // 上电可以开机
+  74   3                  {
+  75   4                      F_DEVICE_ON_OFF = DEVICE_ON;
+  76   4                  }
+  77   3      
+  78   3                  if(Dis_Index == Dis_Index_PowerUp) return;      // 上电时执行显示动画期间，不显�
+             -��充电
+  79   3      
+  80   3                  Dis_Index_Set(Dis_Index_ChargerIn,WorkTime_10mS_Cnt_SET_S(3));      // 上电时执行显示�
+             -�画后，执行充电动画
+  81   3                  F_BAT_UPDATE_OFF = 1;
+  82   3                  Dis_Charge_Step = 0;
+  83   3                  fullcnt = 0;
+  84   3              }
+  85   2          }
+  86   1          else
+  87   1          {
+  88   2              if(F_CHARGE_IN_ACT == 1)        // 充电头刚拔出后操作
+  89   2              {
+  90   3                  F_CHARGE_IN_ACT = 0;
+  91   3                  if(Dis_Index == Dis_Index_ChargerIn)
+  92   3                  Dis_Index_Set(Dis_Index_ChargerOut,WorkTime_10mS_Cnt_SET_S(5));
+  93   3                  Dis_Charge_Step = 0;
+  94   3              }
+  95   2              fullcnt = 0;
+  96   2          }
+  97   1      
+  98   1        /* 充电头插入后，检测充电是否完成 */
+  99   1        if(F_CHARGE_IN_ACT)
+ 100   1        {
+ 101   2          i=0;
+ 102   2          //if(PIN_CHG_CHRG==1)
+ 103   2          //if(CHG_STATUS_Read()==1)
+ 104   2          //if((CHG_STATUS_Read()==1)&&(BAT_Level>=(BAT_Level_MAX-1)))
+ 105   2          if((CHARGE_STATUS==1)&&(Bat_Voltage_mV_Static>Voltage_V_To_mV(4.150)))       // 检测到充电完成且
+             -电池电压大于4.130V
+ 106   2          //if((CHG_STATUS_Read()==1)&&(Bat_Voltage_Static_AD<AD_VCC_mV_TO_Vref(4135)))
+ 107   2          {
+ 108   3            i=1;
+ 109   3          }
+ 110   2          
+ 111   2          if(i)
+C51 COMPILER V9.54   CHARGE                                                                01/23/2026 15:18:21 PAGE 3   
+
+ 112   2          {
+ 113   3            if(fullcnt<6000)fullcnt++;//if(fullcnt<50)fullcnt++;            // 持续检测60s
+ 114   3            else
+ 115   3            {
+ 116   4              if(F_CHARGE_FULL==0)
+ 117   4              {
+ 118   5                F_CHARGE_FULL=1;                    // 充电完成
+ 119   5              }
+ 120   4            }
+ 121   3          }
+ 122   2          else
+ 123   2          {
+ 124   3            if(fullcnt>100)
+ 125   3              fullcnt-=100;
+ 126   3            else
+ 127   3              fullcnt=0;
+ 128   3            //F_CHARGE_FULL=0;
+ 129   3          }
+ 130   2        }
+ 131   1      
+ 132   1        if(F_CHARGE_IN_ACT)
+ 133   1        {
+ 134   2          if(Dis_Charge_Step==0)
+ 135   2          {
+ 136   3            Dis_Charge_Step++;
+ 137   3            F_CHARGE_FULL=0;
+ 138   3            fullcnt=0;
+ 139   3            full_dis_cnt=FULL_MAX_T;
+ 140   3            if(BAT_Level==BAT_Level_MAX)                // 再检测电量是否充满
+ 141   3            {
+ 142   4              full_dis_cnt=FULL_DIS_T;//10300;        // 10.3s
+ 143   4              Dis_Charge_Step=2;//3;
+ 144   4            }
+ 145   3          }
+ 146   2          else if(Dis_Charge_Step==1)                 // 上一步没检测到就一直检测
+ 147   2          {
+ 148   3            if(BAT_Level==BAT_Level_MAX)
+ 149   3            {
+ 150   4              full_dis_cnt=FULL_DIS_T;//10300;
+ 151   4              Dis_Charge_Step=2;//3;
+ 152   4            }
+ 153   3          }
+ 154   2          else if(Dis_Charge_Step==2)
+ 155   2          {
+ 156   3            if(full_dis_cnt)full_dis_cnt--;         // 10.3s倒计时
+ 157   3            if(full_dis_cnt==0)
+ 158   3            {
+ 159   4              Dis_Charge_Step=3;                  // 充电完成
+ 160   4            }
+ 161   3          }
+ 162   2        }
+ 163   1      }
+ 164          
+ 165          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    286    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      6    ----
+C51 COMPILER V9.54   CHARGE                                                                01/23/2026 15:18:21 PAGE 4   
+
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

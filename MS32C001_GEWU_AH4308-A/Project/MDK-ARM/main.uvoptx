@@ -120,7 +120,7 @@
         <SetRegEntry>
           <Number>0</Number>
           <Key>CMSIS_AGDI</Key>
-          <Name>-X"#PW_HID_CMSIS-DAP" -U07165424BF75EE33E81887911F6DBB00 -O206 -S10 -C0 -P00000000 -N00("ARM CoreSight SW-DP") -D00(0BC11477) -L00(0) -TO65554 -TC10000000 -TT10000000 -TP20 -TDS8007 -TDT0 -TDC1F -TIEFFFFFFFF -TIP8 -FO31 -FD20000000 -FC600 -FN1 -FF0MS32C0xx_18.FLM -FS08000000 -FL04800 -FP0($$Device:MS32C001x4$Flash\MS32C0xx_18.FLM)</Name>
+          <Name>-X"#PW_WINUSB_CMSIS-DAP" -U07165424BF75EE33E81887911F6DBB00 -O206 -S10 -C0 -P00000000 -N00("") -D00(00000000) -L00(0) -TO65554 -TC10000000 -TT10000000 -TP20 -TDS8007 -TDT0 -TDC1F -TIEFFFFFFFF -TIP8 -FO31 -FD20000000 -FC600 -FN1 -FF0MS32C0xx_18.FLM -FS08000000 -FL04800 -FP0($$Device:MS32C001x4$Flash\MS32C0xx_18.FLM)</Name>
         </SetRegEntry>
         <SetRegEntry>
           <Number>0</Number>
@@ -612,7 +612,7 @@
 
   <Group>
     <GroupName>BSP/ms32c001xx_Start_Kit</GroupName>
-    <tvExp>0</tvExp>
+    <tvExp>1</tvExp>
     <tvExpOptDlg>0</tvExpOptDlg>
     <cbSel>0</cbSel>
     <RteFlg>0</RteFlg>

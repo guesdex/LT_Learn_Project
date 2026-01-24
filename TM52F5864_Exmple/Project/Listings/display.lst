@@ -1,0 +1,747 @@
+C51 COMPILER V9.54   DISPLAY                                                               01/24/2026 17:58:45 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE DISPLAY
+OBJECT MODULE PLACED IN .\Objects\display.obj
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\display.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers;.
+                    -.\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\display.lst) TABS(2) OBJECT(.\Objects\display.obj)
+
+line level    source
+
+   1          #include "display.h"
+   2          #include "main.h"
+   3          #include "prj.h"
+*** WARNING C317 IN LINE 41 OF ..\mycode\bsp_usart.h: attempt to redefine macro 'FRC_DIV'
+*** ERROR C141 IN LINE 55 OF ..\mycode\pwm_heat.h: syntax error near 'Out_Mode', expected ')'
+   4          
+   5          
+   6          /* 共阴码 0~9，A~F，1代表数码管对应bit点亮，0熄灭 */
+   7          code const unsigned char num_table[] = 
+   8          {
+   9             0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x07, 0x7f, 0x6f,     // 0~9
+  10             0x77, 0x7c, 0x39, 0x5e, 0x79, 0x71,     // A~F
+  11             0x00, // 全灭 16
+  12             0xff, // 全亮 17
+  13          };
+  14          
+  15          
+  16          Dis_Index_Def Dis_Index;
+  17          uint16_t Dis_TimeCnt;
+  18          uint8_t Display_Step;
+  19          uint16_t Display_Step_Cnt;
+  20          
+  21          Device_OnOff_Def Device_OnOff = DEVICE_OFF;
+  22          
+  23          
+  24          void Dis_All_Set(uint8_t disbuff)
+  25          {
+  26   1          uint8_t i;
+  27   1          for(i=0;i<9;i++)
+  28   1          {
+  29   2              LED_Data[i].data1 = disbuff;
+  30   2          }
+  31   1      }
+  32          
+  33          
+  34          void Dis_Dig_GeWei(uint8_t data1)
+  35          {
+  36   1          uint8_t i;
+  37   1          i = data1;
+  38   1          i = num_table[i];
+  39   1          
+  40   1          LED_Data[_2].data1 = i;
+  41   1      }
+  42          
+  43          
+  44          void Dis_Dig_ShiWei(uint8_t data1)
+  45          {
+  46   1          uint8_t i;
+  47   1          i = data1;
+  48   1          i = num_table[i];
+  49   1         
+  50   1          LED_Data[_1].data1 = i;
+  51   1      }
+  52          
+C51 COMPILER V9.54   DISPLAY                                                               01/24/2026 17:58:45 PAGE 2   
+
+  53          
+  54          void Dis_Dig_BaiWei(uint8_t data1)
+  55          {
+  56   1          if(0)               // 百位根据电量是否满判断显示
+  57   1          {
+  58   2              LED_POINT(_A,_6) = 1;
+  59   2              LED_POINT(_B,_6) = 1;  
+  60   2          }
+  61   1          else
+  62   1          {
+  63   2              LED_POINT(_A,_6) = 0;
+  64   2              LED_POINT(_B,_6) = 0;
+  65   2          }
+  66   1      }
+  67          
+  68          
+  69          void Dis_Dig_Number(uint8_t data1)
+  70          {
+  71   1          uint8_t i;
+  72   1          i = data1;
+  73   1          if(i >= 100)
+  74   1          {
+  75   2              LED_POINT(_A,_6) = 1;
+  76   2              LED_POINT(_B,_6) = 1;
+  77   2              Dis_Dig_ShiWei(0);
+  78   2              Dis_Dig_GeWei(0);  
+  79   2          }
+  80   1          else
+  81   1          {
+  82   2              LED_POINT(_A,_6) = 0;
+  83   2              LED_POINT(_B,_6) = 0;
+  84   2              Dis_Dig_ShiWei(i/10);
+  85   2              Dis_Dig_GeWei(i%10);  
+  86   2          }
+  87   1      }
+  88          
+  89          
+  90          
+  91          void Dis_Dig_All(uint8_t x)
+  92          {
+  93   1          LED_POINT(_A,_1)=x;LED_POINT(_B,_1)=x;LED_POINT(_C,_1)=x;LED_POINT(_D,_1)=x;LED_POINT(_E,_1)=x;LED_POI
+             -NT(_F,_1)=x;LED_POINT(_G,_1)=x;
+  94   1          LED_POINT(_A,_2)=x;LED_POINT(_B,_2)=x;LED_POINT(_C,_2)=x;LED_POINT(_D,_2)=x;LED_POINT(_E,_2)=x;LED_POI
+             -NT(_F,_2)=x;LED_POINT(_G,_2)=x;
+  95   1          LED_POINT(_A,_6)=x;LED_POINT(_B,_6)=x;
+  96   1      }
+  97          
+  98          
+  99          
+ 100          #define DIS_DEVICE_ON_CNT_MAX 6
+ 101          #define DIS_DEVICE_OFF_CNT_MAX 6
+ 102          uint8_t Dis_Device_On(void)
+ 103          {
+ 104   1          uint8_t i = 0;
+ 105   1        switch(Display_Step)
+ 106   1        {
+ 107   2          case 0:
+ 108   2          {
+ 109   3            Dis_All_Set(0X00);
+ 110   3                  Display_Step_Cnt = 0;
+ 111   3            Display_Step++;
+ 112   3          }
+C51 COMPILER V9.54   DISPLAY                                                               01/24/2026 17:58:45 PAGE 3   
+
+ 113   2          break;
+ 114   2          case 1:
+ 115   2          {
+ 116   3                  Display_Step_Cnt++;
+ 117   3            if     (Display_Step_Cnt<1*DIS_DEVICE_ON_CNT_MAX){A3=1;}
+ 118   3            else if(Display_Step_Cnt<2*DIS_DEVICE_ON_CNT_MAX){B3=1;}
+ 119   3            else if(Display_Step_Cnt<3*DIS_DEVICE_ON_CNT_MAX){C3=1;}
+ 120   3            else if(Display_Step_Cnt<4*DIS_DEVICE_ON_CNT_MAX){D3=1;E3=1;}
+ 121   3            else if(Display_Step_Cnt<5*DIS_DEVICE_ON_CNT_MAX){F3=1;G3=1;}
+ 122   3                  else if(Display_Step_Cnt<6*DIS_DEVICE_ON_CNT_MAX){B4=1;A4=1;}
+ 123   3                  else if(Display_Step_Cnt<7*DIS_DEVICE_ON_CNT_MAX){C4=1;}
+ 124   3                  else if(Display_Step_Cnt<8*DIS_DEVICE_ON_CNT_MAX){E4=1;D4=1;}
+ 125   3                  else if(Display_Step_Cnt<9*DIS_DEVICE_ON_CNT_MAX){F4=1;}
+ 126   3                  else if(Display_Step_Cnt<10*DIS_DEVICE_ON_CNT_MAX){G4=1;}
+ 127   3                  else if(Display_Step_Cnt<11*DIS_DEVICE_ON_CNT_MAX){A5=1;}
+ 128   3                  else if(Display_Step_Cnt<12*DIS_DEVICE_ON_CNT_MAX){B5=1;}
+ 129   3                  else if(Display_Step_Cnt<13*DIS_DEVICE_ON_CNT_MAX){C5=1;}
+ 130   3                  else if(Display_Step_Cnt<14*DIS_DEVICE_ON_CNT_MAX){D5=1;}
+ 131   3                  else if(Display_Step_Cnt<15*DIS_DEVICE_ON_CNT_MAX){E5=1;F5=1;G5=1;}
+ 132   3                  else if(Display_Step_Cnt<16*DIS_DEVICE_ON_CNT_MAX){A6=1;A1=1;B1=1;F1=1;A2=1;B2=1;F2=1;}
+ 133   3                  else if(Display_Step_Cnt<17*DIS_DEVICE_ON_CNT_MAX){B6=1;C1=1;D1=1;E1=1;G1=1;C2=1;D2=1;E2=1;G2=
+             -1;}
+ 134   3                  else {Display_Step_Cnt=0;i=1;}
+ 135   3          }
+ 136   2              break;
+ 137   2          default:
+ 138   2              break;
+ 139   2        }
+ 140   1        return i;
+ 141   1      }
+ 142          
+ 143          uint8_t Dis_Device_Off(void)
+ 144          {
+ 145   1          uint8_t i = 0;
+ 146   1        switch(Display_Step)
+ 147   1        {
+ 148   2          case 0:
+ 149   2          {
+ 150   3            Dis_All_Set(0xff);
+ 151   3                  Display_Step_Cnt = 0;
+ 152   3            Display_Step++;
+ 153   3          }
+ 154   2          break;
+ 155   2          case 1:
+ 156   2          {
+ 157   3                  Display_Step_Cnt++;
+ 158   3            if      (Display_Step_Cnt<1*DIS_DEVICE_OFF_CNT_MAX){A6=0;A1=0;B1=0;F1=0;A2=0;B2=0;F2=0;}
+ 159   3                  else if(Display_Step_Cnt<2*DIS_DEVICE_OFF_CNT_MAX){B6=0;C1=0;D1=0;E1=0;G1=0;C2=0;D2=0;E2=0;G2=
+             -0;}
+ 160   3            else if(Display_Step_Cnt<3*DIS_DEVICE_OFF_CNT_MAX){E5=0;F5=0;G5=0;}
+ 161   3                  else if(Display_Step_Cnt<4*DIS_DEVICE_OFF_CNT_MAX){D5=0;}
+ 162   3                  else if(Display_Step_Cnt<5*DIS_DEVICE_OFF_CNT_MAX){C5=0;}
+ 163   3                  else if(Display_Step_Cnt<6*DIS_DEVICE_OFF_CNT_MAX){B5=0;}
+ 164   3                  else if(Display_Step_Cnt<7*DIS_DEVICE_OFF_CNT_MAX){A5=0;}
+ 165   3                  else if(Display_Step_Cnt<8*DIS_DEVICE_OFF_CNT_MAX){G4=0;}
+ 166   3                  else if(Display_Step_Cnt<9*DIS_DEVICE_OFF_CNT_MAX){F4=0;}
+ 167   3                  else if(Display_Step_Cnt<10*DIS_DEVICE_OFF_CNT_MAX){E4=0;D4=0;}
+ 168   3                  else if(Display_Step_Cnt<11*DIS_DEVICE_OFF_CNT_MAX){C4=0;}
+ 169   3                  else if(Display_Step_Cnt<12*DIS_DEVICE_OFF_CNT_MAX){B4=0;A4=0;}
+ 170   3                  else if(Display_Step_Cnt<13*DIS_DEVICE_OFF_CNT_MAX){F3=0;G3=0;}
+ 171   3                  else if(Display_Step_Cnt<14*DIS_DEVICE_OFF_CNT_MAX){D3=0;E3=0;}
+ 172   3                  else if(Display_Step_Cnt<15*DIS_DEVICE_OFF_CNT_MAX){C3=0;}
+C51 COMPILER V9.54   DISPLAY                                                               01/24/2026 17:58:45 PAGE 4   
+
+ 173   3                  else if(Display_Step_Cnt<16*DIS_DEVICE_OFF_CNT_MAX){B3=0;}
+ 174   3                  else if(Display_Step_Cnt<17*DIS_DEVICE_OFF_CNT_MAX){A3=0;}
+ 175   3            else {i=1;Display_Step_Cnt = 0;}
+ 176   3              }
+ 177   2          break;
+ 178   2          default:
+ 179   2              break;
+ 180   2        }
+ 181   1        return i;
+ 182   1      }
+ 183          
+ 184          
+ 185          void Dis_Charge_OutMode(void)
+ 186          {
+ 187   1          switch (Display_Step)
+ 188   1          {
+ 189   2              case 0:
+ 190   2              {
+ 191   3                  Dis_All_Set(0x00);
+ 192   3                  Display_Step++;
+ 193   3              }
+ 194   2              break;
+ 195   2              case 1:
+ 196   2              {
+ 197   3                  if(Out_Mode == OUT_MODE_POWER)
+ 198   3                  {
+ 199   4                      DIS_POWER_SHOW(1);
+ 200   4                  }
+ 201   3                  else
+ 202   3                  {
+ 203   4                      DIS_NOR_SHOW(1);
+ 204   4                  }
+ 205   3              }
+ 206   2              break;
+ 207   2          default:
+ 208   2              break;
+ 209   2          }
+ 210   1      }
+ 211          
+ 212          void Dis_PowerUp(void)
+ 213          {
+ 214   1          Dis_All_Set(0xff);
+ 215   1      }
+ 216          
+ 217          
+ 218          
+ 219          
+ 220          //uint8_t Dis_LowBat(void)
+ 221          //{
+ 222          //    uint8_t i = 0;
+ 223          
+ 224          //    switch(Display_Step)
+ 225          //    {
+ 226          //        case 0:
+ 227          //        {
+ 228          //            Dis_All_Set(0x00);
+ 229          //            Display_Step++;
+ 230          //        }
+ 231          //        break;
+ 232          //        case 1:
+ 233          //        {
+ 234          //            Dis_Dig_Number(0);
+C51 COMPILER V9.54   DISPLAY                                                               01/24/2026 17:58:45 PAGE 5   
+
+ 235          //            DIS_BAT_SHOW(1);
+ 236          //        }
+ 237          //        break;
+ 238          //    }
+ 239          //    return i;
+ 240          //}
+ 241          
+ 242          
+ 243          void Dis_Switch_On(void)
+ 244          {
+ 245   1         switch(Display_Step)
+ 246   1         {
+ 247   2             case 0:
+ 248   2             {
+ 249   3                 DIS_POWER_SHOW(0);
+ 250   3                 DIS_NOR_SHOW(0);
+ 251   3                 Display_Step++;
+ 252   3             }
+ 253   2             break;
+ 254   2             case 1:
+ 255   2             {
+ 256   3                 if(Out_Mode == OUT_MODE_POWER)
+ 257   3                 {
+ 258   4                     DIS_POWER_SHOW(1);
+ 259   4                 }
+ 260   3                 else
+ 261   3                 {
+ 262   4                     DIS_NOR_SHOW(1);
+ 263   4                 }
+ 264   3                 DIS_TOP_LOG_SHOW(1);
+ 265   3                 DIS_JUVOUS_SHOW(1);
+ 266   3                 DIS_PAT_SHOW(1);
+ 267   3                 DIS_LINE_SHOW(1);
+ 268   3                 DIS_LINGHT_SHOW(1);
+ 269   3                 Dis_Dig_All(1);
+ 270   3                 Display_Step++;
+ 271   3             }
+ 272   2             break;
+ 273   2             case 2:
+ 274   2             {
+ 275   3                 
+ 276   3             }
+ 277   2             break;
+ 278   2             default:
+ 279   2                 break;
+ 280   2         }
+ 281   1      }
+ 282          
+ 283          //uint8_t smoke_time_shiwei;
+ 284          //uint8_t smoke_time_gewei;
+ 285          //void Dis_Smoke(void)
+ 286          //{
+ 287          //    uint16_t smoke_time1 = Smoke_Time / 10;
+ 288          //    smoke_time_shiwei = smoke_time1 / 10;
+ 289          //    smoke_time_gewei = smoke_time1 % 10;
+ 290          
+ 291          //    switch(Display_Step)
+ 292          //    {
+ 293          //        case 0:
+ 294          //        {
+ 295          //            Dis_All_Set(0x00);
+ 296          //            Display_Step++;
+C51 COMPILER V9.54   DISPLAY                                                               01/24/2026 17:58:45 PAGE 6   
+
+ 297          //        }
+ 298          //        break;
+ 299          //        case 1:
+ 300          //        {
+ 301          //            switch(Out_Mode)
+ 302          //            {
+ 303          //                case OUT_MODE_FLAVOR:
+ 304          //                        DIS_FLAVOR_SHOW(1);
+ 305          //                    break;
+ 306          //                case OUT_MODE_BALANCE:
+ 307          //                        DIS_BALANCE_SHOW(1);
+ 308          //                    break;
+ 309          //                case OUT_MODE_CLOUDS:
+ 310          //                        DIS_CLOUDS_SHOW(1);
+ 311          //                    break;
+ 312          
+ 313          //                default:
+ 314          //                    break;
+ 315          //            }
+ 316          //            Dis_Dig_ShiWei(smoke_time_shiwei);
+ 317          //            Dis_Dig_GeWei(smoke_time_gewei);
+ 318          //        }
+ 319          //        break;
+ 320          //    default:
+ 321          //        break;
+ 322          //    }
+ 323          //    DIS_POINT_SHOW(1);
+ 324          //}
+ 325          
+ 326          //uint8_t Dis_Smoke_Stop(void)
+ 327          //{
+ 328          //    uint8_t i = 0;
+ 329          //    Smoke_Time = 0;
+ 330          //    switch(Display_Step)
+ 331          //    {
+ 332          //        case 0:
+ 333          //        {
+ 334          //            Display_Step_Cnt = 0;
+ 335          //            Display_Step++;
+ 336          //        }
+ 337          //        break;
+ 338          //        case 1:
+ 339          //        {
+ 340          //            Display_Step_Cnt++;
+ 341          //            if(Display_Step_Cnt<=200){}
+ 342          //            else if(Display_Step_Cnt<=400)
+ 343          //            {
+ 344          //                Dis_Dig_Number(BAT_PERCENT_TAB[BAT_Level]);
+ 345          //                DIS_BAT_SHOW(1);
+ 346          //            }
+ 347          //            else {Dis_All_Set(0x00);i=1;}
+ 348          //        }
+ 349          //        break;
+ 350          //    default:
+ 351          //        break;
+ 352          //    }
+ 353          //    return i;
+ 354          //}
+ 355          
+ 356          
+ 357          //void Dis_Smoke_TimeOut(void)
+ 358          //{
+C51 COMPILER V9.54   DISPLAY                                                               01/24/2026 17:58:45 PAGE 7   
+
+ 359          //    switch (Display_Step)
+ 360          //    {
+ 361          //        case 0:
+ 362          //        {
+ 363          //            Dis_All_Set(0x00);
+ 364          //            Display_Step++;
+ 365          //        }
+ 366          //        break;
+ 367          //        case 1:
+ 368          //        {
+ 369          //            Dis_Dig_Number(BlinkerCnt);
+ 370          //            DIS_BLINKER_SHOW(1);
+ 371          //        }
+ 372          //        break;
+ 373          //    default:
+ 374          //        break;
+ 375          //    }
+ 376          //}
+ 377          
+ 378          
+ 379          //#define PreHeat_Cnt_MAX 70
+ 380          //uint16_t PreHeat_Cnt;
+ 381          
+ 382          //uint8_t Dis_PreHeat(void)
+ 383          //{
+ 384          //    uint8_t i = 0;
+ 385          //    uint16_t preheat_time;
+ 386          //    uint8_t shiwei;
+ 387          //    uint8_t gewei;
+ 388          
+ 389          //    switch (Display_Step)
+ 390          //    {
+ 391          //        case 0:
+ 392          //        {
+ 393          //            Dis_All_Set(0x00);
+ 394          //            PreHeat_Cnt = WorkTime_10mS_Cnt_SET_S(6.1);
+ 395          //            Display_Step_Cnt = 0;
+ 396          //            Display_Step++;
+ 397          //        }
+ 398          //            break;
+ 399          //        case 1:
+ 400          //        {
+ 401          //            PreHeat_Cnt--;
+ 402          //            Display_Step_Cnt++;
+ 403          //            preheat_time = PreHeat_Cnt / 10;
+ 404          //            shiwei = preheat_time / 10;
+ 405          //            gewei = preheat_time % 10;
+ 406          //            Dis_Dig_ShiWei(shiwei);
+ 407          //            Dis_Dig_GeWei(gewei);
+ 408          //            if(Display_Step_Cnt<=1*PreHeat_Cnt_MAX){DIS_FLAVOR_SHOW(1);DIS_BALANCE_SHOW(0);DIS_CLOUDS_SH
+             -OW(0);}
+ 409          //            else if(Display_Step_Cnt<=2*PreHeat_Cnt_MAX){DIS_FLAVOR_SHOW(0);DIS_BALANCE_SHOW(1);DIS_CLOU
+             -DS_SHOW(0);}
+ 410          //            else if(Display_Step_Cnt<=3*PreHeat_Cnt_MAX){DIS_FLAVOR_SHOW(0);DIS_BALANCE_SHOW(0);DIS_CLOU
+             -DS_SHOW(1);}
+ 411          //            else {Display_Step_Cnt=0;}
+ 412          
+ 413          //            if(preheat_time==0){i=1;}
+ 414          //        }
+ 415          //        break;
+ 416          //    default:
+ 417          //        break;
+C51 COMPILER V9.54   DISPLAY                                                               01/24/2026 17:58:45 PAGE 8   
+
+ 418          //    }
+ 419          //    DIS_POINT_SHOW(1);
+ 420          //    return i;
+ 421          //}
+ 422          
+ 423          
+ 424          //void Dis_ChargerIn(void)
+ 425          //{
+ 426          //    switch (Display_Step)
+ 427          //    {
+ 428          //        case 0:
+ 429          //        {
+ 430          //            Dis_All_Set(0x00);
+ 431          //            Display_Step++;
+ 432          //            Dis_Charge_Step=0;
+ 433          //        }
+ 434          //            break;
+ 435          //        case 1:
+ 436          //        {
+ 437          //            if(Dis_Charge_Step < 2)
+ 438          //            {
+ 439          //                Dis_Dig_Number(BAT_PERCENT_TAB[BAT_Level]);
+ 440          //                DIS_BAT_SHOW(1);
+ 441          //            }
+ 442          //            else if(Dis_Charge_Step == 2)
+ 443          //            {
+ 444          //                Dis_Dig_Number(100);
+ 445          //                DIS_BAT_SHOW(1);
+ 446          //            }
+ 447          //            else
+ 448          //            {
+ 449          //                Dis_All_Set(0x00);
+ 450          //            }
+ 451          //        }
+ 452          //        break;
+ 453          //    default:
+ 454          //        break;
+ 455          //    }
+ 456          //}
+ 457          
+ 458          
+ 459          //void Dis_ChargerOut(void)
+ 460          //{
+ 461          //    switch (Display_Step)
+ 462          //    {
+ 463          //        case 0:
+ 464          //        {
+ 465          //            Dis_All_Set(0x00);
+ 466          //            Display_Step++;
+ 467          //        }
+ 468          //            break;
+ 469          //        case 1:
+ 470          //        {
+ 471          //            Dis_Dig_Number(BAT_PERCENT_TAB[BAT_Level]);
+ 472          //            DIS_BAT_SHOW(1);
+ 473          //        }
+ 474          //        break;
+ 475          //    default:
+ 476          //        break;
+ 477          //    }
+ 478          //}
+ 479          
+C51 COMPILER V9.54   DISPLAY                                                               01/24/2026 17:58:45 PAGE 9   
+
+ 480          
+ 481          
+ 482          
+ 483          //void Dis_Short(void)
+ 484          //{
+ 485          //    switch (Display_Step)
+ 486          //    {
+ 487          //        case 0:
+ 488          //        {
+ 489          //            Dis_All_Set(0x00);
+ 490          //            Display_Step++;
+ 491          //        }
+ 492          //            break;
+ 493          //        case 1:
+ 494          //        {
+ 495          //            Dis_Dig_GeWei(2);
+ 496          //            Dis_Dig_ShiWei(14);
+ 497          //        }
+ 498          //        break;
+ 499          //    default:
+ 500          //        break;
+ 501          //    }
+ 502          //}
+ 503          
+ 504          //void Dis_Open_Load(void)
+ 505          //{
+ 506          //    switch (Display_Step)
+ 507          //    {
+ 508          //        case 0:
+ 509          //        {
+ 510          //            Dis_All_Set(0x00);
+ 511          //            Display_Step++;
+ 512          //        }
+ 513          //            break;
+ 514          //        case 1:
+ 515          //        {
+ 516          //            Dis_Dig_GeWei(3);
+ 517          //            Dis_Dig_ShiWei(14);
+ 518          //        }
+ 519          //        break;
+ 520          //    default:
+ 521          //        break;
+ 522          //    }
+ 523          //}
+ 524          
+ 525          
+ 526          
+ 527          
+ 528          
+ 529          void Dis_Index_Set(Dis_Index_Def index_mode, uint16_t worktime)
+ 530          {
+ 531   1          Dis_Index = index_mode;
+ 532   1          Dis_TimeCnt = worktime;
+ 533   1          Display_Step = 0;
+ 534   1      }
+ 535          
+ 536          
+ 537          
+ 538          void DisplayFunction(void)
+ 539          {
+ 540   1          if(Dis_TimeCnt)Dis_TimeCnt--;
+ 541   1      
+C51 COMPILER V9.54   DISPLAY                                                               01/24/2026 17:58:45 PAGE 10  
+
+ 542   1          switch(Dis_Index)
+ 543   1          {
+ 544   2              case Dis_Index_OFF:
+ 545   2              {
+ 546   3                  Dis_All_Set(0x00);
+ 547   3      
+ 548   3              }
+ 549   2              break;
+ 550   2              case Dis_Index_PowerUp:
+ 551   2              {
+ 552   3            // if(Dis_TimeCnt>8)
+ 553   3            //  Dis_PowerUp();
+ 554   3            // else
+ 555   3            //  Dis_All_Set(0x00);          // 在测电源电压来显示电量之前，需要将屏幕关闭，�
+             -�然测得电源电压会偏低
+ 556   3                  // if(Dis_TimeCnt==0)
+ 557   3                  // {
+ 558   3                  //     Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0.1));        // 显示清零
+ 559   3                  //     BAT_Level_PowerUp_Delay(AD_1V2_16ms);
+ 560   3                  // }
+ 561   3              }
+ 562   2              break;
+ 563   2              case Dis_Index_Swtich_On:
+ 564   2              {
+ 565   3                  Dis_Switch_On();
+ 566   3                  if(Dis_TimeCnt==0)
+ 567   3                  {
+ 568   4                      Dis_Index_Set(Dis_Index_Device_Off,WorkTime_10mS_Cnt_SET_S(1));        // 显示清零
+ 569   4                  }
+ 570   3              }
+ 571   2              break;
+ 572   2              case Dis_Index_Smoke:
+ 573   2              {
+ 574   3                  // Dis_TimeCnt = WorkTime_10mS_Cnt_SET_S(2);
+ 575   3                  // Dis_Smoke();
+ 576   3                  // if(Dis_TimeCnt==0)
+ 577   3                  // {
+ 578   3                  //     Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+ 579   3                  // }
+ 580   3              }
+ 581   2              break;
+ 582   2              case Dis_Index_Smoke_Stop:
+ 583   2              {
+ 584   3                  // Dis_TimeCnt = WorkTime_10mS_Cnt_SET_S(1);
+ 585   3                  // if(Dis_Smoke_Stop())
+ 586   3                  // {
+ 587   3                  //     Dis_TimeCnt = 0;
+ 588   3                  // }
+ 589   3                  // if(Dis_TimeCnt==0)
+ 590   3                  // {
+ 591   3                  //     Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));
+ 592   3                  // }
+ 593   3              }
+ 594   2              break;
+ 595   2              case Dis_Index_Smoke_TimeOut:
+ 596   2              {
+ 597   3                  // Dis_Smoke_TimeOut();
+ 598   3                  // if(Dis_TimeCnt==0)
+ 599   3                  // {
+ 600   3                  //     Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));
+ 601   3                  // }
+ 602   3              }
+C51 COMPILER V9.54   DISPLAY                                                               01/24/2026 17:58:45 PAGE 11  
+
+ 603   2              break;
+ 604   2              // case Dis_Index_ChargerIn:
+ 605   2              // {
+ 606   2              //     Dis_ChargerIn();
+ 607   2              // }
+ 608   2              // break;
+ 609   2              // case Dis_Index_ChargerOut:
+ 610   2              // {
+ 611   2              //     Dis_ChargerOut();
+ 612   2              //     if(Dis_TimeCnt==0)
+ 613   2              //     {
+ 614   2              //         Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+ 615   2              //     }
+ 616   2              // }
+ 617   2              // break;
+ 618   2              // case Dis_Index_LowBat:
+ 619   2              // {
+ 620   2              //     Dis_LowBat();
+ 621   2              //     if(Dis_TimeCnt==0)
+ 622   2              //     {
+ 623   2              //         Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+ 624   2              //     }
+ 625   2              // }
+ 626   2              // break;
+ 627   2              // case Dis_Index_Short:
+ 628   2              // {
+ 629   2              //     Dis_Short();
+ 630   2              //     if(Dis_TimeCnt==0)
+ 631   2              //     {
+ 632   2              //         Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+ 633   2              //     }
+ 634   2              // }
+ 635   2              // break;
+ 636   2              // case Dis_Index_Open_Load:
+ 637   2              // {
+ 638   2              //     Dis_Open_Load();
+ 639   2              //     if(Dis_TimeCnt==0)
+ 640   2              //     {
+ 641   2              //         Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+ 642   2              //     }
+ 643   2              // }
+ 644   2              // break;
+ 645   2          //        case Dis_Index_Error:
+ 646   2          //        {
+ 647   2          //            
+ 648   2          //        }
+ 649   2          //        break;
+ 650   2              case Dis_Index_Charge_OutMode:
+ 651   2              {
+ 652   3                  Dis_Charge_OutMode();
+ 653   3                  if(Dis_TimeCnt==0)
+ 654   3                  {
+ 655   4                      Dis_Index_Set(Dis_Index_Device_Off,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+ 656   4                  }
+ 657   3              }
+ 658   2              break;
+ 659   2              // case Dis_Index_OutMode:
+ 660   2              // {
+ 661   2              //     // Dis_OutMode();
+ 662   2              //     if(Dis_TimeCnt==0)
+ 663   2              //     {
+ 664   2              //         Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+C51 COMPILER V9.54   DISPLAY                                                               01/24/2026 17:58:45 PAGE 12  
+
+ 665   2              //     }
+ 666   2              // }
+ 667   2              // break;
+ 668   2              case Dis_Index_Device_On:
+ 669   2              {
+ 670   3                  Dis_TimeCnt = WorkTime_10mS_Cnt_SET_S(1);
+ 671   3                  if(Dis_Device_On())
+ 672   3                  {
+ 673   4                      Dis_TimeCnt = 0;
+ 674   4                  }
+ 675   3                  if(Dis_TimeCnt==0)
+ 676   3                  {
+ 677   4                      Dis_Index_Set(Dis_Index_Swtich_On,WorkTime_10mS_Cnt_SET_S(3));        // 显示清零
+ 678   4                  }
+ 679   3              }
+ 680   2              break;
+ 681   2              case Dis_Index_Device_Off:
+ 682   2              {
+ 683   3                  Dis_TimeCnt = WorkTime_10mS_Cnt_SET_S(1);
+ 684   3                  if(Dis_Device_Off())
+ 685   3                  {
+ 686   4                      Dis_TimeCnt = 0;
+ 687   4                  }
+ 688   3                  if(Dis_TimeCnt==0)
+ 689   3                  {
+ 690   4                      Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+ 691   4                  }
+ 692   3              }
+ 693   2              break;
+ 694   2              case Dis_Index_Smoke_TimeOut_1:
+ 695   2              {
+ 696   3                  
+ 697   3              }
+ 698   2              break;
+ 699   2          }
+ 700   1      }
+ 701          
+ 702          
+ 703          
+
+C51 COMPILATION COMPLETE.  1 WARNING(S),  1 ERROR(S)

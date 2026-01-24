@@ -1,0 +1,149 @@
+C51 COMPILER V9.54   MAIN                                                                  01/24/2026 17:58:45 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers;..\mycode;..\P
+                    -roject) DEBUG OBJECTEXTEND PRINT(.\Listings\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include "main.h"
+   2          #include "prj.h"
+*** WARNING C317 IN LINE 41 OF \LT\Learn_project\TM52F5864_Exmple\mycode\bsp_usart.h: attempt to redefine macro 'FRC_DIV
+             -'
+*** ERROR C141 IN LINE 55 OF \LT\Learn_project\TM52F5864_Exmple\mycode\pwm_heat.h: syntax error near 'Out_Mode', expecte
+             -d ')'
+   3          
+   4          
+   5          
+   6          uint16_t test_cnt = 0;
+   7          
+   8          
+   9          void Ram_Init(void);
+  10          void test(void);
+  11          /******************************************************************************************
+  12          ** 函数名称: main
+  13          ** 函数描述: main函数   
+  14          ** 输入参数: 无
+  15          ** 输出参数: 无 
+  16          *******************************************************************************************/
+  17          void main()
+  18          {
+  19   1        bsp_clock_init();                      // 系统快钟16.5888 div 1 
+  20   1        bsp_timer2_init();                     // 定时器2初始化
+  21   1        // bsp_usart1_init();                      // 串口初始化
+  22   1        // my_uart_init();                      // 软串口初始化
+  23   1        // bsp_adc_init();                       // ADC初始化
+  24   1        bsp_key_init();                       // 按键初始化
+  25   1        bsp_led_init();                       // LED初始化
+  26   1        EA = 1;                                // 总中断允许
+  27   1      
+  28   1        Ram_Init();
+  29   1        while (1)
+  30   1        {
+  31   2          Time_Set_and_Clear();
+  32   2      
+  33   2          if(F_TIME_2MS)
+  34   2              {
+  35   3                  CLRWDT = 1;                      //设置以清除看门狗定时器
+  36   3            
+  37   3              }
+  38   2      
+  39   2              if(F_TIME_10MS)
+  40   2              {
+  41   3            // AD_2V_Function();
+  42   3            // Charge_Funtion();
+  43   3      
+  44   3            DisplayFunction();
+  45   3            Key_Function();
+  46   3        
+  47   3            // BAT_Level_Detect();
+  48   3      
+  49   3      //      test();
+  50   3              }
+C51 COMPILER V9.54   MAIN                                                                  01/24/2026 17:58:45 PAGE 2   
+
+  51   2          // Heat_Function();
+  52   2          // Load_AD_Function();
+  53   2        }
+  54   1      }
+  55          
+  56          
+  57          uint8_t data1,data2,data3,data4;
+  58          uint8_t step = 0;
+  59          extern uint16_t time_test_cnt;
+  60          
+  61          void test(void)
+  62          {
+  63   1      
+  64   1        test_cnt++;
+  65   1        if(test_cnt > 500)
+  66   1        {
+  67   2          step++;
+  68   2          test_cnt = 0;
+  69   2          Dis_Index_Set(Dis_Index_Swtich_On, WorkTime_10mS_Cnt_SET_S(3));
+  70   2        }
+  71   1          // data1 = time_test_cnt / 256;
+  72   1          // data2 = time_test_cnt % 256;
+  73   1          // my_uart_send_data(0x55);
+  74   1          // my_uart_send_data(data1);
+  75   1          // my_uart_send_data(data2);
+  76   1          // my_uart_send_data(step);
+  77   1          // my_uart_send_data(0x11);
+  78   1          // my_uart_send_data(0x89);
+  79   1          // my_uart_send_data(0x76);
+  80   1          // LED_POINT(_G,_2) = 1;
+  81   1      }
+  82          
+  83          
+  84          
+  85          /**
+  86           * @brief 初始化RAM
+  87           * @param None
+  88           * @retval None
+  89           * @note   系统初始化设置，包括从短路中恢复数据
+  90           * @warning 
+  91           */
+  92          void Ram_Init(void)
+  93          {
+  94   1        // sleeptime=SleepDelayCnt_MAX;
+  95   1        // PWM_ALL_Off();
+  96   1        // F_HEAT_ON=0;
+  97   1        // HeatStep=HEAT_STEP_OFF;
+  98   1        
+  99   1        // Read_1V2_mV();
+ 100   1      
+ 101   1        // // Test_RGB_Cnt=0;
+ 102   1        
+ 103   1          // /* 从短路中恢复数据 */
+ 104   1        // Short_Reset_Flag&=0x0000ffff;
+ 105   1        // if(Short_Reset_Flag==Reset_Value_Short)
+ 106   1        // {
+ 107   1        //  Short_Reset_Flag=(uint32_t)(Reset_Value_Normal);
+ 108   1      
+ 109   1        //  Data_Download_Short();
+ 110   1      
+ 111   1        //  Goto_Short_Set();
+ 112   1      
+C51 COMPILER V9.54   MAIN                                                                  01/24/2026 17:58:45 PAGE 3   
+
+ 113   1        //  F_POWERUP_LEVEL_ACT=1;
+ 114   1        // }
+ 115   1        // else
+ 116   1        {
+ 117   2          Out_Mode=OUT_MODE_POWER;
+ 118   2          
+ 119   2          F_DEVICE_ON_OFF=DEVICE_ON;
+ 120   2          
+ 121   2          F_DISCREET_IN=0;
+ 122   2      
+ 123   2          F_POWERUP_LEVEL_ACT=0;
+ 124   2          
+ 125   2          F_BAT_UPDATE_OFF=1;
+ 126   2      
+ 127   2          // Dis_Index_Set(Dis_Index_PowerUp,WorkTime_10mS_Cnt_SET_S(2));
+ 128   2        }
+ 129   1      }
+
+C51 COMPILATION COMPLETE.  1 WARNING(S),  1 ERROR(S)

@@ -77,7 +77,7 @@ int main(void)
 
   APP_ConfigKEY();
 
-//  APP_IwdgConfig();     // 调试时关闭
+  APP_IwdgConfig();     // 调试时关闭
 
   my_main();
 

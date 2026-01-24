@@ -1,0 +1,1 @@
+"..\mycode\bat_management.c" OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Drivers;..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\bat_management.lst) TABS (2) OBJECT(.\Objects\bat_management.obj)

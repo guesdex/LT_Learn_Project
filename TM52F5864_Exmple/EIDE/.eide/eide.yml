@@ -1,0 +1,80 @@
+version: "4.1"
+name: main
+type: C51
+deviceName: null
+packDir: null
+srcDirs: []
+virtualFolder:
+  name: <virtual_root>
+  files: []
+  folders:
+    - name: Common
+      files:
+        - path: ../Project/STARTUP_TENX52.A51
+        - path: ../../Learn_project/TM52F5864_Exmple/Drivers/INTRINS.H
+        - path: ../../Learn_project/TM52F5864_Exmple/Drivers/REGtenxTM52F5864.h
+        - path: ../../Learn_project/TM52F5864_Exmple/Drivers/TM52F5864_sfr_config.h
+      folders: []
+    - name: HAL
+      files:
+        - path: ../../Learn_project/TM52F5864_Exmple/Drivers/TM52F5864_bsp.c
+        - path: ../../Learn_project/TM52F5864_Exmple/Drivers/TM52F5864_bsp.h
+      folders: []
+    - name: BSP
+      files:
+        - path: ../mycode/sys_delay.c
+        - path: ../mycode/sys_delay.h
+        - path: ../mycode/bsp_usart.c
+        - path: ../mycode/bsp_usart.h
+        - path: ../mycode/bsp_timer.c
+        - path: ../mycode/bsp_timer.h
+        - path: ../mycode/bsp_adc.c
+        - path: ../mycode/bsp_adc.h
+        - path: ../mycode/bsp_gpio.c
+        - path: ../mycode/bsp_gpio.h
+        - path: ../mycode/bsp_iwdg.h
+        - path: ../mycode/bsp_iwdg.c
+      folders: []
+    - name: App
+      files:
+        - path: ../Project/main.c
+      folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: d4d3f14b1ca1290990b7afb94eff13ac
+targets:
+  Project:
+    cppPreprocessAttrs:
+      defineList: []
+      incList:
+        - ../../../Soft/Keil_v5/C51/INC/tenx
+        - ../../../Drivers
+        - ../mycode
+        - ../Project
+      libList: []
+    excludeList: []
+    toolchain: Keil_C51
+    toolchainConfigMap:
+      Keil_C51:
+        options:
+          version: 2
+          afterBuildTasks: []
+          asm-compiler: {}
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            optimization-level: level-8
+            optimization-type: SPEED
+          global:
+            ram-mode: SMALL
+            rom-mode: LARGE
+          linker:
+            misc-controls: ""
+            output-format: elf
+            remove-unused: true
+    uploadConfigMap:
+      Custom:
+        bin: ""
+        commandLine: ""
+        eraseChipCommand: ""
+    uploader: Custom

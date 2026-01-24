@@ -1,0 +1,262 @@
+C51 COMPILER V9.54   POWER_VOLTAGE_LIB                                                     01/23/2026 15:09:23 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE POWER_VOLTAGE_LIB
+OBJECT MODULE PLACED IN .\Objects\Power_Voltage_Lib.obj
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\Power_Voltage_Lib.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..
+                    -\Drivers;..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\Power_Voltage_Lib.lst) TABS(2) OBJECT(.\Objects\Power
+                    -_Voltage_Lib.obj)
+
+line level    source
+
+   1          #include "main.h"
+   2          #include "bsp_adc.h"
+   3          #include "Power_Voltage_Lib.h"
+   4          
+   5          
+   6          
+   7          /**
+   8           * @brief     计算电池电压（mV）
+   9           * @param     ADC_V：参考电压的ADC转换值
+  10           * @retval    电池电压（mV）
+  11           * @note   
+  12           * @warning 
+  13           */
+  14          uint16_t Bat_Voltage_mV_Calculate(uint16_t ADC_V)
+  15          {
+  16   1      uint32_t buff;
+  17   1      
+  18   1        buff=AD_MAX_Vref;
+  19   1        buff/=ADC_V;
+  20   1        return (uint16_t)(buff);
+  21   1      }
+  22          
+  23          
+  24          /**
+  25           * @brief     计算电压（mV）
+  26           * @param     AD_Ref：参考电压的ADC转换值
+  27           * @param     AD_Voltage：目标电压的ADC转换值
+  28           * @retval    目标电压（mV）
+  29           * @note        目标电压 = 参考电压*目标电压ADC值/参考电压ADC值
+  30           * @warning     这个函数计算是基于参考电压必须是1.2V
+  31           */
+  32          uint16_t Voltage_mV_Calculate(uint16_t AD_Ref, uint16_t AD_Voltage)
+  33          {
+  34   1      uint32_t buff;
+  35   1        /*
+  36   1        AD_Ref=AD_Vdd*(Vref/Vdd)
+  37   1        AD_Voltage=AD_Vdd*(Vtarget/Vdd)
+  38   1        ==>AD_Ref/AD_Voltage=Vref/Vtarget
+  39   1        ==>Vtarget=AD_Voltage*Vref/AD_Ref
+  40   1        */
+  41   1        buff=Vref_mV;
+  42   1        buff*=AD_Voltage;
+  43   1        buff/=AD_Ref;
+  44   1        return (uint16_t)(buff);
+  45   1      }
+  46          
+  47          
+  48          /**
+  49           * @brief     计算电压（mV）
+  50           * @param     AD_Ref：参考电压的ADC转换值
+  51           * @param     AD_Voltage：目标电压的ADC转换值
+  52           * @param     Vref_mV_：参考电压，单位mV
+  53           * @retval    目标电压（mV）
+C51 COMPILER V9.54   POWER_VOLTAGE_LIB                                                     01/23/2026 15:09:23 PAGE 2   
+
+  54           * @note        目标电压 = 参考电压*目标电压ADC值/参考电压ADC值
+  55           * @warning     该函数可以选择参考电压
+  56           */
+  57          uint16_t Voltage_mV_Calculate_1(uint16_t AD_Ref, uint16_t AD_Voltage, uint16_t Vref_mV_)
+  58          {
+  59   1      uint32_t buff;
+  60   1        /*
+  61   1        AD_Ref=AD_Vdd*(Vref/Vdd)
+  62   1        AD_Voltage=AD_Vdd*(Vtarget/Vdd)
+  63   1        ==>AD_Ref/AD_Voltage=Vref/Vtarget
+  64   1        ==>Vtarget=AD_Voltage*Vref/AD_Ref
+  65   1        */
+  66   1        buff=Vref_mV_;
+  67   1        buff*=AD_Voltage;
+  68   1        buff/=AD_Ref;
+  69   1        return (uint16_t)(buff);
+  70   1      }
+  71          
+  72          
+  73          /**
+  74           * @brief     计算负载电阻（mR）
+  75           * @param     ADC_R：负载电阻的ADC转换值
+  76           * @retval    负载电阻（mR）
+  77           * @note        负载电阻 = 参考电阻*负载电阻ADC值/(4096-负载电阻ADC值)
+  78           * @warning 
+  79           */
+  80          uint16_t Load_mR_Calculate(uint16_t ADC_R)
+  81          {
+  82   1      uint32_t buff;
+  83   1        /*
+  84   1        AD=4096*R/(R+R_REF)
+  85   1        ==> R=AD*R_REF/(4096-AD)
+  86   1        */
+  87   1        //if(ADC_R==0x0fff)
+  88   1        //  return 0xffff;
+  89   1        buff=0;
+  90   1        buff = ADC_R;
+  91   1        buff *= R_ref_mR;
+  92   1        buff/=AD_MAX_-ADC_R;
+  93   1      
+  94   1        return (uint16_t)(buff);
+  95   1      }
+  96          
+  97          
+  98          /**
+  99           * @brief     计算最大功率（mW）
+ 100           * @param     _mV：电压（mV）
+ 101           * @param     _mR：负载电阻（mR）
+ 102           * @retval    最大功率（mW）
+ 103           * @note        最大功率 = 电压*电压/负载电阻
+ 104           * @warning 
+ 105           */
+ 106          uint16_t Power_mW_Max_Calculate(uint16_t _mV, uint16_t _mR)
+ 107          {
+ 108   1      uint32_t buff;
+ 109   1      
+ 110   1        /*
+ 111   1        P=U*U/R
+ 112   1        */
+ 113   1        buff=0;
+ 114   1        buff=_mV;
+ 115   1        buff *= _mV;
+C51 COMPILER V9.54   POWER_VOLTAGE_LIB                                                     01/23/2026 15:09:23 PAGE 3   
+
+ 116   1        buff/=_mR;
+ 117   1      
+ 118   1        return (uint16_t)(buff);
+ 119   1      }
+ 120          
+ 121          
+ 122          /**
+ 123           * @brief     计算最大功率（mW）
+ 124           * @param     ADC_V：电压的ADC转换值
+ 125           * @param     ADC_R：负载电阻的ADC转换值
+ 126           * @retval    最大功率（mW）
+ 127           * @note        最大功率 = 电压*电压/负载电阻
+ 128           * @warning 
+ 129           */
+ 130          uint16_t Power_mW_Max_Calculate_ADC(uint16_t ADC_V, uint16_t ADC_R)
+ 131          {
+ 132   1      uint32_t buff;
+ 133   1      uint32_t buff1;
+ 134   1      
+ 135   1        buff=AD_MAX_Vref;//4195200;//4096*1200;//
+ 136   1        buff/=ADC_V;//(uint16_t)(ADCxConvertedDatas[1]);//
+ 137   1      
+ 138   1        buff1=0;
+ 139   1        buff1 = ADC_R;
+ 140   1        buff1 *= R_ref_mR;
+ 141   1        buff1/=AD_MAX_-ADC_R;
+ 142   1        /*
+ 143   1        P=U*U/R
+ 144   1        */
+ 145   1        //buff=_mV*_mV;
+ 146   1        //buff/=_mR;
+ 147   1        buff*=buff;
+ 148   1        buff/=buff1;
+ 149   1      
+ 150   1        return (uint16_t)(buff);
+ 151   1      }
+ 152          
+ 153          
+ 154          /**
+ 155           * @brief     计算PWM占空比
+ 156           * @param     Target_Power_mW：目标功率（mW）
+ 157           * @param     Max_Power_mW：最大功率（mW）
+ 158           * @param     Max_Duty：最大占空比
+ 159           * @retval    PWM占空比
+ 160           * @note        PWM占空比 = 目标功率/最大功率*最大占空比
+ 161           * @warning 
+ 162           */
+ 163          uint16_t PWM_Duty_Calculate(uint16_t Target_Power_mW, uint16_t Max_Power_mW, uint16_t Max_Duty)
+ 164          {
+ 165   1      uint32_t buff;
+ 166   1      
+ 167   1        buff=0;
+ 168   1        buff=Target_Power_mW;
+ 169   1        buff*=Max_Duty;
+ 170   1        buff/=Max_Power_mW;
+ 171   1        if(buff>Max_Duty)
+ 172   1          buff=Max_Duty;
+ 173   1      
+ 174   1        return (uint16_t)(buff);
+ 175   1      }
+ 176          
+ 177          
+C51 COMPILER V9.54   POWER_VOLTAGE_LIB                                                     01/23/2026 15:09:23 PAGE 4   
+
+ 178          /**
+ 179           * @brief     计算PWM占空比（电压平均值）
+ 180           * @param     Target_Voltage_mV：目标电压（mV）
+ 181           * @param     Max_Voltage_mV：最大电压（mV），一般来说是电池电压，实际中需要计算�
+             -�来的变化的电池电压
+ 182           * @param     Max_Duty：最大占空比
+ 183           * @retval    PWM占空比（电压平均值）
+ 184           * @note        PWM占空比（电压平均值） = 目标电压/最大电压*最大占空比
+ 185           * @warning 
+ 186           */
+ 187          uint16_t PWM_Duty_Calculate_V_Avg(uint16_t Target_Voltage_mV, uint16_t Max_Voltage_mV, uint16_t Max_Duty)
+ 188          {
+ 189   1      uint32_t buff;
+ 190   1      
+ 191   1        buff=0;
+ 192   1        buff=Target_Voltage_mV;
+ 193   1        buff*=Max_Duty;
+ 194   1        buff/=Max_Voltage_mV;
+ 195   1        if(buff>Max_Duty)
+ 196   1          buff=Max_Duty;
+ 197   1      
+ 198   1        return (uint16_t)(buff);
+ 199   1      }
+ 200          
+ 201          
+ 202          /**
+ 203           * @brief     计算PWM占空比（电压RMS值，均方根）
+ 204           * @param     Target_Voltage_mV：目标电压（mV）
+ 205           * @param     Max_Voltage_mV：最大电压（mV）
+ 206           * @param     Max_Duty：最大占空比
+ 207           * @retval    PWM占空比（电压RMS值）
+ 208           * @note        PWM占空比（电压RMS值） = 目标电压（RMS值）/最大电压（RMS值）*最大�
+             -��空比
+ 209           * @warning 
+ 210           */
+ 211          uint16_t PWM_Duty_Calculate_V_RMS(uint16_t Target_Voltage_mV, uint16_t Max_Voltage_mV, uint16_t Max_Duty)
+ 212          {
+ 213   1      uint32_t buff;
+ 214   1      
+ 215   1        buff=0;
+ 216   1        buff=Target_Voltage_mV;
+ 217   1        buff*=buff;
+ 218   1        buff/=Max_Voltage_mV;
+ 219   1        buff*=Max_Duty;
+ 220   1        buff/=Max_Voltage_mV;
+ 221   1        if(buff>Max_Duty)
+ 222   1          buff=Max_Duty;
+ 223   1      
+ 224   1        return (uint16_t)(buff);
+ 225   1      }
+ 226          
+ 227          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    935    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      60
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+C51 COMPILER V9.54   POWER_VOLTAGE_LIB                                                     01/23/2026 15:09:23 PAGE 5   
+
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

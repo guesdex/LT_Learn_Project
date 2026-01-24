@@ -139,7 +139,7 @@ uint16_t buffad;
 
 
 
-
+volatile uint16_t Bat_Voltage_mV_Static_Delay;             // 电源电压的实际电压值（mV），用于上电时的初始电量检测
 /**
  * @brief   	根据电源电压计算电池电量等级
  * @param   	AD_reference：电源电压的AD转换值
@@ -153,6 +153,7 @@ uint8_t i;
 uint16_t buff;
 
 	buff=Voltage_mV_Calculate_1(AD_reference, AD_MAX_, _Vref_mV);
+	// Bat_Voltage_mV_Static_Delay = buff;
 	for(i=0;i<BAT_Level_MAX;i++)
 	{
 		if(buff<BAT_PERCENT_TAB_DISCHARGE_mV[i])//BAT_PERCENT_TAB_CHARGE[i])

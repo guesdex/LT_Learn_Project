@@ -9,6 +9,7 @@ _mainFlag flag_3;
 
 
 uint16_t adc_value;
+uint16_t time_cnt;
 
 void Dis_All_Set(uint8_t disbuff);
 void test(void);
@@ -29,6 +30,7 @@ void my_main()
 
         if(F_TIME_10MS)
         {
+            time_cnt++;
             AD_1V2_Function();
             Charge_Funtion();
             DisplayFunction();
@@ -38,6 +40,8 @@ void my_main()
             Sleep_Function();
             
             BAT_Level_Detect();
+            // BAT_Level = 55;
+            // test();
 
         }
         Heat_Function();
@@ -66,22 +70,28 @@ void Dis_Device_Off(void);
 
 extern uint8_t Out_Mode;
 extern uint8_t smoke_test_flag;
+extern volatile uint16_t Bat_Voltage_mV_Static_Delay;
 void test(void)
 {
     data1 = 23;
-    // data2 = smoke_test_flag;
-    // data3 = Heat_PWM_Duty;
-    // data4 = F_HEAT_ON;;  
-    // data7 = Buff_mV_1/256;
+    data2 = Bat_Voltage_mV_Static_Delay/256;
+    data3 = Bat_Voltage_mV_Static_Delay%256;
+    data4 = Bat_Voltage_mV_Static / 256;  
+    data7 = Bat_Voltage_mV_Static % 256;
     // data8 = Buff_mV_1%256;
-    if(F_DEVICE_ON_OFF == DEVICE_ON)
+    if(time_cnt >100)
     {
-            Dis_Device_On();
+        time_cnt=0;
+        my_uart_send_data(data1);
+        my_uart_send_data(data2);
+        my_uart_send_data(data3);
+        my_uart_send_data(data4);
+        my_uart_send_data(data5);
+        // my_uart_send_data(data6);
+        // my_uart_send_data(data7);
+        // my_uart_send_data(data8);
     }
-    else
-    {
-            Dis_Device_Off();
-    }
+
 }
 /**
  * @brief 初始化RAM

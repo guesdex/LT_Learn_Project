@@ -1,0 +1,112 @@
+C51 COMPILER V9.54   KEY                                                                   01/24/2026 17:58:45 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE KEY
+OBJECT MODULE PLACED IN .\Objects\key.obj
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\key.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers;..\my
+                    -code;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\key.lst) TABS(2) OBJECT(.\Objects\key.obj)
+
+line level    source
+
+   1          #include "main.h"
+   2          #include "prj.h"
+*** WARNING C317 IN LINE 41 OF ..\mycode\bsp_usart.h: attempt to redefine macro 'FRC_DIV'
+*** ERROR C141 IN LINE 55 OF ..\mycode\pwm_heat.h: syntax error near 'Out_Mode', expected ')'
+   3          
+   4          
+   5          void bsp_key_init(void)
+   6          {
+   7   1        SET_REG_BITS(P2MOD10,P21MOD,PIN_L_MODE_OD_IPU);         // key，P2.1
+   8   1        KEY = 1;
+   9   1      }
+  10          
+  11          
+  12          /*********************************************************************************************************
+             -***************************/
+  13          
+  14          uint8_t Presscnt=0;     // 按键按下次数
+  15          uint8_t Presstime=0;    // 按键记忆时间
+  16          uint8_t cnt=0;
+  17          
+  18          // uint32_t Short_Reset_Flag __attribute__ ((at(0x200005D0)));
+  19          uint16_t Preheat_Timecnt;
+  20          
+  21          
+  22          extern uint8_t smoke_test_flag;
+  23          
+  24          
+  25          void Key_Function(void)
+  26          { 
+  27   1        if(Dis_Index == Dis_Index_Device_On || Dis_Index == Dis_Index_Device_Off) return;
+  28   1      
+  29   1        if(Presstime)
+  30   1        {
+  31   2          Presstime--;
+  32   2          if(Presstime == 0)
+  33   2          {
+  34   3            if(F_KEY1_ACT == 0)
+  35   3            {
+  36   4              if(Presscnt == 1)
+  37   4              {
+  38   5                if(F_DEVICE_ON_OFF==DEVICE_ON)
+  39   5                {
+  40   6                  if(Dis_Index == Dis_Index_Swtich_On)
+  41   6                  {
+  42   7                    if(Out_Mode==OUT_MODE_NOR) Out_Mode = OUT_MODE_POWER;
+  43   7                    else Out_Mode = OUT_MODE_NOR;
+  44   7                    Dis_Index_Set(Dis_Index_Swtich_On,WorkTime_10mS_Cnt_SET_S(3));
+  45   7                  }
+  46   6                  else
+  47   6                  {
+  48   7                    Dis_Index_Set(Dis_Index_Device_On,WorkTime_10mS_Cnt_SET_S(1));
+  49   7                  }
+  50   6                }
+  51   5              }
+C51 COMPILER V9.54   KEY                                                                   01/24/2026 17:58:45 PAGE 2   
+
+  52   4              else if(Presscnt == 5)
+  53   4              {
+  54   5                F_DEVICE_ON_OFF ^= 1;
+  55   5                if(F_DEVICE_ON_OFF)
+  56   5                Dis_Index_Set(Dis_Index_Device_On,WorkTime_10mS_Cnt_SET_S(1));
+  57   5                else
+  58   5                Dis_Index_Set(Dis_Index_Device_Off,WorkTime_10mS_Cnt_SET_S(1));
+  59   5              }
+  60   4            }
+  61   3      
+  62   3          }
+  63   2      
+  64   2        }
+  65   1        else Presscnt = 0;
+  66   1      
+  67   1      
+  68   1        /* 按键检测 */
+  69   1        if(KEY == 0)
+  70   1        {
+  71   2          if(cnt<3)cnt++;
+  72   2          else
+  73   2          {
+  74   3            if(F_KEY1_ACT == 0)
+  75   3            {
+  76   4              F_KEY1_ACT = 1;
+  77   4              Presscnt++;
+  78   4              Presstime = Time_10mS_Cnt_SET_S(0.4);
+  79   4            }
+  80   3          }
+  81   2        }
+  82   1        else
+  83   1        {
+  84   2          if(cnt)cnt--;
+  85   2          else
+  86   2          {
+  87   3            if(F_KEY1_ACT == 1)
+  88   3            {
+  89   4              F_KEY1_ACT = 0;
+  90   4            }
+  91   3          }
+  92   2        }
+  93   1      }
+  94          
+  95          
+
+C51 COMPILATION COMPLETE.  1 WARNING(S),  1 ERROR(S)

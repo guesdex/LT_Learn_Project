@@ -1,0 +1,29 @@
+C51 COMPILER V9.54   FUNCTION                                                              01/24/2026 17:58:45 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE FUNCTION
+OBJECT MODULE PLACED IN .\Objects\function.obj
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\function.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers;
+                    -..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\function.lst) TABS(2) OBJECT(.\Objects\function.obj)
+
+line level    source
+
+   1          #include "main.h"
+   2          #include "prj.h"
+*** WARNING C317 IN LINE 41 OF ..\mycode\bsp_usart.h: attempt to redefine macro 'FRC_DIV'
+*** ERROR C141 IN LINE 55 OF ..\mycode\pwm_heat.h: syntax error near 'Out_Mode', expected ')'
+   3          
+   4          
+   5          
+   6          
+   7          _mainFlag flag_Time1;
+   8          _mainFlag flag_1;
+   9          _mainFlag flag_2;
+  10          _mainFlag flag_3;
+  11          
+  12          
+  13          
+  14          
+  15          
+
+C51 COMPILATION COMPLETE.  1 WARNING(S),  1 ERROR(S)

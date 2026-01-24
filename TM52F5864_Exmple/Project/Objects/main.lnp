@@ -1,0 +1,16 @@
+".\Objects\STARTUP_TENX52.obj",
+".\Objects\TM52F5864_bsp.obj",
+".\Objects\bsp_timer.obj",
+".\Objects\bsp_adc.obj",
+".\Objects\bsp_gpio.obj",
+".\Objects\bsp_iwdg.obj",
+".\Objects\bsp_led.obj",
+".\Objects\main.obj",
+".\Objects\function.obj",
+".\Objects\display.obj",
+".\Objects\key.obj",
+".\Objects\Power_Voltage_Lib.obj" 
+TO ".\Objects\main" 
+PRINT(".\Listings\main.m51") RAMSIZE(256) 
+CODE( 0x00-0x32,0x3B-0x2CFF,0x3000-0x3FEF )
+XDATA( 0xFD00-0xFFFF )

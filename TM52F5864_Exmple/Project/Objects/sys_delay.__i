@@ -1,0 +1,1 @@
+"..\mycode\sys_delay.c" OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Drivers;..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\sys_delay.lst) TABS (2) OBJECT(.\Objects\sys_delay.obj)

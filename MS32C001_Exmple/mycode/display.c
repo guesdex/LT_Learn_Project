@@ -757,7 +757,10 @@ void DisplayFunction(void)
         break;
         case Dis_Index_PowerUp:
         {
-            Dis_PowerUp();
+				if(Dis_TimeCnt>8)
+					Dis_PowerUp();
+				else
+					Dis_All_Set(0x00);          // 在测电源电压来显示电量之前，需要将屏幕关闭，不然测得电源电压会偏低
             if(Dis_TimeCnt==0)
 			{
 				Dis_Index_Set(Dis_Index_OFF,WorkTime_10mS_Cnt_SET_S(0.1));        // 显示清零

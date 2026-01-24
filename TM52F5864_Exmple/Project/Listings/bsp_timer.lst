@@ -1,0 +1,173 @@
+C51 COMPILER V9.54   BSP_TIMER                                                             01/24/2026 17:58:44 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE BSP_TIMER
+OBJECT MODULE PLACED IN .\Objects\bsp_timer.obj
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_timer.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers
+                    -;..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\bsp_timer.lst) TABS(2) OBJECT(.\Objects\bsp_timer.obj)
+
+line level    source
+
+   1          #include "bsp_timer.h"
+   2          #include "main.h"
+   3          #include "prj.h"
+*** WARNING C317 IN LINE 41 OF ..\mycode\bsp_usart.h: attempt to redefine macro 'FRC_DIV'
+*** ERROR C141 IN LINE 55 OF ..\mycode\pwm_heat.h: syntax error near 'Out_Mode', expected ')'
+   4          
+   5          /* 快时钟系统主频为 16.5888M/2 = 8.2944M
+   6           * 分给定时器的时钟频率为8.2944MM/2 = 4.1472
+   7           */
+   8          /*
+   9          系统频率设置为二分频
+  10          */
+  11          
+  12          uint8_t time_cnt_1ms = 0;
+  13          uint8_t time_cnt_2ms = 0;
+  14          uint8_t time_cnt_10ms = 0;
+  15          
+  16          uint16_t time_test_cnt = 0;
+  17          
+  18          /**
+  19           * @brief 定时器初始化
+  20           * @param None
+  21           * @retval None
+  22           * @note    定时器0初始化，用于生成50us中断
+  23           * @warning 该芯片定时器时钟是系统主频的1/2
+  24           */
+  25          void bsp_timer0_init(void)
+  26          {
+  27   1          // SET_REG_BITS(TMOD, TMOD1, 1);              
+  28   1          TMOD = (TMOD & ~TMOD_TMOD0_MASK) | 1 << TMOD_TMOD0_POS;       // Timer0 模式选择定时器模式，
+             -16位定时器模式
+  29   1        TMOD = (TMOD & ~TMOD_CT0N_MASK) | 0 << TMOD_CT0N_POS;         // Timer0 计数器/定时器选择位，0:
+             - 定时器模式
+  30   1          
+  31   1          TH0 = (TIME_RELOAD_50US) / 256;                                       // 50US
+  32   1          TL0 = (TIME_RELOAD_50US) % 256;
+  33   1          
+  34   1          TR0 = 1;                                                         // TIMER0 运行
+  35   1          ET0 = 1;                                                         // TIMER0使能
+  36   1      }
+  37          
+  38          
+  39          /**
+  40           * @brief 定时器1初始化
+  41           * @param None
+  42           * @retval None
+  43           * @note    定时器1初始化，用于生成50us中断
+  44           * @warning 该芯片定时器时钟是系统主频的1/2
+  45           */
+  46          void bsp_timer1_init(void)
+  47          {
+  48   1        SET_REG_BITS(TMOD, TMOD1, 1);       // Timer1模式选择 16位定时器  0：8 位定时器/计数器(T
+             -H1)和 5 位预分频器(TL1)；       1：16 位定时器/计数器； 
+  49   1        // 2：8 位自动重载定时器/计数器(TL1) ；            3：Timer1 停止                      
+C51 COMPILER V9.54   BSP_TIMER                                                             01/24/2026 17:58:44 PAGE 2   
+
+  50   1        
+  51   1        TH1 = (TIME_RELOAD_50US) / 256;                                       // 50US
+  52   1        TL1 = (TIME_RELOAD_50US) % 256;
+  53   1        
+  54   1        TR1 = 1;                                                         // TIMER1 运行
+  55   1        ET1 = 1;                                                         // TIMER1使能
+  56   1      }
+  57          
+  58          
+  59          
+  60          void bsp_timer2_init(void)
+  61          {
+  62   1          TR2         = 0;                //timer2 stop
+  63   1          ET2         = 0;                //timer2 interrupt disable
+  64   1          TF2         = 0;                //clear interrupt flag
+  65   1          EXF2        = 0;                //clear interrupt flag
+  66   1      
+  67   1          T2CON       &= 0x30;                                                                                  
+             -              
+  68   1          RCP2H = TH2 = (TIME_RELOAD_50US) / 256;
+  69   1          RCP2L = TL2 = (TIME_RELOAD_50US) % 256;
+  70   1      
+  71   1          ET2 = 1;                        //timer2 interrupt enable
+  72   1          TR2 = 1;                        //timer2 running
+  73   1      }
+  74          
+  75          
+  76          
+  77          /**
+  78           * @brief 定时器0中断服务函数
+  79           * @param None
+  80           * @retval None
+  81           * @note
+  82           * @warning
+  83           */
+  84          void timer0_int() interrupt 1
+  85          {
+  86   1        //不需要清标志位，mcu进入中断时自动清除
+  87   1          TH0 = (TIME_RELOAD_50US) / 256;                                       
+  88   1          TL0 = (TIME_RELOAD_50US) % 256;
+  89   1      }
+  90          
+  91          
+  92          /**
+  93           * @brief 定时器1中断服务函数
+  94           * @param None
+  95           * @retval None
+  96           * @note
+  97           * @warning
+  98           */
+  99          void timer1_int() interrupt 3
+ 100          {
+ 101   1          //不需要清标志位，mcu进入中断时自动清除
+ 102   1          TH1 = (TIME_RELOAD_50US) / 256;            
+ 103   1          TL1 = (TIME_RELOAD_50US) % 256;
+ 104   1      }
+ 105          
+ 106          
+ 107          
+ 108          
+ 109          /**
+ 110           * @brief 定时器2中断服务函数
+C51 COMPILER V9.54   BSP_TIMER                                                             01/24/2026 17:58:44 PAGE 3   
+
+ 111           * @param None
+ 112           * @retval None
+ 113           * @note
+ 114           * @warning
+ 115           */
+ 116          void timer2_int() interrupt 5
+ 117          {
+ 118   1          if(TF2)
+ 119   1          {
+ 120   2              TF2 = 0;
+ 121   2              // My_Uart_TimerInt_Tx_Drv();
+ 122   2              LED_Drv();
+ 123   2      
+ 124   2              if(time_cnt_1ms<0xff) time_cnt_1ms++;
+ 125   2              if(time_cnt_2ms<0xff) time_cnt_2ms++;
+ 126   2              if(time_cnt_10ms<0xff) time_cnt_10ms++;
+ 127   2          }
+ 128   1      }
+ 129          
+ 130          
+ 131          
+ 132          /**
+ 133           * @brief  设置并清除时间标志位
+ 134           * @param  None
+ 135           * @retval None
+ 136           * @note   1ms标志位：20次中断为1ms，2ms标志位：40次中断为1ms，10ms标志位：200次中
+             -断为1ms
+ 137           * @warning 
+ 138           */
+ 139          void Time_Set_and_Clear(void)
+ 140          {
+ 141   1          F_TIME_1MS=0;
+ 142   1          F_TIME_2MS=0;
+ 143   1          F_TIME_10MS=0;
+ 144   1          if(time_cnt_1ms>=20) time_cnt_1ms=0, F_TIME_1MS = 1;
+ 145   1          if(time_cnt_2ms>=40) time_cnt_2ms=0, F_TIME_2MS = 1;
+ 146   1          if(time_cnt_10ms>=200) time_cnt_10ms=0, F_TIME_10MS = 1;
+ 147   1      }
+ 148          
+ 149          
+ 150          
+
+C51 COMPILATION COMPLETE.  1 WARNING(S),  1 ERROR(S)
