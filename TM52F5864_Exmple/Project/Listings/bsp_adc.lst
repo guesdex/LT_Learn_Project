@@ -1,10 +1,11 @@
-C51 COMPILER V9.54   BSP_ADC                                                               01/24/2026 10:49:27 PAGE 1   
+C51 COMPILER V9.54   BSP_ADC                                                               01/30/2026 13:46:08 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE BSP_ADC
 OBJECT MODULE PLACED IN .\Objects\bsp_adc.obj
-COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_adc.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers;.
-                    -.\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\bsp_adc.lst) TABS(2) OBJECT(.\Objects\bsp_adc.obj)
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_adc.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Dri
+                    -vers;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\bsp_adc.lst) T
+                    -ABS(2) OBJECT(.\Objects\bsp_adc.obj)
 
 line level    source
 
@@ -13,57 +14,114 @@ line level    source
    3          
    4          
    5          
-   6          
-   7          void bsp_adc_init(void)
-   8          {
-   9   1          //选择不同的分频数
-  10   1          OPTION = (OPTION&~OPTION_ADCKS_MASK)|ADCKS_sys_8;          // adc分频8
-  11   1          SET_ADVREFS_VBG1;                                            // ADC参考电压选择 VBG1，默认2.0
-             -V
-  12   1      
-  13   1          //IO配置成ADC模式
-  14   1          SET_REG_BITS(P2MOD10,P20MOD,PIN_L_MODE_ADC);        // P2.0 配置为ADC模式
-  15   1          SET_REG_BITS(P1MOD54,P15MOD,PIN_H_MODE_ADC);        // P1.5 配置为ADC模式
-  16   1      }
-  17          
-  18          
-  19          
-  20          unsigned int adc_get_value(unsigned char channel)  
-  21          {                             
-  22   1          unsigned int  adc_temp = 0;
-  23   1          unsigned char temp=0;
-  24   1          unsigned int  temph=0;
-  25   1          unsigned int  templ=0; 
-  26   1      
-  27   1          temp  =  ADCHSEL&~ADCHS_ADCHS_MASK;
-  28   1          ADCHSEL =  temp | (channel<<ADCHS_ADCHS_POS) ;  //ADC通道选择
-  29   1      
-  30   1          ADSOC = 1;                 //启动ADC转换
-  31   1      
-  32   1          while(ADSOC);           
-  33   1      
-  34   1          templ = ADCDL;             // ADC数据位3~0
-  35   1          temph = ADCDH;             // ADC数据位11~4
-  36   1      
-  37   1          adc_temp  = (temph<<4) &0xff0;
-  38   1          adc_temp |= (templ>>4);
-  39   1      
-  40   1          return adc_temp ; 
-  41   1      }
-  42          
-  43          
+   6          /**
+   7           * @brief  ADC初始化函数
+   8           * @param  None
+   9           * @retval None
+  10           * @note   None
+  11           * @warning 
+  12           */
+  13          void bsp_adc_init(void)
+  14          {
+  15   1          //选择不同的分频数
+  16   1        OPTION &= ADCKS_Mask;   // 清除ADC_CLK位
+  17   1        OPTION |= ADCKS_sys_8;    // ADC_CLK = FSYSCLK/8
+  18   1        ADCVERFS_VCC;       // ADC参考电压选择VCC
+  19   1        ADCHSEL &= VBG_Mask;    // 清除ADCHSEL位
+  20   1        ADCHSEL |= VBG_00;      // VBG = 1.18V
+  21   1        VBG_NORMAL;         // 将P3.2引脚配置为普通IO，而非VBG输出引脚
+  22   1          // //IO配置成ADC模式
+  23   1        P2MOD10 = P2MOD10 & 0xF0 | PIN_L_MODE_ADC;  // P2.0 配置为ADC模式
+  24   1        P1MOD54 = P1MOD54 & 0x0F | PIN_H_MODE_ADC;  // P1.5 配置为ADC模式
+  25   1      }
+  26          
+  27          
+  28          /**
+  29           * @brief     ADC采样函数
+  30           * @param     ADC_CHx：ADC通道号
+  31           * @param     Filter：是否滤波，1：滤波，0：不滤波
+  32           * @retval    Value：采样值
+  33           */
+  34          unsigned int  ADC_Sample(unsigned char ADC_CHx,unsigned char Filter)
+  35          {
+  36   1        unsigned int   Value = 0,Value_Min = 4096,Value_Max = 0,Value_Sum = 0;
+  37   1        unsigned char  i_max = 0;
+  38   1      
+  39   1        ADCHSEL &= 0x07;  //选择ADC转换通道 
+  40   1        ADCHSEL |= (ADC_CHx<<3);
+  41   1      
+  42   1        while(1)
+  43   1        {
+  44   2          ADSOC   = 1;  // Each times ADC start trig signal 
+  45   2          while(ADSOC);   //等待转换完成
+  46   2          Value = ADCDH;
+  47   2          Value <<= 4;
+  48   2          Value  |= (ADCDL>>4);
+  49   2      
+  50   2          if(Value<Value_Min)   Value_Min = Value;
+  51   2          if(Value>=Value_Max)  Value_Max = Value;
+  52   2          Value_Sum += Value;
+  53   2          
+C51 COMPILER V9.54   BSP_ADC                                                               01/30/2026 13:46:08 PAGE 2   
+
+  54   2          if(Filter)
+  55   2          {
+  56   3            i_max++;
+  57   3            if(i_max >= 4)  break;
+  58   3          }
+  59   2          else  break;  
+  60   2        }
+  61   1      
+  62   1        if(Filter)  Value = (Value_Sum-Value_Min-Value_Max)>>1;
+  63   1      
+  64   1        return  Value;
+  65   1      }
+  66          
+C51 COMPILER V9.54   BSP_ADC                                                               01/30/2026 13:46:08 PAGE 3   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
+P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
+P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
+P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
+IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
+_ADC_Sample. . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  ADC_CHx. . . . . . . . . . . . . . .  * REG *  DATA   U_CHAR   0007H  1
+  Filter . . . . . . . . . . . . . . .  * REG *  DATA   U_CHAR   0001H  1
+  Value. . . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0004H  2
+  Value_Min. . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0000H  2
+  Value_Max. . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0002H  2
+  Value_Sum. . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0004H  2
+  i_max. . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0006H  1
+IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
+AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
+AUX2 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F7H  1
+SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
+TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
+CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
+P2MOD10. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009EH  1
+P1MOD54. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009CH  1
+ADCDH. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00ABH  1
+ADCDL. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00AAH  1
+OPTION . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0094H  1
+bsp_adc_init . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
+ADSOC. . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00FCH  1
+ADCHSEL. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00AEH  1
+PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =    118    ----
+   CODE SIZE        =    213    ----
    CONSTANT SIZE    =   ----    ----
-   XDATA SIZE       =   ----    ----
+   XDATA SIZE       =   ----       7
    PDATA SIZE       =   ----    ----
    DATA SIZE        =   ----    ----
    IDATA SIZE       =   ----    ----
    BIT SIZE         =   ----    ----
-C51 COMPILER V9.54   BSP_ADC                                                               01/24/2026 10:49:27 PAGE 2   
-
 END OF MODULE INFORMATION.
 
 

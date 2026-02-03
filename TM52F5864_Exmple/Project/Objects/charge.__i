@@ -1,1 +1,1 @@
-"..\mycode\charge.c" OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Drivers;..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\charge.lst) TABS (2) OBJECT(.\Objects\charge.obj)
+"..\mycode\charge.c" LARGE OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Drivers;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\charge.lst) TABS (2) OBJECT(.\Objects\charge.obj)

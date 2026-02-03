@@ -1,10 +1,11 @@
-C51 COMPILER V9.54   BSP_IWDG                                                              01/23/2026 15:07:44 PAGE 1   
+C51 COMPILER V9.54   BSP_IWDG                                                              01/30/2026 13:46:08 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE BSP_IWDG
 OBJECT MODULE PLACED IN .\Objects\bsp_iwdg.obj
-COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_iwdg.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers;
-                    -..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\bsp_iwdg.lst) TABS(2) OBJECT(.\Objects\bsp_iwdg.obj)
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_iwdg.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Dr
+                    -ivers;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\bsp_iwdg.lst)
+                    - TABS(2) OBJECT(.\Objects\bsp_iwdg.obj)
 
 line level    source
 
@@ -23,23 +24,58 @@ line level    source
   13           * @brief 初始化看门狗定时器
   14           * @param 无
   15           * @retval 无
-  16           * @note   512ms的溢出时间
+  16           * @note   528ms的溢出时间
   17           * @warning 
   18           */
-  19          void bsp_iwdg_init(void)
+  19          void bsp_lvd_iwdg_init(void)
   20          {
-  21   1          WDTPSC0; //512ms
-  22   1      
-  23   1          AUX2 = (AUX2 & ~AUX2_WDTE_MASK) | (2 << AUX2_WDTE_POS);            
-  24   1          //0 disable； 2 enable WDT Enable in Fast/Slow, Disable in Idle/Stop MODE；   3 enable
-  25   1          CLRWDT = 1;                      //设置以清除看门狗定时器，
-  26   1      }
-  27          
-  28          
+  21   1        INTE1   &= ~LVDIE;  // 关闭欠压中断
+  22   1        INTFLG  &= ~LVDIF;  // 清除LVD中断标志
+  23   1        LVD_DISABLE;  // LVD Power Down：LVD Disable
+  24   1        LVDSEL_2510mV;  // LVD选择2.51V
+  25   1        LVDHYS_ENABLE;  // LVD电压迟滞使能
+  26   1        LVDDT_16T_DIV_FRC(10);  //LVD去抖动时间 10*TLVD
+  27   1        LVD_ENABLE;   // LVD Power Down：LVD Enable
+  28   1        LVD_DISABLE;  // LVD Power Down：LVD Disable
+  29   1        PDOWN_LVD_DISABLE;   //设置休眠低功耗模式下，禁用LVD
+  30   1      
+  31   1        // 初始化WDG
+  32   1        OPTION = (OPTION & 0xCF) | WDTPSC_00; // 528ms
+  33   1        WDT_RUN_FAST_DIS_ILDE;          // WDT Enable in Fast/Slow, Disable in Idle/Stop MODE
+  34   1        CLR_WDT;
+  35   1      }
+  36          
+  37          
+C51 COMPILER V9.54   BSP_IWDG                                                              01/30/2026 13:46:08 PAGE 2   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+LVDDT. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C4H  1
+P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
+P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
+P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
+P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
+IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
+bsp_lvd_iwdg_init. . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
+AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
+AUX2 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F7H  1
+SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
+TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
+CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
+INTFLG . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0095H  1
+LVDCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00E4H  1
+CLRWDT . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00FFH  1
+OPTION . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0094H  1
+INTE1. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A9H  1
+T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
+PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =     14    ----
+   CODE SIZE        =     52    ----
    CONSTANT SIZE    =   ----    ----
    XDATA SIZE       =   ----    ----
    PDATA SIZE       =   ----    ----

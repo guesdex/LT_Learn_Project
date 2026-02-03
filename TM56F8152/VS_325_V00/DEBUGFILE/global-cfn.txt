@@ -1,0 +1,5 @@
+*;D:\tianxiang\RD752\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c;3
+G;szTemp;const UINT;0;2;ffe;F
+G;t100us_cnt;BYTE;1;1;70;F
+G;t4ms_cnt;BYTE;1;1;71;F
+*;D:\tianxiang\RD752\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\TM56F8152S_bsp.c;3

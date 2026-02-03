@@ -1,0 +1,22 @@
+
+Memory Summary:
+    Program space        used    99h (   153) of  1000h words   (  3.7%)
+    Data space           used     9h (     9) of   150h bytes   (  2.7%)
+    EEPROM space         used     0h (     0) of   100h bytes   (  0.0%)
+    Configuration bits   used     0h (     0) of     2h words   (  0.0%)
+    ID Location space    used     0h (     0) of     4h bytes   (  0.0%)
+
+Compilation stage times:
+Preprocessor               0.11
+Parser                     0.12
+Code generator             1.27
+Assembler                  0.15
+Linker                     0.11
+Output file conversion     0.14
+Cross reference            0.05
+TOTAL                      1.95 secs
+
+Running this compiler in PRO mode, with Omniscient Code Generation enabled,
+produces code which is typically 40% smaller than in Lite mode.
+See http://microchip.htsoft.com/portal/pic_pro for more information.
+

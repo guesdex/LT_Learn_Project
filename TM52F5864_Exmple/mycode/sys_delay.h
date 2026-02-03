@@ -13,20 +13,28 @@
 
 
 /***************************** 2. 宏定义 ********************************************/
-/** 系统时钟频率 **/
-#define SYSCLK_FREQ 24000000
+//----------------------- 系统时钟SYSCLK设置相关寄存器 --------------------------
+#define	 SCKTYPE_SIRC		    CLKCON=(CLKCON&0x7F)
+#define	 SCKTYPE_SXT		    CLKCON=(CLKCON|0x80)    // P2.2 and P2.3
+#define	 SELFCK_SLOW		    CLKCON=(CLKCON&0xFB)
+#define	 SELFCK_FAST		    CLKCON=(CLKCON|0x04)
+#define  STPPCK_OPEN    	    CLKCON=(CLKCON|0x10)
+#define  STPPCK_OFF    	        CLKCON=(CLKCON&0xEF)
+#define	 STPFCK_OPEN		    CLKCON=(CLKCON|0x08)
+#define	 STPFCK_OFF		        CLKCON=(CLKCON&0xF7)
+#define	 STPSCK_OPEN		    CLKCON=(CLKCON|0x20)
+#define	 STPSCK_OFF		        CLKCON=(CLKCON&0xDF)
 
-// /** 时钟源选择 **/
-// #define SYSTICK_CLKSOURCE_HCLK_DIV8  (~((uint32_t)0x00000004))
-// #define SYSTICK_CLKSOURCE_HCLK       (((uint32_t)0x00000004))
+#define	 SYSCLOCK_DIV_16		CLKCON=(CLKCON&0xFC)
+#define	 SYSCLOCK_DIV_4		    CLKCON=(CLKCON&0xFC)|0x01
+#define	 SYSCLOCK_DIV_2		    CLKCON=(CLKCON&0xFC)|0x02
+#define	 SYSCLOCK_DIV_1		    CLKCON=(CLKCON|0x03)
 
-/** 最大延时时间ms **/
-#define DELAY_MAX_MS    50
-
-/** 是否通过系统定时器中断来计数 **/
-#define SYSTICK_INTERRUPTS_ENABLE 1
-
-
+#define delay_10nop() \
+	do{												\
+		_nop_();_nop_();_nop_();_nop_();_nop_();	 \
+		_nop_();_nop_();_nop_();_nop_();_nop_();	\
+	}while(0)
 /***************************** 3. 类型定义（typedef/枚举/结构体）**********************/
 
 
@@ -34,17 +42,10 @@
 
 
 /***************************** 5. 函数声明 ********************************************/
-uint8_t SysTick_Init(uint32_t sysclk_freq);
-void delay_ms(uint32_t ms);
-void delay_us(uint32_t us);
-uint32_t get_current_timestamp(void);
-uint64_t get_current_timestamp_us(void);
-
-void systick_delay_us(unsigned int nus);
-void systick_delay_ms(unsigned int nms);
-void systick_delay_s(unsigned int ns);
-
-void APP_uDelay(uint32_t Delay);
+void Delay_16nop(void);
+void bsp_clock_init();
+void bsp_delay_ms(unsigned int ms);
+void bsp_delay_100us(unsigned int us);
 
 #endif
 

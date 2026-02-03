@@ -1,0 +1,11 @@
+-src D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c 
+-src D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\TM56F8152S_bsp.c 
+-src D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\tenx_TM56F8152S.h 
+-src D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\TM56F8152S_bsp.h 
+-src D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\TM56F8152S_sfr_config.h 
+-f D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\main.sdb
+-f D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\main.sym
+-out_cfn D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\TM56F8152S.cfn
+-lst D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\main.lst
+-lst_start D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\startup.lst
+-out_scd D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\TM56F8152S.scd

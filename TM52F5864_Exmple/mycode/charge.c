@@ -18,7 +18,7 @@ uint8_t Dis_Charge_Step;		// 充电状态步骤
  */
 void Charge_In_Detect(void)
 {
-    static int8_t cnt;
+    static uint8_t cnt;
     if(USB_CON == 1)
     {
         if(cnt < 30)cnt++;
@@ -69,7 +69,6 @@ void Charge_Funtion(void)
         if(F_CHARGE_IN_ACT == 0)				// 刚插入后操作
         {
             F_CHARGE_IN_ACT = 1;
-
             if(F_DEVICE_ON_OFF==DEVICE_OFF)         // 上电可以开机
             {
                 F_DEVICE_ON_OFF = DEVICE_ON;
@@ -88,8 +87,9 @@ void Charge_Funtion(void)
         if(F_CHARGE_IN_ACT == 1)				// 充电头刚拔出后操作
         {
             F_CHARGE_IN_ACT = 0;
+			F_CHARGE_BREATH = 0;
             if(Dis_Index == Dis_Index_ChargerIn)
-            Dis_Index_Set(Dis_Index_ChargerOut,WorkTime_10mS_Cnt_SET_S(5));
+            Dis_Index_Set(Dis_Index_ChargerOut,WorkTime_10mS_Cnt_SET_S(1));
             Dis_Charge_Step = 0;
         }
         fullcnt = 0;
@@ -99,11 +99,8 @@ void Charge_Funtion(void)
 	if(F_CHARGE_IN_ACT)
 	{
 		i=0;
-		//if(PIN_CHG_CHRG==1)
-		//if(CHG_STATUS_Read()==1)
-		//if((CHG_STATUS_Read()==1)&&(BAT_Level>=(BAT_Level_MAX-1)))
+
 		if((CHARGE_STATUS==1)&&(Bat_Voltage_mV_Static>Voltage_V_To_mV(4.150)))       // 检测到充电完成且电池电压大于4.130V
-		//if((CHG_STATUS_Read()==1)&&(Bat_Voltage_Static_AD<AD_VCC_mV_TO_Vref(4135)))
 		{
 			i=1;
 		}

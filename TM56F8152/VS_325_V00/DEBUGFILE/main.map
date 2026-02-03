@@ -1,0 +1,271 @@
+HI-TECH Software C Compiler 
+
+Linker command line:
+
+--edf=C:\Program Files (x86)\HI-TECH Software\PICC\9.82\dat\en_msgs.txt -cs \
+  -h+DEBUGFILE\main.sym -z -Q16F883 -ol.obj \
+  -MD:\tianxiang\code\RD752\×ÊÁÏ\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\main.map \
+  -E1 -p_szTemp_text=FFEh -ACONST=00h-0FFhx16 \
+  -ACODE=00h-07FFh,0800h-0FFDh,0FFEh-0FFFh -ASTRCODE=00h-0FFFh \
+  -AENTRY=00h-0FFhx16 -ASTRING=00h-0FFhx16 -ABANK0=020h-06Fh \
+  -ABANK1=0A0h-0EFh -ABANK2=0120h-016Fh -ABANK3=01A0h-01EFh \
+  -ARAM=020h-06Fh,0A0h-0EFh,0120h-016Fh,01A0h-01EFh \
+  -AABS1=020h-07Fh,0A0h-0EFh,0120h-016Fh,01A0h-01EFh -ACOMMON=070h-07Fh \
+  -ASFR0=00h-01Fh -ASFR1=080h-09Fh -ASFR2=0100h-011Fh -ASFR3=0180h-019Fh \
+  -preset_vec=00h,intentry=04h,init,end_init -ppowerup=CODE -pfunctab=CODE \
+  -ACONFIG=01000h-01001h -pconfig=CONFIG -DCONFIG=2 -AIDLOC=01002h-01005h \
+  -pidloc=IDLOC -DIDLOC=2 -AEEDATA=00h-0FFh/02100h -peeprom_data=EEDATA \
+  -DEEDATA=2 -DCODE=2 -DSTRCODE=2 -DSTRING=2 -DCONST=2 -DENTRY=2 -k \
+  DEBUGFILE\startup.obj DEBUGFILE\main.obj 
+
+Object code version is 3.10
+
+Machine type is 16F883
+
+
+
+                Name                               Link     Load   Length Selector   Space Scale
+DEBUGFILE\startup.obj
+                end_init                             11       11        2        8       0
+                reset_vec                             0        0        2        0       0
+DEBUGFILE\main.obj
+                intentry                              4        4        D        8       0
+                text106                              13       13       30        8       0
+                text105                              79       79       11        8       0
+                text104                              8A       8A        A        8       0
+                text103                              5E       5E       1B        8       0
+                maintext                             43       43       1B        8       0
+                cstackCOMMON                         70       70        5       70       1
+                bssCOMMON                            75       75        2       70       1
+                cinit                                94       94        5        8       0
+                _szTemp_text                        FFE      FFE        2     1FFC       0
+
+TOTAL           Name                               Link     Load   Length     Space
+        CLASS   CONST          
+
+        CLASS   CODE           
+                end_init                             11       11        2         0
+                intentry                              4        4        D         0
+                reset_vec                             0        0        2         0
+                text106                              13       13       30         0
+                text105                              79       79       11         0
+                text104                              8A       8A        A         0
+                text103                              5E       5E       1B         0
+                maintext                             43       43       1B         0
+                cinit                                94       94        5         0
+                _szTemp_text                        FFE      FFE        2         0
+
+        CLASS   STRCODE        
+
+        CLASS   ENTRY          
+
+        CLASS   STRING         
+
+        CLASS   BANK0          
+
+        CLASS   BANK1          
+
+        CLASS   BANK2          
+
+        CLASS   BANK3          
+
+        CLASS   RAM            
+
+        CLASS   ABS1           
+                abs_s1                               7E       7E        2         1
+
+        CLASS   COMMON         
+                cstackCOMMON                         70       70        5         1
+                bssCOMMON                            75       75        2         1
+
+        CLASS   SFR0           
+
+        CLASS   SFR1           
+
+        CLASS   SFR2           
+
+        CLASS   SFR3           
+
+        CLASS   CONFIG         
+
+        CLASS   IDLOC          
+
+        CLASS   EEDATA         
+
+
+
+SEGMENTS        Name                           Load    Length   Top    Selector   Space  Class     Delta
+
+                reset_vec                      000000  000002  000002         0       0  CODE        2
+                intentry                       000004  000095  000099         8       0  CODE        2
+                cstackCOMMON                   000070  000007  000077        70       1  COMMON      1
+                _szTemp_text                   000FFE  000002  001000      1FFC       0  CODE        2
+
+
+UNUSED ADDRESS RANGES
+
+        Name                Unused          Largest block    Delta
+        BANK0            0020-006F             50           1
+        BANK1            00A0-00EF             50           1
+        BANK2            0120-016F             50           1
+        BANK3            01A0-01EF             50           1
+        CODE             0002-0003              2           2
+                         0099-0FFD            7FE
+        COMMON           0077-007D              7           1
+        CONFIG           1000-1001              2           2
+        CONST            0002-0003              2           2
+                         0099-0FFD            100
+        EEDATA           2100-21FF            100           2
+        ENTRY            0002-0003              2           2
+                         0099-0FFD            100
+        IDLOC            1002-1005              4           2
+        RAM              0020-006F             50           1
+                         00A0-00EF             50
+                         0120-016F             50
+                         01A0-01EF             50
+        SFR0             0000-001F             20           1
+        SFR1             0080-009F             20           1
+        SFR2             0100-011F             20           1
+        SFR3             0180-019F             20           1
+        STRCODE          0002-0003              2           2
+                         0099-0FFD            F65
+        STRING           0002-0003              2           2
+                         0099-0FFD            100
+
+                                  Symbol Table
+
+??_bsp_clock_init         cstackCOMMON 0075
+??_gpio_light_init        cstackCOMMON 0075
+??_isr_rec                cstackCOMMON 0070
+??_main                   cstackCOMMON 0075
+??_timer0_init            cstackCOMMON 0075
+?_bsp_clock_init          cstackCOMMON 0070
+?_gpio_light_init         cstackCOMMON 0070
+?_isr_rec                 cstackCOMMON 0070
+?_main                    cstackCOMMON 0070
+?_timer0_init             cstackCOMMON 0070
+_CARRY                    (abs)        0018
+_CLKCTL                   (abs)        000F
+_EEADR                    (abs)        010D
+_EECON1                   (abs)        018C
+_EECON2                   (abs)        018D
+_EEDATA                   (abs)        010C
+_GIE                      (abs)        005F
+_INTIE                    (abs)        000B
+_INTIF                    (abs)        000C
+_PAD1                     (abs)        0029
+_PAMOD10                  (abs)        0085
+_RD                       (abs)        0C60
+_TM0                      (abs)        0001
+_TM0IE                    (abs)        005C
+_TM0IF                    (abs)        0064
+_TM0RLD                   (abs)        0010
+_WR                       (abs)        0C61
+_WREN                     (abs)        0C62
+__H_szTemp_text           _szTemp_text 1000
+__Habs1                   abs1         0000
+__Hbank0                  bank0        0000
+__Hbank1                  bank1        0000
+__Hbank2                  bank2        0000
+__Hbank3                  bank3        0000
+__HbssCOMMON              bssCOMMON    0000
+__Hcinit                  cinit        0000
+__Hclrtext                clrtext      0000
+__Hcode                   code         0000
+__Hcommon                 common       0000
+__Hconfig                 config       0000
+__HcstackCOMMON           cstackCOMMON 0000
+__Heeprom_data            eeprom_data  0000
+__Hend_init               end_init     0013
+__Hfunctab                functab      0000
+__Hidloc                  idloc        0000
+__Hinit                   init         0011
+__Hintentry               intentry     0011
+__Hmaintext               maintext     0000
+__Hpowerup                powerup      0000
+__Hram                    ram          0000
+__Hreset_vec              reset_vec    0002
+__Hsfr0                   sfr0         0000
+__Hsfr1                   sfr1         0000
+__Hsfr2                   sfr2         0000
+__Hsfr3                   sfr3         0000
+__Hstrings                strings      0000
+__Htext                   text         0000
+__L_szTemp_text           _szTemp_text 0FFE
+__Labs1                   abs1         0000
+__Lbank0                  bank0        0000
+__Lbank1                  bank1        0000
+__Lbank2                  bank2        0000
+__Lbank3                  bank3        0000
+__LbssCOMMON              bssCOMMON    0000
+__Lcinit                  cinit        0000
+__Lclrtext                clrtext      0000
+__Lcode                   code         0000
+__Lcommon                 common       0000
+__Lconfig                 config       0000
+__LcstackCOMMON           cstackCOMMON 0000
+__Leeprom_data            eeprom_data  0000
+__Lend_init               end_init     0011
+__Lfunctab                functab      0000
+__Lidloc                  idloc        0000
+__Linit                   init         0011
+__Lintentry               intentry     0004
+__Lmaintext               maintext     0000
+__Lpowerup                powerup      0000
+__Lram                    ram          0000
+__Lreset_vec              reset_vec    0000
+__Lsfr0                   sfr0         0000
+__Lsfr1                   sfr1         0000
+__Lsfr2                   sfr2         0000
+__Lsfr3                   sfr3         0000
+__Lstrings                strings      0000
+__Ltext                   text         0000
+__S0                      (abs)        0099
+__S1                      (abs)        0077
+__S2                      (abs)        0000
+__end_of_bsp_clock_init   text103      0079
+__end_of_gpio_light_init  text104      0094
+__end_of_isr_rec          text106      0043
+__end_of_main             maintext     005E
+__end_of_timer0_init      text105      008A
+__p_szTemp_text           _szTemp_text 0FFE
+__pbssCOMMON              bssCOMMON    0075
+__pcstackCOMMON           cstackCOMMON 0070
+__pintentry               intentry     0004
+__pmaintext               maintext     0043
+__pstrings                strings      0000
+__ptext103                text103      005E
+__ptext104                text104      008A
+__ptext105                text105      0079
+__ptext106                text106      0013
+__ptext107                text107      0000
+__size_of_bsp_clock_init  (abs)        0000
+__size_of_gpio_light_init (abs)        0000
+__size_of_isr_rec         (abs)        0000
+__size_of_main            (abs)        0000
+__size_of_timer0_init     (abs)        0000
+_bsp_clock_init           text103      005E
+_exit                     init         0011
+_gpio_light_init          text104      008A
+_isr_rec                  text106      0013
+_main                     maintext     0043
+_szTemp                   _szTemp_text 0FFE
+_szTemp_absaddr           (abs)        0FFE
+_t100us_cnt               bssCOMMON    0075
+_t4ms_cnt                 bssCOMMON    0076
+_timer0_init              text105      0079
+_tm0ctl                   (abs)        0011
+btemp                     (abs)        007E
+end_of_initialization     cinit        0096
+interrupt_function        intentry     0004
+intlevel0                 functab      0000
+intlevel1                 functab      0000
+intlevel2                 functab      0000
+intlevel3                 functab      0000
+intlevel4                 functab      0000
+intlevel5                 functab      0000
+reset_vec                 reset_vec    0000
+saved_w                   (abs)        007E
+start                     init         0011
+start_initialization      cinit        0094
+wtemp0                    (abs)        007E

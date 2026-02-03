@@ -1,338 +1,276 @@
-C51 COMPILER V9.54   SLEEP                                                                 01/23/2026 15:08:38 PAGE 1   
+C51 COMPILER V9.54   SLEEP                                                                 01/30/2026 13:46:10 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE SLEEP
 OBJECT MODULE PLACED IN .\Objects\sleep.obj
-COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\sleep.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers;..\
-                    -mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\sleep.lst) TABS(2) OBJECT(.\Objects\sleep.obj)
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\sleep.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drive
+                    -rs;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\sleep.lst) TABS(
+                    -2) OBJECT(.\Objects\sleep.obj)
 
 line level    source
 
-   1          // #include "main.h"
-   2          // #include "prj.h"
+   1          #include "main.h"
+   2          #include "prj.h"
    3          
    4          
    5          
-   6          // uint16_t sleeptime=0;
-   7          // uint8_t FLPTIMEOUT = 0;
+   6          uint16_t sleeptime=0;
+   7          uint16_t sleep_time_10min=0;
    8          
-   9          
-  10          // /**
-  11          //   * @brief  EXTI configuration function
-  12          //   * @param  None
-  13          //   * @retval None
-  14          //   */
-  15          // void USB_IN_PIN_ExtiConfig(void)
-  16          // {
-  17          //  /* Enable GPIO clock */
-  18          //  LL_IOP_GRP1_EnableClock (LL_IOP_GRP1_PERIPH_GPIOA);
-  19          
-  20          //  LL_GPIO_InitTypeDef GPIO_InitStruct = {0};
-  21          //  /* Choose Pin */
-  22          //  GPIO_InitStruct.Pin = LL_GPIO_PIN_7;
-  23          //  /* Choose input mode */
-  24          //  GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
-  25          //  /* Choose pull up */
-  26          //  GPIO_InitStruct.Pull = LL_GPIO_PULL_NO;//LL_GPIO_PULL_UP;
-  27          //  /* Initialze GPIO */
-  28          //  LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-  29          
-  30          //  LL_EXTI_InitTypeDef EXTI_InitStruct = {0};
-  31          //  /* Enable EXTI */
-  32          //  EXTI_InitStruct.Line = LL_EXTI_LINE_7;
-  33            
-  34          //  EXTI_InitStruct.LineCommand = ENABLE;
-  35          //  /* Event mode */
-  36          //  EXTI_InitStruct.Mode = LL_EXTI_MODE_EVENT;
-  37          //  /* Trigger Falling Mode */
-  38          //  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING;//LL_EXTI_TRIGGER_RISING;//LL_EXTI_TRIGGER_FA
-             -LLING;
-  39          //  /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct  */
-  40          //  LL_EXTI_Init(&EXTI_InitStruct);
-  41          
-  42          //  /* Configure the EXTI interrupt input */
-  43          //  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTA,LL_EXTI_CONFIG_LINE7);
-  44          // }
-  45          
-  46          // void MIC_PIN_ExtiConfig(void)
-  47          // {
-  48          //  /* Enable GPIO clock */
-  49          //  LL_IOP_GRP1_EnableClock (LL_IOP_GRP1_PERIPH_GPIOB);
-  50          
-  51          //  LL_GPIO_InitTypeDef GPIO_InitStruct = {0};
-  52          //  /* Choose Pin */
-  53          //  GPIO_InitStruct.Pin = LL_GPIO_PIN_1;
-C51 COMPILER V9.54   SLEEP                                                                 01/23/2026 15:08:38 PAGE 2   
+   9          extern void bsp_init(void);
+  10          /**
+  11           * @brief  进入低功耗模式
+  12           * @param  None
+  13           * @retval None
+  14           * @note   进入低功耗模式，等待外部事件唤醒.
+  15                  低功耗模式的流程：
+  16                  1. 进入条件检查
+  17                  2. 进入前准备：功能状态重置，关闭输出功能，重置标志位；禁用外设，�
+             -�换到低功耗时钟，配置唤醒源外部中断，配置LPTIM喂狗
+  18                  3. 进入低功耗模式：设置低功耗模式，等待外部事件唤醒。
+  19                  4. 唤醒后恢复：开启时钟，使能外设，切换到正常时钟，
+  20                  5. 恢复正常工作。
+  21           * @warning None
+  22           */
+  23          void Sleep_Function(void)
+  24          {
+  25   1          uint16_t i;
+  26   1      
+  27   1          /* 检查是否需要进入低功耗模式 */
+  28   1          if(Dis_TimeCnt > 0 || (F_CHARGE_IN && Dis_Charge_Step != 3))
+  29   1          {
+  30   2              sleeptime = SleepDelayCnt_MAX;
+  31   2              return;
+  32   2          }
+  33   1          if(sleeptime)sleeptime--;
+  34   1          if(sleeptime)return;
+  35   1      
+  36   1          /* 进入低功耗模式前准备 */
+  37   1          F_BAT_UPDATE_OFF=0;             // 关闭电池更新
+  38   1          F_HEAT_ON=0;                // 关闭加热
+  39   1      
+  40   1          sleeptime = SleepDelayCnt_MAX;      // 重置睡眠计数器
+  41   1      
+  42   1          Dis_All_Set(0x00);
+  43   1      
+  44   1          bsp_gpio_init();            // 初始化GPIO
+  45   1          
+  46   1          if(KEY == 0)
+  47   1          {
+  48   2              KEY = 1;
+  49   2              P2MOD10 = P2MOD10&0x0F | PIN_H_MODE_OD_WAKEUP;    // 如果睡眠时按键是按下的，则去除
+             -按键内部上拉电阻，如果此时仍然保存上拉电阻，会形成电流回路(VCC->上拉电阻->按键->GND)�
+             -��这个回路会持续消耗电流，增加功耗
+  50   2          }
+C51 COMPILER V9.54   SLEEP                                                                 01/30/2026 13:46:10 PAGE 2   
 
-  54          //  /* Choose input mode */
-  55          //  GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
-  56          //  /* Choose pull up */
-  57          //  GPIO_InitStruct.Pull = LL_GPIO_PULL_DOWN;//LL_GPIO_PULL_NO;//
-  58          //  /* Initialze GPIO */
-  59          //  LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-  60          
-  61          //  LL_EXTI_InitTypeDef EXTI_InitStruct = {0};
-  62          //  /* Enable EXTI */
-  63          //  EXTI_InitStruct.Line = LL_EXTI_LINE_1;
-  64          //  EXTI_InitStruct.LineCommand = ENABLE;
-  65          //  /* Event mode */
-  66          //  EXTI_InitStruct.Mode = LL_EXTI_MODE_EVENT;
-  67          //  /* Trigger Falling Mode */
-  68          //  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING;//LL_EXTI_TRIGGER_FALLING;
-  69          //  /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct  */
-  70          //  LL_EXTI_Init(&EXTI_InitStruct);
-  71          
-  72          //  /* Configure the EXTI interrupt input */
-  73          //  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTA,LL_EXTI_CONFIG_LINE1);
-  74          // }
-  75          
-  76          // void KEY_PIN_ExtiConfig(void)
-  77          // {
-  78          //  /* Enable GPIO clock */
-  79          //  LL_IOP_GRP1_EnableClock (LL_IOP_GRP1_PERIPH_GPIOA);
-  80          
-  81          //  LL_GPIO_InitTypeDef GPIO_InitStruct = {0};
-  82          //  /* Choose Pin */
-  83          //  GPIO_InitStruct.Pin = LL_GPIO_PIN_5;
-  84          //  /* Choose input mode */
-  85          //  GPIO_InitStruct.Mode = LL_GPIO_MODE_INPUT;
-  86          //  /* Choose pull up */
-  87          //  GPIO_InitStruct.Pull = LL_GPIO_PULL_UP;//LL_GPIO_PULL_NO;//
-  88          //  /* Initialze GPIO */
-  89          //  LL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-  90          
-  91          //  LL_EXTI_InitTypeDef EXTI_InitStruct = {0};
-  92          //  /* Enable EXTI */
-  93          //  EXTI_InitStruct.Line = LL_EXTI_LINE_5;
-  94          //  EXTI_InitStruct.LineCommand = ENABLE;
-  95          //  /* Event mode */
-  96          //  EXTI_InitStruct.Mode = LL_EXTI_MODE_EVENT;
-  97          //  /* Trigger Falling Mode */
-  98          //  EXTI_InitStruct.Trigger = LL_EXTI_TRIGGER_RISING_FALLING;//LL_EXTI_TRIGGER_RISING;
-  99          //  /* Initialize the EXTI registers according to the specified parameters in EXTI_InitStruct  */
- 100          //  LL_EXTI_Init(&EXTI_InitStruct);
- 101          
- 102          //  /* Configure the EXTI interrupt input */
- 103          //  LL_EXTI_SetEXTISource(LL_EXTI_CONFIG_PORTB,LL_EXTI_CONFIG_LINE5);
- 104          // }
- 105          
- 106          // /**
- 107          //  * @brief 进入STOP模式
- 108          //  * @param None
- 109          //  * @retval None
- 110          //  * @note   配置外部或者内部 EXTI 输入为事件模式。当 CPU 从 WFE 唤醒后继续执行�
-             -��，不必清除外设中断标志位。
- 111          //         该模式具有最短的唤醒时间，并且没有在中断进入和退出浪费时间。
- 112          //  * @warning 
- 113          //  */
- 114          // void APP_PwrEnterStopMode(void)
-C51 COMPILER V9.54   SLEEP                                                                 01/23/2026 15:08:38 PAGE 3   
+  51   1      
+  52   1          ADC1 = 1;
+  53   1          P2MOD10 = P2MOD10&0xF0 | PIN_L_MODE_OD_WAKEUP;    // 配置ADC1引脚为开漏唤醒
+  54   1      
+  55   1          TR0 = 0;TR1 = 0;TR2 = 0;        // 关闭定时器2
+  56   1          ET2 = 0;        // 关闭定时器2中断
+  57   1      
+  58   1          CMPCON |= 0x80;     // 关闭比较器
+  59   1      
+  60   1        LVDDT_16T_DIV_FRC(0); // LVD去抖动时间 0*TLVD  //500+uA
+  61   1        INTFLG &= ~PCIF;  // clear interrupt flag
+  62   1        INTE1  |= PCIE;   // 使能Port0/1/2/3引脚变化中断
+  63   1      
+  64   1          F_FLAG_WDG = 1;
+  65   1          INTFLG &= ~PCIF;  // clear interrupt flag
+  66   1          INTE1   |= PCIE;  // 设置 Port0/1/2/3 Pin Change Interrupt Enable
+  67   1          INTFLG &= ~TF3;   // clear interrupt flag
+  68   1          INTE1  |= TM3IE;  // timer3 interrupt enable
+  69   1          CLRTM3  = 0;    // timer3 running
+  70   1          STPSCK_OFF;         //  设置 STPFCK=1 停止慢时钟，STOP模式; 设置 STPFCK=0 使能慢时钟�
+             -��IDLE模式;  
+  71   1        Delay_16nop();  
+  72   1      
+  73   1          while(F_FLAG_WDG)       // 如果只是定时器3中断唤醒，那么F_FLAG_WDG会被一直赋值为1
+             -, while循环不跳出，这里需要等待外部中断唤醒
+  74   1          {
+  75   2              F_FLAG_WDG = 0;
+  76   2      
+  77   2              // i=0;
+  78   2      
+  79   2          //防止刚好进入这个睡眠函数后，充电器插入，导致没有充电的反应，这里增加
+             -一个查看充电口状态是否与睡眠前不一致
+  80   2              // if(F_CHARGE_IN)
+  81   2              // {
+  82   2          //  if(USB_CON == 0)
+  83   2          //  { 
+  84   2          //    i=1;
+  85   2          //  }
+  86   2          // }
+  87   2          // else
+  88   2          // {
+  89   2          //  if(USB_CON == 1)
+  90   2          //  { 
+  91   2          //    i=1;
+  92   2          //  }
+  93   2          // }
+  94   2      
+  95   2              // if(i)
+  96   2              // {
+  97   2      
+  98   2              // }
+  99   2              // else
+ 100   2              {
+ 101   3                  /* 进入停止模式 */
+ 102   3                  PowerDown();
+ 103   3                  STPSCK_OFF;
+ 104   3      
+ 105   3                  Delay_16nop();
+ 106   3      
+ 107   3                  if(F_DEVICE_LOCK == 0)          // timer3定时器大约1s唤醒一次，记录待机时间
+ 108   3            {
+ 109   4              sleep_time_10min++;
+C51 COMPILER V9.54   SLEEP                                                                 01/30/2026 13:46:10 PAGE 3   
 
- 115          // {
- 116          //  /* Enable PWR clock */
- 117          //  LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_PWR);
- 118          
- 119          //  /* STOP mode with low power regulator ON */
- 120          //  LL_PWR_SetLprMode(LL_PWR_LPR_MODE_LPR);         // 设置低功耗调节器（LPR）模式
- 121          
- 122          //  /* STOP mode with deep low power regulator ON (some devices may not be supported) */
- 123          //  /* LL_PWR_SetLprMode(LL_PWR_LPR_MODE_DLPR); */
- 124          
- 125          //  /* SRAM retention voltage aligned with digital LDO output */
- 126          //  LL_PWR_SetStopModeSramVoltCtrl(LL_PWR_SRAM_RETENTION_VOLT_CTRL_LDO);    // 设置SRAM保留电压配�
-             -�，确保STOP模式下SRAM数据不丢失
- 127          
- 128          //  /* Enter DeepSleep mode */
- 129          //  LL_LPM_EnableDeepSleep();
- 130          
- 131          //  /* Request Wait For Event */
- 132          //  __SEV();                // 发送事件指令 ，设置SEVONPEND位，允许外部事件唤醒
- 133          //  __WFE();                // 等待事件指令 ，第一次调用进入睡眠模式，等待外部事�
-             -�唤醒
- 134          //  __WFE();                // 清除事件标志 ，第二次调用用于清除唤醒后的事件标志
- 135          
- 136          //  LL_LPM_EnableSleep();   // 唤醒后恢复到普通睡眠模式
- 137          // }
- 138          
- 139          
- 140          
- 141          // /**
- 142          //  * @brief  进入低功耗模式
- 143          //  * @param  None
- 144          //  * @retval None
- 145          //  * @note   进入低功耗模式，等待外部事件唤醒.
- 146          //         低功耗模式的流程：
- 147          //         1. 进入条件检查
- 148          //         2. 进入前准备：功能状态重置，关闭输出功能，重置标志位；禁用外设�
-             -�切换到低功耗时钟，配置唤醒源外部中断，配置LPTIM喂狗
- 149          //         3. 进入低功耗模式：设置低功耗模式，等待外部事件唤醒。
- 150          //         4. 唤醒后恢复：开启时钟，使能外设，切换到正常时钟，
- 151          //         5. 恢复正常工作。
- 152          //  * @warning None
- 153          //  */
- 154          // void Sleep_Function(void)
- 155          // {
- 156          //     uint16_t i;
- 157          
- 158          //     /* 检查是否需要进入低功耗模式 */
- 159          //     if(Dis_TimeCnt > 0 || (F_CHARGE_IN && Dis_Charge_Step != 3))
- 160          //     {
- 161          //         sleeptime = SleepDelayCnt_MAX;
- 162          //         return;
- 163          //     }
- 164          //     if(sleeptime)sleeptime--;
- 165          //     if(sleeptime)return;
- 166          
- 167          //     /* 进入低功耗模式前准备 */
- 168          //     F_BAT_UPDATE_OFF=0;             // 关闭电池更新
- 169          //     F_HEAT_ON=0;                // 关闭加热
- 170          
- 171          //     sleeptime = SleepDelayCnt_MAX;      // 重置睡眠计数器
- 172          
- 173          //     LL_TIM_DisableCounter(TIM1);        // 关闭定时器1
-C51 COMPILER V9.54   SLEEP                                                                 01/23/2026 15:08:38 PAGE 4   
+ 110   4              if(sleep_time_10min >= 600)
+ 111   4              {
+ 112   5                sleep_time_10min = 0;
+ 113   5                F_DEVICE_LOCK = 1;
+ 114   5                // ALL_LED_SET(0xff);
+ 115   5              }
+ 116   4            }
+ 117   3              }
+ 118   2          }
+ 119   1          /* 唤醒后配置系统时钟 */
+ 120   1          bsp_init();
+ 121   1      
+ 122   1        Delay_16nop();Delay_16nop();Delay_16nop();Delay_16nop();Delay_16nop();
+ 123   1      
+ 124   1          Dis_All_Set(0x00);
+ 125   1      
+ 126   1        /////////////////////////
+ 127   1        F_HEAT_ON=0;
+ 128   1          sleep_time_10min = 0;
+ 129   1        HeatStep=HEAT_STEP_OFF;
+ 130   1        PWM_ALL_Off();
+ 131   1      }
+*** WARNING C280 IN LINE 25 OF ..\mycode\sleep.c: 'i': unreferenced local variable
+ 132          
+ 133          
+ 134          
+C51 COMPILER V9.54   SLEEP                                                                 01/30/2026 13:46:10 PAGE 4   
 
- 174          //     LL_TIM_DisableCounter(TIM14);       // 关闭定时器14
- 175          //     APP_uDelay(100);              // 延时确保定时器关闭
- 176          
- 177          //     LL_RCC_HSI_Enable();            // 使能HSI
- 178          //     while(LL_RCC_HSI_IsReady() != 1)
- 179          //     {
- 180          //         // 等待HSI就绪
- 181          //     }
- 182          
- 183          //     LL_RCC_SetAHBPrescaler(LL_RCC_SYSCLK_DIV_1);       // 设置AHB预分频为1
- 184          
- 185          //     LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_HSISYS);    // 设置系统时钟源为HSISYS
- 186          //     while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSISYS)
- 187          //     {
- 188          //         // 等待系统时钟源切换完成
- 189          //     }
- 190          
- 191          //     LED_PIN_ALL_ANALOG();    // 所有LED引脚设置为模拟模式
- 192          
- 193          //     CHARGE_NONE();              // 低功耗模式下, 设置充电引脚为输入模式，下拉电阻
- 194          //     PWM_HEAT_OFF();
- 195          
- 196          //  /* 对调试引脚设置 */
- 197          // //   LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_6, LL_GPIO_MODE_INPUT);
- 198          // //   LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PULL_DOWN);
- 199          //    LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_6, LL_GPIO_MODE_ANALOG);
- 200          //    LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PULL_NO);
- 201          
- 202          //     LL_ADC_Reset(ADC1);         // 重置ADC1
- 203          //     LL_ADC_Disable(ADC1);       // 禁用ADC1
- 204          //     LL_ADC_Reset(ADC1);
- 205          
- 206          //     MIC_PIN_ExtiConfig();       // 配置MIC引脚为外部中断
- 207          //     KEY_PIN_ExtiConfig();       // 配置KEY引脚为外部中断
- 208          //     USB_IN_PIN_ExtiConfig();    // 配置USB_IN引脚为外部中断
- 209          
- 210          //    LL_TIM_DisableCounter(TIM14);
- 211          //    LL_TIM_DisableCounter(TIM1);
- 212          
- 213          //     if(KEY_READ() == 0)
- 214          //     {
- 215          //         LL_GPIO_SetPinPull(PORT_KEY, PIN_KEY, LL_GPIO_PULL_NO);     // 如果睡眠时按键是按下�
-             -�，则去除按键内部上拉电阻，如果此时仍然保存上拉电阻，会形成电流回路(VCC->上拉电阻->
-             -按键->GND)，这个回路会持续消耗电流，增加功耗
- 216          //     }
- 217          
- 218          //     /* 配置LPTIM1, 并定时喂狗 */
- 219          //     FLPTIMEOUT = 1;
- 220          //     while(FLPTIMEOUT)
- 221          //     {
- 222          //         FLPTIMEOUT = 0;
- 223          
- 224          //    /* 失能LPTIM */
- 225          //    LL_LPTIM_Disable(LPTIM1);
- 226          //    /* 使能LPTIM */
- 227          //    LL_LPTIM_Enable(LPTIM1);
- 228          
- 229          //    LL_LPTIM_SetAutoReload(LPTIM1,125);//251);//1S
- 230          
- 231          //         i=0;
- 232          
- 233          //    //防止刚好进入这个睡眠函数后，充电器插入，导致没有充电的反应，这里增
-C51 COMPILER V9.54   SLEEP                                                                 01/23/2026 15:08:38 PAGE 5   
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
 
-             -加一个查看充电口状态是否与睡眠前不一致
- 234          //         if(F_CHARGE_IN)
- 235          //         {
- 236          //      if(CHARGE_READ() == 0)
- 237          //      { 
- 238          //        i=1;
- 239          //      }
- 240          //    }
- 241          //    else
- 242          //    {
- 243          //      if(CHARGE_READ() == 1)
- 244          //      { 
- 245          //        i=1;
- 246          //      }
- 247          //    }
- 248          
- 249          //         if(i)
- 250          //         {
- 251          
- 252          //         }
- 253          //         else
- 254          //         {
- 255          //             APP_uDelay(120);
- 256          
- 257          //             LL_LPTIM_StartCounter(LPTIM1,LL_LPTIM_OPERATING_MODE_ONESHOT);
- 258          
- 259          //             /* 进入停止模式 */
- 260          //             APP_PwrEnterStopMode();
- 261          
- 262          //             /* 退出停止模式 */
- 263          //             __NOP();
- 264          //             __NOP();
- 265          //             LL_IWDG_ReloadCounter(IWDG);
- 266          //         }
- 267          //     }
- 268          
- 269          //     /* 唤醒后配置系统时钟 */
- 270          //     LL_APB1_GRP2_EnableClock(LL_APB1_GRP2_PERIPH_SYSCFG);
- 271          //     LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_PWR);
- 272          //     APP_SystemClockConfig();
- 273          //     LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOA);
- 274          //     LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOB);
- 275          
- 276          //  /* 调试引脚设置配置 */
- 277          //    LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_6, LL_GPIO_MODE_ALTERNATE);
- 278          //    LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PULL_UP);
- 279          
- 280          //     MIC_PIN_ExtiConfig();           // 重新配置中断
- 281          //     KEY_PIN_ExtiConfig();
- 282          //     USB_IN_PIN_ExtiConfig();
- 283          
- 284          //     APP_GpioConfig();      // 恢复GPIO配置
- 285          
- 286          //  APP_AdcInit();
- 287          
- 288          //  APP_IwdgConfig();
- 289          
- 290          //     /* 唤醒之后失能LPTIM */
- 291          //  LL_LPTIM_Disable(LPTIM1);
- 292          //  APP_ConfigTIM1(); //基础定时器配置
- 293          
- 294          //  /////////////////////////
-C51 COMPILER V9.54   SLEEP                                                                 01/23/2026 15:08:38 PAGE 6   
 
- 295          //  F_HEAT_ON=0;
- 296          //  HeatStep=HEAT_STEP_OFF;
- 297          //  PWM_ALL_Off();
- 298          // }
- 299          
- 300          
- 301          
+Device_OnOff_Def . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+LVDDT. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C4H  1
+P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
+P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
+P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
+P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
+_mainFlag. . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  all8bit. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  _bit . . . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+Delay_16nop. . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+Dis_Index_PreHeat. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Smoke_TimeOut. . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
+Dis_Index_Discreet . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_PWM. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
+Dis_Index_Smoke_TimeOut_1. . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_OutMode. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
+HeatStep . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+Sleep_Function . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  i. . . . . . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0000H  2
+HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+_Dis_All_Set . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+Dis_Index_LowBat . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+__packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+PWM_ALL_Off. . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+flag_1 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
+flag_2 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
+Dis_Index_Device_Off . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_OutMode_1. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+PCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0087H  1
+Dis_Index_ChargerFull. . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_PowerUp. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
+TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
+sleep_time_10min . . . . . . . . . . .  PUBLIC   XDATA  U_INT    0000H  2
+CLRTM3 . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00FEH  1
+Dis_Index_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_TimeCnt. . . . . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
+CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
+C51 COMPILER V9.54   SLEEP                                                                 01/30/2026 13:46:10 PAGE 5   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+CMPCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C6H  1
+P2MOD10. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009EH  1
+INTFLG . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0095H  1
+ET2. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00ADH  1
+Dis_Index_Charge_OutMode . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+sleeptime. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    0002H  2
+Dis_Charge_Step. . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+RunLoad_TypeDef. . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  3
+  LoadOld. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  LoadNew. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  LoadCnt. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0002H  1
+Dis_Index_Device_On. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Data_t . . . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  data1. . . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  Data_bit . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+Dis_Index_Open_Load. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_OPEN . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_ChargerIn. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+TR0. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      008CH  1
+TR1. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      008EH  1
+Dis_Index_ChargerOut . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+TR2. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00CAH  1
+Dis_Index_TEST_RGB . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R1 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+bsp_init . . . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+HEAT_STEP_CHK_R2 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R3 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Smoke. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+INTE1. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A9H  1
+T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
+Dis_Index_Smoke_Stop . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+KEY. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00A1H  1
+Dis_Index_Def. . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+bsp_gpio_init. . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+Dis_Index_Short. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Swtich_On. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+ADC1 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00A0H  1
+Dis_Index_LowBat_Alarm . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Heater_STEP. . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
+HEAT_STEP_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =   ----    ----
+   CODE SIZE        =    292    ----
    CONSTANT SIZE    =   ----    ----
-   XDATA SIZE       =   ----    ----
+   XDATA SIZE       =      4       2
    PDATA SIZE       =   ----    ----
    DATA SIZE        =   ----    ----
    IDATA SIZE       =   ----    ----
@@ -340,4 +278,4 @@ MODULE INFORMATION:   STATIC OVERLAYABLE
 END OF MODULE INFORMATION.
 
 
-C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
+C51 COMPILATION COMPLETE.  1 WARNING(S),  0 ERROR(S)

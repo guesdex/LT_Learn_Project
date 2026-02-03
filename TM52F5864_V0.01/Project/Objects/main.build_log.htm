@@ -1,0 +1,70 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: ¦ÌVision V5.30.0.0
+Copyright (C) 2020 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: x admin, x, LIC=SDJT4-F6K44-TRCXY-IPDRK-7IGFQ-QG50E
+ 
+Tool Versions:
+Toolchain:       PK51 Prof. Developers Kit  Version: 9.54
+Toolchain Path:  E:\LT\Soft\Keil_v5\C51\BIN
+C Compiler:      C51.exe V9.54
+Assembler:       A51.exe V8.02c
+Linker/Locator:  BL51.exe V6.22
+Library Manager: LIB51.exe V4.30.1.0
+Hex Converter:   OH51.exe V2.7.0.0
+CPU DLL:         S8051.DLL V3.100.0.0
+Dialog DLL:      DP51.DLL V2.62.0.1
+Target DLL:      E:\LT\Soft\Keil_v5\C51\TM52\TM52Dll.dll V1.23.03.22
+Dialog DLL:      TP51.DLL V2.58
+ 
+<h2>Project:</h2>
+E:\LT\Learn_project\TM52F5864_V0.01\Project\main.uvproj
+Project File Date:  01/31/2026
+
+<h2>Output:</h2>
+Build target 'Project'
+compiling sys_delay.c...
+compiling adc_drv.c...
+compiling led_drv.c...
+..\mycode\led_drv.c(218): warning C280: 'data1': unreferenced local variable
+..\mycode\led_drv.c(222): warning C294: unreachable code
+compiling sys_init.c...
+compiling main.c...
+compiling function.c...
+..\mycode\function.c(184): warning C182: pointer to different objects
+compiling display.c...
+compiling key.c...
+..\mycode\key.c(126): warning C294: unreachable code
+compiling bat_management.c...
+compiling charge.c...
+compiling pwm_heat.c...
+compiling sleep.c...
+linking...
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_BSP_DELAY_MS?SYS_DELAY
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_DIG_BAIWEI?LED_DRV
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?BSP_ADC_INIT?SYS_INIT
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?BSP_TIMER1_INIT?SYS_INIT
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?DATA_BACKUP_SHORT?PWM_HEAT
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?CHANGEFRC?BOMB
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_BOMB_PARAM_WRITE?BOMB
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_BOMB_PARAM_READ?BOMB
+Program Size: data=25.3 xdata=183 code=12951
+creating hex file from ".\Objects\main"...
+User command #1: .\_Make_main\run.bat
+E:\LT\Learn_project\TM52F5864_V0.01\Project>".\_Make_main\CallDll.exe"
+".\Objects\main" - 0 Error(s), 12 Warning(s).
+Build Time Elapsed:  00:00:05
+</pre>
+</body>
+</html>

@@ -1,0 +1,1029 @@
+
+
+HI-TECH Software PIC LITE Macro Assembler V9.82 build 9453 
+                                                                                               Tue Jan 13 16:31:03 2026
+
+HI-TECH Software Omniscient Code Generator (Lite mode) build 9453
+     1  0000                     opt subtitle "HI-TECH Software Omniscient Code Generator (Lite mode) build 9453"
+     2                           
+     3                           opt pagewidth 120
+     4                           
+     5                           	opt lm
+     6                           
+     7                           	processor	16F883
+     8                           clrc	macro
+     9                           	bcf	3,0
+    10  0000                     	endm
+    11                           clrz	macro
+    12                           	bcf	3,2
+    13  0000                     	endm
+    14                           setc	macro
+    15                           	bsf	3,0
+    16  0000                     	endm
+    17                           setz	macro
+    18                           	bsf	3,2
+    19  0000                     	endm
+    20                           skipc	macro
+    21                           	btfss	3,0
+    22  0000                     	endm
+    23                           skipz	macro
+    24                           	btfss	3,2
+    25  0000                     	endm
+    26                           skipnc	macro
+    27                           	btfsc	3,0
+    28  0000                     	endm
+    29                           skipnz	macro
+    30                           	btfsc	3,2
+    31  0000                     	endm
+    32  0000                     indf	equ	0
+    33  0000                     indf0	equ	0
+    34  0002                     pc	equ	2
+    35  0002                     pcl	equ	2
+    36  0003                     status	equ	3
+    37  0004                     fsr	equ	4
+    38  0004                     fsr0	equ	4
+    39  0001                     c	equ	1
+    40  0000                     z	equ	0
+    41  000A                     pclath	equ	10
+    42                           	FNCALL	_main,_bsp_clock_init
+    43                           	FNCALL	_main,_gpio_light_init
+    44                           	FNCALL	_main,_timer0_init
+    45                           	FNROOT	_main
+    46                           	FNCALL	intlevel1,_isr_rec
+    47                           	global	intlevel1
+    48                           	FNROOT	intlevel1
+    49                           	global	_szTemp
+    50                           	global	_szTemp_absaddr
+    51  0FFE                     _szTemp_absaddr	set	0xFFE
+    52                           	global	_szTemp
+    53                           	global	_szTemp_absaddr
+    54  0FFE                     _szTemp_absaddr	set	0xFFE
+    55                           psect	strings,class=STRING,delta=2
+    56                           global __pstrings
+    57  0000                     __pstrings:
+    58                           psect	_szTemp_text,class=CODE,delta=2
+    59                           global __p_szTemp_text
+    60  0FFE                     __p_szTemp_text:
+    61                           psect	strings
+    62                           psect	_szTemp_text
+    63  0FFE                     _szTemp:
+    64                           psect	strings
+    65                           psect	_szTemp_text
+    66                           psect	strings
+    67                           psect	_szTemp_text
+    68  0FFE  3400               	retlw	0
+    69                           psect	strings
+    70                           psect	_szTemp_text
+    71  0FFF  3400               	retlw	0
+    72                           psect	strings
+    73                           psect	_szTemp_text
+    74                           
+    75                           	global	_t100us_cnt
+    76                           	global	_t4ms_cnt
+    77                           	global	_CLKCTL
+    78                           psect	strings
+    79                           psect	_szTemp_text
+    80  000F                     _CLKCTL	set	15
+    81                           	global	_INTIE
+    82                           psect	strings
+    83                           psect	_szTemp_text
+    84  000B                     _INTIE	set	11
+    85                           	global	_INTIF
+    86                           psect	strings
+    87                           psect	_szTemp_text
+    88  000C                     _INTIF	set	12
+    89                           	global	_TM0
+    90                           psect	strings
+    91                           psect	_szTemp_text
+    92  0001                     _TM0	set	1
+    93                           	global	_TM0RLD
+    94                           psect	strings
+    95                           psect	_szTemp_text
+    96  0010                     _TM0RLD	set	16
+    97                           	global	_tm0ctl
+    98                           psect	strings
+    99                           psect	_szTemp_text
+   100  0011                     _tm0ctl	set	17
+   101                           	global	_CARRY
+   102                           psect	strings
+   103                           psect	_szTemp_text
+   104  0018                     _CARRY	set	24
+   105                           	global	_GIE
+   106                           psect	strings
+   107                           psect	_szTemp_text
+   108  005F                     _GIE	set	95
+   109                           	global	_PAD1
+   110                           psect	strings
+   111                           psect	_szTemp_text
+   112  0029                     _PAD1	set	41
+   113                           	global	_TM0IE
+   114                           psect	strings
+   115                           psect	_szTemp_text
+   116  005C                     _TM0IE	set	92
+   117                           	global	_TM0IF
+   118                           psect	strings
+   119                           psect	_szTemp_text
+   120  0064                     _TM0IF	set	100
+   121                           	global	_PAMOD10
+   122                           psect	strings
+   123                           psect	_szTemp_text
+   124  0085                     _PAMOD10	set	133
+   125                           	global	_EEADR
+   126                           psect	strings
+   127                           psect	_szTemp_text
+   128  010D                     _EEADR	set	269
+   129                           	global	_EEDATA
+   130                           psect	strings
+   131                           psect	_szTemp_text
+   132  010C                     _EEDATA	set	268
+   133                           	global	_EECON1
+   134                           psect	strings
+   135                           psect	_szTemp_text
+   136  018C                     _EECON1	set	396
+   137                           	global	_EECON2
+   138                           psect	strings
+   139                           psect	_szTemp_text
+   140  018D                     _EECON2	set	397
+   141                           	global	_RD
+   142                           psect	strings
+   143                           psect	_szTemp_text
+   144  0C60                     _RD	set	3168
+   145                           	global	_WR
+   146                           psect	strings
+   147                           psect	_szTemp_text
+   148  0C61                     _WR	set	3169
+   149                           	global	_WREN
+   150                           psect	strings
+   151                           psect	_szTemp_text
+   152  0C62                     _WREN	set	3170
+   153                           psect	strings
+   154                           psect	_szTemp_text
+   155                           psect	strings
+   156                           psect	_szTemp_text
+   157                           	file	"DEBUGFILE\main.as"
+   158                           psect	strings
+   159                           psect	_szTemp_text
+   160                           	line	#
+   161                           psect cinit,class=CODE,delta=2
+   162                           global start_initialization
+   163  0094                     start_initialization:
+   164                           
+   165                           psect	bssCOMMON,class=COMMON,space=1
+   166                           global __pbssCOMMON
+   167  0075                     __pbssCOMMON:
+   168  0075                     _t100us_cnt:
+   169  0075                            ds      1
+   170                           
+   171  0076                     _t4ms_cnt:
+   172  0076                            ds      1
+   173                           
+   174                           ; Clear objects allocated to COMMON
+   175                           psect cinit,class=CODE,delta=2
+   176  0094  01F5               	clrf	((__pbssCOMMON)+0)&07Fh
+   177  0095  01F6               	clrf	((__pbssCOMMON)+1)&07Fh
+   178                           psect cinit,class=CODE,delta=2
+   179                           global end_of_initialization
+   180                           
+   181                           ;End of C runtime variable initialization code
+   182                           
+   183  0096                     end_of_initialization:
+   184  0096  0183               clrf status
+   185  0097  118A  2843         ljmp _main	;jump to C main() function
+   186                           psect	cstackCOMMON,class=COMMON,space=1
+   187                           global __pcstackCOMMON
+   188  0070                     __pcstackCOMMON:
+   189                           	global	?_bsp_clock_init
+   190  0070                     ?_bsp_clock_init:	; 0 bytes @ 0x0
+   191                           	global	?_isr_rec
+   192  0070                     ?_isr_rec:	; 0 bytes @ 0x0
+   193                           	global	??_isr_rec
+   194  0070                     ??_isr_rec:	; 0 bytes @ 0x0
+   195                           	global	?_timer0_init
+   196  0070                     ?_timer0_init:	; 0 bytes @ 0x0
+   197                           	global	?_gpio_light_init
+   198  0070                     ?_gpio_light_init:	; 0 bytes @ 0x0
+   199                           	global	?_main
+   200  0070                     ?_main:	; 0 bytes @ 0x0
+   201  0070                     	ds	5
+   202                           	global	??_bsp_clock_init
+   203  0075                     ??_bsp_clock_init:	; 0 bytes @ 0x5
+   204                           	global	??_timer0_init
+   205  0075                     ??_timer0_init:	; 0 bytes @ 0x5
+   206                           	global	??_gpio_light_init
+   207  0075                     ??_gpio_light_init:	; 0 bytes @ 0x5
+   208                           	global	??_main
+   209  0075                     ??_main:	; 0 bytes @ 0x5
+   210 ;;Data sizes: Strings 0, constant 0, data 0, bss 2, persistent 0 stack 0
+   211 ;;Auto spaces:   Size  Autos    Used
+   212 ;; COMMON          14      5       7
+   213 ;; BANK0           80      0       0
+   214 ;; BANK3           80      0       0
+   215 ;; BANK1           80      0       0
+   216 ;; BANK2           80      0       0
+   217                           
+   218 ;;
+   219 ;; Pointer list with targets:
+   220                           
+   221                           
+   222                           
+   223 ;;
+   224 ;; Critical Paths under _main in COMMON
+   225 ;;
+   226 ;;   None.
+   227 ;;
+   228 ;; Critical Paths under _isr_rec in COMMON
+   229 ;;
+   230 ;;   None.
+   231 ;;
+   232 ;; Critical Paths under _main in BANK0
+   233 ;;
+   234 ;;   None.
+   235 ;;
+   236 ;; Critical Paths under _isr_rec in BANK0
+   237 ;;
+   238 ;;   None.
+   239 ;;
+   240 ;; Critical Paths under _main in BANK3
+   241 ;;
+   242 ;;   None.
+   243 ;;
+   244 ;; Critical Paths under _isr_rec in BANK3
+   245 ;;
+   246 ;;   None.
+   247 ;;
+   248 ;; Critical Paths under _main in BANK1
+   249 ;;
+   250 ;;   None.
+   251 ;;
+   252 ;; Critical Paths under _isr_rec in BANK1
+   253 ;;
+   254 ;;   None.
+   255 ;;
+   256 ;; Critical Paths under _main in BANK2
+   257 ;;
+   258 ;;   None.
+   259 ;;
+   260 ;; Critical Paths under _isr_rec in BANK2
+   261 ;;
+   262 ;;   None.
+   263                           
+   264 ;;
+   265 ;;Main: autosize = 0, tempsize = 0, incstack = 0, save=0
+   266 ;;
+   267                           
+   268 ;;
+   269 ;;Call Graph Tables:
+   270 ;;
+   271 ;; ---------------------------------------------------------------------------------
+   272 ;; (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+   273 ;; ---------------------------------------------------------------------------------
+   274 ;; (0) _main                                                 0     0      0       0
+   275 ;;                     _bsp_clock_init
+   276 ;;                    _gpio_light_init
+   277 ;;                        _timer0_init
+   278 ;; ---------------------------------------------------------------------------------
+   279 ;; (1) _bsp_clock_init                                       0     0      0       0
+   280 ;; ---------------------------------------------------------------------------------
+   281 ;; (1) _gpio_light_init                                      0     0      0       0
+   282 ;; ---------------------------------------------------------------------------------
+   283 ;; (1) _timer0_init                                          0     0      0       0
+   284 ;; ---------------------------------------------------------------------------------
+   285 ;; Estimated maximum stack depth 1
+   286 ;; ---------------------------------------------------------------------------------
+   287 ;; (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+   288 ;; ---------------------------------------------------------------------------------
+   289 ;; (2) _isr_rec                                              5     5      0       0
+   290 ;;                                              0 COMMON     5     5      0
+   291 ;; ---------------------------------------------------------------------------------
+   292 ;; Estimated maximum stack depth 2
+   293 ;; ---------------------------------------------------------------------------------
+   294                           
+   295 ;; Call Graph Graphs:
+   296                           
+   297 ;; _main (ROOT)
+   298 ;;   _bsp_clock_init
+   299 ;;   _gpio_light_init
+   300 ;;   _timer0_init
+   301 ;;
+   302 ;; _isr_rec (ROOT)
+   303 ;;
+   304                           
+   305 ;; Address spaces:
+   306                           
+   307 ;;Name               Size   Autos  Total    Cost      Usage
+   308 ;;BITCOMMON            E      0       0       0        0.0%
+   309 ;;EEDATA             100      0       0       0        0.0%
+   310 ;;NULL                 0      0       0       0        0.0%
+   311 ;;CODE                 0      0       0       0        0.0%
+   312 ;;COMMON               E      5       7       1       50.0%
+   313 ;;BITSFR0              0      0       0       1        0.0%
+   314 ;;SFR0                 0      0       0       1        0.0%
+   315 ;;BITSFR1              0      0       0       2        0.0%
+   316 ;;SFR1                 0      0       0       2        0.0%
+   317 ;;STACK                0      0       1       2        0.0%
+   318 ;;BITBANK0            50      0       0       3        0.0%
+   319 ;;BANK0               50      0       0       4        0.0%
+   320 ;;BITSFR3              0      0       0       4        0.0%
+   321 ;;SFR3                 0      0       0       4        0.0%
+   322 ;;BANK3               50      0       0       5        0.0%
+   323 ;;BITSFR2              0      0       0       5        0.0%
+   324 ;;SFR2                 0      0       0       5        0.0%
+   325 ;;ABS                  0      0       7       6        0.0%
+   326 ;;BITBANK1            50      0       0       7        0.0%
+   327 ;;BANK1               50      0       0       8        0.0%
+   328 ;;BITBANK3            50      0       0       9        0.0%
+   329 ;;BITBANK2            50      0       0      10        0.0%
+   330 ;;BANK2               50      0       0      11        0.0%
+   331 ;;DATA                 0      0       8      12        0.0%
+   332                           
+   333                           	global	_main
+   334                           psect	maintext,global,class=CODE,delta=2
+   335                           global __pmaintext
+   336  0043                     __pmaintext:
+   337                           
+   338 ;; *************** function _main *****************
+   339 ;; Defined at:
+   340 ;;		line 88 in file "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c"
+   341 ;; Parameters:    Size  Location     Type
+   342 ;;		None
+   343 ;; Auto vars:     Size  Location     Type
+   344 ;;		None
+   345 ;; Return value:  Size  Location     Type
+   346 ;;		None               void
+   347 ;; Registers used:
+   348 ;;		wreg, status,2, status,0, pclath, cstack
+   349 ;; Tracked objects:
+   350 ;;		On entry : 17F/0
+   351 ;;		On exit  : 0/0
+   352 ;;		Unchanged: 0/0
+   353 ;; Data sizes:     COMMON   BANK0   BANK3   BANK1   BANK2
+   354 ;;      Params:         0       0       0       0       0
+   355 ;;      Locals:         0       0       0       0       0
+   356 ;;      Temps:          0       0       0       0       0
+   357 ;;      Totals:         0       0       0       0       0
+   358 ;;Total ram usage:        0 bytes
+   359 ;; Hardware stack levels required when called:    2
+   360 ;; This function calls:
+   361 ;;		_bsp_clock_init
+   362 ;;		_gpio_light_init
+   363 ;;		_timer0_init
+   364 ;; This function is called by:
+   365 ;;		Startup code after reset
+   366 ;; This function uses a non-reentrant model
+   367 ;;
+   368                           psect	maintext
+   369                           	file	"D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo
+                                 \main.c"
+   370                           	line	88
+   371                           	global	__size_of_main
+   372  001B                     	__size_of_main	equ	__end_of_main-_main
+   373                           	
+   374  0043                     _main:	
+   375                           	opt	stack 6
+   376                           ; Regs used in _main: [wreg+status,2+status,0+pclath+cstack]
+   377                           	line	89
+   378                           	
+   379  0043                     l5048:	
+   380                           ;main.c: 89: t4ms_cnt = 0;
+   381  0043  01F6               	clrf	(_t4ms_cnt)
+   382                           	line	90
+   383                           	
+   384  0044                     l5050:	
+   385                           ;main.c: 90: bsp_clock_init();
+   386  0044  118A  205E  118A   	fcall	_bsp_clock_init
+   387                           	line	91
+   388                           ;main.c: 91: gpio_light_init();
+   389  0047  118A  208A  118A   	fcall	_gpio_light_init
+   390                           	line	92
+   391                           ;main.c: 92: timer0_init();
+   392  004A  118A  2079  118A   	fcall	_timer0_init
+   393  004D  284F               	goto	l5052
+   394                           	line	93
+   395                           ;main.c: 93: while(1)
+   396                           	
+   397  004E                     l1403:	
+   398  004E  284F               	goto	l5052
+   399                           	line	95
+   400                           ;main.c: 94: {
+   401                           ;main.c: 95: do{ asm("nop");asm("nop");asm("nop");asm("nop");asm("nop"); asm("nop");asm(
+                                 "nop");asm("nop");asm("nop");asm("nop"); }while(0);
+   402                           	
+   403  004F                     l1404:	
+   404                           	
+   405  004F                     l5052:	
+   406                           # 95 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 main.c"
+   407  004F  0000               nop ;#
+   408                           psect	maintext
+   409                           	
+   410  0050                     l5054:	
+   411                           # 95 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 main.c"
+   412  0050  0000               nop ;#
+   413                           psect	maintext
+   414                           	
+   415  0051                     l5056:	
+   416                           # 95 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 main.c"
+   417  0051  0000               nop ;#
+   418                           psect	maintext
+   419                           	
+   420  0052                     l5058:	
+   421                           # 95 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 main.c"
+   422  0052  0000               nop ;#
+   423                           psect	maintext
+   424                           	
+   425  0053                     l5060:	
+   426                           # 95 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 main.c"
+   427  0053  0000               nop ;#
+   428                           psect	maintext
+   429                           	
+   430  0054                     l5062:	
+   431                           # 95 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 main.c"
+   432  0054  0000               nop ;#
+   433                           psect	maintext
+   434                           	
+   435  0055                     l5064:	
+   436                           # 95 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 main.c"
+   437  0055  0000               nop ;#
+   438                           psect	maintext
+   439                           	
+   440  0056                     l5066:	
+   441                           # 95 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 main.c"
+   442  0056  0000               nop ;#
+   443                           psect	maintext
+   444                           	
+   445  0057                     l5068:	
+   446                           # 95 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 main.c"
+   447  0057  0000               nop ;#
+   448                           psect	maintext
+   449                           	
+   450  0058                     l5070:	
+   451                           # 95 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 main.c"
+   452  0058  0000               nop ;#
+   453                           psect	maintext
+   454  0059  284F               	goto	l5052
+   455                           	
+   456  005A                     l1405:	
+   457  005A  284F               	goto	l5052
+   458                           	line	97
+   459                           	
+   460  005B                     l1406:	
+   461                           	line	93
+   462  005B  284F               	goto	l5052
+   463                           	
+   464  005C                     l1407:	
+   465                           	line	98
+   466                           	
+   467  005C                     l1408:	
+   468                           	global	start
+   469  005C  118A  2811         	ljmp	start
+   470                           	opt stack 0
+   471                           GLOBAL	__end_of_main
+   472  005E                     	__end_of_main:
+   473 ;; =============== function _main ends ============
+   474                           
+   475                           	signat	_main,88
+   476                           	global	_bsp_clock_init
+   477                           psect	text103,local,class=CODE,delta=2
+   478                           global __ptext103
+   479  005E                     __ptext103:
+   480                           
+   481 ;; *************** function _bsp_clock_init *****************
+   482 ;; Defined at:
+   483 ;;		line 11 in file "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\TM56F8152S_bsp.c"
+   484 ;; Parameters:    Size  Location     Type
+   485 ;;		None
+   486 ;; Auto vars:     Size  Location     Type
+   487 ;;		None
+   488 ;; Return value:  Size  Location     Type
+   489 ;;		None               void
+   490 ;; Registers used:
+   491 ;;		wreg, status,2
+   492 ;; Tracked objects:
+   493 ;;		On entry : 0/0
+   494 ;;		On exit  : 0/0
+   495 ;;		Unchanged: 0/0
+   496 ;; Data sizes:     COMMON   BANK0   BANK3   BANK1   BANK2
+   497 ;;      Params:         0       0       0       0       0
+   498 ;;      Locals:         0       0       0       0       0
+   499 ;;      Temps:          0       0       0       0       0
+   500 ;;      Totals:         0       0       0       0       0
+   501 ;;Total ram usage:        0 bytes
+   502 ;; Hardware stack levels used:    1
+   503 ;; Hardware stack levels required when called:    1
+   504 ;; This function calls:
+   505 ;;		Nothing
+   506 ;; This function is called by:
+   507 ;;		_main
+   508 ;; This function uses a non-reentrant model
+   509 ;;
+   510                           psect	text103
+   511                           	file	"D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo
+                                 \TM56F8152S_bsp.c"
+   512                           	line	11
+   513                           	global	__size_of_bsp_clock_init
+   514  001B                     	__size_of_bsp_clock_init	equ	__end_of_bsp_clock_init-_bsp_clock_init
+   515                           	
+   516  005E                     _bsp_clock_init:	
+   517                           	opt	stack 6
+   518                           ; Regs used in _bsp_clock_init: [wreg+status,2]
+   519                           	line	12
+   520                           	
+   521  005E                     l4152:	
+   522                           ;TM56F8152S_bsp.c: 12: CLKCTL = (CLKCTL&~(0x03))|3<<(0);
+   523  005E  1283               	bcf	status, 5	;RP0=0, select bank0
+   524  005F  1303               	bcf	status, 6	;RP1=0, select bank0
+   525  0060  080F               	movf	(15),w
+   526  0061  39FC               	andlw	0FCh
+   527  0062  3803               	iorlw	03h
+   528  0063  008F               	movwf	(15)	;volatile
+   529                           	line	13
+   530                           ;TM56F8152S_bsp.c: 13: CLKCTL = (CLKCTL&~(0x08))|0<<(3);
+   531  0064  080F               	movf	(15),w
+   532  0065  39F7               	andlw	0F7h
+   533  0066  008F               	movwf	(15)	;volatile
+   534  0067  2868               	goto	l4154
+   535                           	line	15
+   536                           ;TM56F8152S_bsp.c: 15: do{ asm("nop");asm("nop");asm("nop");asm("nop");asm("nop"); asm("
+                                 nop");asm("nop");asm("nop");asm("nop");asm("nop"); }while(0);
+   537                           	
+   538  0068                     l2791:	
+   539                           	
+   540  0068                     l4154:	
+   541                           # 15 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 TM56F8152S_bsp.c"
+   542  0068  0000               nop ;#
+   543                           psect	text103
+   544                           	
+   545  0069                     l4156:	
+   546                           # 15 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 TM56F8152S_bsp.c"
+   547  0069  0000               nop ;#
+   548                           psect	text103
+   549                           	
+   550  006A                     l4158:	
+   551                           # 15 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 TM56F8152S_bsp.c"
+   552  006A  0000               nop ;#
+   553                           psect	text103
+   554                           	
+   555  006B                     l4160:	
+   556                           # 15 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 TM56F8152S_bsp.c"
+   557  006B  0000               nop ;#
+   558                           psect	text103
+   559                           	
+   560  006C                     l4162:	
+   561                           # 15 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 TM56F8152S_bsp.c"
+   562  006C  0000               nop ;#
+   563                           psect	text103
+   564                           	
+   565  006D                     l4164:	
+   566                           # 15 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 TM56F8152S_bsp.c"
+   567  006D  0000               nop ;#
+   568                           psect	text103
+   569                           	
+   570  006E                     l4166:	
+   571                           # 15 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 TM56F8152S_bsp.c"
+   572  006E  0000               nop ;#
+   573                           psect	text103
+   574                           	
+   575  006F                     l4168:	
+   576                           # 15 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 TM56F8152S_bsp.c"
+   577  006F  0000               nop ;#
+   578                           psect	text103
+   579                           	
+   580  0070                     l4170:	
+   581                           # 15 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 TM56F8152S_bsp.c"
+   582  0070  0000               nop ;#
+   583                           psect	text103
+   584                           	
+   585  0071                     l4172:	
+   586                           # 15 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\
+                                 TM56F8152S_bsp.c"
+   587  0071  0000               nop ;#
+   588                           psect	text103
+   589                           	
+   590  0072                     l2792:	
+   591                           	line	16
+   592                           ;TM56F8152S_bsp.c: 16: CLKCTL = (CLKCTL&~(0x04))|1<<(2);
+   593  0072  1283               	bcf	status, 5	;RP0=0, select bank0
+   594  0073  1303               	bcf	status, 6	;RP1=0, select bank0
+   595  0074  080F               	movf	(15),w
+   596  0075  39FB               	andlw	0FBh
+   597  0076  3804               	iorlw	04h
+   598  0077  008F               	movwf	(15)	;volatile
+   599                           	line	17
+   600                           	
+   601  0078                     l2793:	
+   602  0078  0008               	return
+   603                           	opt stack 0
+   604                           GLOBAL	__end_of_bsp_clock_init
+   605  0079                     	__end_of_bsp_clock_init:
+   606 ;; =============== function _bsp_clock_init ends ============
+   607                           
+   608                           	signat	_bsp_clock_init,88
+   609                           	global	_gpio_light_init
+   610                           psect	text104,local,class=CODE,delta=2
+   611                           global __ptext104
+   612  008A                     __ptext104:
+   613                           
+   614 ;; *************** function _gpio_light_init *****************
+   615 ;; Defined at:
+   616 ;;		line 73 in file "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c"
+   617 ;; Parameters:    Size  Location     Type
+   618 ;;		None
+   619 ;; Auto vars:     Size  Location     Type
+   620 ;;		None
+   621 ;; Return value:  Size  Location     Type
+   622 ;;		None               void
+   623 ;; Registers used:
+   624 ;;		wreg, status,2
+   625 ;; Tracked objects:
+   626 ;;		On entry : 0/0
+   627 ;;		On exit  : 0/0
+   628 ;;		Unchanged: 0/0
+   629 ;; Data sizes:     COMMON   BANK0   BANK3   BANK1   BANK2
+   630 ;;      Params:         0       0       0       0       0
+   631 ;;      Locals:         0       0       0       0       0
+   632 ;;      Temps:          0       0       0       0       0
+   633 ;;      Totals:         0       0       0       0       0
+   634 ;;Total ram usage:        0 bytes
+   635 ;; Hardware stack levels used:    1
+   636 ;; Hardware stack levels required when called:    1
+   637 ;; This function calls:
+   638 ;;		Nothing
+   639 ;; This function is called by:
+   640 ;;		_main
+   641 ;; This function uses a non-reentrant model
+   642 ;;
+   643                           psect	text104
+   644                           	file	"D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo
+                                 \main.c"
+   645                           	line	73
+   646                           	global	__size_of_gpio_light_init
+   647  000A                     	__size_of_gpio_light_init	equ	__end_of_gpio_light_init-_gpio_light_init
+   648                           	
+   649  008A                     _gpio_light_init:	
+   650                           	opt	stack 6
+   651                           ; Regs used in _gpio_light_init: [wreg+status,2]
+   652                           	line	79
+   653                           	
+   654  008A                     l4148:	
+   655                           ;main.c: 79: PAMOD10 = PAMOD10 & 0x0F | 0x10;PAD1 = 0;
+   656  008A  1683               	bsf	status, 5	;RP0=1, select bank1
+   657  008B  1303               	bcf	status, 6	;RP1=0, select bank1
+   658  008C  0805               	movf	(133)^080h,w
+   659  008D  390F               	andlw	0Fh
+   660  008E  3810               	iorlw	010h
+   661  008F  0085               	movwf	(133)^080h	;volatile
+   662                           	
+   663  0090                     l4150:	
+   664  0090  1283               	bcf	status, 5	;RP0=0, select bank0
+   665  0091  1303               	bcf	status, 6	;RP1=0, select bank0
+   666  0092  1085               	bcf	(41/8),(41)&7
+   667                           	line	82
+   668                           	
+   669  0093                     l1400:	
+   670  0093  0008               	return
+   671                           	opt stack 0
+   672                           GLOBAL	__end_of_gpio_light_init
+   673  0094                     	__end_of_gpio_light_init:
+   674 ;; =============== function _gpio_light_init ends ============
+   675                           
+   676                           	signat	_gpio_light_init,88
+   677                           	global	_timer0_init
+   678                           psect	text105,local,class=CODE,delta=2
+   679                           global __ptext105
+   680  0079                     __ptext105:
+   681                           
+   682 ;; *************** function _timer0_init *****************
+   683 ;; Defined at:
+   684 ;;		line 60 in file "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c"
+   685 ;; Parameters:    Size  Location     Type
+   686 ;;		None
+   687 ;; Auto vars:     Size  Location     Type
+   688 ;;		None
+   689 ;; Return value:  Size  Location     Type
+   690 ;;		None               void
+   691 ;; Registers used:
+   692 ;;		wreg, status,2
+   693 ;; Tracked objects:
+   694 ;;		On entry : 0/0
+   695 ;;		On exit  : 0/0
+   696 ;;		Unchanged: 0/0
+   697 ;; Data sizes:     COMMON   BANK0   BANK3   BANK1   BANK2
+   698 ;;      Params:         0       0       0       0       0
+   699 ;;      Locals:         0       0       0       0       0
+   700 ;;      Temps:          0       0       0       0       0
+   701 ;;      Totals:         0       0       0       0       0
+   702 ;;Total ram usage:        0 bytes
+   703 ;; Hardware stack levels used:    1
+   704 ;; Hardware stack levels required when called:    1
+   705 ;; This function calls:
+   706 ;;		Nothing
+   707 ;; This function is called by:
+   708 ;;		_main
+   709 ;; This function uses a non-reentrant model
+   710 ;;
+   711                           psect	text105
+   712                           	file	"D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo
+                                 \main.c"
+   713                           	line	60
+   714                           	global	__size_of_timer0_init
+   715  0011                     	__size_of_timer0_init	equ	__end_of_timer0_init-_timer0_init
+   716                           	
+   717  0079                     _timer0_init:	
+   718                           	opt	stack 6
+   719                           ; Regs used in _timer0_init: [wreg+status,2]
+   720                           	line	61
+   721                           	
+   722  0079                     l4140:	
+   723                           ;main.c: 61: tm0ctl = (tm0ctl&~(0x0f))|3<<(0);
+   724  0079  1283               	bcf	status, 5	;RP0=0, select bank0
+   725  007A  1303               	bcf	status, 6	;RP1=0, select bank0
+   726  007B  0811               	movf	(17),w
+   727  007C  39F0               	andlw	0F0h
+   728  007D  3803               	iorlw	03h
+   729  007E  0091               	movwf	(17)	;volatile
+   730                           	line	62
+   731                           	
+   732  007F                     l4142:	
+   733                           ;main.c: 62: TM0RLD = TM0 = 156;
+   734  007F  309C               	movlw	(09Ch)
+   735  0080  0081               	movwf	(1)	;volatile
+   736  0081  0090               	movwf	(16)	;volatile
+   737                           	line	63
+   738                           	
+   739  0082                     l4144:	
+   740                           ;main.c: 63: tm0ctl = (tm0ctl&~(0x40))|0<<(6);
+   741  0082  0811               	movf	(17),w
+   742  0083  39BF               	andlw	0BFh
+   743  0084  0091               	movwf	(17)	;volatile
+   744                           	line	64
+   745                           	
+   746  0085                     l4146:	
+   747                           ;main.c: 64: INTIE = (INTIE&~(0x10))| 1<<(4);
+   748  0085  080B               	movf	(11),w
+   749  0086  39EF               	andlw	0EFh
+   750  0087  3810               	iorlw	010h
+   751  0088  008B               	movwf	(11)	;volatile
+   752                           	line	65
+   753                           	
+   754  0089                     l1397:	
+   755  0089  0008               	return
+   756                           	opt stack 0
+   757                           GLOBAL	__end_of_timer0_init
+   758  008A                     	__end_of_timer0_init:
+   759 ;; =============== function _timer0_init ends ============
+   760                           
+   761                           	signat	_timer0_init,88
+   762                           	global	_isr_rec
+   763                           psect	text106,local,class=CODE,delta=2
+   764                           global __ptext106
+   765  0013                     __ptext106:
+   766                           
+   767 ;; *************** function _isr_rec *****************
+   768 ;; Defined at:
+   769 ;;		line 30 in file "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c"
+   770 ;; Parameters:    Size  Location     Type
+   771 ;;		None
+   772 ;; Auto vars:     Size  Location     Type
+   773 ;;		None
+   774 ;; Return value:  Size  Location     Type
+   775 ;;		None               void
+   776 ;; Registers used:
+   777 ;;		wreg, status,2, status,0
+   778 ;; Tracked objects:
+   779 ;;		On entry : 0/0
+   780 ;;		On exit  : 0/0
+   781 ;;		Unchanged: 0/0
+   782 ;; Data sizes:     COMMON   BANK0   BANK3   BANK1   BANK2
+   783 ;;      Params:         0       0       0       0       0
+   784 ;;      Locals:         0       0       0       0       0
+   785 ;;      Temps:          5       0       0       0       0
+   786 ;;      Totals:         5       0       0       0       0
+   787 ;;Total ram usage:        5 bytes
+   788 ;; Hardware stack levels used:    1
+   789 ;; This function calls:
+   790 ;;		Nothing
+   791 ;; This function is called by:
+   792 ;;		Interrupt level 1
+   793 ;; This function uses a non-reentrant model
+   794 ;;
+   795                           psect	text106
+   796                           	file	"D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo
+                                 \main.c"
+   797                           	line	30
+   798                           	global	__size_of_isr_rec
+   799  0030                     	__size_of_isr_rec	equ	__end_of_isr_rec-_isr_rec
+   800                           	
+   801  0013                     _isr_rec:	
+   802                           	opt	stack 6
+   803                           ; Regs used in _isr_rec: [wreg+status,2+status,0]
+   804                           psect	intentry,class=CODE,delta=2
+   805                           global __pintentry
+   806  0004                     __pintentry:
+   807                           global interrupt_function
+   808  0004                     interrupt_function:
+   809                           	global saved_w
+   810  007E                     	saved_w	set	btemp+0
+   811  0004  00FE               	movwf	saved_w
+   812  0005  0E03               	swapf	status,w
+   813  0006  00F1               	movwf	(??_isr_rec+1)
+   814  0007  0804               	movf	fsr0,w
+   815  0008  00F2               	movwf	(??_isr_rec+2)
+   816  0009  080A               	movf	pclath,w
+   817  000A  00F3               	movwf	(??_isr_rec+3)
+   818  000B  1283               	bcf	status, 5	;RP0=0, select bank0
+   819  000C  1303               	bcf	status, 6	;RP1=0, select bank0
+   820  000D  087F               	movf	btemp+1,w
+   821  000E  00F4               	movwf	(??_isr_rec+4)
+   822  000F  118A  2813         	ljmp	_isr_rec
+   823                           psect	text106
+   824                           	line	31
+   825                           	
+   826  0013                     i1l4120:	
+   827                           ;main.c: 31: if(TM0IE && TM0IF)
+   828  0013  1E0B               	btfss	(92/8),(92)&7
+   829  0014  2816               	goto	u1_21
+   830  0015  2817               	goto	u1_20
+   831  0016                     u1_21:
+   832  0016  2838               	goto	i1l1394
+   833  0017                     u1_20:
+   834                           	
+   835  0017                     i1l4122:	
+   836  0017  1E0C               	btfss	(100/8),(100)&7
+   837  0018  281A               	goto	u2_21
+   838  0019  281B               	goto	u2_20
+   839  001A                     u2_21:
+   840  001A  2838               	goto	i1l1394
+   841  001B                     u2_20:
+   842                           	line	33
+   843                           	
+   844  001B                     i1l4124:	
+   845                           ;main.c: 32: {
+   846                           ;main.c: 33: INTIF = 0b11101111;
+   847  001B  30EF               	movlw	(0EFh)
+   848  001C  008C               	movwf	(12)	;volatile
+   849                           	line	34
+   850                           	
+   851  001D                     i1l4126:	
+   852                           ;main.c: 34: t100us_cnt++;
+   853  001D  3001               	movlw	(01h)
+   854  001E  00F0               	movwf	(??_isr_rec+0)+0
+   855  001F  0870               	movf	(??_isr_rec+0)+0,w
+   856  0020  07F5               	addwf	(_t100us_cnt),f
+   857                           	line	35
+   858                           	
+   859  0021                     i1l4128:	
+   860                           ;main.c: 35: if (t100us_cnt >= 39)
+   861  0021  3027               	movlw	(027h)
+   862  0022  0275               	subwf	(_t100us_cnt),w
+   863  0023  1C03               	skipc
+   864  0024  2826               	goto	u3_21
+   865  0025  2827               	goto	u3_20
+   866  0026                     u3_21:
+   867  0026  2838               	goto	i1l1394
+   868  0027                     u3_20:
+   869                           	line	37
+   870                           	
+   871  0027                     i1l4130:	
+   872                           ;main.c: 36: {
+   873                           ;main.c: 37: t100us_cnt = 0;
+   874  0027  01F5               	clrf	(_t100us_cnt)
+   875                           	line	38
+   876                           	
+   877  0028                     i1l4132:	
+   878                           ;main.c: 38: t4ms_cnt++;
+   879  0028  3001               	movlw	(01h)
+   880  0029  00F0               	movwf	(??_isr_rec+0)+0
+   881  002A  0870               	movf	(??_isr_rec+0)+0,w
+   882  002B  07F6               	addwf	(_t4ms_cnt),f
+   883                           	line	39
+   884                           	
+   885  002C                     i1l4134:	
+   886                           ;main.c: 39: if (t4ms_cnt >= 249)
+   887  002C  30F9               	movlw	(0F9h)
+   888  002D  0276               	subwf	(_t4ms_cnt),w
+   889  002E  1C03               	skipc
+   890  002F  2831               	goto	u4_21
+   891  0030  2832               	goto	u4_20
+   892  0031                     u4_21:
+   893  0031  2838               	goto	i1l1394
+   894  0032                     u4_20:
+   895                           	line	41
+   896                           	
+   897  0032                     i1l4136:	
+   898                           ;main.c: 40: {
+   899                           ;main.c: 41: t4ms_cnt = 0;
+   900  0032  01F6               	clrf	(_t4ms_cnt)
+   901                           	line	42
+   902                           	
+   903  0033                     i1l4138:	
+   904                           ;main.c: 42: PAD1 = ~PAD1;
+   905  0033  3002               	movlw	1<<((41)&7)
+   906  0034  0685               	xorwf	((41)/8),f
+   907  0035  2838               	goto	i1l1394
+   908                           	line	44
+   909                           	
+   910  0036                     i1l1393:	
+   911  0036  2838               	goto	i1l1394
+   912                           	line	45
+   913                           	
+   914  0037                     i1l1392:	
+   915  0037  2838               	goto	i1l1394
+   916                           	line	46
+   917                           	
+   918  0038                     i1l1391:	
+   919                           	line	47
+   920                           	
+   921  0038                     i1l1394:	
+   922  0038  0874               	movf	(??_isr_rec+4),w
+   923  0039  00FF               	movwf	btemp+1
+   924  003A  0873               	movf	(??_isr_rec+3),w
+   925  003B  008A               	movwf	pclath
+   926  003C  0872               	movf	(??_isr_rec+2),w
+   927  003D  0084               	movwf	fsr0
+   928  003E  0E71               	swapf	(??_isr_rec+1)^0FFFFFF80h,w
+   929  003F  0083               	movwf	status
+   930  0040  0EFE               	swapf	saved_w,f
+   931  0041  0E7E               	swapf	saved_w,w
+   932  0042  0009               	retfie
+   933                           	opt stack 0
+   934                           GLOBAL	__end_of_isr_rec
+   935  0043                     	__end_of_isr_rec:
+   936 ;; =============== function _isr_rec ends ============
+   937                           
+   938                           	signat	_isr_rec,88
+   939                           psect	text107,local,class=CODE,delta=2
+   940                           global __ptext107
+   941  0000                     __ptext107:
+   942                           	global	btemp
+   943  007E                     	btemp set 07Eh
+   944                           
+   945                           	DABS	1,126,2	;btemp
+   946                           	global	wtemp0
+   947  007E                     	wtemp0 set btemp
+
+
+HI-TECH Software PICC Macro Assembler V9.82 build 9453 
+Symbol Table                                                                                   Tue Jan 13 16:31:03 2026
+
+                      _RD 0C60                        _WR 0C61                       _GIE 005F  
+                     _TM0 0001                       fsr0 0004                      l1400 0093  
+                    l1403 004E                      l1404 004F                      l1405 005A  
+                    l1406 005B                      l1407 005C                      l1408 005C  
+                    l4140 0079                      l1397 0089                      l4142 007F  
+                    l4150 0090                      l4144 0082                      l4160 006B  
+                    l4152 005E                      l4146 0085                      l4170 0070  
+                    l4162 006C                      l4154 0068                      l5050 0044  
+                    l4148 008A                      l4172 0071                      l4164 006D  
+                    l4156 0069                      l5060 0053                      l5052 004F  
+                    l4166 006E                      l4158 006A                      l5070 0058  
+                    l5062 0054                      l5054 0050                      l4168 006F  
+                    l5064 0055                      l5056 0051                      l5048 0043  
+                    l5066 0056                      l5058 0052                      l5068 0057  
+                    l2791 0068                      l2792 0072                      l2793 0078  
+                    _PAD1 0029                      _WREN 0C62                      u1_20 0017  
+                    u1_21 0016                      u2_20 001B                      u2_21 001A  
+                    u3_20 0027                      u3_21 0026                      u4_20 0032  
+                    u4_21 0031          ?_gpio_light_init 0070                      _main 0043  
+                    btemp 007E           ?_bsp_clock_init 0070                      start 0011  
+              _t100us_cnt 0075                     ?_main 0070                     _EEADR 010D  
+                   _CARRY 0018                     _INTIE 000B                     _INTIF 000C  
+                   _TM0IE 005C                     _TM0IF 0064           __end_of_isr_rec 0043  
+                   pclath 000A                     status 0003                     wtemp0 007E  
+            __end_of_main 005E                    ??_main 0075            __p_szTemp_text 0FFE  
+                  _EEDATA 010C                    _EECON1 018C                    _EECON2 018D  
+                  _CLKCTL 000F                    i1l1391 0038                    i1l1392 0037  
+                  i1l4120 0013                    i1l1393 0036                    i1l4130 0027  
+                  i1l4122 0017                    i1l1394 0038                    i1l4132 0028  
+                  i1l4124 001B                    i1l4134 002C                    i1l4126 001D  
+                  i1l4136 0032                    i1l4128 0021                    i1l4138 0033  
+                  _TM0RLD 0010              ?_timer0_init 0070                    _tm0ctl 0011  
+                  _szTemp 0FFE                 ??_isr_rec 0070                    saved_w 007E  
+          __pcstackCOMMON 0070          ??_bsp_clock_init 0075                __pmaintext 0043  
+              __pintentry 0004                   _PAMOD10 0085  __size_of_gpio_light_init 000A  
+    __size_of_timer0_init 0011                   _isr_rec 0013      end_of_initialization 0096  
+       ??_gpio_light_init 0075       start_initialization 0094               __pbssCOMMON 0075  
+               __ptext103 005E                 __ptext104 008A                 __ptext105 0079  
+               __ptext106 0013                 __ptext107 0000                 __pstrings 0000  
+                ?_isr_rec 0070         interrupt_function 0004   __size_of_bsp_clock_init 001B  
+           ??_timer0_init 0075           _gpio_light_init 008A                  _t4ms_cnt 0076  
+     __end_of_timer0_init 008A          __size_of_isr_rec 0030             __size_of_main 001B  
+                intlevel1 0000   __end_of_gpio_light_init 0094            _szTemp_absaddr 0FFE  
+          _bsp_clock_init 005E               _timer0_init 0079    __end_of_bsp_clock_init 0079  

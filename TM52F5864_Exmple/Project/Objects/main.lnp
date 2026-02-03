@@ -1,15 +1,23 @@
 ".\Objects\STARTUP_TENX52.obj",
+"..\mycode\BM1A02_com_TM52F5864_DaoSen_RD541_24_48_20mS_XDATA.LIB",
 ".\Objects\TM52F5864_bsp.obj",
 ".\Objects\bsp_timer.obj",
 ".\Objects\bsp_adc.obj",
 ".\Objects\bsp_gpio.obj",
 ".\Objects\bsp_iwdg.obj",
 ".\Objects\bsp_led.obj",
+".\Objects\bsp_init.obj",
+".\Objects\sys_delay.obj",
 ".\Objects\main.obj",
 ".\Objects\function.obj",
 ".\Objects\display.obj",
 ".\Objects\key.obj",
-".\Objects\Power_Voltage_Lib.obj" 
+".\Objects\bat_management.obj",
+".\Objects\charge.obj",
+".\Objects\pwm_heat.obj",
+".\Objects\sleep.obj",
+".\Objects\bomb.obj",
+".\Objects\mic.obj" 
 TO ".\Objects\main" 
 PRINT(".\Listings\main.m51") RAMSIZE(256) 
 CODE( 0x00-0x32,0x3B-0x2CFF,0x3000-0x3FEF )

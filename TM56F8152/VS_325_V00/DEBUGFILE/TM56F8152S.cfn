@@ -1,0 +1,17 @@
+*GLOBAL_FILE:D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c
+szTemp const UINT 2 FFE
+t100us_cnt BYTE 1 @117:FPLANE
+t4ms_cnt BYTE 1 @118:FPLANE
+*GLOBAL_FILE:D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\TM56F8152S_bsp.c
+*AUTO_FILE:D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c
+@gpio_light_init 8A 94 {
+}
+@isr_rec 13 43 {
+}
+@main 43 5E {
+}
+@timer0_init 79 8A {
+}
+*AUTO_FILE:D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\TM56F8152S_bsp.c
+@bsp_clock_init 5E 79 {
+}

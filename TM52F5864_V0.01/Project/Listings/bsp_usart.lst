@@ -1,0 +1,215 @@
+C51 COMPILER V9.54   BSP_USART                                                             01/26/2026 17:30:18 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE BSP_USART
+OBJECT MODULE PLACED IN .\Objects\bsp_usart.obj
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_usart.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers
+                    -;..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\bsp_usart.lst) TABS(2) OBJECT(.\Objects\bsp_usart.obj)
+
+line level    source
+
+   1          #include "bsp_usart.h"
+   2          #include "main.h"
+   3          
+   4          
+   5          
+   6          //uint8_t Rx_Buff[Rx_Buff_MAX];
+   7          //uint16_t Rx_Buff_Cnt=0;
+   8          
+   9          ///**
+  10          // * @brief 初始化UART1
+  11          // * @param 无
+  12          // * @param 无
+  13          // * @retval 无
+  14          // * @note  1. 波特率配置为9600
+  15          // * @warning 无
+  16          // */
+  17          //void bsp_usart1_init(void)
+  18          //{
+  19          //    PINMOD = UART1_RXD_CONF;            // RX 引脚配置
+  20          
+  21          //    SET_REG_BITS(P1MOD76,P16MOD,PIN_L_MODE_AF_HC);         // TX 复用功能
+  22          
+  23          //  UART1_TXD = 1;
+  24          
+  25          //  SET_REG_BITS(P0MOD32,P02MOD,PIN_L_MODE_OD_IPU);         // RX 开漏带上拉
+  26          //  UART1_RXD = 1;
+  27          //  
+  28          //  
+  29          //  if(CKS_EVEN_ODD)SCON |=0x40;        // 0: Mode1: 8 位 UART1, 波特率可变
+  30          //  else SCON|=0xC0;                    // 1: Mode3: 9 位 UART1, 波特率可变
+  31          //                  
+  32          //  SCON &=0xFE;                // 清除 RI:接收中断标志
+  33          //  SCON &=0xFD;                // TI:发送中断标志
+  34          //  
+  35          //  UARTBRP = baudse;           // 波特率配置9600，这个实际上是配置预分频器，波特率�
+             -�要根据系统时钟和预分频器值计算
+  36          //  REN=1;                    // UART接收收据使能 
+  37          //  IE |=0x10;                  // 打开串口中断
+  38          //  EA =1;                      // 打开总断
+  39          //}
+  40          
+  41          
+  42          
+  43          ///**
+  44          // * @brief UART1中断服务函数
+  45          // * @param 无
+  46          // * @param 无
+  47          // * @retval 无
+  48          // * @note  1. 处理接收和发送中断
+  49          // * @warning 无
+  50          // */
+  51          //void UART1_ISR(void)  interrupt 4
+  52          //{
+  53          //    /* 发送中断处理 */
+C51 COMPILER V9.54   BSP_USART                                                             01/26/2026 17:30:18 PAGE 2   
+
+  54          //    if(TI)
+  55          //    { 
+  56          //        TI=0; 
+  57          //    }
+  58          //    /* 接受中断处理 */
+  59          //    if(RI)
+  60          //    {
+  61          //        RI=0;
+  62          //        Rx_Buff[Rx_Buff_Cnt]=SBUF;
+  63          //        Rx_Buff_Cnt++;
+  64          //        if(Rx_Buff_Cnt >= Rx_Buff_MAX)
+  65          //        {
+  66          //            Rx_Buff_Cnt=0;
+  67          //        }
+  68          //    }
+  69          //}
+  70          
+  71          
+  72          ///**
+  73          // * @brief 通过UART1发送一个字节数据
+  74          // * @param byte 要发送的字节数据
+  75          // * @param None
+  76          // * @retval None
+  77          // * @note
+  78          // * @warning
+  79          // */
+  80          //void usart1_send_data(uint8_t byte)
+  81          //{
+  82          //    SBUF=byte;
+  83          //    while(TI==0);
+  84          //    TI=0;
+  85          //}
+  86          
+  87          
+  88          
+  89          
+  90          /*********************************************************************************************************
+             -************************/
+  91          
+  92          void my_uart_init(void)
+  93          {
+  94   1          SET_REG_BITS(P2MOD10,P20MOD,PIN_L_MODE_PP);      // 推挽
+  95   1          PIN_TX = 1;
+  96   1      }
+  97          
+  98          
+  99          
+ 100          uint8_t Tx_Buff[Tx_Buff_MAX]={0xaa,0xbb};
+ 101          volatile uint8_t Tx_Length;
+ 102          
+ 103          void My_Uart_TimerInt_Tx_Drv(void)
+ 104          {
+ 105   1      //1、注意要选择合适的IO口作串口输出脚并作相应的初始化
+ 106   1      //2、当要发送数据时，则把相应数据填入Tx_Buff[]里(注意数组长度),
+ 107   1      //   然后设置Tx_Length长度则可
+ 108   1      //3、要多少波特率则在相应时间的定时中断里面调用即可
+ 109   1          static uint8_t step=0;
+ 110   1          static uint8_t bit_;
+ 111   1          static uint8_t Tx_Cnt;
+ 112   1          uint8_t data1;
+ 113   1        
+ 114   1        if(Tx_Length==0)
+C51 COMPILER V9.54   BSP_USART                                                             01/26/2026 17:30:18 PAGE 3   
+
+ 115   1        {
+ 116   2          step=0;
+ 117   2          Tx_Cnt=0;
+ 118   2          PIN_TX=1;
+ 119   2          // PIN_TX_H();
+ 120   2          return;
+ 121   2        }
+ 122   1        data1=Tx_Buff[Tx_Cnt];
+ 123   1        switch (step)
+ 124   1        {
+ 125   2          case 0:
+ 126   2          {//起始位
+ 127   3            step++;
+ 128   3            PIN_TX=0;
+ 129   3            // PIN_TX_L();
+ 130   3            bit_=0x01;
+ 131   3          }
+ 132   2          break;
+ 133   2          case 1:
+ 134   2          {//发送8bit数据
+ 135   3            if(data1&bit_){PIN_TX = 1;}
+ 136   3            else{PIN_TX = 0;}
+ 137   3            bit_<<=1;
+ 138   3            
+ 139   3            if(bit_==0)
+ 140   3              step++;
+ 141   3          }
+ 142   2          break;
+ 143   2          case 2:
+ 144   2          {//停止位
+ 145   3            PIN_TX = 1;
+ 146   3            // PIN_TX_H();
+ 147   3            Tx_Length--;
+ 148   3            Tx_Cnt++;
+ 149   3            step=0;
+ 150   3          }
+ 151   2          break;
+ 152   2          default:
+ 153   2          {
+ 154   3            step=0;
+ 155   3          }
+ 156   2          break;
+ 157   2        }
+ 158   1      }
+ 159          
+ 160          void Nop_Delay_us(uint16_t nus)
+ 161          {
+ 162   1        uint8_t i;
+ 163   1        while(nus--)
+ 164   1        {
+ 165   2          for(i=0;i<8;i++)  
+ 166   2          {
+ 167   3            _nop_();
+ 168   3          }
+ 169   2        }
+ 170   1      }
+ 171          
+ 172          void my_uart_send_data(uint8_t data1)
+ 173          {
+ 174   1        Tx_Buff[0]=data1;
+ 175   1        Nop_Delay_us(2);
+ 176   1        // __DSB();
+C51 COMPILER V9.54   BSP_USART                                                             01/26/2026 17:30:18 PAGE 4   
+
+ 177   1        Tx_Length=1;
+ 178   1      //  while(Tx_Length != 0);
+ 179   1        bsp_delay_ms(1);
+ 180   1      }
+ 181          
+ 182          
+ 183          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    125    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      6    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

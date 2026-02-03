@@ -1,1 +1,1 @@
-"..\Drivers\TM52F5864_bsp.c" OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Drivers;..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\TM52F5864_bsp.lst) TABS (2) OBJECT(.\Objects\TM52F5864_bsp.obj)
+"..\Drivers\TM52F5864_bsp.c" LARGE OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Drivers;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\TM52F5864_bsp.lst) TABS (2) OBJECT(.\Objects\TM52F5864_bsp.obj)

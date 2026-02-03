@@ -5,18 +5,30 @@
 
 Data_t LED_Data[9];
 
-
+/**
+ * @brief  LED初始化函数
+ * @param  None
+ * @retval None
+ * @note   初始化LED引脚为开漏+上拉+唤醒+高灌
+ * @warning 
+ */
 void bsp_led_init(void)
 {
-    /* 开漏+上拉+唤醒+高灌 */
-    P0 = 0x08;      // 拉低LED引脚
-    P0MOD76 = PIN_H_MODE_OD_HC | PIN_L_MODE_OD_HC;
-    P0MOD54 = PIN_H_MODE_OD_HC | PIN_L_MODE_OD_HC;
-    P0MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_HC;
-    P0MOD10 = PIN_H_MODE_OD_HC | PIN_L_MODE_OD_HC;
+    P0 = 0x08;      // 开漏上拉
+    P0MOD76 = PIN_H_MODE_OD_IPU_WAKEUP_HC | PIN_L_MODE_OD_IPU_WAKEUP_HC;      // LED7, LED6
+    P0MOD54 = PIN_H_MODE_OD_IPU_WAKEUP_HC | PIN_L_MODE_OD_IPU_WAKEUP_HC;      // LED5, LED4
+    P0MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU_WAKEUP_HC;                //     , LED1
+    P0MOD10 = PIN_H_MODE_OD_IPU_WAKEUP_HC | PIN_L_MODE_OD_IPU_WAKEUP_HC;      // LED2, LED3
 }
 
 
+/**
+ * @brief  将所有LED引脚设置为开漏高阻抗输入
+ * @param  None
+ * @retval None
+ * @note   None
+ * @warning 
+ */
 void LED_PIN_ALL_Input(void)
 {
     LED_1_PIN_H();LED_1_SET_IN();           // 施密特触发输入,设置相应的端口数据SFR为1来禁止该引脚的输出驱动电路
@@ -32,6 +44,13 @@ void LED_PIN_ALL_Input(void)
 uint8_t breathcnt = 0;
 uint8_t dutycnt = 0;
 uint8_t direct = 1;
+/**
+ * @brief  LED呼吸灯函数
+ * @param  None
+ * @retval None
+ * @note   None
+ * @warning 
+ */
 void LED_Breath(void)
 {
     breathcnt++;
@@ -54,6 +73,7 @@ void LED_Breath(void)
     else if(dutycnt <= 0) direct = 1;
 }
 
+
 /**
  * @brief  LED驱动函数
  * @param  None
@@ -65,16 +85,14 @@ void LED_Drv(void)
 {
     static uint8_t led_drv_step = 0;
     static uint8_t cnt;
-    static uint8_t dutycnt;
-
 
     if(++cnt<2) return;             // 降低LED执行频率
     cnt = 0;
 
     if(F_HEAT_CHK_R) return;        // 检测期间禁用LED
 
-    // /* 占空比设置 */
-    // LED_Breath();
+    /* 占空比设置 */
+    if(F_CHARGE_BREATH) LED_Breath();
 
     LED_PIN_ALL_Input();            // 先将所有LED引脚设置为开漏高阻抗
 

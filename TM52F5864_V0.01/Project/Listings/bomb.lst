@@ -1,0 +1,524 @@
+C51 COMPILER V9.54   BOMB                                                                  02/03/2026 09:38:18 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE BOMB
+OBJECT MODULE PLACED IN .\Objects\bomb.obj
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bomb.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Driver
+                    -s;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\bomb.lst) TABS(2)
+                    - OBJECT(.\Objects\bomb.obj)
+
+line level    source
+
+   1          #include "bomb.h"
+   2          #include "main.h"
+   3          
+   4          
+   5          //烟弹结构体变量
+   6          Bomb_Param_t param_write = {
+   7              0x01,     // 挡位1
+   8              0x01,     // 烟弹编号1
+   9              0,        // 抽吸时间
+  10              3391+100,     // normal挡位电压3391mV
+  11              3162+160,     // boost挡位电压3162mV
+  12              0       // 先置0，写入时自动计算
+  13            };       
+  14          Bomb_Param_t param_read = {0};                        // 存储读取的结构体数据
+  15          
+  16          
+  17          uint32_t while_tick;
+  18          
+  19          void Prg_Compensate_Prog(void)
+  20          {
+  21   1        //D_U8_TM0_Compensate_Buf 为TM0计时的补偿值,单位为一个 nop 指令
+  22   1        //的时间,1/16.588*2=0.12us,
+  23   1        //该处的补偿值与 Prg_xuS_Prog()中D_U8_TM0_Compensate_Buf_LBL后的nop指令数相同
+  24   1        //
+  25   1        D_U8_TM0_Compensate_Buf = 12;
+  26   1        //
+  27   1        //D_U16_TM0_Xus_RLD 为发送和接收数据间延时计时窗口的TM0重装值
+  28   1        //该计时窗口用来开放其它中断,以便刷显示等
+  29   1        //最大时间不超过65us,设定参数为T*16.588/2
+  30   1        D_U16_TM0_Xus_RLD = (65536-332);  //40us:40*16.588/2=332
+  31   1      }
+  32          
+  33          void Prg_xuS_Prog(void)
+  34          {
+  35   1        //1us
+  36   1        _nop_();
+  37   1        ////////////
+  38   1        //下面没增加一个_nop_(),时间增加0.12us
+  39   1      //D_U8_TM0_Compensate_Buf_LBL:
+  40   1        //此处的nop指令数与  D_U8_TM0_Compensate_Buf 设定值相同
+  41   1        _nop_();
+  42   1        _nop_();
+  43   1        _nop_();
+  44   1        _nop_();
+  45   1        _nop_();
+  46   1        _nop_();
+  47   1        //
+  48   1        _nop_();
+  49   1        _nop_();
+  50   1        _nop_();
+  51   1        _nop_();
+  52   1        _nop_();
+  53   1        _nop_();
+C51 COMPILER V9.54   BOMB                                                                  02/03/2026 09:38:18 PAGE 2   
+
+  54   1      }
+  55          
+  56          void Prg_P_MOS_ON_OFF_Prog(void)
+  57          {
+  58   1        P_MOS_OFF();
+  59   1        Prg_xuS_Prog();
+  60   1        P_MOS_ON();
+  61   1      }
+  62          
+  63          void delay_4ms(void)
+  64          {
+  65   1      //  B_Short_Bit = 0;  //Clear短路标志
+  66   1        //
+  67   1        CLR_WDT;      // clear watchdog if watchdog enable
+  68   1        TH0 = (65536-33176)/256;
+  69   1        TL0 = (65536-33176)%256;
+  70   1        TF0 = 0;    //TF0=0
+  71   1        TR0 = 1;    //TR0=1(TM0 RUN)
+  72   1        while_tick = 60000;
+  73   1        while(TF0 == False && --while_tick > 0);
+  74   1        TR0 = 0;    //TR0=0(TM0 STOP)
+  75   1      }
+  76          
+  77          void delay_16ms(void)
+  78          {
+  79   1        delay_4ms();
+  80   1        delay_4ms();
+  81   1        delay_4ms();
+  82   1        delay_4ms();
+  83   1      }
+  84          
+  85          
+  86          void Prg_CMPinit_Prog(void)
+  87          {
+  88   1        //比较器CIP口配置,根据线路具体定义进行调整,P_CIPX赋值语句可根据具体情况进�
+             -�删减
+  89   1        CMPPNS = 0xF1;      //SCMPN=1,SCIN=111;-,SCIP=000(CMPP=CIP1(P33))
+  90   1        P_CIP2 = 0;
+  91   1        //
+  92   1        CMPCON = 0x20;      //CMPPD=0(CMP ON),CMPOX=0,CMPHYS=1,CMPINV=0;CMPTRIG=00(Comparator interrupt=rising edge 
+             -trigger),CMPDBS=00
+  93   1        //CMPCON = 0x00;    //CMPPD=0(CMP ON),CMPOX=0,CMPHYS=0,CMPINV=0;CMPTRIG=00(Comparator interrupt=rising edge
+             - trigger),CMPDBS=00
+  94   1        AUX3 |= DACVREFS;   //DACVREFS=1(DACVREFS = VBG 1.18V)
+  95   1        DACDT = 0x00;     //0(DAC output voltage=0/256 * reference source)
+  96   1      }
+  97          
+  98          void Prg_IO_Init_Prog(void)
+  99          {
+ 100   1        //P_MOS1_OFF();   //关P-MOS
+ 101   1        //P_CIP1 = 0;   //电容充电
+ 102   1        //P3MOD54 = (P3MOD54&P34MOD_Mask)|0x02<<0;  //P34 MODE = P_P(MOSctl)
+ 103   1        //P1MOD76= (P1MOD76&P17MOD_Mask)|0X01<<4; //P33 MODE = OD
+ 104   1        P3MOD54 = (P3MOD54&0xF0)|0x02<<0; //P34 MODE = P_P(MOSctl)
+ 105   1        //P3MOD32 = (P3MOD32&P33MOD_Mask)|0X03<<4;  //P33 MODE = ADC/CMP
+ 106   1        P1MOD54 = (P1MOD54&0xF0)|0X01<<0; //P14 MODE = OD
+ 107   1      //  P3MOD76 = (P3MOD76&P36MOD_Mask)|0X0A<<0;  //P36 MODE = CMP0
+ 108   1        //P3MOD76 = (P3MOD76&P36MOD_Mask)|0X02<<0;  //P36 MODE = P_P
+ 109   1      }
+ 110          
+ 111          void Prg_TM0_Init_Prog(void)
+ 112          {
+C51 COMPILER V9.54   BOMB                                                                  02/03/2026 09:38:18 PAGE 3   
+
+ 113   1        TMOD = (TMOD&T0_Mask)&~GATE0&~CT0N|T0_Mode1;  //GATE0=0(TR0 CTRL),CT0N=0(TM MODE),TMOD0=01(16 Bit TM[TH0,T
+             -L0])
+ 114   1        TR0 = 0;    //TR0=0(TM0 STOP)
+ 115   1        TF0 = 0;    //TF0=0
+ 116   1      }
+ 117          
+ 118          void ChangeFRC(void)
+ 119          {
+ 120   1        CLKCON = 0xF3;  //-(1),-(1),STPSCK=1,STPPCK=1;STPFCK=0(FRC RUN),SELFCK=0(CPUCLK=SRC),CLKPSC=11(系统频�
+             -�为一分频)
+ 121   1        _nop_();
+ 122   1        SELFCK = 1;   //CPUCLK = FRC
+ 123   1      }
+ 124          
+ 125          void Prg_P_MOS_ON_Prog(void)
+ 126          {
+ 127   1        //该段需根据原理图定义进行调整
+ 128   1        P_MOS_ON();
+ 129   1      }
+ 130          
+ 131          void Prg_P_MOS_OFF_Prog(void)
+ 132          {
+ 133   1        //该段需根据原理图定义进行调整
+ 134   1        P_MOS_OFF();
+ 135   1      }
+ 136          
+ 137          
+ 138          /**
+ 139           * @brief  BM1A02 EEPROM 写函数
+ 140           * @param  addr: 写入起始地址（如0x30）
+ 141           * @param  write_buff: 待写入的数据缓冲区
+ 142           * @param  len: 写入长度（字节数）
+ 143           * @retval 0-成功，1-失败
+ 144           */
+ 145          unsigned char BM1A02_EEPROM_Write(unsigned char addr, unsigned char *write_buff, unsigned char len)
+ 146          {
+ 147   1          unsigned char i;
+ 148   1          // 入参合法性检查
+ 149   1          if(write_buff == NULL || len == 0)
+ 150   1          {
+ 151   2              return FAIL;
+ 152   2          }
+ 153   1      
+ 154   1          // 关P-MOS，使BM1A02放电
+ 155   1          Prg_P_MOS_OFF_Prog();
+ 156   1          delay_16ms();  // 充分放电16ms
+ 157   1      
+ 158   1          // 开P-MOS，上电并初始化
+ 159   1          Prg_P_MOS_ON_Prog();
+ 160   1          delay_4ms();   // 给芯片足够初始化时间
+ 161   1      
+ 162   1          // 发送复位命令，同步BM1A02
+ 163   1          ret = Com_reset();
+ 164   1          if(ret != SUCCESS)
+ 165   1          {
+ 166   2              Prg_P_MOS_OFF_Prog();  // 失败后断电
+ 167   2              return FAIL;
+ 168   2          }
+ 169   1          
+ 170   1          // 按长度逐字节写入
+ 171   1          for(i = 0; i < len; i++)
+ 172   1          {
+C51 COMPILER V9.54   BOMB                                                                  02/03/2026 09:38:18 PAGE 4   
+
+ 173   2              // 写入当前地址+偏移的1字节数据
+ 174   2          ret = Com_EEPWrite(addr + i, write_buff[i]);
+ 175   2              if(ret != SUCCESS)
+ 176   2              {
+ 177   3                  Prg_P_MOS_OFF_Prog();  // 任一字节失败则整体失败
+ 178   3                  return FAIL;
+ 179   3              }
+ 180   2          }
+ 181   1      
+ 182   1          // 写入完成，关P-MOS放电
+ 183   1          Prg_P_MOS_OFF_Prog();
+ 184   1          return SUCCESS;  // 全部写入成功
+ 185   1      }
+ 186          
+ 187          /**
+ 188           * @brief  BM1A02 EEPROM 读函数
+ 189           * @param  addr: 读取起始地址（如0x30）
+ 190           * @param  read_buff: 读取数据的缓冲区（需提前分配内存）
+ 191           * @param  len: 读取长度（字节数）
+ 192           * @retval 0-成功，1-失败
+ 193           */
+ 194          unsigned char BM1A02_EEPROM_Read(unsigned char addr, unsigned char *read_buff, unsigned char len)
+ 195          {
+ 196   1          unsigned char i;
+ 197   1          // 入参合法性检查
+ 198   1          if(read_buff == NULL || len == 0)
+ 199   1          {
+ 200   2              return FAIL;
+ 201   2          }
+ 202   1      
+ 203   1          // 关P-MOS，使BM1A02放电
+ 204   1          Prg_P_MOS_OFF_Prog();
+ 205   1          delay_16ms();  // 充分放电16ms
+ 206   1      
+ 207   1          // 开P-MOS，上电并初始化
+ 208   1          Prg_P_MOS_ON_Prog();
+ 209   1          delay_4ms();   // 给芯片足够初始化时间
+ 210   1      
+ 211   1          // 发送复位命令，同步BM1A02
+ 212   1          ret = Com_reset();
+ 213   1          if(ret != SUCCESS)
+ 214   1          {
+ 215   2              Prg_P_MOS_OFF_Prog();  // 失败后断电
+ 216   2              return FAIL;
+ 217   2          }
+ 218   1      
+ 219   1          // 按长度逐字节读取
+ 220   1          for(i = 0; i < len; i++)
+ 221   1          {
+ 222   2              // 读取当前地址+偏移的1字节数据
+ 223   2              ret = Com_EEPRead(addr + i);
+ 224   2              if(ret != SUCCESS)
+ 225   2              {
+ 226   3                  Prg_P_MOS_OFF_Prog();  // 任一字节失败则整体失败
+ 227   3                  return FAIL;
+ 228   3              }
+ 229   2              // 读取到的数据存入缓冲区（Com_data[1]是原有数据存储位置）
+ 230   2              read_buff[i] = Com_data[1];
+ 231   2          }
+ 232   1      
+ 233   1          // 读取完成，关P-MOS放电
+ 234   1          Prg_P_MOS_OFF_Prog();
+C51 COMPILER V9.54   BOMB                                                                  02/03/2026 09:38:18 PAGE 5   
+
+ 235   1          return SUCCESS;  // 全部读取成功
+ 236   1      }
+ 237          
+ 238          /**
+ 239           * @brief  BM1A02_EEPROM_Write_WithRetry EEPROM带重试的写函数
+ 240           * @param  addr: 写入起始地址
+ 241           * @param  write_buff: 待写入的数据缓冲区
+ 242           * @param  len: 写入长度（字节数）
+ 243           * @param  retry_cnt: 重试次数
+ 244           * @retval 0-成功，1-失败
+ 245           */
+ 246          unsigned char BM1A02_EEPROM_Write_WithRetry(unsigned char addr, unsigned char *write_buff, unsigned char l
+             -en, unsigned char retry_cnt)
+ 247          {
+ 248   1          unsigned char retry = 0;
+ 249   1          while(retry < retry_cnt)
+ 250   1          {
+ 251   2              if(BM1A02_EEPROM_Write(addr, write_buff, len) == SUCCESS)
+ 252   2              {
+ 253   3                  return SUCCESS;
+ 254   3              }
+ 255   2              retry++;
+ 256   2              //delay_16ms();  // 重试前再次放电
+ 257   2          }
+ 258   1          return FAIL;
+ 259   1      }
+ 260          
+ 261          /**
+ 262           * @brief  BM1A02_EEPROM_Read_WithRetry EEPROM带重试的读函数
+ 263           * @param  addr: 读取起始地址（如0x30）
+ 264           * @param  read_buff: 读取数据的缓冲区（需提前分配内存）
+ 265           * @param  len: 读取长度（字节数）
+ 266           * @param  retry_cnt: 重试次数
+ 267           * @retval 0-成功，1-失败
+ 268           */
+ 269          unsigned char BM1A02_EEPROM_Read_WithRetry(unsigned char addr, unsigned char *read_buff, unsigned char len
+             -, unsigned char retry_cnt)
+ 270          {
+ 271   1          unsigned char retry = 0;
+ 272   1          while(retry < retry_cnt)
+ 273   1          {
+ 274   2              if(BM1A02_EEPROM_Read(addr, read_buff, len) == SUCCESS)
+ 275   2              {
+ 276   3                  return SUCCESS;
+ 277   3              }
+ 278   2              retry++;
+ 279   2              delay_16ms();  // 重试前再次放电
+ 280   2          }
+ 281   1          return FAIL;
+ 282   1      }
+ 283          
+ 284          //校验码计算
+ 285          unsigned int Bomb_Param_CalcCheckSum(Bomb_Param_t *param)
+ 286          {
+ 287   1          //将结构体指针转为字节指针，方便逐字节累加
+ 288   1          unsigned char *p = (unsigned char *)param;
+ 289   1          unsigned int sum = 0;
+ 290   1          unsigned int i;
+ 291   1          unsigned int calc_len;
+ 292   1        
+ 293   1          if(param == NULL)
+ 294   1          {
+C51 COMPILER V9.54   BOMB                                                                  02/03/2026 09:38:18 PAGE 6   
+
+ 295   2              return 0;
+ 296   2          }
+ 297   1          
+ 298   1          //计算除check_sum外的所有字节长度：结构体总长度 - check_sum字段长度（unsigned i
+             -nt=2字节）
+ 299   1          calc_len = sizeof(Bomb_Param_t) - sizeof(param->check_sum);
+ 300   1      
+ 301   1          //逐字节累加计算校验和
+ 302   1          for(i = 0; i < calc_len; i++)
+ 303   1          {
+ 304   2              sum += p[i];
+ 305   2          }
+ 306   1      
+ 307   1          return sum;
+ 308   1      }
+ 309          
+ 310          //带校验和的烟弹参数写入函数
+ 311          unsigned char Bomb_Param_Write(unsigned char eeprom_addr, Bomb_Param_t *param, unsigned char retry_cnt)
+ 312          {
+ 313   1          if(param == NULL)
+ 314   1          {
+ 315   2              return FAIL;
+ 316   2          }
+ 317   1      
+ 318   1          //计算并填充校验和
+ 319   1          param->check_sum = Bomb_Param_CalcCheckSum(param);
+ 320   1      
+ 321   1          //调用带重试的写函数，将结构体写入EEPROM
+ 322   1          return BM1A02_EEPROM_Write_WithRetry(
+ 323   1              eeprom_addr,                // EEPROM起始地址
+ 324   1              (unsigned char *)param,     // 结构体转字节指针
+ 325   1              sizeof(Bomb_Param_t),       // 结构体总长度
+ 326   1              retry_cnt                   // 重试次数
+ 327   1          );
+ 328   1      }
+ 329          
+ 330          //带校验和验证的烟弹参数读取函数
+ 331          unsigned char Bomb_Param_Read(unsigned char eeprom_addr, Bomb_Param_t *param, unsigned char retry_cnt)
+ 332          {
+ 333   1          unsigned int calc_sum;
+ 334   1          unsigned char read_ret;
+ 335   1          if(param == NULL)
+ 336   1          {
+ 337   2              return FAIL;
+ 338   2          }
+ 339   1      
+ 340   1            //先读取EEPROM数据到结构体
+ 341   1          read_ret = BM1A02_EEPROM_Read_WithRetry(
+ 342   1            eeprom_addr,                // EEPROM起始地址
+ 343   1            (unsigned char *)param,     // 结构体转字节指针
+ 344   1            sizeof(Bomb_Param_t),       // 结构体总长度
+ 345   1            retry_cnt                   // 重试次数
+ 346   1          );
+ 347   1          if(read_ret != SUCCESS)
+ 348   1          {
+ 349   2              return FAIL;
+ 350   2          }
+ 351   1      
+ 352   1          //验证校验和
+ 353   1          calc_sum = Bomb_Param_CalcCheckSum(param);
+ 354   1          if(calc_sum != param->check_sum)
+ 355   1          {
+C51 COMPILER V9.54   BOMB                                                                  02/03/2026 09:38:18 PAGE 7   
+
+ 356   2              //校验和不一致，数据被篡改或读取错误
+ 357   2              return FAIL;
+ 358   2          }
+ 359   1      
+ 360   1          return SUCCESS;
+ 361   1      }
+ 362          
+ 363          
+ 364          
+ 365          
+ 366          
+ 367          
+C51 COMPILER V9.54   BOMB                                                                  02/03/2026 09:38:18 PAGE 8   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+_BM1A02_EEPROM_Write . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  addr . . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0000H  1
+  write_buff . . . . . . . . . . . . .  AUTO     XDATA  PTR      0001H  3
+  len. . . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0004H  1
+  i. . . . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0005H  1
+P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
+P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
+P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
+P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
+_BM1A02_EEPROM_Read_WithRetry. . . . .  PUBLIC   CODE   PROC     0000H  -----
+  addr . . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0000H  1
+  read_buff. . . . . . . . . . . . . .  AUTO     XDATA  PTR      0001H  3
+  len. . . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0004H  1
+  retry_cnt. . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0005H  1
+  retry. . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0006H  1
+delay_4ms. . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0009H  -----
+IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
+param_read . . . . . . . . . . . . . .  PUBLIC   XDATA  STRUCT   0000H  10
+Prg_IO_Init_Prog . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+P1_4 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      0094H  1
+P3_4 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00B4H  1
+_BM1A02_EEPROM_Write_WithRetry . . . .  PUBLIC   CODE   PROC     0000H  -----
+  addr . . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0000H  1
+  write_buff . . . . . . . . . . . . .  AUTO     XDATA  PTR      0001H  3
+  len. . . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0004H  1
+  retry_cnt. . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0005H  1
+  retry. . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0006H  1
+IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
+Prg_Compensate_Prog. . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+Com_data . . . . . . . . . . . . . . .  EXTERN   DATA   ARRAY    -----  4
+Prg_CMPinit_Prog . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
+AUX3 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00EFH  1
+param_write. . . . . . . . . . . . . .  PUBLIC   XDATA  STRUCT   000AH  10
+Prg_P_MOS_ON_Prog. . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+ChangeFRC. . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+Com_reset. . . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+while_tick . . . . . . . . . . . . . .  PUBLIC   XDATA  U_LONG   0014H  4
+Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+__packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
+TMOD . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0089H  1
+TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
+_Bomb_Param_Read . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  eeprom_addr. . . . . . . . . . . . .  AUTO     DATA   U_CHAR   0007H  1
+C51 COMPILER V9.54   BOMB                                                                  02/03/2026 09:38:18 PAGE 9   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+  param. . . . . . . . . . . . . . . .  AUTO     XDATA  PTR      0001H  3
+  retry_cnt. . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0004H  1
+  calc_sum . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
+  read_ret . . . . . . . . . . . . . .  * REG *  DATA   U_CHAR   0007H  1
+SELFCK . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00DAH  1
+delay_16ms . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
+CMPCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C6H  1
+_Bomb_Param_Write. . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  eeprom_addr. . . . . . . . . . . . .  AUTO     DATA   U_CHAR   0004H  1
+  param. . . . . . . . . . . . . . . .  AUTO     XDATA  PTR      0001H  3
+  retry_cnt. . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0004H  1
+_Bomb_Param_CalcCheckSum . . . . . . .  PUBLIC   CODE   PROC     0008H  -----
+  param. . . . . . . . . . . . . . . .  AUTO     XDATA  PTR      0000H  3
+  p. . . . . . . . . . . . . . . . . .  AUTO     XDATA  PTR      0003H  3
+  sum. . . . . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0006H  2
+  i. . . . . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
+  calc_len . . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0008H  2
+Prg_xuS_Prog . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+TF0. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      008DH  1
+ret. . . . . . . . . . . . . . . . . .  EXTERN   DATA   BIT      -----  1
+P1MOD54. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009CH  1
+TH0. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   008CH  1
+Prg_TM0_Init_Prog. . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+P3MOD54. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A4H  1
+TL0. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   008AH  1
+CLRWDT . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00FFH  1
+CMPPNS . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C7H  1
+TR0. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      008CH  1
+D_U8_TM0_Compensate_Buf. . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+_Com_EEPRead . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+Prg_P_MOS_ON_OFF_Prog. . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+DACDT. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C5H  1
+Prg_P_MOS_OFF_Prog . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
+_Com_EEPWrite. . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+_BM1A02_EEPROM_Read. . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  addr . . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0000H  1
+  read_buff. . . . . . . . . . . . . .  AUTO     XDATA  PTR      0001H  3
+  len. . . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0004H  1
+  i. . . . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0005H  1
+D_U16_TM0_Xus_RLD. . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
+PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    807    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =     24      46
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

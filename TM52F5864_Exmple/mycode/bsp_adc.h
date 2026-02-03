@@ -14,19 +14,16 @@
 
 /***************************** 2. 宏定义 ********************************************/
 sbit ADC1 = P2^0;
-#define PORT_ADC1 P2MOD10       // P2_0
-#define PIN_ADC1 P20MOD
-
 sbit ADC2 = P1^5;
-#define PORT_ADC2 P1MOD54       // P1_5
-#define PIN_ADC2 P15MOD
 
-
-#define ADC_MODE PIN_L_MODE_ADC
-
-#define AD_CH_2V 0x1A         // BG参考电压通道,目前2V
+#define AD_CH_1V18 0x1C         // BG参考电压通道,目前1.18V
 #define ADC1_CH_P2_1  0x13      // ADC1通道
-#define ADC2_CH_P1_5  0x0F      // ADC2通道
+#define ADC2_CH_P1_5  0x14      // ADC2通道
+
+#define PIN_ADC1_SET_WAKEUP()  {P2_0 = 1;P2MOD10 = P2MOD10 & 0xF0 | PIN_L_MODE_OD_WAKEUP;}
+#define PIN_ADC2_SET_WAKEUP()  {P1_5 = 1;P1MOD54 = P1MOD54 & 0x0F | PIN_H_MODE_OD_WAKEUP;}
+#define PIN_ADC1_SET_ADC()  {P2_0 = 1;P2MOD10 = P2MOD10 & 0xF0 | PIN_L_MODE_ADC;}
+#define PIN_ADC2_SET_ADC()  {P1_5 = 1;P1MOD54 = P1MOD54 & 0x0F | PIN_H_MODE_ADC;}
 
 /***************************** 3. 类型定义（typedef/枚举/结构体）**********************/
 
@@ -36,7 +33,7 @@ sbit ADC2 = P1^5;
 
 /***************************** 5. 函数声明 ********************************************/
 void bsp_adc_init(void);
-unsigned int adc_get_value(unsigned char channel);
+unsigned int ADC_Sample(unsigned char ADC_CHx,unsigned char Filter);
 
 
 

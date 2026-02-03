@@ -1,0 +1,1 @@
+"..\mycode\key.c" LARGE OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Drivers;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\key.lst) TABS (2) OBJECT(.\Objects\key.obj)

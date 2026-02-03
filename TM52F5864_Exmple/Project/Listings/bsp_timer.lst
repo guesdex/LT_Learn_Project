@@ -1,18 +1,17 @@
-C51 COMPILER V9.54   BSP_TIMER                                                             01/24/2026 17:58:44 PAGE 1   
+C51 COMPILER V9.54   BSP_TIMER                                                             01/30/2026 13:46:08 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE BSP_TIMER
 OBJECT MODULE PLACED IN .\Objects\bsp_timer.obj
-COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_timer.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers
-                    -;..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\bsp_timer.lst) TABS(2) OBJECT(.\Objects\bsp_timer.obj)
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_timer.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\D
+                    -rivers;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\bsp_timer.ls
+                    -t) TABS(2) OBJECT(.\Objects\bsp_timer.obj)
 
 line level    source
 
    1          #include "bsp_timer.h"
    2          #include "main.h"
    3          #include "prj.h"
-*** WARNING C317 IN LINE 41 OF ..\mycode\bsp_usart.h: attempt to redefine macro 'FRC_DIV'
-*** ERROR C141 IN LINE 55 OF ..\mycode\pwm_heat.h: syntax error near 'Out_Mode', expected ')'
    4          
    5          /* 快时钟系统主频为 16.5888M/2 = 8.2944M
    6           * 分给定时器的时钟频率为8.2944MM/2 = 4.1472
@@ -28,7 +27,7 @@ line level    source
   16          uint16_t time_test_cnt = 0;
   17          
   18          /**
-  19           * @brief 定时器初始化
+  19           * @brief 定时器0初始化
   20           * @param None
   21           * @retval None
   22           * @note    定时器0初始化，用于生成50us中断
@@ -36,138 +35,320 @@ line level    source
   24           */
   25          void bsp_timer0_init(void)
   26          {
-  27   1          // SET_REG_BITS(TMOD, TMOD1, 1);              
-  28   1          TMOD = (TMOD & ~TMOD_TMOD0_MASK) | 1 << TMOD_TMOD0_POS;       // Timer0 模式选择定时器模式，
-             -16位定时器模式
-  29   1        TMOD = (TMOD & ~TMOD_CT0N_MASK) | 0 << TMOD_CT0N_POS;         // Timer0 计数器/定时器选择位，0:
-             - 定时器模式
-  30   1          
-  31   1          TH0 = (TIME_RELOAD_50US) / 256;                                       // 50US
-  32   1          TL0 = (TIME_RELOAD_50US) % 256;
-  33   1          
-  34   1          TR0 = 1;                                                         // TIMER0 运行
-  35   1          ET0 = 1;                                                         // TIMER0使能
-  36   1      }
-  37          
-  38          
-  39          /**
-  40           * @brief 定时器1初始化
-  41           * @param None
-  42           * @retval None
-  43           * @note    定时器1初始化，用于生成50us中断
-  44           * @warning 该芯片定时器时钟是系统主频的1/2
-  45           */
-  46          void bsp_timer1_init(void)
-  47          {
-  48   1        SET_REG_BITS(TMOD, TMOD1, 1);       // Timer1模式选择 16位定时器  0：8 位定时器/计数器(T
-             -H1)和 5 位预分频器(TL1)；       1：16 位定时器/计数器； 
-  49   1        // 2：8 位自动重载定时器/计数器(TL1) ；            3：Timer1 停止                      
-C51 COMPILER V9.54   BSP_TIMER                                                             01/24/2026 17:58:44 PAGE 2   
+  27   1          TCON   &= 0xCF;   //清TF0、TR0
+  28   1        ET0   = 0;    //timer0 interrupt disable
+  29   1                    
+  30   1          TMOD &= T0_Mask;          // 清除T0模式位
+  31   1        TMOD |= T0_Mode1;         // //T0为16位计时/计数器
+  32   1          
+  33   1          TH0 = (65536-775) / 256;                                       // 50US
+  34   1          TL0 = (65536-775) % 256;
+  35   1          
+  36   1        TMOD = (TMOD&T0_Mask)&~GATE0&~CT0N|T0_Mode1;  //GATE0=0(TR0 CTRL),CT0N=0(TM MODE),TMOD0=01(16 Bit TM[TH0,T
+             -L0])
+  37   1        TR0 = 0;    //TR0=0(TM0 STOP)
+  38   1        TF0 = 0;    //TF0=0
+  39   1      }
+  40          
+  41          
+  42          /**
+  43           * @brief 定时器1初始化
+  44           * @param None
+  45           * @retval None
+  46           * @note    定时器1初始化，用于生成50us中断
+  47           * @warning 该芯片定时器时钟是系统主频的1/2
+  48           */
+  49          void bsp_timer1_init(void)
+  50          {
+  51   1          TCON   &= 0x3F;   //清TF1、TR1
+  52   1        ET1   = 0;    //timer1 interrupt disable
+C51 COMPILER V9.54   BSP_TIMER                                                             01/30/2026 13:46:08 PAGE 2   
 
-  50   1        
-  51   1        TH1 = (TIME_RELOAD_50US) / 256;                                       // 50US
-  52   1        TL1 = (TIME_RELOAD_50US) % 256;
-  53   1        
-  54   1        TR1 = 1;                                                         // TIMER1 运行
-  55   1        ET1 = 1;                                                         // TIMER1使能
-  56   1      }
-  57          
-  58          
-  59          
-  60          void bsp_timer2_init(void)
-  61          {
-  62   1          TR2         = 0;                //timer2 stop
-  63   1          ET2         = 0;                //timer2 interrupt disable
-  64   1          TF2         = 0;                //clear interrupt flag
-  65   1          EXF2        = 0;                //clear interrupt flag
-  66   1      
-  67   1          T2CON       &= 0x30;                                                                                  
-             -              
-  68   1          RCP2H = TH2 = (TIME_RELOAD_50US) / 256;
-  69   1          RCP2L = TL2 = (TIME_RELOAD_50US) % 256;
-  70   1      
-  71   1          ET2 = 1;                        //timer2 interrupt enable
-  72   1          TR2 = 1;                        //timer2 running
-  73   1      }
-  74          
-  75          
-  76          
-  77          /**
-  78           * @brief 定时器0中断服务函数
-  79           * @param None
-  80           * @retval None
-  81           * @note
-  82           * @warning
-  83           */
-  84          void timer0_int() interrupt 1
-  85          {
-  86   1        //不需要清标志位，mcu进入中断时自动清除
-  87   1          TH0 = (TIME_RELOAD_50US) / 256;                                       
-  88   1          TL0 = (TIME_RELOAD_50US) % 256;
-  89   1      }
-  90          
-  91          
-  92          /**
-  93           * @brief 定时器1中断服务函数
-  94           * @param None
-  95           * @retval None
-  96           * @note
-  97           * @warning
-  98           */
-  99          void timer1_int() interrupt 3
- 100          {
- 101   1          //不需要清标志位，mcu进入中断时自动清除
- 102   1          TH1 = (TIME_RELOAD_50US) / 256;            
- 103   1          TL1 = (TIME_RELOAD_50US) % 256;
- 104   1      }
+  53   1      
+  54   1          TMOD &= T1_Mask;          // 清除T1模式位
+  55   1        TMOD |= T1_Mode1;         // //T1为16位计时/计数器
+  56   1          
+  57   1          TH1 = (TIME_RELOAD_50US) / 256;                                       // 50US
+  58   1          TL1 = (TIME_RELOAD_50US) % 256;
+  59   1          
+  60   1          TR1 = 1;                                                         // TIMER1 运行
+  61   1          ET1 = 1;                                                         // TIMER1使能
+  62   1      }
+  63          
+  64          
+  65          /**
+  66           * @brief 定时器2初始化
+  67           * @param None
+  68           * @retval None
+  69           * @note    定时器2初始化，用于生成50us中断
+  70           * @warning 该芯片定时器时钟是系统主频的1/2
+  71           */
+  72          void bsp_timer2_init(void)
+  73          {
+  74   1          TR2 = 0;                //timer2 stop
+  75   1          ET2 = 0;                //timer2 interrupt disable
+  76   1          TF2 = 0;                //clear interrupt flag
+  77   1          EXF2 = 0;               //clear interrupt flag
+  78   1      
+  79   1          T2CON &= 0x30;                                                                                        
+             -        
+  80   1          RCP2H = TH2 = (TIME_RELOAD_50US) / 256;
+  81   1          RCP2L = TL2 = (TIME_RELOAD_50US) % 256;
+  82   1      
+  83   1          ET2 = 1;                        //timer2 interrupt enable
+  84   1          TR2 = 1;                        //timer2 running
+  85   1      }
+  86          
+  87          
+  88          /**
+  89           * @brief 定时器3初始化
+  90           * @param None
+  91           * @retval None
+  92           * @note    定时器3初始化，用于低功耗模式下的待机计时
+  93           * @warning 
+  94           */
+  95          void bsp_timer3_init(void)
+  96          {
+  97   1          CLRTM3  = 1;    // timer3 stop
+  98   1        OPTION &= ~TM3CKS;  // 设置Fclk = SRC 慢时钟源 62KHZ
+  99   1        TM3RLD  = 24;     // Timer3 Interrupt rate Slow clock cycle (SRC=62KHZ, FRC/512=32.4KHZ)  // 定时时间�
+             -��概927ms
+ 100   1        CLRTM3  = 0;    // timer3 running
+ 101   1        INTE1  |= TM3IE;  // timer3 interrupt enable
+ 102   1        INTFLG &= ~TF3;   // clear interrupt flag
+ 103   1      }
+ 104          
  105          
  106          
- 107          
- 108          
- 109          /**
- 110           * @brief 定时器2中断服务函数
-C51 COMPILER V9.54   BSP_TIMER                                                             01/24/2026 17:58:44 PAGE 3   
+ 107          /**
+ 108           * @brief 定时器0中断服务函数
+ 109           * @param None
+ 110           * @retval None
+ 111           * @note
+ 112           * @warning
+C51 COMPILER V9.54   BSP_TIMER                                                             01/30/2026 13:46:08 PAGE 3   
 
- 111           * @param None
- 112           * @retval None
- 113           * @note
- 114           * @warning
- 115           */
- 116          void timer2_int() interrupt 5
- 117          {
- 118   1          if(TF2)
- 119   1          {
- 120   2              TF2 = 0;
- 121   2              // My_Uart_TimerInt_Tx_Drv();
- 122   2              LED_Drv();
- 123   2      
- 124   2              if(time_cnt_1ms<0xff) time_cnt_1ms++;
- 125   2              if(time_cnt_2ms<0xff) time_cnt_2ms++;
- 126   2              if(time_cnt_10ms<0xff) time_cnt_10ms++;
- 127   2          }
- 128   1      }
- 129          
- 130          
- 131          
- 132          /**
- 133           * @brief  设置并清除时间标志位
- 134           * @param  None
- 135           * @retval None
- 136           * @note   1ms标志位：20次中断为1ms，2ms标志位：40次中断为1ms，10ms标志位：200次中
+ 113           */
+ 114          // void timer0_int() interrupt 1
+ 115          // {
+ 116          //  //不需要清标志位，mcu进入中断时自动清除
+ 117          //     TH0 = (TIME_RELOAD_50US) / 256;                                       
+ 118          //     TL0 = (TIME_RELOAD_50US) % 256;
+ 119          // }
+ 120          
+ 121          
+ 122          /**
+ 123           * @brief 定时器1中断服务函数
+ 124           * @param None
+ 125           * @retval None
+ 126           * @note
+ 127           * @warning
+ 128           */
+ 129          void timer1_int() interrupt 3
+ 130          {
+ 131   1          //不需要清标志位，mcu进入中断时自动清除
+ 132   1          TH1 = (TIME_RELOAD_50US) / 256;            
+ 133   1          TL1 = (TIME_RELOAD_50US) % 256;
+ 134   1      }
+ 135          
+ 136          
+ 137          
+ 138          /**
+ 139           * @brief 定时器2中断服务函数
+ 140           * @param None
+ 141           * @retval None
+ 142           * @note
+ 143           * @warning
+ 144           */
+ 145          void timer2_int() interrupt 5
+ 146          {
+ 147   1          if(TF2)
+ 148   1          {
+ 149   2              TF2 = 0;
+ 150   2              // My_Uart_TimerInt_Tx_Drv();
+ 151   2              LED_Drv();
+ 152   2              Heat_PWM_Drv();
+ 153   2      
+ 154   2              if(time_cnt_1ms<0xff) time_cnt_1ms++;
+ 155   2              if(time_cnt_2ms<0xff) time_cnt_2ms++;
+ 156   2              if(time_cnt_10ms<0xff) time_cnt_10ms++;
+ 157   2          }
+ 158   1      }
+ 159          
+ 160          
+ 161          /**
+ 162           * @brief 定时器3中断服务函数
+ 163           * @param None
+ 164           * @retval None
+ 165           * @note
+ 166           * @warning
+ 167           */
+ 168          void timer3_int(void) interrupt 7
+ 169          {
+ 170   1          INTFLG &= ~TF3;   //clear interrupt flag
+ 171   1        F_FLAG_WDG = 1;
+ 172   1      }
+ 173          
+ 174          
+C51 COMPILER V9.54   BSP_TIMER                                                             01/30/2026 13:46:08 PAGE 4   
+
+ 175          
+ 176          /**
+ 177           * @brief  设置并清除时间标志位
+ 178           * @param  None
+ 179           * @retval None
+ 180           * @note   1ms标志位：20次中断为1ms，2ms标志位：40次中断为1ms，10ms标志位：200次中
              -断为1ms
- 137           * @warning 
- 138           */
- 139          void Time_Set_and_Clear(void)
- 140          {
- 141   1          F_TIME_1MS=0;
- 142   1          F_TIME_2MS=0;
- 143   1          F_TIME_10MS=0;
- 144   1          if(time_cnt_1ms>=20) time_cnt_1ms=0, F_TIME_1MS = 1;
- 145   1          if(time_cnt_2ms>=40) time_cnt_2ms=0, F_TIME_2MS = 1;
- 146   1          if(time_cnt_10ms>=200) time_cnt_10ms=0, F_TIME_10MS = 1;
- 147   1      }
- 148          
- 149          
- 150          
+ 181           * @warning 
+ 182           */
+ 183          void Time_Set_and_Clear(void)
+ 184          {
+ 185   1          F_TIME_1MS=0;
+ 186   1          F_TIME_2MS=0;
+ 187   1          F_TIME_10MS=0;
+ 188   1          if(time_cnt_1ms>=20) time_cnt_1ms=0, F_TIME_1MS = 1;
+ 189   1          if(time_cnt_2ms>=40) time_cnt_2ms=0, F_TIME_2MS = 1;
+ 190   1          if(time_cnt_10ms>=200) time_cnt_10ms=0, F_TIME_10MS = 1;
+ 191   1      }
+ 192          
+ 193          
+ 194          
+C51 COMPILER V9.54   BSP_TIMER                                                             01/30/2026 13:46:08 PAGE 5   
 
-C51 COMPILATION COMPLETE.  1 WARNING(S),  1 ERROR(S)
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+Time_Set_and_Clear . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+Device_OnOff_Def . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
+P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
+P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
+timer1_int . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
+timer2_int . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+_mainFlag. . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  all8bit. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  _bit . . . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+timer3_int . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+Dis_Index_PreHeat. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Smoke_TimeOut. . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
+bsp_timer0_init. . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+bsp_timer1_init. . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+bsp_timer2_init. . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+Dis_Index_Discreet . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+EXF2 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00CEH  1
+bsp_timer3_init. . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+HEAT_STEP_PWM. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
+Dis_Index_Smoke_TimeOut_1. . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_OutMode. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
+HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_LowBat . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+__packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+flag_1 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
+Dis_Index_Device_Off . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_OutMode_1. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_ChargerFull. . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_PowerUp. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
+TMOD . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0089H  1
+TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
+CLRTM3 . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00FEH  1
+TM3RLD . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D7H  1
+Dis_Index_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
+C51 COMPILER V9.54   BSP_TIMER                                                             01/30/2026 13:46:08 PAGE 6   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+flag_Time1 . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
+INTFLG . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0095H  1
+ET0. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00A9H  1
+ET1. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00ABH  1
+TF0. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      008DH  1
+time_cnt_1ms . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0000H  1
+ET2. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00ADH  1
+time_cnt_2ms . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0001H  1
+TF2. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00CFH  1
+TH0. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   008CH  1
+Dis_Index_Charge_OutMode . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+TH1. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   008DH  1
+TH2. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00CDH  1
+RunLoad_TypeDef. . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  3
+  LoadOld. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  LoadNew. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  LoadCnt. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0002H  1
+Dis_Index_Device_On. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Data_t . . . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  data1. . . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  Data_bit . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+TL0. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   008AH  1
+TL1. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   008BH  1
+TL2. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00CCH  1
+Dis_Index_Open_Load. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_OPEN . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_ChargerIn. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+TR0. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      008CH  1
+TR1. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      008EH  1
+Dis_Index_ChargerOut . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+TR2. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00CAH  1
+Dis_Index_TEST_RGB . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+OPTION . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0094H  1
+HEAT_STEP_CHK_R1 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R2 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R3 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Smoke. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+RCP2H. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00CBH  1
+INTE1. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A9H  1
+LED_Drv. . . . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+RCP2L. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00CAH  1
+Heat_PWM_Drv . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
+Dis_Index_Smoke_Stop . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Def. . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Short. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Swtich_On. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_LowBat_Alarm . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Heater_STEP. . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
+time_test_cnt. . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    0002H  2
+time_cnt_10ms. . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0004H  1
+HEAT_STEP_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    300    ----
+C51 COMPILER V9.54   BSP_TIMER                                                             01/30/2026 13:46:08 PAGE 7   
+
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =      5    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

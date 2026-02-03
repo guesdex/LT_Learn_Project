@@ -5,10 +5,10 @@
 <h2>Tool Versions:</h2>
 IDE-Version: ¦ÌVision V5.30.0.0
 Copyright (C) 2020 ARM Ltd and ARM Germany GmbH. All rights reserved.
-License Information: x admin, x, LIC=KI4EI-TM5TU-G0WNZ-JQENY-KCDLG-Y2J72
+License Information: x admin, x, LIC=SDJT4-F6K44-TRCXY-IPDRK-7IGFQ-QG50E
  
 Tool Versions:
-Toolchain:       MDK51 Professional  Version: 9.54
+Toolchain:       PK51 Prof. Developers Kit  Version: 9.54
 Toolchain Path:  E:\LT\Soft\Keil_v5\C51\BIN
 C Compiler:      C51.exe V9.54
 Assembler:       A51.exe V8.02c
@@ -22,33 +22,35 @@ Dialog DLL:      TP51.DLL V2.58
  
 <h2>Project:</h2>
 E:\LT\Learn_project\TM52F5864_Exmple\Project\main.uvproj
-Project File Date:  01/23/2026
+Project File Date:  01/29/2026
 
 <h2>Output:</h2>
 Build target 'Project'
-compiling bsp_timer.c...
-..\mycode\bsp_usart.h(41): warning C317: attempt to redefine macro 'FRC_DIV'
-..\mycode\pwm_heat.h(55): error C141: syntax error near 'Out_Mode', expected ')'
-compiling bsp_gpio.c...
-..\mycode\bsp_usart.h(41): warning C317: attempt to redefine macro 'FRC_DIV'
-..\mycode\pwm_heat.h(55): error C141: syntax error near 'Out_Mode', expected ')'
-compiling bsp_led.c...
-..\mycode\bsp_usart.h(41): warning C317: attempt to redefine macro 'FRC_DIV'
-..\mycode\pwm_heat.h(55): error C141: syntax error near 'Out_Mode', expected ')'
-compiling main.c...
-\LT\Learn_project\TM52F5864_Exmple\mycode\bsp_usart.h(41): warning C317: attempt to redefine macro 'FRC_DIV'
-\LT\Learn_project\TM52F5864_Exmple\mycode\pwm_heat.h(55): error C141: syntax error near 'Out_Mode', expected ')'
-compiling function.c...
-..\mycode\bsp_usart.h(41): warning C317: attempt to redefine macro 'FRC_DIV'
-..\mycode\pwm_heat.h(55): error C141: syntax error near 'Out_Mode', expected ')'
-compiling display.c...
-..\mycode\bsp_usart.h(41): warning C317: attempt to redefine macro 'FRC_DIV'
-..\mycode\pwm_heat.h(55): error C141: syntax error near 'Out_Mode', expected ')'
-compiling key.c...
-..\mycode\bsp_usart.h(41): warning C317: attempt to redefine macro 'FRC_DIV'
-..\mycode\pwm_heat.h(55): error C141: syntax error near 'Out_Mode', expected ')'
-Target not created.
-Build Time Elapsed:  00:00:01
+compiling pwm_heat.c...
+..\mycode\pwm_heat.c(328): warning C280: 'power_max': unreferenced local variable
+..\mycode\pwm_heat.c(328): warning C280: 'power1_max': unreferenced local variable
+..\mycode\pwm_heat.c(328): warning C280: 'power2_max': unreferenced local variable
+linking...
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?BSP_TIMER1_INIT?BSP_TIMER
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_BSP_DELAY_MS?SYS_DELAY
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_DIS_DIG_BAIWEI?DISPLAY
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?GOTO_OPEN_SET?PWM_HEAT
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?CHANGEFRC?BOMB
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_BOMB_PARAM_WRITE?BOMB
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_BOMB_PARAM_READ?BOMB
+Program Size: data=25.3 xdata=198 code=12258
+creating hex file from ".\Objects\main"...
+User command #1: .\_Make_main\run.bat
+E:\LT\Learn_project\TM52F5864_Exmple\Project>".\_Make_main\CallDll.exe"
+".\Objects\main" - 0 Error(s), 10 Warning(s).
+Build Time Elapsed:  00:00:03
 </pre>
 </body>
 </html>

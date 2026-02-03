@@ -10,7 +10,9 @@
 #define __BSP_TIMER_H__
 
 /***************************** 1. 包含头文件 ****************************************/
-
+#define uint32_t unsigned long
+#define uint16_t unsigned int
+#define uint8_t  unsigned char
 
 /***************************** 2. 宏定义 ********************************************/
 #define FRC_HZ				16588800           // 快时钟系统主频为 16.5888M
@@ -35,6 +37,7 @@
 void bsp_timer0_init(void);
 void bsp_timer1_init(void);
 void bsp_timer2_init(void);
+void bsp_timer3_init(void);
 
 void Time_Set_and_Clear(void);
 

@@ -13,16 +13,25 @@
  * @brief 初始化看门狗定时器
  * @param 无
  * @retval 无
- * @note   512ms的溢出时间
+ * @note   528ms的溢出时间
  * @warning 
  */
-void bsp_iwdg_init(void)
+void bsp_lvd_iwdg_init(void)
 {
-    WDTPSC0; //512ms
+	INTE1  	&= ~LVDIE;	// 关闭欠压中断
+	INTFLG 	&= ~LVDIF;	// 清除LVD中断标志
+	LVD_DISABLE;	// LVD Power Down：LVD Disable
+	LVDSEL_2510mV;	// LVD选择2.51V
+	LVDHYS_ENABLE;	// LVD电压迟滞使能
+	LVDDT_16T_DIV_FRC(10);	//LVD去抖动时间 10*TLVD
+	LVD_ENABLE;		// LVD Power Down：LVD Enable
+	LVD_DISABLE;	// LVD Power Down：LVD Disable
+	PDOWN_LVD_DISABLE;	 //设置休眠低功耗模式下，禁用LVD
 
-    AUX2 = (AUX2 & ~AUX2_WDTE_MASK) | (2 << AUX2_WDTE_POS);			       
-    //0 disable； 2 enable WDT Enable in Fast/Slow, Disable in Idle/Stop MODE；   3 enable
-    CLRWDT = 1;                      //设置以清除看门狗定时器，
+	// 初始化WDG
+	OPTION = (OPTION & 0xCF) | WDTPSC_00;	// 528ms
+	WDT_RUN_FAST_DIS_ILDE;          // WDT Enable in Fast/Slow, Disable in Idle/Stop MODE
+	CLR_WDT;
 }
 
 

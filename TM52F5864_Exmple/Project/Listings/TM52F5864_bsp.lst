@@ -1,11 +1,11 @@
-C51 COMPILER V9.54   TM52F5864_BSP                                                         01/24/2026 10:49:27 PAGE 1   
+C51 COMPILER V9.54   TM52F5864_BSP                                                         01/30/2026 13:46:07 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE TM52F5864_BSP
 OBJECT MODULE PLACED IN .\Objects\TM52F5864_bsp.obj
-COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\Drivers\TM52F5864_bsp.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Dr
-                    -ivers;..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\TM52F5864_bsp.lst) TABS(2) OBJECT(.\Objects\TM52F5864_bs
-                    -p.obj)
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\Drivers\TM52F5864_bsp.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR
+                    -(..\Drivers;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\TM52F58
+                    -64_bsp.lst) TABS(2) OBJECT(.\Objects\TM52F5864_bsp.obj)
 
 line level    source
 
@@ -13,78 +13,32 @@ line level    source
    2          #include <intrins.h>
    3          
    4          #include "TM52F5864_bsp.h"
-   5          
-   6          /*********************************************************************************************************
-             -*
-   7          **函数名称  bsp_clock_init()
-   8          **函数描述 ：设置内部FRC/2为系统时钟
-   9          **输    入 ：无
-  10          **输    出 ：无
-  11          **说    明 ：系统快钟16.5888 MHz/2   默认二分频
-  12          **********************************************************************************************************
-             -/
-  13          void bsp_clock_init()      
-  14          {
-  15   1        SELFCK = 0;          //切换到慢时钟
-  16   1          
-  17   1        // CLKCON = 0x02;       //时钟二分频
-  18   1        CLKCON = 0x03;       //时钟一分频
-  19   1        
-  20   1        STPPCK = 0;      //开启部分模块使用快时钟
-  21   1        STPFCK = 0;      //开启快时钟
-  22   1        SELFCK = 1;      //切换到快时钟
-  23   1      }
-  24          
-  25          
-  26          /*********************************************************************************************************
-             -*
-  27          **函数名称  bsp_delay_100us()
-  28          **函数描述 ：100us单位延时函数
-  29          **输    入 ：
-  30          **输    出 ：无
-  31          **说    明 ：基于内部时钟二分频计算，非精确延时 
-  32          **********************************************************************************************************
-             -/
-  33          void bsp_delay_ms(unsigned int ms)      //该函数不是精确延时，根据内部时钟FRC二分频计算得来的
-  34          {
-  35   1        unsigned int i;
-  36   1        unsigned char delay_cnt;
-  37   1        for(i = 0;i<ms;i++)
-  38   1        {
-  39   2          delay_cnt =83;
-  40   2          while(delay_cnt--)
-  41   2          {
-  42   3            delay_10nop();
-  43   3            delay_10nop();
-  44   3            delay_10nop();
-  45   3            delay_10nop();
-  46   3          }
-  47   2        }
-  48   1      }
-  49          
-C51 COMPILER V9.54   TM52F5864_BSP                                                         01/24/2026 10:49:27 PAGE 2   
+   5          #include "TM52F5864_sfr_config.h"
+   6          
+   7          
+   8          
+C51 COMPILER V9.54   TM52F5864_BSP                                                         01/30/2026 13:46:07 PAGE 2   
 
-  50          void bsp_delay_100us(unsigned int us)      //该函数不是精确延时，根据内部时钟FRC二分频计算得来的
-  51          {
-  52   1        unsigned int i;
-  53   1        unsigned char delay_cnt;
-  54   1        for(i = 0;i<us;i++)
-  55   1        {
-  56   2          delay_cnt =8;
-  57   2          while(delay_cnt--)
-  58   2          {
-  59   3            delay_10nop();
-  60   3            delay_10nop();
-  61   3            delay_10nop();
-  62   3            delay_10nop();
-  63   3          }
-  64   2        }
-  65   1      }
-  66          
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
+P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
+P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
+P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
+IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
+IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
+AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
+SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
+TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
+CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
+T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
+PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =    148    ----
+   CODE SIZE        =   ----    ----
    CONSTANT SIZE    =   ----    ----
    XDATA SIZE       =   ----    ----
    PDATA SIZE       =   ----    ----

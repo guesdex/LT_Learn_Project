@@ -3,11 +3,28 @@
 
 
 
-uint16_t test_cnt = 0;
+void bsp_init(void)
+{
+	bsp_clock_init();
+	bsp_lvd_iwdg_init();
+	bsp_timer0_init();
+	bsp_timer2_init();
+	bsp_timer3_init();
+	bsp_led_init();
+	bsp_adc_init();
+	bsp_key_init();
+	bsp_pwm_heat_init();
+	bsp_mic_init();
+
+	/* 比较器配置 */
+	Prg_CMPinit_Prog();
+	/* 比较器引脚 */
+	Prg_IO_Init_Prog();
+}
+
 
 
 void Ram_Init(void);
-void test(void);
 /******************************************************************************************
 ** 函数名称: main
 ** 函数描述: main函数   
@@ -16,114 +33,62 @@ void test(void);
 *******************************************************************************************/
 void main()
 {
-	bsp_clock_init();                      // 系统快钟16.5888 div 1 
-	bsp_timer2_init();                     // 定时器2初始化
-	// bsp_usart1_init();                      // 串口初始化
-	// my_uart_init();                      // 软串口初始化
-	// bsp_adc_init();                       // ADC初始化
-	bsp_key_init();                       // 按键初始化
-	bsp_led_init();                       // LED初始化
-	EA = 1;                                // 总中断允许
-
-	Ram_Init();
-	while (1)
-	{
-		Time_Set_and_Clear();
-
-		if(F_TIME_2MS)
-        {
-            CLRWDT = 1;                      //设置以清除看门狗定时器
-			
-        }
-
-        if(F_TIME_10MS)
-        {
-			// AD_2V_Function();
-			// Charge_Funtion();
-
-			DisplayFunction();
-			Key_Function();
+	WDT_IS_STOP;		// 看门狗定时器停止
+	All_Interrupt_Disable();	// 全局中断禁用
 	
-			// BAT_Level_Detect();
+	//上电必须先初始化LVR
+	LVR_DISABLE;	// LVR Power Down??LVR Disable
+	LVRSEL_2090mV;	// LVR 2.09V		//16M稳定运行，1.8V以上
+	LVR_ENABLE;		// LVR Power Down LVR Enable	
 
-//			test();
-        }
-		// Heat_Function();
-		// Load_AD_Function();
-	}
+	bsp_init();
+
+	//中断优先级及使能
+	IPH 	&= IPH_Mask;
+	IP 		&= IPH_Mask;
+	IP1H 	 = 0x00;
+	IP1 	 = 0x00;	//默认优先级0	
+//	IP1H	|= PPWMH;
+//	IP1 	|= PPWM;	//PWM0~1中断优先级	
+//	IP1H	|= PSPI2CH;
+//	IP1 	|= PSPI2C;	// SPI/I2C中断优先级
+	IP1H	|= PLVDH;
+//	IP1 	|= PLVD;	//欠压LVD中断优先级
+	IPH		|= IPH_PX1H;	//INT1终端优先级
+//	IPH 	|= IPH_PSH;		
+//	PS  	 = Set;		//串行口UART中断优先级	
+	// IPH 	|= IPH_PT1H;
+	// PT1 	 = 1;		//定时1中断优先级
+//	IPH 	|= IPH_PT0H;
+//	PT0 	 = Set;		//定时0中断优先级
+	IPH 	|= IPH_PT2H;
+	PT2 	 = 1;		//定时2中断优先级	
+//	IP1H	|= PT3H;
+//	IP1 	|= PT3;	//定时3中断优先级	
+	// IP1H        |= PPCH;
+    // IP1         |= PPC;        //外部中断优先级
+	
+	my_main();
+
 }
 
 
-uint8_t data1,data2,data3,data4;
-uint8_t step = 0;
-extern uint16_t time_test_cnt;
 
-void test(void)
+void Prg_CMP_Prog(void) interrupt 13	//CMP
 {
-
-	test_cnt++;
-	if(test_cnt > 500)
-	{
-		step++;
-		test_cnt = 0;
-		Dis_Index_Set(Dis_Index_Swtich_On, WorkTime_10mS_Cnt_SET_S(3));
-	}
-		// data1 = time_test_cnt / 256;
-		// data2 = time_test_cnt % 256;
-		// my_uart_send_data(0x55);
-		// my_uart_send_data(data1);
-		// my_uart_send_data(data2);
-		// my_uart_send_data(step);
-		// my_uart_send_data(0x11);
-		// my_uart_send_data(0x89);
-		// my_uart_send_data(0x76);
-		// LED_POINT(_G,_2) = 1;
+	//256us--256*16.588/2=2123
+	TR0 = 0;	//TM0 STOP
+	Com_timer = (TH0<<8)&0xFF00;
+	Com_timer |= TL0;
+	//TL0 = ((65536-2123)%256)+10;
+	TL0 = ((65536-2123)%256);	//姝ゅ?勪笉琛?
+	TH0 = ((65536-2123)/256);
+	Com_timer -=(65536-2123);
+	TR0 = 1;	//TM0 RUN
+	B_CMP_Bit = 1;
+	//
+//	Prg_xuS_Prog();
+	//
+	INTFLG = ~CMPIF;	//CMPIF = 0
 }
 
-
-
-/**
- * @brief 初始化RAM
- * @param None
- * @retval None
- * @note   系统初始化设置，包括从短路中恢复数据
- * @warning 
- */
-void Ram_Init(void)
-{
-	// sleeptime=SleepDelayCnt_MAX;
-	// PWM_ALL_Off();
-	// F_HEAT_ON=0;
-	// HeatStep=HEAT_STEP_OFF;
-	
-	// Read_1V2_mV();
-
-	// // Test_RGB_Cnt=0;
-	
-    // /* 从短路中恢复数据 */
-	// Short_Reset_Flag&=0x0000ffff;
-	// if(Short_Reset_Flag==Reset_Value_Short)
-	// {
-	// 	Short_Reset_Flag=(uint32_t)(Reset_Value_Normal);
-
-	// 	Data_Download_Short();
-
-	// 	Goto_Short_Set();
-
-	// 	F_POWERUP_LEVEL_ACT=1;
-	// }
-	// else
-	{
-		Out_Mode=OUT_MODE_POWER;
-		
-		F_DEVICE_ON_OFF=DEVICE_ON;
-		
-		F_DISCREET_IN=0;
-
-		F_POWERUP_LEVEL_ACT=0;
-		
-		F_BAT_UPDATE_OFF=1;
-
-		// Dis_Index_Set(Dis_Index_PowerUp,WorkTime_10mS_Cnt_SET_S(2));
-	}
-}

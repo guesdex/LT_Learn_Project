@@ -38,7 +38,7 @@ sbit UART1_RXD = P0^2;
 /* Baud Rate= FSYSCLK /16/UARTBRP */
 #define CKS_EVEN_ODD        0         // 0 EVEN 偶校验    1:ODD 奇校验
 #define FRC_HZ				16588800
-#define FRC_DIV			 	2
+#define FRC_DIV			 	1
 
 #define  BAUD4800     4800
 #define  BAUD9600     9600
@@ -61,7 +61,7 @@ sbit UART1_RXD = P0^2;
 
 sbit PIN_TX = P2^0;
 
-#define Tx_Buff_MAX 16
+#define Tx_Buff_MAX 2
 
 
 /***************************** 3. 类型定义（typedef/枚举/结构体）**********************/

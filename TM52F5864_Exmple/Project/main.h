@@ -15,6 +15,7 @@
 #include "TM52F5864_bsp.h"
 #include "TM52F5864_sfr_config.h"
 #include "stdint.h"
+#include "com.h"
 
 /***************************** 2. 宏定义 ********************************************/
 

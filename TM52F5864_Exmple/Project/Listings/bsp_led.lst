@@ -1,201 +1,337 @@
-C51 COMPILER V9.54   BSP_LED                                                               01/24/2026 17:58:44 PAGE 1   
+C51 COMPILER V9.54   BSP_LED                                                               01/30/2026 13:46:08 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE BSP_LED
 OBJECT MODULE PLACED IN .\Objects\bsp_led.obj
-COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_led.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers;.
-                    -.\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\bsp_led.lst) TABS(2) OBJECT(.\Objects\bsp_led.obj)
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_led.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Dri
+                    -vers;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\bsp_led.lst) T
+                    -ABS(2) OBJECT(.\Objects\bsp_led.obj)
 
 line level    source
 
    1          #include "bsp_led.h"
    2          #include "main.h"
    3          #include "prj.h"
-*** WARNING C317 IN LINE 41 OF ..\mycode\bsp_usart.h: attempt to redefine macro 'FRC_DIV'
-*** ERROR C141 IN LINE 55 OF ..\mycode\pwm_heat.h: syntax error near 'Out_Mode', expected ')'
    4          
    5          
    6          Data_t LED_Data[9];
    7          
-   8          
-   9          void bsp_led_init(void)
-  10          {
-  11   1          /* 开漏+上拉+唤醒+高灌 */
-  12   1          P0 = 0x08;      // 拉低LED引脚
-  13   1          P0MOD76 = PIN_H_MODE_OD_HC | PIN_L_MODE_OD_HC;
-  14   1          P0MOD54 = PIN_H_MODE_OD_HC | PIN_L_MODE_OD_HC;
-  15   1          P0MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_HC;
-  16   1          P0MOD10 = PIN_H_MODE_OD_HC | PIN_L_MODE_OD_HC;
-  17   1      }
-  18          
-  19          
-  20          void LED_PIN_ALL_Input(void)
-  21          {
-  22   1          LED_1_PIN_H();LED_1_SET_IN();           // 施密特触发输入,设置相应的端口数据SFR为1来
+   8          /**
+   9           * @brief  LED初始化函数
+  10           * @param  None
+  11           * @retval None
+  12           * @note   初始化LED引脚为开漏+上拉+唤醒+高灌
+  13           * @warning 
+  14           */
+  15          void bsp_led_init(void)
+  16          {
+  17   1          P0 = 0x08;      // 开漏上拉
+  18   1          P0MOD76 = PIN_H_MODE_OD_IPU_WAKEUP_HC | PIN_L_MODE_OD_IPU_WAKEUP_HC;      // LED7, LED6
+  19   1          P0MOD54 = PIN_H_MODE_OD_IPU_WAKEUP_HC | PIN_L_MODE_OD_IPU_WAKEUP_HC;      // LED5, LED4
+  20   1          P0MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU_WAKEUP_HC;                //     , LED1
+  21   1          P0MOD10 = PIN_H_MODE_OD_IPU_WAKEUP_HC | PIN_L_MODE_OD_IPU_WAKEUP_HC;      // LED2, LED3
+  22   1      }
+  23          
+  24          
+  25          /**
+  26           * @brief  将所有LED引脚设置为开漏高阻抗输入
+  27           * @param  None
+  28           * @retval None
+  29           * @note   None
+  30           * @warning 
+  31           */
+  32          void LED_PIN_ALL_Input(void)
+  33          {
+  34   1          LED_1_PIN_H();LED_1_SET_IN();           // 施密特触发输入,设置相应的端口数据SFR为1来
              -禁止该引脚的输出驱动电路
-  23   1          LED_2_PIN_H();LED_2_SET_IN();
-  24   1          LED_3_PIN_H();LED_3_SET_IN();
-  25   1          LED_4_PIN_H();LED_4_SET_IN();
-  26   1          LED_5_PIN_H();LED_5_SET_IN();
-  27   1          LED_6_PIN_H();LED_6_SET_IN();
-  28   1          LED_7_PIN_H();LED_7_SET_IN();
-  29   1      }
-  30          
-  31          
-  32          uint8_t breathcnt = 0;
-  33          uint8_t dutycnt = 0;
-  34          uint8_t direct = 1;
-  35          void LED_Breath(void)
-  36          {
-  37   1          breathcnt++;
-  38   1          if(breathcnt > 100)
-  39   1          {
-  40   2              breathcnt = 0;
-  41   2              if(direct == 1)
-  42   2              {
-  43   3                  dutycnt++;
-  44   3              }
-  45   2              else
-  46   2              {
-  47   3                  dutycnt--;
-  48   3              }
-  49   2          }
-  50   1          if(breathcnt < dutycnt) F5 = 1;
-  51   1          else F5 = 0;
-C51 COMPILER V9.54   BSP_LED                                                               01/24/2026 17:58:44 PAGE 2   
+  35   1          LED_2_PIN_H();LED_2_SET_IN();
+  36   1          LED_3_PIN_H();LED_3_SET_IN();
+  37   1          LED_4_PIN_H();LED_4_SET_IN();
+  38   1          LED_5_PIN_H();LED_5_SET_IN();
+  39   1          LED_6_PIN_H();LED_6_SET_IN();
+  40   1          LED_7_PIN_H();LED_7_SET_IN();
+  41   1      }
+  42          
+  43          
+  44          uint8_t breathcnt = 0;
+  45          uint8_t dutycnt = 0;
+  46          uint8_t direct = 1;
+  47          /**
+  48           * @brief  LED呼吸灯函数
+  49           * @param  None
+  50           * @retval None
+  51           * @note   None
+  52           * @warning 
+C51 COMPILER V9.54   BSP_LED                                                               01/30/2026 13:46:08 PAGE 2   
 
-  52   1      
-  53   1          if(dutycnt >= 100) direct = 0;
-  54   1          else if(dutycnt <= 0) direct = 1;
-  55   1      }
-  56          
-  57          /**
-  58           * @brief  LED驱动函数
-  59           * @param  None
-  60           * @retval None
-  61           * @note   在定时器中断中调用，50us调用一次
-  62           * @warning 
-  63           */
-  64          void LED_Drv(void)
-  65          {
-  66   1          static uint8_t led_drv_step = 0;
-  67   1          static uint8_t cnt;
-  68   1          static uint8_t dutycnt;
-  69   1      
-  70   1      
-  71   1          if(++cnt<2) return;             // 降低LED执行频率
-  72   1          cnt = 0;
-  73   1      
-  74   1          if(F_HEAT_CHK_R) return;        // 检测期间禁用LED
-  75   1      
-  76   1          // /* 占空比设置 */
-  77   1          // LED_Breath();
-  78   1      
-  79   1          LED_PIN_ALL_Input();            // 先将所有LED引脚设置为开漏高阻抗
-  80   1      
-  81   1          led_drv_step++;
-  82   1      
-  83   1          switch (led_drv_step)
-  84   1          {
-  85   2              case 1:
-  86   2              {
-  87   3                  if(A1){LED_2_PIN_H();LED_2_SET_OUT();}
-  88   3                  if(B1){LED_3_PIN_H();LED_3_SET_OUT();}
-  89   3                  if(C1){LED_4_PIN_H();LED_4_SET_OUT();}
-  90   3                  if(D1){LED_5_PIN_H();LED_5_SET_OUT();}
-  91   3                  if(E1){LED_6_PIN_H();LED_6_SET_OUT();}
-  92   3                  if(F1){LED_7_PIN_H();LED_7_SET_OUT();}
-  93   3      
-  94   3                  LED_1_PIN_L();LED_1_SET_OUT();
-  95   3              }
-  96   2              break;
-  97   2              case 2:
-  98   2              {
-  99   3                  if(G1){LED_1_PIN_H();LED_1_SET_OUT();}
- 100   3                  if(A2){LED_3_PIN_H();LED_3_SET_OUT();}
- 101   3                  if(B2){LED_4_PIN_H();LED_4_SET_OUT();}
- 102   3                  if(C2){LED_5_PIN_H();LED_5_SET_OUT();}
- 103   3                  if(D2){LED_6_PIN_H();LED_6_SET_OUT();}
- 104   3                  if(E2){LED_7_PIN_H();LED_7_SET_OUT();}
- 105   3      
- 106   3                  LED_2_PIN_L();LED_2_SET_OUT();
- 107   3              }
- 108   2              break;
- 109   2              case 3:
- 110   2              {
- 111   3                  if(F2){LED_1_PIN_H();LED_1_SET_OUT();}
- 112   3                  if(G2){LED_2_PIN_H();LED_2_SET_OUT();}
- 113   3                  if(A3){LED_4_PIN_H();LED_4_SET_OUT();}
-C51 COMPILER V9.54   BSP_LED                                                               01/24/2026 17:58:44 PAGE 3   
+  53           */
+  54          void LED_Breath(void)
+  55          {
+  56   1          breathcnt++;
+  57   1          if(breathcnt > 100)
+  58   1          {
+  59   2              breathcnt = 0;
+  60   2              if(direct == 1)
+  61   2              {
+  62   3                  dutycnt++;
+  63   3              }
+  64   2              else
+  65   2              {
+  66   3                  dutycnt--;
+  67   3              }
+  68   2          }
+  69   1          if(breathcnt < dutycnt) F5 = 1;
+  70   1          else F5 = 0;
+  71   1      
+  72   1          if(dutycnt >= 100) direct = 0;
+  73   1          else if(dutycnt <= 0) direct = 1;
+  74   1      }
+  75          
+  76          
+  77          /**
+  78           * @brief  LED驱动函数
+  79           * @param  None
+  80           * @retval None
+  81           * @note   在定时器中断中调用，50us调用一次
+  82           * @warning 
+  83           */
+  84          void LED_Drv(void)
+  85          {
+  86   1          static uint8_t led_drv_step = 0;
+  87   1          static uint8_t cnt;
+  88   1      
+  89   1          if(++cnt<2) return;             // 降低LED执行频率
+  90   1          cnt = 0;
+  91   1      
+  92   1          if(F_HEAT_CHK_R) return;        // 检测期间禁用LED
+  93   1      
+  94   1          /* 占空比设置 */
+  95   1          if(F_CHARGE_BREATH) LED_Breath();
+  96   1      
+  97   1          LED_PIN_ALL_Input();            // 先将所有LED引脚设置为开漏高阻抗
+  98   1      
+  99   1          led_drv_step++;
+ 100   1      
+ 101   1          switch (led_drv_step)
+ 102   1          {
+ 103   2              case 1:
+ 104   2              {
+ 105   3                  if(A1){LED_2_PIN_H();LED_2_SET_OUT();}
+ 106   3                  if(B1){LED_3_PIN_H();LED_3_SET_OUT();}
+ 107   3                  if(C1){LED_4_PIN_H();LED_4_SET_OUT();}
+ 108   3                  if(D1){LED_5_PIN_H();LED_5_SET_OUT();}
+ 109   3                  if(E1){LED_6_PIN_H();LED_6_SET_OUT();}
+ 110   3                  if(F1){LED_7_PIN_H();LED_7_SET_OUT();}
+ 111   3      
+ 112   3                  LED_1_PIN_L();LED_1_SET_OUT();
+ 113   3              }
+ 114   2              break;
+C51 COMPILER V9.54   BSP_LED                                                               01/30/2026 13:46:08 PAGE 3   
 
- 114   3                  if(B3){LED_5_PIN_H();LED_5_SET_OUT();}
- 115   3                  if(C3){LED_6_PIN_H();LED_6_SET_OUT();}
- 116   3                  if(D3){LED_7_PIN_H();LED_7_SET_OUT();}
- 117   3      
- 118   3                  LED_3_PIN_L();LED_3_SET_OUT();
- 119   3              }
- 120   2              break;
- 121   2              case 4:
- 122   2              {
- 123   3                  if(E3){LED_1_PIN_H();LED_1_SET_OUT();}
- 124   3                  if(F3){LED_2_PIN_H();LED_2_SET_OUT();}
- 125   3                  if(G3){LED_3_PIN_H();LED_3_SET_OUT();}
- 126   3                  if(A4){LED_5_PIN_H();LED_5_SET_OUT();}
- 127   3                  if(B4){LED_6_PIN_H();LED_6_SET_OUT();}
- 128   3                  if(C4){LED_7_PIN_H();LED_7_SET_OUT();}
- 129   3      
- 130   3                  LED_4_PIN_L();LED_4_SET_OUT();
- 131   3              }
- 132   2              break;
- 133   2              case 5:
- 134   2              {
- 135   3                  if(D4){LED_1_PIN_H();LED_1_SET_OUT();}
- 136   3                  if(E4){LED_2_PIN_H();LED_2_SET_OUT();}
- 137   3                  if(F4){LED_3_PIN_H();LED_3_SET_OUT();}
- 138   3                  if(G4){LED_4_PIN_H();LED_4_SET_OUT();}
- 139   3                  if(A5){LED_6_PIN_H();LED_6_SET_OUT();}
- 140   3                  if(B5){LED_7_PIN_H();LED_7_SET_OUT();}
- 141   3      
- 142   3                  LED_5_PIN_L();LED_5_SET_OUT();
- 143   3              }
- 144   2              break;
- 145   2              case 6:
- 146   2              {
- 147   3                  if(C5){LED_1_PIN_H();LED_1_SET_OUT();}
- 148   3                  if(D5){LED_2_PIN_H();LED_2_SET_OUT();}
- 149   3                  if(E5){LED_3_PIN_H();LED_3_SET_OUT();}
- 150   3                  if(G5){LED_5_PIN_H();LED_5_SET_OUT();}
- 151   3                  if(A6){LED_7_PIN_H();LED_7_SET_OUT();}
- 152   3      
- 153   3                  LED_6_PIN_L();LED_6_SET_OUT();
- 154   3              }
- 155   2              break;
- 156   2              case 7:
- 157   2              {
- 158   3                  if(B6){LED_1_PIN_H();LED_1_SET_OUT();}
+ 115   2              case 2:
+ 116   2              {
+ 117   3                  if(G1){LED_1_PIN_H();LED_1_SET_OUT();}
+ 118   3                  if(A2){LED_3_PIN_H();LED_3_SET_OUT();}
+ 119   3                  if(B2){LED_4_PIN_H();LED_4_SET_OUT();}
+ 120   3                  if(C2){LED_5_PIN_H();LED_5_SET_OUT();}
+ 121   3                  if(D2){LED_6_PIN_H();LED_6_SET_OUT();}
+ 122   3                  if(E2){LED_7_PIN_H();LED_7_SET_OUT();}
+ 123   3      
+ 124   3                  LED_2_PIN_L();LED_2_SET_OUT();
+ 125   3              }
+ 126   2              break;
+ 127   2              case 3:
+ 128   2              {
+ 129   3                  if(F2){LED_1_PIN_H();LED_1_SET_OUT();}
+ 130   3                  if(G2){LED_2_PIN_H();LED_2_SET_OUT();}
+ 131   3                  if(A3){LED_4_PIN_H();LED_4_SET_OUT();}
+ 132   3                  if(B3){LED_5_PIN_H();LED_5_SET_OUT();}
+ 133   3                  if(C3){LED_6_PIN_H();LED_6_SET_OUT();}
+ 134   3                  if(D3){LED_7_PIN_H();LED_7_SET_OUT();}
+ 135   3      
+ 136   3                  LED_3_PIN_L();LED_3_SET_OUT();
+ 137   3              }
+ 138   2              break;
+ 139   2              case 4:
+ 140   2              {
+ 141   3                  if(E3){LED_1_PIN_H();LED_1_SET_OUT();}
+ 142   3                  if(F3){LED_2_PIN_H();LED_2_SET_OUT();}
+ 143   3                  if(G3){LED_3_PIN_H();LED_3_SET_OUT();}
+ 144   3                  if(A4){LED_5_PIN_H();LED_5_SET_OUT();}
+ 145   3                  if(B4){LED_6_PIN_H();LED_6_SET_OUT();}
+ 146   3                  if(C4){LED_7_PIN_H();LED_7_SET_OUT();}
+ 147   3      
+ 148   3                  LED_4_PIN_L();LED_4_SET_OUT();
+ 149   3              }
+ 150   2              break;
+ 151   2              case 5:
+ 152   2              {
+ 153   3                  if(D4){LED_1_PIN_H();LED_1_SET_OUT();}
+ 154   3                  if(E4){LED_2_PIN_H();LED_2_SET_OUT();}
+ 155   3                  if(F4){LED_3_PIN_H();LED_3_SET_OUT();}
+ 156   3                  if(G4){LED_4_PIN_H();LED_4_SET_OUT();}
+ 157   3                  if(A5){LED_6_PIN_H();LED_6_SET_OUT();}
+ 158   3                  if(B5){LED_7_PIN_H();LED_7_SET_OUT();}
  159   3      
- 160   3                  LED_7_PIN_L();LED_7_SET_OUT();
+ 160   3                  LED_5_PIN_L();LED_5_SET_OUT();
  161   3              }
  162   2              break;
- 163   2              case 8:
+ 163   2              case 6:
  164   2              {
- 165   3                  if(F5){LED_4_PIN_H();LED_4_SET_OUT();}
- 166   3      
- 167   3                  LED_6_PIN_L();LED_6_SET_OUT();
- 168   3                  led_drv_step=0;//注意最后一段之后置0
- 169   3              }
- 170   2              break;
- 171   2              default:
- 172   2                  led_drv_step = 0;
+ 165   3                  if(C5){LED_1_PIN_H();LED_1_SET_OUT();}
+ 166   3                  if(D5){LED_2_PIN_H();LED_2_SET_OUT();}
+ 167   3                  if(E5){LED_3_PIN_H();LED_3_SET_OUT();}
+ 168   3                  if(G5){LED_5_PIN_H();LED_5_SET_OUT();}
+ 169   3                  if(A6){LED_7_PIN_H();LED_7_SET_OUT();}
+ 170   3      
+ 171   3                  LED_6_PIN_L();LED_6_SET_OUT();
+ 172   3              }
  173   2              break;
- 174   2          }
- 175   1      }
-C51 COMPILER V9.54   BSP_LED                                                               01/24/2026 17:58:44 PAGE 4   
+ 174   2              case 7:
+ 175   2              {
+ 176   3                  if(B6){LED_1_PIN_H();LED_1_SET_OUT();}
+C51 COMPILER V9.54   BSP_LED                                                               01/30/2026 13:46:08 PAGE 4   
 
- 176          
- 177          
- 178          
- 179          
- 180          
+ 177   3      
+ 178   3                  LED_7_PIN_L();LED_7_SET_OUT();
+ 179   3              }
+ 180   2              break;
+ 181   2              case 8:
+ 182   2              {
+ 183   3                  if(F5){LED_4_PIN_H();LED_4_SET_OUT();}
+ 184   3      
+ 185   3                  LED_6_PIN_L();LED_6_SET_OUT();
+ 186   3                  led_drv_step=0;//注意最后一段之后置0
+ 187   3              }
+ 188   2              break;
+ 189   2              default:
+ 190   2                  led_drv_step = 0;
+ 191   2              break;
+ 192   2          }
+ 193   1      }
+ 194          
+ 195          
+ 196          
+ 197          
+ 198          
+C51 COMPILER V9.54   BSP_LED                                                               01/30/2026 13:46:08 PAGE 5   
 
-C51 COMPILATION COMPLETE.  1 WARNING(S),  1 ERROR(S)
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+direct . . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0002H  1
+Device_OnOff_Def . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
+P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
+P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
+P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
+_mainFlag. . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  all8bit. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  _bit . . . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+LED1 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      0082H  1
+LED2 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      0081H  1
+LED3 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      0080H  1
+LED4 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      0084H  1
+Dis_Index_PreHeat. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+LED5 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      0085H  1
+Dis_Index_Smoke_TimeOut. . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+LED6 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      0086H  1
+LED7 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      0087H  1
+IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
+LED_Breath . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+dutycnt. . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0003H  1
+Dis_Index_Discreet . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_PWM. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
+Dis_Index_Smoke_TimeOut_1. . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_OutMode. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
+HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_LowBat . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+__packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+flag_1 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
+flag_2 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
+Dis_Index_Device_Off . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_OutMode_1. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+LED_Data . . . . . . . . . . . . . . .  PUBLIC   XDATA  ARRAY    0004H  9
+Dis_Index_ChargerFull. . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_PowerUp. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
+TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
+Dis_Index_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
+C51 COMPILER V9.54   BSP_LED                                                               01/30/2026 13:46:08 PAGE 6   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+breathcnt. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   000DH  1
+P0MOD10. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0091H  1
+P0MOD32. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0092H  1
+P0MOD54. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0093H  1
+LED_PIN_ALL_Input. . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+Dis_Index_Charge_OutMode . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+RunLoad_TypeDef. . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  3
+  LoadOld. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  LoadNew. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  LoadCnt. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0002H  1
+Dis_Index_Device_On. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+P0MOD76. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0096H  1
+Data_t . . . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  data1. . . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  Data_bit . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+Dis_Index_Open_Load. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_OPEN . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_ChargerIn. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_ChargerOut . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_TEST_RGB . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R1 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R2 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R3 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Smoke. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+LED_Drv. . . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  led_drv_step . . . . . . . . . . . .  STATIC   XDATA  U_CHAR   0000H  1
+  cnt. . . . . . . . . . . . . . . . .  STATIC   XDATA  U_CHAR   0001H  1
+T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
+Dis_Index_Smoke_Stop . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Def. . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Short. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Swtich_On. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+bsp_led_init . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+Dis_Index_LowBat_Alarm . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Heater_STEP. . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
+HEAT_STEP_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    971    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =     14    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

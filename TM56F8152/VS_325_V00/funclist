@@ -1,0 +1,6 @@
+_isr_rec: CODE, 19 0 48
+_main: CODE, 67 0 27
+_bsp_clock_init: CODE, 94 0 27
+_timer0_init: CODE, 121 0 17
+_gpio_light_init: CODE, 138 0 10
+Total: 129

@@ -1,0 +1,4 @@
+extern ??? interrupt ( isr_rec(void))(???);
+extern ??? timer0_init(void);
+extern ??? gpio_light_init(void);
+extern ??? main(void);

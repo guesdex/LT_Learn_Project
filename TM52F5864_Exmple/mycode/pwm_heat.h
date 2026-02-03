@@ -10,7 +10,9 @@
 #define __PWM_HEAT_H__
 
 /***************************** 1. 包含头文件 ****************************************/
-
+#define uint32_t unsigned long
+#define uint16_t unsigned int
+#define uint8_t  unsigned char
 
 /***************************** 2. 宏定义 ********************************************/
 sbit PWM_POWER1 = P3^4;
@@ -22,10 +24,23 @@ sbit PWM_POWER2 = P1^2;
 #define PWM1_HEAT_OFF()  PWM_POWER1=1
 #define PWM2_HEAT_OFF()  PWM_POWER2=1
 
-/***************************** 3. 类型定义（typedef/枚举/结构体）**********************/
-
 #define OUT_MODE_POWER 0
 #define OUT_MODE_NOR   1
+#define Heat_PWM_Duty_MAX 128
+
+#define NORMAL_VOLT  (3391UL)
+#define POWER_VOLT   (3316UL)
+#define NORMAL_POWER  (uint32_t)(NORMAL_VOLT * NORMAL_VOLT * Heat_PWM_Duty_MAX)
+#define POWER_POWER   (uint32_t)(POWER_VOLT * POWER_VOLT * Heat_PWM_Duty_MAX)
+
+#define VoltageOffset 40
+#define LOAD_OPEN_DETECT_IO 0
+#define LOAD_SHORT_DETECT_IO 0
+//3.6V->0.36R:3843;0.6R:3950;0.26R:3738;0R:501
+#define LOW_OR_SHORT_AD_CHECK_R 3865//3850//3930//3950//3960//4096//
+
+/***************************** 3. 类型定义（typedef/枚举/结构体）**********************/
+
 
 
 typedef enum
@@ -45,14 +60,13 @@ typedef enum
 extern xdata volatile uint8_t Out_Mode;
 extern Heater_STEP HeatStep;
 extern uint16_t Smoke_Time;
-extern uint8_t BlinkerCnt;         // 抽烟超时计数
 
 
 
 /***************************** 5. 函数声明 ********************************************/
-void Heat_PWM_Init(void);
+void bsp_pwm_heat_init(void);
 void Heat_PWM_Drv(void);
-void Heat_PWM_Out(Out_Mode_Def Out_Mode);
+void Heat_PWM_Out(uint8_t Out_Mode);
 void Heat_Function(void);
 void PWM_ALL_Off(void);
 void Load_AD_Function(void);

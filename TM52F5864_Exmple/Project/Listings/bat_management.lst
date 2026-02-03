@@ -1,469 +1,567 @@
-C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/23/2026 15:23:54 PAGE 1   
+C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/30/2026 13:46:09 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE BAT_MANAGEMENT
 OBJECT MODULE PLACED IN .\Objects\bat_management.obj
-COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bat_management.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Dr
-                    -ivers;..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\bat_management.lst) TABS(2) OBJECT(.\Objects\bat_managem
-                    -ent.obj)
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bat_management.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR
+                    -(..\Drivers;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\bat_man
+                    -agement.lst) TABS(2) OBJECT(.\Objects\bat_management.obj)
 
 line level    source
 
-   1          //#include "main.h"
-   2          //#include "prj.h"
+   1          #include "main.h"
+   2          #include "prj.h"
    3          
    4          
    5          
-   6          //const uint16_t _Vref_mV = 2000;  // 2V参考电压值，单位：mV
+   6          code const uint16_t _Vref_mV = 1180;  // 1.18V参考电压值，单位：mV
    7          
-   8          //const uint16_t Discharge_time_Cnt_MAX[Discharge_time_Cnt_Num]={99,170,103,420};//{99,128,103,400};//{99,
-             -117,159,472};//
-   9          //uint16_t Discharge_time_Cnt[Discharge_time_Cnt_Num];
-  10          //static uint16_t BuffTab[4];
-  11          //uint16_t AD_1V2_16ms;
-  12          //uint16_t volatile Bat_Voltage_Static_AD;             // 参考电压的AD转换值
-  13          //uint16_t volatile Bat_Voltage_mV_Static;             // 电源电压的实际电压值（mV）
+   8          static uint16_t BuffTab[4];
+   9          uint16_t AD_1V2_16ms;
+  10          uint16_t volatile Bat_Voltage_Static_AD;             // 参考电压的AD转换值
+  11          uint16_t volatile Bat_Voltage_mV_Static;             // 电源电压的实际电压值（mV）
+  12          
+  13          xdata volatile uint8_t BAT_Level;     // 电池电量 0 - 100
   14          
-  15          //volatile uint8_t BAT_Level;
-  16          //uint8_t Discharge_Update_Cnt;
-  17          
-  18          
-  19          ///* 电池电压百分比表 */
-  20          //const uint8_t BAT_PERCENT_TAB[21] = {
-  21          //  0,
-  22          //  5,
-  23          //  10,
-  24          //  15,
-  25          //  20,
-  26          //  25,
-  27          //  30,
-  28          //  35,
-  29          //  40,
-  30          //  45,
-  31          //  50,
-  32          //  55,
-  33          //  60,
-  34          //  65,
-  35          //  70,
-  36          //  75,
-  37          //  80,
-  38          //  85,
-  39          //  90,
-  40          //  95,
-  41          //  100,//99,//
-  42          //};
+  15          /* 电池电压百分比表 */
+  16          code const uint16_t BAT_LEV_TAB[10] = {
+  17            // BAT_0_VOLT_D,
+  18            BAT_10_VOLT,
+  19            BAT_20_VOLT,
+  20            BAT_30_VOLT,
+  21            BAT_40_VOLT,
+  22            BAT_50_VOLT,
+  23            BAT_60_VOLT,
+  24            BAT_70_VOLT,
+  25            BAT_80_VOLT,
+  26            BAT_90_VOLT,
+  27            BAT_100_VOLT,
+  28          };
+  29          
+  30          
+  31          /* 电池电压比较表（充电状态） */
+  32          code const uint16_t BAT_PERCENT_TAB_CHARGE_mV[6] = {
+  33            (3350),//0
+  34            (3830),//20
+  35            (3900),//40
+  36            (3990),//60
+  37            (4110),//80
+  38            (4200),//100
+  39          };
+  40          
+  41          
+  42          
   43          
-  44          
-  45          ///* 电池电压比较表（充电状态） */
-  46          //const uint16_t  BAT_PERCENT_TAB_CHARGE_mV[21] = {
-  47          //  (3350),//0
-  48          //  (3630),//5
-  49          //  (3650),//10
-  50          //  (3690),//15
-  51          //  (3830),//20
-  52          //  (3840),//25/////
-C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/23/2026 15:23:54 PAGE 2   
+  44          /* 电池电压比较表（放电状态） */
+  45          code const uint16_t BAT_PERCENT_TAB_DISCHARGE_mV[6] = {
+  46            (3250),//0
+  47            (3645),//20
+  48            (3710),//40
+  49            (3765),//60
+  50            (3870),//80
+  51            (4080),//100
+  52          };
+  53          
+C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/30/2026 13:46:09 PAGE 2   
 
-  53          //  (3850),//30
-  54          //  (3870),//35
-  55          //  (3900),//40
-  56          //  (3940),//45
-  57          //  (3950),//50/////
-  58          //  (3960),//55
-  59          //  (3990),//60
-  60          //  (4010),//65
-  61          //  (4090),//70
-  62          //  (4100),//75/////
-  63          //  (4110),//80
-  64          //  (4120),//85
-  65          //  (4130),//90
-  66          //  (4135),//95
-  67          //  (4200),//100
-  68          //};
-  69          
-  70          
-  71          
-  72          ///* 电池电压比较表（放电状态） */
-  73          //const uint16_t  BAT_PERCENT_TAB_DISCHARGE_mV[21] = {
-  74          //  (3250),//0
-  75          //  (3510),//5
-  76          //  (3585),//10
-  77          //  (3625),//15
-  78          //  (3645),//20
-  79          //  (3665),//25/////
-  80          //  (3675),//30
-  81          //  (3690),//35
-  82          //  (3710),//40
-  83          //  (3720),//45
-  84          //  (3735),//50/////
-  85          //  (3750),//55
-  86          //  (3765),//60
-  87          //  (3790),//65
-  88          //  (3810),//70
-  89          //  (3840),//75/////
-  90          //  (3870),//80
-  91          //  (3900),//85
-  92          //  (3945),//90
-  93          //  (3995),//95
-  94          //  (4080),//100
-  95          //};
-  96          
-  97          
-  98          
-  99          ///**
- 100          // * @brief     通过2V参考电压计算电源电压
- 101          // * @param     None
- 102          // * @retval    Bat_Voltage_mV_Static：电源电压的实际电压值（mV）
- 103          // * @note        通过平均滤波和滑动窗口滤波，得到电源电压的实际电压值（mV）
- 104          // * @warning     8个计数周期
- 105          // */
- 106          //void AD_2V_Function(void)
- 107          //{
- 108          //static uint16_t adbuff;
- 109          //static uint8_t cnt;
- 110          //uint16_t buffad;
- 111          
- 112          //  //LL_GPIO_SetOutputPin(PORT_TEST_PIN,PIN_TEST_PIN);
- 113          //  buffad=adc_get_value(AD_CH_2V);
- 114          
-C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/23/2026 15:23:54 PAGE 3   
+  54          
+  55          /**
+  56           * @brief     计算电压（mV）
+  57           * @param     AD_Ref：参考电压的ADC转换值
+  58           * @param     AD_Voltage：目标电压的ADC转换值
+  59           * @param     Vref_mV_：参考电压，单位mV
+  60           * @retval    目标电压（mV）
+  61           * @note        目标电压 = 参考电压*目标电压ADC值/参考电压ADC值
+  62           * @warning     该函数可以选择参考电压
+  63           */
+  64          uint16_t Voltage_mV_Calculate_1(uint16_t AD_Ref, uint16_t AD_Voltage, uint16_t Vref_mV_)
+  65          {
+  66   1      uint32_t buff;
+  67   1        buff=Vref_mV_;
+  68   1        buff*=AD_Voltage;
+  69   1        buff/=AD_Ref;
+  70   1        return (uint16_t)(buff);
+  71   1      }
+  72          
+  73          /**
+  74          * @brief    通过1.18V参考电压计算电源电压
+  75          * @param    None
+  76          * @retval   Bat_Voltage_mV_Static：电源电压的实际电压值（mV）
+  77          * @note        通过平均滤波和滑动窗口滤波，得到电源电压的实际电压值（mV）
+  78          * @warning     8个计数周期
+  79          */
+  80          void AD_1V18_Function(void)
+  81          {
+  82   1      static uint16_t adbuff;
+  83   1      static uint8_t cnt;
+  84   1      uint16_t buffad;
+  85   1      
+  86   1        //LL_GPIO_SetOutputPin(PORT_TEST_PIN,PIN_TEST_PIN);
+  87   1        buffad=ADC_Sample(AD_CH_1V18, 0);
+  88   1      
+  89   1        adbuff+=buffad;
+  90   1        //LL_GPIO_ResetOutputPin(PORT_TEST_PIN,PIN_TEST_PIN);
+  91   1        if(++cnt>=8)
+  92   1        {
+  93   2          cnt=0;
+  94   2             /* 平均滤波 */
+  95   2          adbuff>>=3;
+  96   2          AD_1V2_16ms=adbuff;
+  97   2        //  Bat_Voltage_mV_16ms=Voltage_mV_Calculate_1(adbuff, AD_MAX_, _Vref_mV);
+  98   2          adbuff=0;
+  99   2      
+ 100   2             /* 滑动窗口滤波 */
+ 101   2          BuffTab[3]=BuffTab[2];
+ 102   2          BuffTab[2]=BuffTab[1];
+ 103   2          BuffTab[1]=BuffTab[0];
+ 104   2          BuffTab[0]=AD_1V2_16ms;
+ 105   2          adbuff+=BuffTab[0];
+ 106   2          adbuff+=BuffTab[1];
+ 107   2          adbuff+=BuffTab[2];
+ 108   2          adbuff+=BuffTab[3];
+ 109   2          adbuff>>=2;
+ 110   2          Bat_Voltage_Static_AD=adbuff;
+ 111   2          Bat_Voltage_mV_Static=Voltage_mV_Calculate_1(adbuff, AD_MAX_, _Vref_mV);        // 计算电源电压（
+             -mV）
+ 112   2          adbuff=0;
+ 113   2        }
+ 114   1      }
+C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/30/2026 13:46:09 PAGE 3   
 
- 115          //  adbuff+=buffad;
- 116          //  //LL_GPIO_ResetOutputPin(PORT_TEST_PIN,PIN_TEST_PIN);
- 117          //  if(++cnt>=8)
- 118          //  {
- 119          //    cnt=0;
- 120          //        /* 平均滤波 */
- 121          //    adbuff>>=3;
- 122          //    AD_1V2_16ms=adbuff;
- 123          //  //  Bat_Voltage_mV_16ms=Voltage_mV_Calculate_1(adbuff, AD_MAX_, _Vref_mV);
- 124          //    adbuff=0;
- 125          
- 126          //        /* 滑动窗口滤波 */
- 127          //    BuffTab[3]=BuffTab[2];
- 128          //    BuffTab[2]=BuffTab[1];
- 129          //    BuffTab[1]=BuffTab[0];
- 130          //    BuffTab[0]=AD_1V2_16ms;
- 131          //    adbuff+=BuffTab[0];
- 132          //    adbuff+=BuffTab[1];
- 133          //    adbuff+=BuffTab[2];
- 134          //    adbuff+=BuffTab[3];
- 135          //    adbuff>>=2;
- 136          //    Bat_Voltage_Static_AD=adbuff;
- 137          //    Bat_Voltage_mV_Static=Voltage_mV_Calculate_1(adbuff, AD_MAX_, _Vref_mV);        // 计算电源电压�
-             -��mV）
- 138          //    adbuff=0;
- 139          //  }
- 140          //}
- 141          
- 142          
- 143          
- 144          //volatile uint16_t Bat_Voltage_mV_Static_Delay;             // 电源电压的实际电压值（mV），�
-             -��于上电时的初始电量检测
- 145          ///**
- 146          // * @brief     根据电源电压计算电池电量等级
- 147          // * @param     AD_reference：电源电压的AD转换值
- 148          // * @retval    BAT_Level：电池电量等级
- 149          // * @note        根据电源电压的AD转换值，计算电池电量等级，用于上电时的初始�
-             -�量检测
- 150          // * @warning     无
- 151          // */
- 152          //void BAT_Level_PowerUp_Delay(uint16_t AD_reference)
- 153          //{
- 154          //uint8_t i;
- 155          //uint16_t buff;
- 156          
- 157          //  buff=Voltage_mV_Calculate_1(AD_reference, AD_MAX_, _Vref_mV);
- 158          //  // Bat_Voltage_mV_Static_Delay = buff;
- 159          //  for(i=0;i<BAT_Level_MAX;i++)
- 160          //  {
- 161          //    if(buff<BAT_PERCENT_TAB_DISCHARGE_mV[i])//BAT_PERCENT_TAB_CHARGE[i])
- 162          //      break;
- 163          //  }
- 164          //  BAT_Level=i;
- 165          
- 166          //  if(BAT_Level==BAT_Level_MAX)
- 167          //  {
- 168          //    if(buff>Voltage_V_To_mV(4.120))
- 169          //    {//如果电压较高，则保持100%电量显示
- 170          //      
- 171          //    }
- 172          //    else
- 173          //    {//如果电压较低，则下降一个%百分比
-C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/23/2026 15:23:54 PAGE 4   
+ 115          
+ 116          
+ 117          
+ 118          
+ 119          /**
+ 120          * @brief    根据电源电压计算电池电量等级
+ 121          * @param    cur_bat_volt：当前电池电压（mV）
+ 122          * @retval   temp：电池电量等级
+ 123          * @note        根据当前电池电压（mV），计算电池电量等级，线性计算
+ 124          * @warning     无
+ 125          */
+ 126          uint8_t get_cur_bat_lev(uint16_t cur_bat_volt)
+ 127          {
+ 128   1        uint8_t i;
+ 129   1        uint16_t temp0;
+ 130   1        uint8_t temp;
+ 131   1        uint16_t temp1;
+ 132   1        uint16_t test_reg;
+ 133   1        uint8_t test_reg1;
+ 134   1      
+ 135   1        for(i=0; i<10; i++)
+ 136   1        {
+ 137   2          if(cur_bat_volt < BAT_LEV_TAB[i])     // 找到电压对应的电池等级
+ 138   2          {
+ 139   3            break;
+ 140   3          }
+ 141   2        }
+ 142   1        temp = i*10;
+ 143   1        if(i < 10)
+ 144   1        {
+ 145   2          if(i == 0)
+ 146   2          {
+ 147   3            if(cur_bat_volt > BAT_0_VOLT_D)
+ 148   3            {
+ 149   4              temp0 = BAT_10_VOLT_D - BAT_0_VOLT_D;
+ 150   4              temp1 = cur_bat_volt - BAT_0_VOLT_D;
+ 151   4              temp1 *= 10;
+ 152   4              temp1 /= temp0;
+ 153   4              temp += temp1;
+ 154   4            }
+ 155   3          }
+ 156   2          else
+ 157   2          {
+ 158   3            test_reg1 = BAT_LEV_TAB[i] - BAT_LEV_TAB[i-1];
+ 159   3            test_reg = cur_bat_volt - BAT_LEV_TAB[i-1];
+ 160   3            test_reg *= 10;
+ 161   3            test_reg /= test_reg1;
+ 162   3            temp += test_reg;
+ 163   3          }
+ 164   2        }
+ 165   1        return temp;
+ 166   1      }
+ 167          
+ 168          
+ 169          /**
+ 170          * @brief    根据电源电压计算电池电量等级
+ 171          * @param    AD_reference：电源电压的AD转换值
+ 172          * @retval   BAT_Level：电池电量等级
+ 173          * @note        根据电源电压的AD转换值，计算电池电量等级，用于上电时的初始电�
+             -�检测
+ 174          * @warning     无
+ 175          */
+C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/30/2026 13:46:09 PAGE 4   
 
- 174          //      if(BAT_Level>1)BAT_Level-=1;
- 175          //    }
- 176          //  }
- 177          
- 178          
- 179          //}
- 180          
- 181          
- 182          
- 183          ///**
- 184          // * @brief     根据电源电压计算电池电量等级
- 185          // * @param     None
- 186          // * @retval    BAT_Level：电池电量等级
- 187          // * @note        根据电源电压的实际电压值（mV），计算电池电量等级，用于充电�
-             -�态和放电状态
- 188          // * @warning     无
- 189          // */
- 190          //void BAT_Level_Detect(void)
- 191          //{
- 192          //  static uint16_t Charge_Timecnt = 0;
- 193          //  static uint16_t DisCharge_Timecnt = 0;
- 194          //  static uint16_t DisCharge_T = 0;
- 195          //  uint16_t CHG_STEP_CNT_MAX_;
- 196          
- 197          //  static uint8_t DisCharge_Updata_Cnt = 0;
- 198          
- 199          //  if(F_CHARGE_IN)
- 200          //  {
- 201          //    DisCharge_Timecnt = 0;
- 202          //    DisCharge_T = 0;
+ 176          void BAT_Level_PowerUp_Delay(uint16_t AD_reference)
+ 177          {
+ 178   1      uint8_t i;
+ 179   1      uint16_t buff;
+ 180   1      
+ 181   1        buff=Voltage_mV_Calculate_1(AD_reference, AD_MAX_, _Vref_mV);
+ 182   1      
+ 183   1        i = get_cur_bat_lev(buff);
+ 184   1      
+ 185   1        BAT_Level=i;
+ 186   1      
+ 187   1        if(BAT_Level==BAT_Level_MAX)
+ 188   1        {
+ 189   2          if(buff>Voltage_V_To_mV(4.120))
+ 190   2          {//如果电压较高，则保持100%电量显示
+ 191   3            
+ 192   3          }
+ 193   2          else
+ 194   2          {//如果电压较低，则下降一个%百分比
+ 195   3            if(BAT_Level>1)BAT_Level-=1;
+ 196   3          }
+ 197   2        }
+ 198   1      }
+ 199          
+ 200          
+ 201          
+ 202          
  203          
- 204          //    if(HeatStep == HEAT_STEP_PWM) return; // 当充电状态有吸烟，电量不增加
- 205          
- 206          //    if(Bat_Voltage_mV_Static>Voltage_V_To_mV(3.500))
- 207          //    {
- 208          //      if(Charge_Timecnt < 0xffff) Charge_Timecnt++;
- 209          //      CHG_STEP_CNT_MAX_ = CHG_STEP_CNT_MAX;
- 210          //      if(Charge_Timecnt >= CHG_STEP_CNT_MAX_) // 延时检测，具体时间看调用地方
- 211          //      {
- 212          //        if(BAT_Level < BAT_Level_MAX-1)
- 213          //        {
- 214          //          if(Bat_Voltage_mV_Static >= BAT_PERCENT_TAB_CHARGE_mV[BAT_Level]) // 和充电电压表比较，递
-             -增电量等级
- 215          //          {
- 216          //            BAT_Level++;
- 217          //            Charge_Timecnt=0;     // 充电状态下，未充满时，延时检测电量结束
- 218          //          }
- 219          //        }
- 220          //        else if(BAT_Level==BAT_Level_MAX-1)  // 充电状态下，快充满时，再仔细去检测电量
- 221          //        {
- 222          //          if(Bat_Voltage_mV_Static >= Voltage_V_To_mV(4.200))   // 电池电压大于4.2V，认为是充满
- 223          //          {
- 224          //            BAT_Level = BAT_Level_MAX;
- 225          //            Charge_Timecnt = 0;
- 226          //          }
- 227          //          else if(Bat_Voltage_mV_Static >= Voltage_V_To_mV(4.140))  // 4.14V <= 电池电压 < 4.2V，但充�
-             -�计数到达一定值，认为是充满
- 228          //          {
- 229          //            if(Charge_Timecnt >= CHG_STEP_CNT_MAX + 18000)
- 230          //            {
- 231          //              BAT_Level = BAT_Level_MAX;
- 232          //              Charge_Timecnt = 0;
-C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/23/2026 15:23:54 PAGE 5   
+ 204          /**
+ 205          * @brief    根据电源电压计算电池电量等级
+ 206          * @param    None
+ 207          * @retval   BAT_Level：电池电量等级
+ 208          * @note        根据电源电压的实际电压值（mV），计算电池电量等级，用于充电状�
+             -�和放电状态
+ 209          * @warning     无
+ 210          */
+ 211          void BAT_Level_Detect(void)
+ 212          {
+ 213   1        static uint16_t Charge_Timecnt = 0;
+ 214   1        static uint16_t DisCharge_Timecnt = 0;
+ 215   1        static uint16_t DisCharge_T = 0;
+ 216   1        uint16_t CHG_STEP_CNT_MAX_;
+ 217   1        uint8_t i;
+ 218   1      
+ 219   1        if(F_CHARGE_IN)
+ 220   1        {
+ 221   2          DisCharge_Timecnt = 0;
+ 222   2          DisCharge_T = 0;
+ 223   2      
+ 224   2          if(HeatStep == HEAT_STEP_PWM) return; // 当充电状态有吸烟，电量不增加
+ 225   2      
+ 226   2          if(Bat_Voltage_mV_Static>Voltage_V_To_mV(3.500))
+ 227   2          {
+ 228   3            if(Charge_Timecnt < 0xffff) Charge_Timecnt++;
+ 229   3            CHG_STEP_CNT_MAX_ = CHG_STEP_CNT_MAX;
+ 230   3            if(Charge_Timecnt >= CHG_STEP_CNT_MAX_) // 延时检测，具体时间看调用地方
+ 231   3            {
+ 232   4              if(BAT_Level < BAT_Level_MAX-1) // 充电状态下，未充满时,电量随时间增加
+ 233   4              {
+ 234   5                BAT_Level++;
+ 235   5                Charge_Timecnt = 0;
+ 236   5              }
+C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/30/2026 13:46:09 PAGE 5   
 
- 233          //            }
- 234          //          }
- 235          //          else
- 236          //          {
- 237          //            if(Charge_Timecnt >= 48000)
- 238          //            {
- 239          //              BAT_Level = BAT_Level_MAX;
- 240          //              Charge_Timecnt = 0;
- 241          //            }
- 242          //          }
- 243          //        }
- 244          //        else  // 其他情况，充电计数清零，电量等级不变
- 245          //        {
- 246          //          Charge_Timecnt = 0;
- 247          //        }
- 248          //        DisCharge_Updata_Cnt = 0;
- 249          //      }
- 250          //    }
- 251          //    else  // 电池电压低于3.5V，充电计数清零，电量直接没有
- 252          //    {
- 253          //      Charge_Timecnt = 0;
- 254          //    }
- 255          //  }
- 256          //#if 0   // 和上面相同，只是在电量小于95%期间，检测时间更短
- 257          //  if(Bat_Voltage_mV_Static >= Voltage_V_To_mV(3.500))
- 258          //  {
- 259          //    if(Charge_Timecnt < 0xffff) Charge_Timecnt++;
- 260          
- 261          //    CHG_STEP_CNT_MAX_ = CHG_STEP_CNT_MAX;
- 262          //    if(BAT_Level < BAT_Level_MAX-5)
- 263          //    {
- 264          //      if(Bat_Voltage_mV_Static >= BAT_PERCENT_TAB_CHARGE_mV[BAT_Level+5]) // 和充电电压表比较，递
-             -增电量等级
- 265          //      {
- 266          //        CHG_STEP_CNT_MAX_ = CHG_STEP_CNT_MAX - 5000;
- 267          //      }
- 268          //    }
- 269          //    else if(BAT_Level == BAT_Level_MAX-3)
- 270          //    {
- 271          //      if(Bat_Voltage_mV_Static >= VBAT_PERCENT_TAB_CHARGE_mV[BAT_Level+3])
- 272          //      {
- 273          //        CHG_STEP_CNT_MAX_ = CHG_STEP_CNT_MAX - 3000;
- 274          //      }
- 275          //    }
- 276          
- 277          //    if(Charge_Timecnt >= CHG_STEP_CNT_MAX_)
- 278          //    {
- 279          //      if(BAT_Level < BAT_Level_MAX-1)
- 280          //      {
- 281          //        if(Bat_Voltage_mV_Static >= BAT_PERCENT_TAB_CHARGE_mV[BAT_Level]) // 和充电电压表比较，递�
-             -��电量等级
- 282          //        {
- 283          //          BAT_Level++;
- 284          //          Charge_Timecnt=0;     // 充电状态下，未充满时，延时检测电量结束
- 285          //        }
- 286          //      }
- 287          //      else if(BAT_Level == BAT_Level_MAX-1)
- 288          //      {
- 289          //        if(Bat_Voltage_mV_Static >= Voltage_V_To_mV(4.200))   // 电池电压大于4.2V，认为是充满
- 290          //        {
- 291          //          BAT_Level = BAT_Level_MAX;
- 292          //          Charge_Timecnt = 0;
-C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/23/2026 15:23:54 PAGE 6   
+ 237   4              else if(BAT_Level==BAT_Level_MAX-1)  // 充电状态下，快充满时，再仔细去检测电量
+ 238   4              {
+ 239   5                if(Bat_Voltage_mV_Static >= Voltage_V_To_mV(4.200))   // 电池电压大于4.2V，认为是充满
+ 240   5                {
+ 241   6                  BAT_Level = BAT_Level_MAX;
+ 242   6                  Charge_Timecnt = 0;
+ 243   6                }
+ 244   5                else if(Bat_Voltage_mV_Static >= Voltage_V_To_mV(4.140))  // 4.14V <= 电池电压 < 4.2V，但充电�
+             -��数到达一定值，认为是充满
+ 245   5                {
+ 246   6                  if(Charge_Timecnt >= CHG_STEP_CNT_MAX + 18000)
+ 247   6                  {
+ 248   7                    BAT_Level = BAT_Level_MAX;
+ 249   7                    Charge_Timecnt = 0;
+ 250   7                  }
+ 251   6                }
+ 252   5                else
+ 253   5                {
+ 254   6                  if(Charge_Timecnt >= 48000)
+ 255   6                  {
+ 256   7                    BAT_Level = BAT_Level_MAX;
+ 257   7                    Charge_Timecnt = 0;
+ 258   7                  }
+ 259   6                }
+ 260   5              }
+ 261   4              else  // 其他情况，充电计数清零，电量等级不变
+ 262   4              {
+ 263   5                Charge_Timecnt = 0;
+ 264   5              }
+ 265   4            }
+ 266   3          }
+ 267   2          else  // 电池电压低于3.5V，充电计数清零，电量直接没有
+ 268   2          {
+ 269   3            Charge_Timecnt = 0;
+ 270   3          }
+ 271   2        }
+ 272   1      #if 0   // 和上面相同，只是在电量小于95%期间，检测时间更短
+                if(Bat_Voltage_mV_Static >= Voltage_V_To_mV(3.500))
+                {
+                  if(Charge_Timecnt < 0xffff) Charge_Timecnt++;
+              
+                  CHG_STEP_CNT_MAX_ = CHG_STEP_CNT_MAX;
+                  if(BAT_Level < BAT_Level_MAX-5)
+                  {
+                    if(Bat_Voltage_mV_Static >= BAT_PERCENT_TAB_CHARGE_mV[BAT_Level+5]) // 和充电电压表比较，递�
+             -�电量等级
+                    {
+                      CHG_STEP_CNT_MAX_ = CHG_STEP_CNT_MAX - 5000;
+                    }
+                  }
+                  else if(BAT_Level == BAT_Level_MAX-3)
+                  {
+                    if(Bat_Voltage_mV_Static >= VBAT_PERCENT_TAB_CHARGE_mV[BAT_Level+3])
+                    {
+                      CHG_STEP_CNT_MAX_ = CHG_STEP_CNT_MAX - 3000;
+                    }
+                  }
+              
+                  if(Charge_Timecnt >= CHG_STEP_CNT_MAX_)
+                  {
+                    if(BAT_Level < BAT_Level_MAX-1)
+                    {
+C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/30/2026 13:46:09 PAGE 6   
 
- 293          //        }
- 294          //        else if(Bat_Voltage_mV_Static >= Voltage_V_To_mV(4.140))  // 4.14V <= 电池电压 < 4.2V，但充电
-             -计数到达一定值，认为是充满
- 295          //        {
- 296          //          if(Charge_Timecnt >= CHG_STEP_CNT_MAX + 18000)
- 297          //          {
- 298          //            BAT_Level = BAT_Level_MAX;
- 299          //            Charge_Timecnt = 0;
- 300          //          }
- 301          //        }
- 302          //        else
- 303          //        {
- 304          //          if(Charge_Timecnt >= 48000)
- 305          //          {
- 306          //            BAT_Level = BAT_Level_MAX;
- 307          //            Charge_Timecnt = 0;
- 308          //          }
- 309          //        }
- 310          //      }
- 311          //      else
- 312          //      {
- 313          //        Charge_Timecnt = 0;
- 314          //      }
- 315          //      DisCharge_Updata_Cnt = 0;
- 316          //    }
- 317          //  }
- 318          //#endif
- 319          //  else  // 未充电
- 320          //  {
- 321          //    Charge_Timecnt = 0;
- 322          
- 323          //    /* 吸烟时 */
- 324          //    if(HeatStep == HEAT_STEP_PWM)
- 325          //    {
- 326          //      DisCharge_Timecnt = 0;
- 327          
- 328          //      /* 吸烟时电压突然过低，直接电量置零 */
- 329          //      if(Bat_Voltage_mV_Static < Voltage_V_To_mV(3.000))
- 330          //      {
- 331          //        BAT_Level = 0;
- 332          //      }
- 333          
- 334          //#if 0 // 吸烟时，根据输出模式，来判断当前需要检测的时间，输出越高，检测�
-             -�间越短
- 335          //      if(F_PRE_HEAT) i = 1;
- 336          //      else
- 337          //      {
- 338          //        if(Out_Mode == OUT_MODE_1) i = 2;
- 339          //        else if(Out_Mode == OUT_MODE_2) i = 3;
- 340          //        else if(Out_Mode == OUT_MODE_3) i = 4;
- 341          //        else if(Out_Mode == OUT_MODE_4) i = 5;
- 342          //        else if(Out_Mode == OUT_MODE_5) i = 6;
- 343          //      }
- 344          
- 345          //      if(i < Discharge_time_Cnt_Num)
- 346          //      {
- 347          //        DisCharge_time_cnt[i]++;
- 348          //        if(DisCharge_time_cnt[i] >= Discharge_time_Cnt_MAX[i])
- 349          //        {
- 350          //          DisCharge_time_cnt[i] = 0;
- 351          //          if(DisCharge_Updata_Cnt<0xff) DisCharge_Updata_Cnt++;
- 352          //        }
-C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/23/2026 15:23:54 PAGE 7   
+                      if(Bat_Voltage_mV_Static >= BAT_PERCENT_TAB_CHARGE_mV[BAT_Level]) // 和充电电压表比较，递增
+             -电量等级
+                      {
+                        BAT_Level++;
+                        Charge_Timecnt=0;     // 充电状态下，未充满时，延时检测电量结束
+                      }
+                    }
+                    else if(BAT_Level == BAT_Level_MAX-1)
+                    {
+                      if(Bat_Voltage_mV_Static >= Voltage_V_To_mV(4.200))   // 电池电压大于4.2V，认为是充满
+                      {
+                        BAT_Level = BAT_Level_MAX;
+                        Charge_Timecnt = 0;
+                      }
+                      else if(Bat_Voltage_mV_Static >= Voltage_V_To_mV(4.140))  // 4.14V <= 电池电压 < 4.2V，但充电�
+             -�数到达一定值，认为是充满
+                      {
+                        if(Charge_Timecnt >= CHG_STEP_CNT_MAX + 18000)
+                        {
+                          BAT_Level = BAT_Level_MAX;
+                          Charge_Timecnt = 0;
+                        }
+                      }
+                      else
+                      {
+                        if(Charge_Timecnt >= 48000)
+                        {
+                          BAT_Level = BAT_Level_MAX;
+                          Charge_Timecnt = 0;
+                        }
+                      }
+                    }
+                    else
+                    {
+                      Charge_Timecnt = 0;
+                    }
+                    DisCharge_Updata_Cnt = 0;
+                  }
+                }
+              #endif
+ 335   1        else  // 未充电
+ 336   1        {
+ 337   2          Charge_Timecnt = 0;
+ 338   2      
+ 339   2          /* 吸烟时 */
+ 340   2          if(HeatStep == HEAT_STEP_PWM)
+ 341   2          {
+ 342   3            DisCharge_Timecnt = 0;
+ 343   3      
+ 344   3            /* 吸烟时电压突然过低，直接电量置零 */
+ 345   3            if(Bat_Voltage_mV_Static < Voltage_V_To_mV(3.000))
+ 346   3            {
+ 347   4              BAT_Level = 0;
+ 348   4            }
+ 349   3      
+ 350   3          }
+ 351   2          /* 未吸烟 */
+ 352   2          else
+ 353   2          {
+ 354   3            /* 上电显示期间返回 */
+ 355   3            if(Dis_Index==Dis_Index_PowerUp)
+ 356   3            {
+C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/30/2026 13:46:09 PAGE 7   
 
- 353          //      }
- 354          //#endif
- 355          //    }
- 356          //    /* 未吸烟 */
- 357          //    else
- 358          //    {
- 359          //      /* 上电显示期间返回 */
- 360          //      if(Dis_Index==Dis_Index_PowerUp)
- 361          //      {
- 362          //        DisCharge_Timecnt = 0;
- 363          //        return;
- 364          //      }
- 365          //      /* 关闭电量更新返回 */
- 366          //      if(F_BAT_UPDATE_OFF == 1)
- 367          //      {
- 368          //        DisCharge_Timecnt = 0;
- 369          //        return;
- 370          //      }
- 371          
- 372          //#if 0   // 未吸烟时，根据上面输出模式决定的检测时间，来判断是否需要减电
- 373          //      if(BAT_Level > 1)
- 374          //      {
- 375          //        /* 如果电池电压低于当前电量等级的电压，且抽吸时间超过一定值，电量等�
-             -��减一 */
- 376          //        if(Bat_Voltage_mV_Static < BAT_PERCENT_TAB_DISCHARGE_mV[BAT_Level])
- 377          //        {
- 378          //          if(DisCharge_Updata_Cnt > DisCharge_Updata_Cnt_MIN)
- 379          //          {
- 380          //            DisCharge_Updata_Cnt -= DisCharge_Updata_Cnt_MIN;
- 381          //            if(BAT_Level > 1) BAT_Level--;
- 382          //          }
- 383          //        }
- 384          //        else
- 385          //        {
- 386          //          /* 如果抽吸时间过长，直接更新电量 */
- 387          //          if(DisCharge_Updata_Cnt > DisCharge_Updata_Cnt_MAX)
- 388          //          {
- 389          //            DisCharge_Updata_Cnt -= DisCharge_Updata_Cnt_MAX;
- 390          //            if(BAT_Level > 1) BAT_Level--;
- 391          //          }
- 392          //        }
- 393          //      }
- 394          //#endif
- 395          
- 396          //      /* 直接根据电压值来判断是否需要减电，检测时间也固定 */
- 397          //      if(DisCharge_Timecnt<300)DisCharge_Timecnt++;     // 每次工作后需要3s稳定电压
- 398          //      else
- 399          //      {
- 400          //        if(BAT_Level > 1)
- 401          //        {
- 402          //          if(Bat_Voltage_mV_Static < BAT_PERCENT_TAB_DISCHARGE_mV[BAT_Level])
- 403          //          {
- 404          //            if(++DisCharge_T >= 0xff)         // 检测间隔2.5s
- 405          //            {
- 406          //              DisCharge_T = 0;
- 407          //              if(BAT_Level > 1) BAT_Level--;
- 408          //            }
- 409          //          }
- 410          //          else
- 411          //          {
- 412          //            DisCharge_T = 0;
- 413          //          }
-C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/23/2026 15:23:54 PAGE 8   
+ 357   4              DisCharge_Timecnt = 0;
+ 358   4              return;
+ 359   4            }
+ 360   3            /* 关闭电量更新返回 */
+ 361   3            if(F_BAT_UPDATE_OFF == 1)
+ 362   3            {
+ 363   4              DisCharge_Timecnt = 0;
+ 364   4              return;
+ 365   4            }
+ 366   3      
+ 367   3            /* 直接根据电压值来判断是否需要减电，检测时间也固定 */
+ 368   3            i = get_cur_bat_lev(Bat_Voltage_mV_Static);
+ 369   3      
+ 370   3            if(DisCharge_Timecnt<300)DisCharge_Timecnt++;     // 每次工作后需要3s稳定电压
+ 371   3            else
+ 372   3            {
+ 373   4              if(BAT_Level > 1)
+ 374   4              {
+ 375   5                if(i < BAT_Level)
+ 376   5                {
+ 377   6                  if(++DisCharge_T >= 0xff)         // 检测间隔2.5s
+ 378   6                  {
+ 379   7                    DisCharge_T = 0;
+ 380   7                    if(i < BAT_Level)
+ 381   7                    {
+ 382   8                      if(BAT_Level > 1) BAT_Level--;
+ 383   8                    }
+ 384   7                  }
+ 385   6                }
+ 386   5                else
+ 387   5                {
+ 388   6                  DisCharge_T = 0;
+ 389   6                }
+ 390   5              }
+ 391   4              else  // 1%到0%，根据电压过低来判断,放在抽烟模块的工作前判断中
+ 392   4              {
+ 393   5      
+ 394   5              }
+ 395   4            }
+ 396   3          }
+ 397   2        }
+ 398   1      }
+ 399          
+ 400          
+ 401          
+ 402          
+C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/30/2026 13:46:09 PAGE 8   
 
- 414          //        }
- 415          //        else  // 1%到0%，根据电压过低来判断
- 416          //        {
- 417          
- 418          //        }
- 419          //      }
- 420          //    }
- 421          //  }
- 422          //}
- 423          
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+Device_OnOff_Def . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
+_Voltage_mV_Calculate_1. . . . . . . .  PUBLIC   CODE   PROC     000EH  -----
+  AD_Ref . . . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0000H  2
+  AD_Voltage . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0002H  2
+  Vref_mV_ . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0002H  2
+  buff . . . . . . . . . . . . . . . .  AUTO     XDATA  U_LONG   0004H  4
+P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
+Bat_Voltage_Static_AD. . . . . . . . .  PUBLIC   XDATA  U_INT    0009H  2
+P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
+AD_1V18_Function . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  adbuff . . . . . . . . . . . . . . .  STATIC   XDATA  U_INT    0000H  2
+  cnt. . . . . . . . . . . . . . . . .  STATIC   XDATA  U_CHAR   0002H  1
+  buffad . . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
+P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
+_mainFlag. . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  all8bit. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  _bit . . . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+Dis_Index_PreHeat. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Smoke_TimeOut. . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
+_ADC_Sample. . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+Dis_Index_Discreet . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_PWM. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+BAT_PERCENT_TAB_DISCHARGE_mV . . . . .  PUBLIC   CODE   ARRAY    0022H  12
+_Vref_mV . . . . . . . . . . . . . . .  PUBLIC   CODE   U_INT    0000H  2
+IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
+Dis_Index_Smoke_TimeOut_1. . . . . . .  E_CONST  -----  U_CHAR   -----  1
+BuffTab. . . . . . . . . . . . . . . .  STATIC   XDATA  ARRAY    000BH  8
+Dis_Index_OutMode. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
+HeatStep . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_LowBat . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+__packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+flag_2 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
+Dis_Index_Device_Off . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+_get_cur_bat_lev . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  cur_bat_volt . . . . . . . . . . . .  AUTO     XDATA  U_INT    0000H  2
+  i. . . . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0002H  1
+  temp0. . . . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0003H  2
+  temp . . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0005H  1
+  temp1. . . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
+C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/30/2026 13:46:09 PAGE 9   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+  test_reg . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
+  test_reg1. . . . . . . . . . . . . .  * REG *  DATA   U_CHAR   0001H  1
+DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_OutMode_1. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+BAT_Level. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0013H  1
+Dis_Index_ChargerFull. . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_PowerUp. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
+TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
+BAT_PERCENT_TAB_CHARGE_mV. . . . . . .  PUBLIC   CODE   ARRAY    0016H  12
+Dis_Index_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
+_BAT_Level_PowerUp_Delay . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  AD_reference . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
+  i. . . . . . . . . . . . . . . . . .  * REG *  DATA   U_CHAR   0007H  1
+  buff . . . . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0000H  2
+Bat_Voltage_mV_Static. . . . . . . . .  PUBLIC   XDATA  U_INT    0014H  2
+AD_1V2_16ms. . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    0016H  2
+Dis_Index_Charge_OutMode . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+RunLoad_TypeDef. . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  3
+  LoadOld. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  LoadNew. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  LoadCnt. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0002H  1
+Dis_Index_Device_On. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Data_t . . . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  data1. . . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  Data_bit . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+Dis_Index_Open_Load. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_OPEN . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_ChargerIn. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+BAT_LEV_TAB. . . . . . . . . . . . . .  PUBLIC   CODE   ARRAY    0002H  20
+Dis_Index_ChargerOut . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_TEST_RGB . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R1 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R2 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R3 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Smoke. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
+Dis_Index_Smoke_Stop . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Def. . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+BAT_Level_Detect . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  Charge_Timecnt . . . . . . . . . . .  STATIC   XDATA  U_INT    0003H  2
+  DisCharge_Timecnt. . . . . . . . . .  STATIC   XDATA  U_INT    0005H  2
+  DisCharge_T. . . . . . . . . . . . .  STATIC   XDATA  U_INT    0007H  2
+  CHG_STEP_CNT_MAX_. . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
+  i. . . . . . . . . . . . . . . . . .  * REG *  DATA   U_CHAR   0007H  1
+Dis_Index_Short. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Swtich_On. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_LowBat_Alarm . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Heater_STEP. . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
+Dis_Index. . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+HEAT_STEP_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =   ----    ----
-   CONSTANT SIZE    =   ----    ----
-   XDATA SIZE       =   ----    ----
+C51 COMPILER V9.54   BAT_MANAGEMENT                                                        01/30/2026 13:46:09 PAGE 10  
+
+   CODE SIZE        =   1041    ----
+   CONSTANT SIZE    =     46    ----
+   XDATA SIZE       =     24      16
    PDATA SIZE       =   ----    ----
    DATA SIZE        =   ----    ----
    IDATA SIZE       =   ----    ----

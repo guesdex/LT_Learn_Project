@@ -1,0 +1,7 @@
+*;D:\tianxiang\RD752\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c;0
+@;D:\tianxiang\RD752\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c;gpio_light_init;0;62;6a
+@;D:\tianxiang\RD752\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c;isr_rec;0;d;2a
+@;D:\tianxiang\RD752\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c;main;0;40;55
+@;D:\tianxiang\RD752\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c;timer0_init;0;55;62
+*;D:\tianxiang\RD752\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\TM56F8152S_bsp.c;0
+@;D:\tianxiang\RD752\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\TM56F8152S_bsp.c;bsp_clock_init;0;2a;40

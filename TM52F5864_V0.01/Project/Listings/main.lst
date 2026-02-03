@@ -1,0 +1,301 @@
+C51 COMPILER V9.54   MAIN                                                                  02/03/2026 10:40:15 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE main.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers;..\mycod
+                    -e;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\main.lst) TABS(2) OBJECT(.\
+                    -Objects\main.obj)
+
+line level    source
+
+   1          #include "prj.h"
+   2          
+   3          
+   4          
+   5          void main()
+   6          {
+   7   1        WDT_IS_STOP;  // 看门狗关闭
+   8   1        All_Interrupt_Disable();  //  全局中断关闭
+   9   1        
+  10   1        //上电必须先初始化LVR
+  11   1        LVR_DISABLE;  // LVR Power Down LVR Disable
+  12   1        LVRSEL_2380mV;  // LVR 2.24V    //16M稳定运行，1.8V以上
+  13   1        LVR_ENABLE;   // LVR Power Down LVR Enable
+  14   1      
+  15   1        sys_init();
+  16   1      
+  17   1        //中断优先级及使能
+  18   1        IPH   &= IPH_Mask;
+  19   1        IP    &= IPH_Mask;
+  20   1        IP1H   = 0x00;
+  21   1        IP1    = 0x00;  //默认优先级0 
+  22   1      //  IP1H  |= PPWMH;
+  23   1      //  IP1   |= PPWM;  //PWM0~1中断优先级  
+  24   1      //  IP1H  |= PSPI2CH;
+  25   1      //  IP1   |= PSPI2C;  // SPI/I2C中断优先级
+  26   1        IP1H  |= PLVDH;
+  27   1      //  IP1   |= PLVD;  //欠压LVD中断优先级
+  28   1        IPH   |= IPH_PX1H;  //INT1终端优先级
+  29   1      //  IPH   |= IPH_PSH;   
+  30   1      //  PS     = Set;   //串行口UART中断优先级  
+  31   1        // IPH  |= IPH_PT1H;
+  32   1        // PT1   = 1;   //定时1中断优先级
+  33   1      //  IPH   |= IPH_PT0H;
+  34   1      //  PT0    = Set;   //定时0中断优先级
+  35   1        IPH   |= IPH_PT2H;
+  36   1        PT2    = 1;   //定时2中断优先级 
+  37   1      //  IP1H  |= PT3H;
+  38   1      //  IP1   |= PT3; //定时3中断优先级 
+  39   1        // IP1H        |= PPCH;
+  40   1          // IP1         |= PPC;        //外部中断优先级
+  41   1      
+  42   1        my_main();
+  43   1      }
+  44          
+  45          
+  46          
+  47          void Prg_CMP_Prog(void) interrupt 13  //CMP
+  48          {
+  49   1        //256us--256*16.588/2=2123
+  50   1        TR0 = 0;  //TM0 STOP
+  51   1        Com_timer = (TH0<<8)&0xFF00;
+  52   1        Com_timer |= TL0;
+  53   1        //TL0 = ((65536-2123)%256)+10;
+C51 COMPILER V9.54   MAIN                                                                  02/03/2026 10:40:15 PAGE 2   
+
+  54   1        TL0 = ((65536-2123)%256); //姝ゅ?勪笉琛?
+  55   1        TH0 = ((65536-2123)/256);
+  56   1        Com_timer -=(65536-2123);
+  57   1        TR0 = 1;  //TM0 RUN
+  58   1        B_CMP_Bit = 1;
+  59   1        //
+  60   1      //  Prg_xuS_Prog();
+  61   1        //
+  62   1        INTFLG = ~CMPIF;  //CMPIF = 0
+  63   1      }
+  64          
+  65          /**
+  66           * @brief 定时器0中断服务函数
+  67           * @param None
+  68           * @retval None
+  69           * @note
+  70           * @warning
+  71           */
+  72          // void timer0_int() interrupt 1
+  73          // {
+  74          //  //不需要清标志位，mcu进入中断时自动清除
+  75          //     TH0 = (TIME_RELOAD_50US) / 256;                                       
+  76          //     TL0 = (TIME_RELOAD_50US) % 256;
+  77          // }
+  78          
+  79          
+  80          /**
+  81           * @brief 定时器1中断服务函数
+  82           * @param None
+  83           * @retval None
+  84           * @note
+  85           * @warning
+  86           */
+  87          void timer1_int() interrupt 3
+  88          {
+  89   1          //不需要清标志位，mcu进入中断时自动清除
+  90   1          TH1 = (TIME_RELOAD_50US) / 256;            
+  91   1          TL1 = (TIME_RELOAD_50US) % 256;
+  92   1      }
+  93          
+  94          
+  95          
+  96          /**
+  97           * @brief 定时器2中断服务函数
+  98           * @param None
+  99           * @retval None
+ 100           * @note
+ 101           * @warning
+ 102           */
+ 103          void timer2_int() interrupt 5
+ 104          {
+ 105   1          if(TF2)
+ 106   1          {
+ 107   2              TF2 = 0;
+ 108   2              // My_Uart_TimerInt_Tx_Drv();
+ 109   2              LED_Drv();
+ 110   2              Heat_PWM_Drv();
+ 111   2      
+ 112   2              if(time_cnt_1ms < 0xff) time_cnt_1ms++;
+ 113   2      
+ 114   2          if(time_cnt_1ms == 20) 
+ 115   2          {
+C51 COMPILER V9.54   MAIN                                                                  02/03/2026 10:40:15 PAGE 3   
+
+ 116   3            time_cnt_1ms = 0;
+ 117   3            F_TIME_1MS = 1;
+ 118   3            
+ 119   3            if(time_cnt_2ms < 0xff) time_cnt_2ms++;
+ 120   3            if(time_cnt_2ms == 2)
+ 121   3            {
+ 122   4              time_cnt_2ms = 0;
+ 123   4              F_TIME_2MS = 1;
+ 124   4            }
+ 125   3      
+ 126   3            if(time_cnt_10ms < 0xff) time_cnt_10ms++;
+ 127   3            if(time_cnt_10ms == 10)
+ 128   3            {
+ 129   4              time_cnt_10ms = 0;
+ 130   4              F_TIME_10MS = 1;
+ 131   4      
+ 132   4              if(ui_time_cnt) ui_time_cnt--;
+ 133   4              if(F_PUFF_ON) Smoke_Time++;
+ 134   4              if(HeatStep == HEAT_STEP_PWM) pwmstep++;
+ 135   4            }
+ 136   3          }
+ 137   2          }
+ 138   1      }
+ 139          
+ 140          
+ 141          /**
+ 142           * @brief 定时器3中断服务函数
+ 143           * @param None
+ 144           * @retval None
+ 145           * @note
+ 146           * @warning
+ 147           */
+ 148          void timer3_int(void) interrupt 7
+ 149          {
+ 150   1          INTFLG &= ~TF3;   //clear interrupt flag
+ 151   1        F_FLAG_WDG = 1;
+ 152   1      }
+ 153          
+ 154          
+ 155          void  PORTWKUP_ISR(void) interrupt 8
+ 156          {
+ 157   1        INTFLG &= ~PCIF;  //clear interrupt flag
+ 158   1        F_FLAG_WDG = 0;
+ 159   1      }
+ 160          
+C51 COMPILER V9.54   MAIN                                                                  02/03/2026 10:40:15 PAGE 4   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+Device_OnOff_Def . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+UI_SMOKE . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
+P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
+P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
+timer1_int . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
+timer2_int . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+_mainFlag. . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  all8bit. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  _bit . . . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+B_CMP_Bit. . . . . . . . . . . . . . .  EXTERN   DATA   BIT      -----  1
+timer3_int . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+EA . . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00AFH  1
+IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
+UI_SHORT . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+UI_CHARGER_FULL. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+IP1H . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00BBH  1
+UI_POWER_UP. . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+pwmstep. . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+HEAT_STEP_PWM. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+ui_time_cnt. . . . . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
+IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
+AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
+AUX2 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F7H  1
+HeatStep . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+Com_timer. . . . . . . . . . . . . . .  EXTERN   DATA   U_INT    -----  2
+UI_MAIN. . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+main . . . . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+UI_SMOKE_STOP. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+UI_LOW_BAT . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+__packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+flag_1 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
+UI_DEVICE_ON . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+UI_OPEN_LOAD . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
+TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
+CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
+flag_Time1 . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
+INTFLG . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0095H  1
+C51 COMPILER V9.54   MAIN                                                                  02/03/2026 10:40:15 PAGE 5   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+IP1. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00BAH  1
+time_cnt_1ms . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+time_cnt_2ms . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+TF2. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00CFH  1
+TH0. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   008CH  1
+TH1. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   008DH  1
+RunLoad_TypeDef. . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  3
+  LoadOld. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  LoadNew. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  LoadCnt. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0002H  1
+Data_t . . . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  data1. . . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  Data_bit . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+TL0. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   008AH  1
+TL1. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   008BH  1
+HEAT_STEP_OPEN . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+LVRCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00E3H  1
+PT2. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00BDH  1
+TR0. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      008CH  1
+UI_CHARGER_OUT . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+UI_OFF . . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R1 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R2 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R3 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+PORTWKUP_ISR . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+IPH. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B9H  1
+LED_Drv. . . . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+Prg_CMP_Prog . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+Heat_PWM_Drv . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
+UI_Index_Def . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+UI_SMOKE_TIME_OUT. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+UI_DEVICE_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+my_main. . . . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Smoke_Time . . . . . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
+UI_CHARGER_IN. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+sys_init . . . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+UI_LOW_BAT_ALARM . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Heater_STEP. . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
+time_cnt_10ms. . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+HEAT_STEP_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    366    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

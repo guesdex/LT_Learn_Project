@@ -1,63 +1,181 @@
-C51 COMPILER V9.54   BSP_GPIO                                                              01/24/2026 17:58:44 PAGE 1   
+C51 COMPILER V9.54   BSP_GPIO                                                              01/30/2026 13:46:08 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE BSP_GPIO
 OBJECT MODULE PLACED IN .\Objects\bsp_gpio.obj
-COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_gpio.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers;
-                    -..\mycode;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\bsp_gpio.lst) TABS(2) OBJECT(.\Objects\bsp_gpio.obj)
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_gpio.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Dr
+                    -ivers;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\bsp_gpio.lst)
+                    - TABS(2) OBJECT(.\Objects\bsp_gpio.obj)
 
 line level    source
 
    1          #include "bsp_gpio.h"
    2          #include "main.h"
    3          #include "prj.h"
-*** WARNING C317 IN LINE 41 OF ..\mycode\bsp_usart.h: attempt to redefine macro 'FRC_DIV'
-*** ERROR C141 IN LINE 55 OF ..\mycode\pwm_heat.h: syntax error near 'Out_Mode', expected ')'
    4          
    5          
    6          
-   7          void bsp_gpio_init(void)
-   8          {
-   9   1          /* Enable clock */
-  10   1      
-  11   1      
-  12   1          /* Configure LED1-LED7*/
-  13   1          /* 开漏+上拉+唤醒+高灌 */
-  14   1          P0 = 0x08;      // 拉低LED引脚
-  15   1          P0MOD76 = PIN_H_MODE_OD_HC | PIN_L_MODE_OD_HC;
-  16   1          P0MOD54 = PIN_H_MODE_OD_HC | PIN_L_MODE_OD_HC;
-  17   1          P0MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_HC;
-  18   1          P0MOD10 = PIN_H_MODE_OD_HC | PIN_L_MODE_OD_HC;
-  19   1      
-  20   1      
-  21   1          /* Configure CHARGE */
+   7          /**
+   8           * @brief  GPIO初始化函数
+   9           * @param  None
+  10           * @retval None
+  11           * @note   初始化GPIO引脚,同时用于低功耗前的引脚配置
+  12           * @warning 
+  13           */
+  14          void bsp_gpio_init(void)
+  15          {
+  16   1      
+  17   1          P0 = 0x08;      // 开漏上拉
+  18   1          P0MOD76 = PIN_H_MODE_OD_IPU_WAKEUP_HC | PIN_L_MODE_OD_IPU_WAKEUP_HC;      // LED7, LED6
+  19   1          P0MOD54 = PIN_H_MODE_OD_IPU_WAKEUP_HC | PIN_L_MODE_OD_IPU_WAKEUP_HC;      // LED5, LED4
+  20   1          P0MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU_WAKEUP_HC;      //     , LED1
+  21   1          P0MOD10 = PIN_H_MODE_OD_IPU_WAKEUP_HC | PIN_L_MODE_OD_IPU_WAKEUP_HC;      // LED2, LED3
   22   1      
   23   1      
-  24   1          /* Configure UART_TX */
-  25   1      
-  26   1      
-  27   1          /* Configure PWM */
-  28   1          PWM1_HEAT_OFF();
-  29   1          PWM2_HEAT_OFF();
-  30   1          SET_REG_BITS(P3MOD54,P34MOD,PIN_L_MODE_PP);
-  31   1          SET_REG_BITS(P1MOD32,P12MOD,PIN_L_MODE_PP);
-  32   1      
-  33   1      
-  34   1          /* Configure ADC1 */
-  35   1          SET_REG_BITS(P2MOD10,P20MOD,PIN_L_MODE_ADC);        // P2.0 配置为ADC模式
-  36   1          SET_REG_BITS(P1MOD54,P15MOD,PIN_H_MODE_ADC);        // P1.5 配置为ADC模式
-  37   1      
-  38   1          /* Configure KEY */
-  39   1        SET_REG_BITS(P2MOD10,P21MOD,PIN_L_MODE_OD_IPU);         // key，P2.1
-  40   1      
-  41   1          /* Configure CHARGE ENABLE */
+  24   1          /* Configure PWM */
+  25   1          P1 = 0xFF;
+  26   1          P1MOD76 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        // 
+  27   1          P1MOD54 = PIN_H_MODE_ADC | PIN_L_MODE_OD;           // ADC2, CIPX
+  28   1          P1MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        //     , PWM2
+  29   1          P1MOD10 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        // 
+  30   1      
+  31   1      
+  32   1          P2 = 0x3F;
+  33   1          P2MOD54 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        // 
+  34   1          P2MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        //
+  35   1          P2MOD10 = PIN_H_MODE_OD_IPU_WAKEUP | PIN_L_MODE_ADC;    // KEY, ADC1
+  36   1      
+  37   1          P3 = 0xFF;
+  38   1          P3MOD76 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        //
+  39   1          P3MOD54 = PIN_H_MODE_OD_IPU_WAKEUP | PIN_L_MODE_OD_IPU; // CHG, PWM1
+  40   1          P3MOD32 = PIN_H_MODE_OD_WAKEUP | PIN_L_MODE_OD_WAKEUP;  // USB_COM, MIC
+  41   1          P3MOD10 = PIN_H_MODE_OD | PIN_L_MODE_OD;                // PWSDIO, PWSCLK
   42   1      
   43   1      
-  44   1          /* Configure MIC */
-  45   1          SET_REG_BITS(P3MOD32,P32MOD,PIN_L_MODE_OD_IPU);
-  46   1          MIC = 1;
-  47   1      }
-  48          
-  49          
+  44   1      }
+  45          
+  46          
+  47          
+  48          void  PORTWKUP_ISR(void) interrupt 8
+  49          {
+  50   1        INTFLG &= ~PCIF;  //clear interrupt flag
+  51   1        F_FLAG_WDG = 0;
+  52   1      }
+  53          
+C51 COMPILER V9.54   BSP_GPIO                                                              01/30/2026 13:46:08 PAGE 2   
 
-C51 COMPILATION COMPLETE.  1 WARNING(S),  1 ERROR(S)
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+Device_OnOff_Def . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
+P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
+P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
+P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
+_mainFlag. . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  all8bit. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  _bit . . . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+Dis_Index_PreHeat. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Smoke_TimeOut. . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
+Dis_Index_Discreet . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_PWM. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
+Dis_Index_Smoke_TimeOut_1. . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_OutMode. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
+HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_LowBat . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+__packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+flag_1 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
+Dis_Index_Device_Off . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_OutMode_1. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_ChargerFull. . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_PowerUp. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
+TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
+Dis_Index_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
+P0MOD10. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0091H  1
+P1MOD10. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009AH  1
+P2MOD10. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009EH  1
+P3MOD10. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A2H  1
+INTFLG . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0095H  1
+P0MOD32. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0092H  1
+P1MOD32. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009BH  1
+P2MOD32. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009FH  1
+P3MOD32. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A3H  1
+P0MOD54. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0093H  1
+P1MOD54. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009CH  1
+Dis_Index_Charge_OutMode . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+C51 COMPILER V9.54   BSP_GPIO                                                              01/30/2026 13:46:08 PAGE 3   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+P2MOD54. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A7H  1
+P3MOD54. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A4H  1
+RunLoad_TypeDef. . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  3
+  LoadOld. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  LoadNew. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  LoadCnt. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0002H  1
+Dis_Index_Device_On. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+P0MOD76. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0096H  1
+Data_t . . . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  data1. . . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  Data_bit . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+P1MOD76. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009DH  1
+P3MOD76. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A5H  1
+Dis_Index_Open_Load. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_OPEN . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_ChargerIn. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_ChargerOut . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_TEST_RGB . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R1 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R2 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R3 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+PORTWKUP_ISR . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+Dis_Index_Smoke. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
+Dis_Index_Smoke_Stop . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Def. . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+bsp_gpio_init. . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+Dis_Index_Short. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Swtich_On. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_LowBat_Alarm . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Heater_STEP. . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
+HEAT_STEP_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     76    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

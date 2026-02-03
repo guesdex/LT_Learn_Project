@@ -1,23 +1,22 @@
-C51 COMPILER V9.54   KEY                                                                   01/24/2026 17:58:45 PAGE 1   
+C51 COMPILER V9.54   KEY                                                                   01/30/2026 13:46:09 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE KEY
 OBJECT MODULE PLACED IN .\Objects\key.obj
-COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\key.c OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers;..\my
-                    -code;..\Project) DEBUG OBJECTEXTEND PRINT(.\Listings\key.lst) TABS(2) OBJECT(.\Objects\key.obj)
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\key.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Drivers
+                    -;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\key.lst) TABS(2) O
+                    -BJECT(.\Objects\key.obj)
 
 line level    source
 
    1          #include "main.h"
    2          #include "prj.h"
-*** WARNING C317 IN LINE 41 OF ..\mycode\bsp_usart.h: attempt to redefine macro 'FRC_DIV'
-*** ERROR C141 IN LINE 55 OF ..\mycode\pwm_heat.h: syntax error near 'Out_Mode', expected ')'
    3          
    4          
    5          void bsp_key_init(void)
    6          {
-   7   1        SET_REG_BITS(P2MOD10,P21MOD,PIN_L_MODE_OD_IPU);         // key，P2.1
-   8   1        KEY = 1;
+   7   1        KEY = 1;
+   8   1        P2MOD10 = P2MOD10 & 0x0F | PIN_H_MODE_OD_IPU_WAKEUP;  // P2.1 配置为开漏上拉唤醒
    9   1      }
   10          
   11          
@@ -29,21 +28,22 @@ line level    source
   16          uint8_t cnt=0;
   17          
   18          // uint32_t Short_Reset_Flag __attribute__ ((at(0x200005D0)));
-  19          uint16_t Preheat_Timecnt;
+  19          extern uint8_t smoke_test_flag;
   20          
-  21          
-  22          extern uint8_t smoke_test_flag;
-  23          
-  24          
-  25          void Key_Function(void)
-  26          { 
-  27   1        if(Dis_Index == Dis_Index_Device_On || Dis_Index == Dis_Index_Device_Off) return;
-  28   1      
-  29   1        if(Presstime)
-  30   1        {
-  31   2          Presstime--;
-  32   2          if(Presstime == 0)
-  33   2          {
+  21          void Key_Function(void)
+  22          { 
+  23   1        if(Dis_Index == Dis_Index_Device_On || Dis_Index == Dis_Index_Device_Off) return;
+  24   1        if(Dis_Index == Dis_Index_Smoke) return;
+  25   1      
+  26   1        if(Presstime)
+  27   1        {
+  28   2          Presstime--;
+  29   2          if(Presstime == 0)
+  30   2          {
+  31   3            if((Dis_Index==Dis_Index_Device_On)&&(Display_Step<2))return;//如果还在显示开机则按键不处�
+             -��
+  32   3            if(Dis_Index==Dis_Index_PowerUp)return;//上电显示过程中不能进入
+  33   3      
   34   3            if(F_KEY1_ACT == 0)
   35   3            {
   36   4              if(Presscnt == 1)
@@ -52,8 +52,8 @@ line level    source
   39   5                {
   40   6                  if(Dis_Index == Dis_Index_Swtich_On)
   41   6                  {
-  42   7                    if(Out_Mode==OUT_MODE_NOR) Out_Mode = OUT_MODE_POWER;
-  43   7                    else Out_Mode = OUT_MODE_NOR;
+  42   7                    Out_Mode++;
+  43   7                    if(Out_Mode>=2)Out_Mode = OUT_MODE_POWER;
   44   7                    Dis_Index_Set(Dis_Index_Swtich_On,WorkTime_10mS_Cnt_SET_S(3));
   45   7                  }
   46   6                  else
@@ -62,51 +62,167 @@ line level    source
   49   7                  }
   50   6                }
   51   5              }
-C51 COMPILER V9.54   KEY                                                                   01/24/2026 17:58:45 PAGE 2   
+C51 COMPILER V9.54   KEY                                                                   01/30/2026 13:46:09 PAGE 2   
 
-  52   4              else if(Presscnt == 5)
+  52   4              else if(Presscnt == 2)
   53   4              {
-  54   5                F_DEVICE_ON_OFF ^= 1;
-  55   5                if(F_DEVICE_ON_OFF)
-  56   5                Dis_Index_Set(Dis_Index_Device_On,WorkTime_10mS_Cnt_SET_S(1));
-  57   5                else
-  58   5                Dis_Index_Set(Dis_Index_Device_Off,WorkTime_10mS_Cnt_SET_S(1));
-  59   5              }
-  60   4            }
-  61   3      
-  62   3          }
-  63   2      
-  64   2        }
-  65   1        else Presscnt = 0;
-  66   1      
-  67   1      
-  68   1        /* 按键检测 */
-  69   1        if(KEY == 0)
-  70   1        {
-  71   2          if(cnt<3)cnt++;
-  72   2          else
-  73   2          {
-  74   3            if(F_KEY1_ACT == 0)
-  75   3            {
-  76   4              F_KEY1_ACT = 1;
-  77   4              Presscnt++;
-  78   4              Presstime = Time_10mS_Cnt_SET_S(0.4);
-  79   4            }
-  80   3          }
-  81   2        }
-  82   1        else
-  83   1        {
-  84   2          if(cnt)cnt--;
-  85   2          else
-  86   2          {
-  87   3            if(F_KEY1_ACT == 1)
-  88   3            {
-  89   4              F_KEY1_ACT = 0;
-  90   4            }
-  91   3          }
-  92   2        }
-  93   1      }
-  94          
-  95          
+  54   5                if(F_DEVICE_ON_OFF==DEVICE_ON)
+  55   5                {
+  56   6                  smoke_test_flag = !smoke_test_flag;
+  57   6                }
+  58   5              }
+  59   4              else if(Presscnt == 5)
+  60   4              {
+  61   5                F_DEVICE_ON_OFF ^= 1;
+  62   5                if(F_DEVICE_ON_OFF)
+  63   5                Dis_Index_Set(Dis_Index_Device_On,WorkTime_10mS_Cnt_SET_S(1));
+  64   5                else
+  65   5                Dis_Index_Set(Dis_Index_Device_Off,WorkTime_10mS_Cnt_SET_S(1));
+  66   5              }
+  67   4            }
+  68   3      
+  69   3          }
+  70   2      
+  71   2        }
+  72   1        else Presscnt = 0;
+  73   1      
+  74   1      
+  75   1        /* 按键检测 */
+  76   1        if(KEY == 0)
+  77   1        {
+  78   2          if(cnt<3)cnt++;
+  79   2          else
+  80   2          {
+  81   3            if(F_KEY1_ACT == 0)
+  82   3            {
+  83   4              F_KEY1_ACT = 1;
+  84   4              Presscnt++;
+  85   4              Presstime = Time_10mS_Cnt_SET_S(0.4);
+  86   4            }
+  87   3          }
+  88   2        }
+  89   1        else
+  90   1        {
+  91   2          if(cnt)cnt--;
+  92   2          else
+  93   2          {
+  94   3            if(F_KEY1_ACT == 1)
+  95   3            {
+  96   4              F_KEY1_ACT = 0;
+  97   4            }
+  98   3          }
+  99   2        }
+ 100   1      }
+ 101          
+ 102          
+C51 COMPILER V9.54   KEY                                                                   01/30/2026 13:46:09 PAGE 3   
 
-C51 COMPILATION COMPLETE.  1 WARNING(S),  1 ERROR(S)
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+Device_OnOff_Def . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
+P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
+P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
+P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
+_mainFlag. . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  all8bit. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  _bit . . . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+bsp_key_init . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+_Dis_Index_Set . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+Dis_Index_PreHeat. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Smoke_TimeOut. . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
+Dis_Index_Discreet . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_PWM. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
+Dis_Index_Smoke_TimeOut_1. . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_OutMode. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
+Out_Mode . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_LowBat . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+__packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Device_Off . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+flag_3 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
+DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_OutMode_1. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_ChargerFull. . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_PowerUp. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
+TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
+Dis_Index_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
+smoke_test_flag. . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+Presstime. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0000H  1
+P2MOD10. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009EH  1
+cnt. . . . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0001H  1
+Dis_Index_Charge_OutMode . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+RunLoad_TypeDef. . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  3
+  LoadOld. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  LoadNew. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  LoadCnt. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0002H  1
+C51 COMPILER V9.54   KEY                                                                   01/30/2026 13:46:09 PAGE 4   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+Dis_Index_Device_On. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Data_t . . . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
+  data1. . . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  Data_bit . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
+Dis_Index_Open_Load. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_OPEN . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_ChargerIn. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Key_Function . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+Presscnt . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0002H  1
+Dis_Index_ChargerOut . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Display_Step . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+Dis_Index_TEST_RGB . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R1 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R2 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R3 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Smoke. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
+Dis_Index_Smoke_Stop . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+KEY. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00A1H  1
+Dis_Index_Def. . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Short. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_Swtich_On. . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Dis_Index_LowBat_Alarm . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Heater_STEP. . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
+Dis_Index. . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+HEAT_STEP_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    294    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =      3    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

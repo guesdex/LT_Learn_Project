@@ -10,7 +10,9 @@
 #define __KEY_H__
 
 /***************************** 1. 包含头文件 ****************************************/
-
+#define uint32_t unsigned long
+#define uint16_t unsigned int
+#define uint8_t  unsigned char
 
 /***************************** 2. 宏定义 ********************************************/
 sbit KEY = P2^1;

@@ -4,46 +4,50 @@
 
 
 
+/**
+ * @brief  GPIO初始化函数
+ * @param  None
+ * @retval None
+ * @note   初始化GPIO引脚,同时用于低功耗前的引脚配置
+ * @warning 
+ */
 void bsp_gpio_init(void)
 {
-    /* Enable clock */
 
-
-    /* Configure LED1-LED7*/
-    /* 开漏+上拉+唤醒+高灌 */
-    P0 = 0x08;      // 拉低LED引脚
-    P0MOD76 = PIN_H_MODE_OD_HC | PIN_L_MODE_OD_HC;
-    P0MOD54 = PIN_H_MODE_OD_HC | PIN_L_MODE_OD_HC;
-    P0MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_HC;
-    P0MOD10 = PIN_H_MODE_OD_HC | PIN_L_MODE_OD_HC;
-
-
-    /* Configure CHARGE */
-
-
-    /* Configure UART_TX */
+    P0 = 0x08;      // 开漏上拉
+    P0MOD76 = PIN_H_MODE_OD_IPU_WAKEUP_HC | PIN_L_MODE_OD_IPU_WAKEUP_HC;      // LED7, LED6
+    P0MOD54 = PIN_H_MODE_OD_IPU_WAKEUP_HC | PIN_L_MODE_OD_IPU_WAKEUP_HC;      // LED5, LED4
+    P0MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU_WAKEUP_HC;      //     , LED1
+    P0MOD10 = PIN_H_MODE_OD_IPU_WAKEUP_HC | PIN_L_MODE_OD_IPU_WAKEUP_HC;      // LED2, LED3
 
 
     /* Configure PWM */
-    PWM1_HEAT_OFF();
-    PWM2_HEAT_OFF();
-    SET_REG_BITS(P3MOD54,P34MOD,PIN_L_MODE_PP);
-    SET_REG_BITS(P1MOD32,P12MOD,PIN_L_MODE_PP);
+    P1 = 0xFF;
+    P1MOD76 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        // 
+    P1MOD54 = PIN_H_MODE_ADC | PIN_L_MODE_OD;           // ADC2, CIPX
+    P1MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        //     , PWM2
+    P1MOD10 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        // 
 
 
-    /* Configure ADC1 */
-    SET_REG_BITS(P2MOD10,P20MOD,PIN_L_MODE_ADC);        // P2.0 配置为ADC模式
-    SET_REG_BITS(P1MOD54,P15MOD,PIN_H_MODE_ADC);        // P1.5 配置为ADC模式
+    P2 = 0x3F;
+    P2MOD54 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        // 
+    P2MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        //
+    P2MOD10 = PIN_H_MODE_OD_IPU_WAKEUP | PIN_L_MODE_ADC;    // KEY, ADC1
 
-    /* Configure KEY */
-	SET_REG_BITS(P2MOD10,P21MOD,PIN_L_MODE_OD_IPU);         // key，P2.1
+    P3 = 0xFF;
+    P3MOD76 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        //
+    P3MOD54 = PIN_H_MODE_OD_IPU_WAKEUP | PIN_L_MODE_OD_IPU; // CHG, PWM1
+    P3MOD32 = PIN_H_MODE_OD_WAKEUP | PIN_L_MODE_OD_WAKEUP;  // USB_COM, MIC
+    P3MOD10 = PIN_H_MODE_OD | PIN_L_MODE_OD;                // PWSDIO, PWSCLK
 
-    /* Configure CHARGE ENABLE */
 
-
-    /* Configure MIC */
-    SET_REG_BITS(P3MOD32,P32MOD,PIN_L_MODE_OD_IPU);
-    MIC = 1;
 }
 
+
+
+void  PORTWKUP_ISR(void) interrupt 8
+{
+	INTFLG &= ~PCIF;	//clear interrupt flag
+	F_FLAG_WDG = 0;
+}
 

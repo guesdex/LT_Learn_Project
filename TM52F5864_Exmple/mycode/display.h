@@ -10,7 +10,9 @@
 #define __DISPLAY_H__
 
 /***************************** 1. 包含头文件 ****************************************/
-#include "stdint.h"
+#define uint32_t unsigned long
+#define uint16_t unsigned int
+#define uint8_t  unsigned char
 #include "bsp_led.h"
 
 /***************************** 2. 宏定义 ********************************************/
@@ -42,7 +44,7 @@ typedef enum
     Dis_Index_LowBat,
     Dis_Index_Short,
     Dis_Index_Open_Load,
-    Dis_Index_Error,
+    Dis_Index_LowBat_Alarm,
     Dis_Index_Charge_OutMode,
     Dis_Index_OutMode,
     Dis_Index_Device_On,

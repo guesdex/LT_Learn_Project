@@ -1,0 +1,1 @@
+"..\mycode\pwm_heat.c" LARGE OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Drivers;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\pwm_heat.lst) TABS (2) OBJECT(.\Objects\pwm_heat.obj)

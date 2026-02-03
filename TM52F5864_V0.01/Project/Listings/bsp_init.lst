@@ -1,0 +1,31 @@
+C51 COMPILER V9.54   BSP_INIT                                                              01/30/2026 13:46:08 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE BSP_INIT
+OBJECT MODULE PLACED IN .\Objects\bsp_init.obj
+COMPILER INVOKED BY: E:\LT\Soft\Keil_v5\C51\BIN\C51.EXE ..\mycode\bsp_init.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Dr
+                    -ivers;..\mycode;..\Project;..\..\..\Soft\Keil_v5\C51\INC\tenx) DEBUG OBJECTEXTEND SYMBOLS PRINT(.\Listings\bsp_init.lst)
+                    - TABS(2) OBJECT(.\Objects\bsp_init.obj)
+
+line level    source
+
+C51 COMPILER V9.54   BSP_INIT                                                              01/30/2026 13:46:08 PAGE 2   
+
+NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
+====                                    =====   ======  ====    ======  ====
+
+
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   ----    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
