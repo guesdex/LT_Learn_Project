@@ -1,7 +1,7 @@
 Modules list:
 -------------
 TM56F8152S.o:
-    CODE              Offs = 000000   Size = 000099
+    CODE              Offs = 000000   Size = 000224
 _DeclFuncExportName_1.o:
 
 
@@ -9,7 +9,7 @@ Segment list:
 -------------
 Name                  Start   End     Size
 --------------------------------------------
-CODE                  000000  000FFF  001000
+CODE                  000000  000225  000226
 
 
 Exports list:

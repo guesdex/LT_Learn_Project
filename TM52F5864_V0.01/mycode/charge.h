@@ -30,7 +30,7 @@ sbit CHARGE_STATUS = P3^5;          // 读取充电状态，正常充电为低�
 extern uint8_t Dis_Charge_Step;
 
 /***************************** 5. 函数声明 ********************************************/
-void Charge_Funtion(void);
+void charge_mng(void);
 
 #endif
 

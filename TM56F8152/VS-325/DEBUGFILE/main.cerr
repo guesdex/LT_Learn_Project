@@ -1,0 +1,26 @@
+E:\LT\Learn_project\TM56F8152\VS-325\key.c(39):(col=1): Warning (345): unreachable code
+E:\LT\Learn_project\TM56F8152\VS-325\pwm_heat.c(335):(col=): Warning (1090): variable "_Smoke_Time" is not used
+E:\LT\Learn_project\TM56F8152\VS-325\pwm_heat.c(336):(col=): Warning (1090): variable "_buff1" is not used
+E:\LT\Learn_project\TM56F8152\VS-325\pwm_heat.c(337):(col=): Warning (1090): variable "_buff2" is not used
+E:\LT\Learn_project\TM56F8152\VS-325\sleep.c(4):(col=): Warning (1090): variable "_sleep_time_10min" is not used
+E:\LT\Learn_project\TM56F8152\VS-325\display.c(10):(col=): Warning (1090): variable "_Device_OnOff" is not used
+E:\LT\Learn_project\TM56F8152\VS-325\pwm_heat.c(340):(col=): Warning (1090): variable "_pwmstep" is not used
+E:\LT\Learn_project\TM56F8152\VS-325\pwm_heat.c(344):(col=): Warning (1090): variable "_Buff_mV" is not used
+E:\LT\Learn_project\TM56F8152\VS-325\pwm_heat.c(345):(col=): Warning (1090): variable "_target_power_buff" is not used
+
+Memory Summary:
+    Program space        used   E9Ch (  3740) of  1000h words   ( 91.3%)
+    Data space           used    78h (   120) of   150h bytes   ( 35.7%)
+    EEPROM space         used     0h (     0) of    80h bytes   (  0.0%)
+    Configuration bits   used     0h (     0) of     2h words   (  0.0%)
+    ID Location space    used     0h (     0) of     4h bytes   (  0.0%)
+
+Compilation stage times:
+Preprocessor               0.97
+Parser                     1.18
+Code generator            10.60
+Assembler                  0.51
+Linker                     0.20
+Output file conversion     0.28
+Cross reference            0.10
+TOTAL                     13.85 secs

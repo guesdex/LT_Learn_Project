@@ -1,6 +1,6 @@
 /************************************************************************************
  * @file    	prj.h
- * @brief   	ÏîÄ¿Í·ÎÄ¼ş
+ * @brief   	é¡¹ç›®å¤´æ–‡ä»¶
  * @author  	Jie
  * @version 	1.0
  * @date    	2025-12-09
@@ -9,7 +9,7 @@
 #ifndef __PRJ_H__
 #define __PRJ_H__
 
-/***************************** 1. °üº¬Í·ÎÄ¼ş ****************************************/
+/***************************** 1. åŒ…å«å¤´æ–‡ä»¶ ****************************************/
 #include "REGtenxTM52F5864.h"
 #include "intrins.h"
 #include "TM52F5864_sfr_config.h"
@@ -30,8 +30,8 @@
 
 
 
-/***************************** 2. ºê¶¨Òå ********************************************/
-/* Ê±¼ä±êÖ¾Î» */
+/***************************** 2. å®å®šä¹‰ ********************************************/
+/* æ—¶é—´æ ‡å¿—ä½ */
 #define F_TIME_10MS_DIV1 flag_Time1._bit._bit0
 #define F_TIME_10MS_DIV2 flag_Time1._bit._bit1
 #define F_TIME_10MS_DIV3 flag_Time1._bit._bit2
@@ -41,7 +41,7 @@
 #define F_TIME_2MS flag_Time1._bit._bit6
 #define F_TIME_10MS flag_Time1._bit._bit7
 
-/* ±êÖ¾Î» */
+/* æ ‡å¿—ä½ */
 #define F_FLAG_WDG flag_1._bit._bit0
 #define F_HEAT_CHK_R flag_1._bit._bit1
 #define F_HEAT_ON flag_1._bit._bit2
@@ -58,7 +58,7 @@
 #define F_CHARGE_FULL_ACT	flag_2._bit._bit4
 #define F_BAT_UPDATE_OFF	flag_2._bit._bit5
 #define F_CHARGE_BREATH		flag_2._bit._bit6
-#define F_DEVICE_LOCK	flag_2._bit._bit7
+#define F_LOADSHORT			flag_2._bit._bit7
 
 #define F_PWM_ACT_GET_AD	flag_3._bit._bit0
 #define F_PWM1_EN			flag_3._bit._bit1
@@ -70,7 +70,7 @@
 #define F_DISCREET_IN		flag_3._bit._bit7
 
 
-/***************************** 3. ÀàĞÍ¶¨Òå£¨typedef/Ã¶¾Ù/½á¹¹Ìå£©**********************/
+/***************************** 3. ç±»å‹å®šä¹‰ï¼ˆtypedef/æšä¸¾/ç»“æ„ä½“ï¼‰**********************/
 typedef union{
 	unsigned char all8bit;
 	struct{
@@ -88,17 +88,17 @@ typedef union{
 
 typedef  struct
 {
-	unsigned char   LoadOld;   			//¸ºÔØ¾É×´Ì¬
-	unsigned char   LoadNew;   			//¸ºÔØĞÂ×´Ì¬
-	unsigned char   LoadCnt;   			//ÉÏÏÂ×è¼ì²â¼ÆÊı
+	unsigned char   LoadOld;   			//è´Ÿè½½æ—§çŠ¶æ€
+	unsigned char   LoadNew;   			//è´Ÿè½½æ–°çŠ¶æ€
+	unsigned char   LoadCnt;   			//ä¸Šä¸‹é˜»æ£€æµ‹è®¡æ•°
 }RunLoad_TypeDef;
 
-/***************************** 4. Íâ²¿±äÁ¿ÉùÃ÷ ****************************************/
+/***************************** 4. å¤–éƒ¨å˜é‡å£°æ˜ ****************************************/
 extern _mainFlag flag_Time1;
 extern _mainFlag flag_1;
 extern _mainFlag flag_2;
 extern _mainFlag flag_3;
-/***************************** 5. º¯ÊıÉùÃ÷ ********************************************/
+/***************************** 5. å‡½æ•°å£°æ˜ ********************************************/
 
 
 #endif

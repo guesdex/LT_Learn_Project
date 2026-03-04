@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   MAIN                                                                  02/03/2026 10:40:15 PAGE 1   
+C51 COMPILER V9.54   MAIN                                                                  03/03/2026 17:25:40 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
@@ -62,7 +62,7 @@ line level    source
   51   1        Com_timer = (TH0<<8)&0xFF00;
   52   1        Com_timer |= TL0;
   53   1        //TL0 = ((65536-2123)%256)+10;
-C51 COMPILER V9.54   MAIN                                                                  02/03/2026 10:40:15 PAGE 2   
+C51 COMPILER V9.54   MAIN                                                                  03/03/2026 17:25:40 PAGE 2   
 
   54   1        TL0 = ((65536-2123)%256); //姝ゅ?勪笉琛?
   55   1        TH0 = ((65536-2123)/256);
@@ -126,7 +126,7 @@ line level    source
  113   2      
  114   2          if(time_cnt_1ms == 20) 
  115   2          {
-C51 COMPILER V9.54   MAIN                                                                  02/03/2026 10:40:15 PAGE 3   
+C51 COMPILER V9.54   MAIN                                                                  03/03/2026 17:25:40 PAGE 3   
 
  116   3            time_cnt_1ms = 0;
  117   3            F_TIME_1MS = 1;
@@ -144,36 +144,38 @@ line level    source
  129   4              time_cnt_10ms = 0;
  130   4              F_TIME_10MS = 1;
  131   4      
- 132   4              if(ui_time_cnt) ui_time_cnt--;
- 133   4              if(F_PUFF_ON) Smoke_Time++;
- 134   4              if(HeatStep == HEAT_STEP_PWM) pwmstep++;
- 135   4            }
- 136   3          }
- 137   2          }
- 138   1      }
- 139          
- 140          
- 141          /**
- 142           * @brief 定时器3中断服务函数
- 143           * @param None
- 144           * @retval None
- 145           * @note
- 146           * @warning
- 147           */
- 148          void timer3_int(void) interrupt 7
- 149          {
- 150   1          INTFLG &= ~TF3;   //clear interrupt flag
- 151   1        F_FLAG_WDG = 1;
- 152   1      }
- 153          
- 154          
- 155          void  PORTWKUP_ISR(void) interrupt 8
- 156          {
- 157   1        INTFLG &= ~PCIF;  //clear interrupt flag
- 158   1        F_FLAG_WDG = 0;
- 159   1      }
- 160          
-C51 COMPILER V9.54   MAIN                                                                  02/03/2026 10:40:15 PAGE 4   
+ 132   4              if(res_time) res_time--;    // 开机时间递减
+ 133   4              if(ui_time_cnt) ui_time_cnt--;    // 显示时间递减
+ 134   4              if(sleeptime) sleeptime--;      // 睡眠时间递减
+ 135   4              if(F_PUFF_ON) smoke_time++;     // 吸烟时间递增
+ 136   4              if(HeatStep == HEAT_STEP_PWM) pwmstep++;  // 加热PWM时间递增
+ 137   4            }
+ 138   3          }
+ 139   2          }
+ 140   1      }
+ 141          
+ 142          
+ 143          /**
+ 144           * @brief 定时器3中断服务函数
+ 145           * @param None
+ 146           * @retval None
+ 147           * @note
+ 148           * @warning
+ 149           */
+ 150          void timer3_int(void) interrupt 7
+ 151          {
+ 152   1          INTFLG &= ~TF3;   //clear interrupt flag
+ 153   1        F_FLAG_WDG = 1;
+ 154   1      }
+ 155          
+ 156          
+ 157          void  PORTWKUP_ISR(void) interrupt 8
+ 158          {
+ 159   1        INTFLG &= ~PCIF;  //clear interrupt flag
+ 160   1        F_FLAG_WDG = 0;
+ 161   1      }
+ 162          
+C51 COMPILER V9.54   MAIN                                                                  03/03/2026 17:25:40 PAGE 4   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
@@ -211,6 +213,7 @@ main . . . . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
 UI_SMOKE_STOP. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_LOW_BAT . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
   gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
@@ -225,29 +228,30 @@ __packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
   bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
   bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
   check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
-HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 flag_1 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
 UI_DEVICE_ON . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+smoke_time . . . . . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
 UI_OPEN_LOAD . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
 TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
 CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
 flag_Time1 . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
-INTFLG . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0095H  1
-C51 COMPILER V9.54   MAIN                                                                  02/03/2026 10:40:15 PAGE 5   
+C51 COMPILER V9.54   MAIN                                                                  03/03/2026 17:25:40 PAGE 5   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
 
 
+INTFLG . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0095H  1
 IP1. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00BAH  1
 time_cnt_1ms . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
 time_cnt_2ms . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
 TF2. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00CFH  1
 TH0. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   008CH  1
 TH1. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   008DH  1
+sleeptime. . . . . . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
 RunLoad_TypeDef. . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  3
   LoadOld. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   LoadNew. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
@@ -264,6 +268,7 @@ TR0. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      008CH  1
 UI_CHARGER_OUT . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_OFF . . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R1 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+res_time . . . . . . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
 HEAT_STEP_CHK_R2 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R3 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 PORTWKUP_ISR . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
@@ -277,7 +282,6 @@ UI_SMOKE_TIME_OUT. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_DEVICE_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 my_main. . . . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-Smoke_Time . . . . . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
 UI_CHARGER_IN. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 sys_init . . . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 UI_LOW_BAT_ALARM . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
@@ -288,7 +292,7 @@ HEAT_STEP_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =    366    ----
+   CODE SIZE        =    417    ----
    CONSTANT SIZE    =   ----    ----
    XDATA SIZE       =   ----    ----
    PDATA SIZE       =   ----    ----

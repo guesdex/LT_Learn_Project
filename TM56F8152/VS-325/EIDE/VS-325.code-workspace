@@ -1,0 +1,20 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"prj.h": "c",
+			"tenx_tm56f8152s.h": "c",
+			"tenx_tm56f8152.h": "c",
+			"pwm_heat.h": "c",
+			"sleep.h": "c",
+			"bat_management.h": "c",
+			"cstdint": "c",
+			"charge.h": "c",
+			"adc_drv.h": "c"
+		}
+	}
+}

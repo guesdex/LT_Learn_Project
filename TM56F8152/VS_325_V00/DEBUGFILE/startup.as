@@ -1,14 +1,14 @@
 
-	; HI-TECH C Compiler for PIC10/12/16 MCUs V9.82
+	; HI-TECH C Compiler for PIC10/12/16 MCUs V9.83
 	; Copyright (C) 1984-2011 HI-TECH Software
+	;Serial no. HCPICP-111111
 
 	; Auto-generated runtime startup code for final link stage.
 
 	;
 	; Compiler options:
 	;
-	; \
-	; @C:\Program Files (x86)\HI-TECH Software\PICC\9.82\bin\longcmdline1.cmd
+	; @E:\LT\Soft\HI-TECH Software\PICC\9.83\bin\longcmdline1.cmd
 	;
 
 

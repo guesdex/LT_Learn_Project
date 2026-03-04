@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   SYS_INIT                                                              02/03/2026 10:40:15 PAGE 1   
+C51 COMPILER V9.54   SYS_INIT                                                              03/03/2026 17:25:40 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE SYS_INIT
@@ -62,7 +62,7 @@ line level    source
   47           */
   48          void bsp_lvd_iwdg_init(void)
   49          {
-C51 COMPILER V9.54   SYS_INIT                                                              02/03/2026 10:40:15 PAGE 2   
+C51 COMPILER V9.54   SYS_INIT                                                              03/03/2026 17:25:40 PAGE 2   
 
   50   1        INTE1   &= ~LVDIE;  // 关闭欠压中断
   51   1        INTFLG  &= ~LVDIF;  // 清除LVD中断标志
@@ -126,7 +126,7 @@ line level    source
  109   1      
  110   1          P2 = 0x3F;
  111   1          P2MOD54 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        // 
-C51 COMPILER V9.54   SYS_INIT                                                              02/03/2026 10:40:15 PAGE 3   
+C51 COMPILER V9.54   SYS_INIT                                                              03/03/2026 17:25:40 PAGE 3   
 
  112   1          P2MOD32 = PIN_H_MODE_OD_IPU | PIN_L_MODE_OD_IPU;        //
  113   1          P2MOD10 = PIN_H_MODE_OD_IPU_WAKEUP | PIN_L_MODE_ADC;    // KEY, ADC1
@@ -190,7 +190,7 @@ line level    source
  170          /**
  171           * @brief 定时器2初始化
  172           * @param None
-C51 COMPILER V9.54   SYS_INIT                                                              02/03/2026 10:40:15 PAGE 4   
+C51 COMPILER V9.54   SYS_INIT                                                              03/03/2026 17:25:40 PAGE 4   
 
  173           * @retval None
  174           * @note    定时器2初始化，用于生成50us中断
@@ -249,7 +249,7 @@ line level    source
  225   1      }
  226          
  227          
-C51 COMPILER V9.54   SYS_INIT                                                              02/03/2026 10:40:15 PAGE 5   
+C51 COMPILER V9.54   SYS_INIT                                                              03/03/2026 17:25:40 PAGE 5   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
@@ -286,6 +286,7 @@ UI_MAIN. . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_SMOKE_STOP. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_LOW_BAT . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
   gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
@@ -300,7 +301,6 @@ __packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
   bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
   bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
   check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
-HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_DEVICE_ON . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
@@ -312,7 +312,7 @@ CLRTM3 . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00FEH  1
 TM3RLD . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D7H  1
 CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
 P0MOD10. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0091H  1
-C51 COMPILER V9.54   SYS_INIT                                                              02/03/2026 10:40:15 PAGE 6   
+C51 COMPILER V9.54   SYS_INIT                                                              03/03/2026 17:25:40 PAGE 6   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
@@ -375,7 +375,7 @@ UI_DEVICE_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 bsp_gpio_init. . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
 UI_CHARGER_IN. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-C51 COMPILER V9.54   SYS_INIT                                                              02/03/2026 10:40:15 PAGE 7   
+C51 COMPILER V9.54   SYS_INIT                                                              03/03/2026 17:25:40 PAGE 7   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====

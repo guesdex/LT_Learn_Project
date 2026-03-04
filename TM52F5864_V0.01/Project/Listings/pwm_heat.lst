@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 1   
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE PWM_HEAT
@@ -16,582 +16,629 @@ line level    source
    5          // uint32_t BAT_Level_Reset __attribute__ ((at(0xEE10)));
    6          // uint32_t NoInit_buff __attribute__ ((at(0xEE20)));
    7          
-   8          uint16_t Battery_Voltage_mV;
-   9          Heater_STEP HeatStep;
+   8          
+   9          uint8_t last_mode;
   10          
-  11          
-  12          #define ADC1_CHANNEL 0x13
-  13          #define ADC2_CHANNEL 0x14
-  14          
-  15          #define DUTY_MAX    128
+  11          uint8_t heat_pwm1_duty = 0;
+  12          uint8_t heat_pwm2_duty = 0;
+  13          uint8_t heat_pwm_cnt = 0;
+  14          uint8_t heat_pwm_cnt_period = 0;
+  15          
   16          
-  17          #define BATTERY_VOLTAGE 4200
-  18          
+  17          uint8_t heat_on_time[4] = 0;
+  18          uint8_t cur_heat_on_time[2] = 0;
   19          
-  20          xdata volatile uint8_t out_mode;
-  21          uint8_t last_mode;
-  22          
-  23          uint8_t heat_pwm1_duty = 0;
-  24          uint8_t heat_pwm2_duty = 0;
-  25          uint8_t heat_pwm_cnt = 0;
-  26          uint8_t heat_pwm_cnt_period = 0;
-  27          
-  28          
-  29          uint8_t heat_on_time[4] = 0;
-  30          uint8_t cur_heat_on_time[2] = 0;
-  31          
-  32          uint8_t F2msAorB = 0;
-  33          
-  34          void Heat_PWM_Drv(void)
-  35          {
-  36   1          if(F_HEAT_CHK_R)
-  37   1          {
-  38   2              heat_pwm_cnt=0;
-  39   2          return;//在检测阻值时不能进入此程序
-  40   2          }
-  41   1          if(HeatStep==HEAT_STEP_OFF) return;
-  42   1      
-  43   1          if(F_HEAT_ON)
-  44   1          {
-  45   2              /* 初次进入初始化占空比 */
-  46   2              if(F_HEAT_ON_INIT == 0)
-  47   2              {
-  48   3                  F_HEAT_ON_INIT = 1;
-  49   3                  F2msAorB = 0;
-  50   3                  cur_heat_on_time[0] = heat_on_time[0];
-  51   3                  cur_heat_on_time[1] = heat_on_time[2];
+  20          uint8_t F2msAorB = 0;
+  21          
+  22          void Heat_PWM_Drv(void)
+  23          {
+  24   1          if(F_HEAT_CHK_R)
+  25   1          {
+  26   2              heat_pwm_cnt=0;
+  27   2          return;//在检测阻值时不能进入此程序
+  28   2          }
+  29   1          if(HeatStep==HEAT_STEP_OFF) return;
+  30   1      
+  31   1          if(F_HEAT_ON)
+  32   1          {
+  33   2              /* 初次进入初始化占空比 */
+  34   2              if(F_HEAT_ON_INIT == 0)
+  35   2              {
+  36   3                  F_HEAT_ON_INIT = 1;
+  37   3                  F2msAorB = 0;
+  38   3                  cur_heat_on_time[0] = heat_on_time[0];
+  39   3                  cur_heat_on_time[1] = heat_on_time[2];
+  40   3              }
+  41   2      
+  42   2              /* 一个周期结束，重新赋值占空比 */
+  43   2              if(++heat_pwm_cnt_period >= Heat_PWM_Duty_MAX)
+  44   2              {
+  45   3                  heat_pwm_cnt_period = 0;
+  46   3                  F_PWM_ACT_GET_AD = 1;
+  47   3                  F2msAorB = 0;
+  48   3                  heat_on_time[0] = heat_pwm1_duty/2;
+  49   3                  heat_on_time[1] = heat_on_time[0] + heat_pwm1_duty%2;
+  50   3                  heat_on_time[2] = heat_pwm2_duty/2;
+  51   3                  heat_on_time[3] = heat_on_time[2] + heat_pwm2_duty%2;
   52   3              }
   53   2      
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 2   
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 2   
 
-  54   2              /* 一个周期结束，重新赋值占空比 */
-  55   2              if(++heat_pwm_cnt_period >= DUTY_MAX)
+  54   2              /* PWM根据占空比输出 */
+  55   2              if(++heat_pwm_cnt >= 40)    // 一分为二，提高PWM时间精度
   56   2              {
-  57   3                  heat_pwm_cnt_period = 0;
-  58   3                  F_PWM_ACT_GET_AD = 1;
-  59   3                  F2msAorB = 0;
-  60   3                  heat_on_time[0] = heat_pwm1_duty/2;
-  61   3                  heat_on_time[1] = heat_on_time[0] + heat_pwm1_duty%2;
-  62   3                  heat_on_time[2] = heat_pwm2_duty/2;
-  63   3                  heat_on_time[3] = heat_on_time[2] + heat_pwm2_duty%2;
-  64   3              }
-  65   2      
-  66   2              /* PWM根据占空比输出 */
-  67   2              if(++heat_pwm_cnt >= 40)    // 一分为二，提高PWM时间精度
-  68   2              {
-  69   3                  heat_pwm_cnt = 0;
-  70   3                  if(F2msAorB == 1)
-  71   3                  {
-  72   4                      cur_heat_on_time[0] = heat_on_time[0];
-  73   4                      cur_heat_on_time[1] = heat_on_time[2];
-  74   4                  }
-  75   3                  else
-  76   3                  {
-  77   4                      F2msAorB = 1;
-  78   4                      cur_heat_on_time[0] = heat_on_time[1];
-  79   4                      cur_heat_on_time[1] = heat_on_time[3];
-  80   4                  }
-  81   3                  if(F_PWM1_EN) 
-  82   3                  {
-  83   4                      PWM1_HEAT_ON();
-  84   4                      F_PWM_ACT_1 = 1;
-  85   4                  }
-  86   3                  if(F_PWM2_EN) 
-  87   3                  {
-  88   4                      PWM2_HEAT_ON();
-  89   4                      F_PWM_ACT_2 = 1;
-  90   4                  }
-  91   3              }
-  92   2              else
-  93   2              {
-  94   3                  if(heat_pwm_cnt)
-  95   3                  {
-  96   4                      if(heat_pwm_cnt >= cur_heat_on_time[0])
-  97   4                      {
-  98   5                          PWM1_HEAT_OFF();   
-  99   5                          F_PWM_ACT_1 = 0;
- 100   5                      }
- 101   4                      if(heat_pwm_cnt >= cur_heat_on_time[1])
- 102   4                      {
- 103   5                          PWM2_HEAT_OFF();   
- 104   5                          F_PWM_ACT_2 = 0;
- 105   5                      }
- 106   4                  }
- 107   3              }
- 108   2          }
- 109   1          else
- 110   1          {
- 111   2              heat_pwm_cnt = 0;
- 112   2              heat_pwm_cnt_period = 0;
- 113   2              F_PWM_ACT_1 = 0;
- 114   2              F_PWM_ACT_2 = 0;
- 115   2              F_HEAT_ON_INIT = 0;
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 3   
+  57   3                  heat_pwm_cnt = 0;
+  58   3                  if(F2msAorB == 1)
+  59   3                  {
+  60   4                      cur_heat_on_time[0] = heat_on_time[0];
+  61   4                      cur_heat_on_time[1] = heat_on_time[2];
+  62   4                  }
+  63   3                  else
+  64   3                  {
+  65   4                      F2msAorB = 1;
+  66   4                      cur_heat_on_time[0] = heat_on_time[1];
+  67   4                      cur_heat_on_time[1] = heat_on_time[3];
+  68   4                  }
+  69   3                  if(F_PWM1_EN) 
+  70   3                  {
+  71   4                      PWM1_HEAT_ON();
+  72   4                      F_PWM_ACT_1 = 1;
+  73   4                  }
+  74   3                  if(F_PWM2_EN) 
+  75   3                  {
+  76   4                      PWM2_HEAT_ON();
+  77   4                      F_PWM_ACT_2 = 1;
+  78   4                  }
+  79   3              }
+  80   2              else
+  81   2              {
+  82   3                  if(heat_pwm_cnt)
+  83   3                  {
+  84   4                      if(heat_pwm_cnt >= cur_heat_on_time[0])
+  85   4                      {
+  86   5                          PWM1_HEAT_OFF();   
+  87   5                          F_PWM_ACT_1 = 0;
+  88   5                      }
+  89   4                      if(heat_pwm_cnt >= cur_heat_on_time[1])
+  90   4                      {
+  91   5                          PWM2_HEAT_OFF();   
+  92   5                          F_PWM_ACT_2 = 0;
+  93   5                      }
+  94   4                  }
+  95   3              }
+  96   2          }
+  97   1          else
+  98   1          {
+  99   2              heat_pwm_cnt = 0;
+ 100   2              heat_pwm_cnt_period = 0;
+ 101   2              F_PWM_ACT_1 = 0;
+ 102   2              F_PWM_ACT_2 = 0;
+ 103   2              F_HEAT_ON_INIT = 0;
+ 104   2              PWM1_HEAT_OFF();
+ 105   2              PWM2_HEAT_OFF();
+ 106   2          }
+ 107   1      }
+ 108          
+ 109          
+ 110          void PWM_ALL_Off()
+ 111          {
+ 112   1          PWM1_HEAT_OFF();
+ 113   1          PWM2_HEAT_OFF();
+ 114   1      
+ 115   1          heat_pwm1_duty = 0;
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 3   
 
- 116   2              PWM1_HEAT_OFF();
- 117   2              PWM2_HEAT_OFF();
- 118   2          }
- 119   1      }
- 120          
- 121          
- 122          void PWM_ALL_Off()
- 123          {
- 124   1          PWM1_HEAT_OFF();
- 125   1          PWM2_HEAT_OFF();
- 126   1      
- 127   1          heat_pwm1_duty = 0;
- 128   1          heat_pwm2_duty = 0;
- 129   1      
- 130   1          F_PWM_ACT_1 = 0;
- 131   1          F_PWM_ACT_2 = 0;
- 132   1      
- 133   1          // F_PWM1_EN = 0;
- 134   1          // F_PWM2_EN = 0;
- 135   1      }
- 136          
- 137          
- 138          
- 139          /**
- 140           * @brief     计算PWM占空比
- 141           * @param     Target_Power_mW：目标功率（mW）
- 142           * @param     Max_Power_mW：最大功率（mW）
- 143           * @param     Max_Duty：最大占空比
- 144           * @retval    PWM占空比
- 145           * @note        PWM占空比 = 目标功率/最大功率*最大占空比
- 146           * @warning 
- 147           */
- 148          uint8_t PWM_Duty_Calculate(uint32_t Target_Power_mW, uint16_t V_volt)
- 149          {
- 150   1      uint32_t buff;
- 151   1      
- 152   1        buff=0;
- 153   1        buff=(Target_Power_mW/V_volt/V_volt);
- 154   1        if(buff < 20)
- 155   1          buff = 20;
- 156   1        if(buff > Heat_PWM_Duty_MAX)
- 157   1          buff = Heat_PWM_Duty_MAX;
- 158   1      
- 159   1        return (uint8_t)(buff);
- 160   1      }
- 161          
- 162          
- 163          uint32_t TARGET_TAB_[2]={POWER_POWER,NORMAL_POWER,};      // 目标功率表
- 164          uint8_t smoke_test_flag = 0;
- 165          /**
- 166           * @brief 检测抽吸
- 167           * @param  None
- 168           * @retval None
- 169           * @note   
- 170           * @warning 
- 171           */
- 172          void Puff_Function(void)
- 173          {
- 174   1          static uint8_t timecnt;
- 175   1      
- 176   1          if(F_CHARGE_IN || F_DEVICE_ON_OFF == DEVICE_OFF) return;     // 充电中不允许抽烟,设备关闭�
+ 116   1          heat_pwm2_duty = 0;
+ 117   1      
+ 118   1          F_PWM_ACT_1 = 0;
+ 119   1          F_PWM_ACT_2 = 0;
+ 120   1      
+ 121   1          // F_PWM1_EN = 0;
+ 122   1          // F_PWM2_EN = 0;
+ 123   1      }
+ 124          
+ 125          
+ 126          
+ 127          /**
+ 128           * @brief     计算输出电压
+ 129           * @param     vout_adc：输出电压ADC值
+ 130           * @param     adc_bg：额定电压ADC值
+ 131           * @retval    输出电压（mV）
+ 132           * @note        输出电压 = 输出电压ADC值*1200/额定电压ADC值
+ 133           * @warning 
+ 134           */
+ 135          uint16_t cal_out_vout(uint16_t vout_adc, uint16_t adc_bg)
+ 136          {
+ 137   1        uint16_t temp;
+ 138   1        temp = ((uint32_t)(vout_adc)*1180/adc_bg);
+ 139   1        return temp;
+ 140   1      }
+ 141          
+ 142          
+ 143          
+ 144          /**
+ 145           * @brief     计算PWM占空比
+ 146           * @param     V_volt：输出电压（mV）
+ 147           * @param     t_pwr：目标功率（mW）
+ 148           * @retval    PWM占空比
+ 149           * @note        PWM占空比 = 目标功率/输出电压^2
+ 150           * @warning 
+ 151           */
+ 152          uint8_t cal_out_heat_duty(uint16_t V_volt, uint32_t t_pwr)
+ 153          {
+ 154   1        uint32_t temp;
+ 155   1        temp = (t_pwr/V_volt/V_volt);
+ 156   1      
+ 157   1        if(temp < 2)
+ 158   1          temp = 2;
+ 159   1        if(temp >= Heat_PWM_Duty_MAX)
+ 160   1          temp = Heat_PWM_Duty_MAX;
+ 161   1        
+ 162   1        return (uint8_t)(temp);
+ 163   1      }
+ 164          
+ 165          
+ 166          uint32_t TARGET_TAB_[2]={POWER_POWER,NORMAL_POWER,};      // 目标功率表
+ 167          uint8_t smoke_test_flag = 0;
+ 168          /**
+ 169           * @brief 检测抽吸
+ 170           * @param  None
+ 171           * @retval None
+ 172           * @note   
+ 173           * @warning 
+ 174           */
+ 175          void Puff_Function(void)
+ 176          {
+ 177   1          static uint8_t timecnt;
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 4   
+
+ 178   1      
+ 179   1          if(F_CHARGE_IN || F_DEVICE_ON_OFF == DEVICE_OFF) return;     // 充电中不允许抽烟,设备关闭�
              -��不允许抽烟
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 4   
-
- 177   1          if(ui_index == UI_POWER_UP) return;                         // 上电期间不能抽烟
- 178   1          if((ui_index == UI_DEVICE_ON)&&(ui_step < 2)) return;       // 有动画显示期间不能抽烟
- 179   1      
- 180   1      //   if(MIC == 1)         // 检测到吸烟动作
- 181   1         if(smoke_test_flag)
- 182   1          {
- 183   2              if(++timecnt < 3);
- 184   2              else
- 185   2              {
- 186   3                  if(F_PUFF_ON == 0)      // 刚进入吸烟状态
- 187   3                  {
- 188   4                      F_PUFF_ON = 1;
- 189   4      
- 190   4                      if(ui_index != UI_SMOKE)    // 如果已经在抽吸，不重复执行，防止吸烟时�
+ 180   1          if((ui_index == UI_DEVICE_ON)&&(ui_step < 2)) return;       // 有动画显示期间不能抽烟
+ 181   1      
+ 182   1          if(MIC == 1)         // 检测到吸烟动作
+ 183   1          // if(smoke_test_flag)
+ 184   1          {
+ 185   2              if(++timecnt < 3);
+ 186   2              else
+ 187   2              {
+ 188   3                  if(F_PUFF_ON == 0)      // 刚进入吸烟状态
+ 189   3                  {
+ 190   4                      F_PUFF_ON = 1;
+ 191   4      
+ 192   4                      if(ui_index != UI_SMOKE)    // 如果已经在抽吸，不重复执行，防止吸烟时�
              -�咪头气流不稳定抖动
- 191   4                      {
- 192   5                          F_HEAT_ON = 1;
- 193   5                          Smoke_Time=0;
- 194   5                          HeatStep = HEAT_STEP_OFF;
- 195   5                          UI_Index_Set(UI_SMOKE, WorkTime_10mS_Cnt_SET_S(3));
- 196   5                          F_PUFF_MIC = 1;
- 197   5                          F_PWM1_EN = 0;
- 198   5                          F_PWM2_EN = 0;
- 199   5                          TARGET_TAB_[OUT_MODE_NOR] = NORMAL_POWER;
- 200   5                          TARGET_TAB_[OUT_MODE_POWER] = POWER_POWER;      // 通过数组来赋值时，需要�
+ 193   4                      {
+ 194   5                          F_HEAT_ON = 1;
+ 195   5                          smoke_time=0;
+ 196   5                          HeatStep = HEAT_STEP_OFF;
+ 197   5                          UI_Index_Set(UI_SMOKE, WorkTime_10mS_Cnt_SET_S(3));
+ 198   5                          F_LOADSHORT = 0;
+ 199   5                          F_PUFF_MIC = 1;
+ 200   5                          F_PWM1_EN = 0;
+ 201   5                          F_PWM2_EN = 0;
+ 202   5                          TARGET_TAB_[OUT_MODE_NOR] = NORMAL_POWER;
+ 203   5                          TARGET_TAB_[OUT_MODE_POWER] = POWER_POWER;      // 通过数组来赋值时，需要�
              -�次初始化，只在定义的时候初始化，会失败导致下面的功率赋值出现问题
- 201   5                          if(out_mode == OUT_MODE_POWER)
- 202   5                          {
- 203   6                              F_PWM1_EN = 1;
- 204   6                              F_PWM2_EN = 1;
- 205   6                          }
- 206   5                          else
- 207   5                          {
- 208   6                              if(F_HEATER_SWITCH) F_PWM1_EN = 1;
- 209   6                              else F_PWM2_EN = 1;
- 210   6                          }
- 211   5                      }
- 212   4                  }
- 213   3              }
- 214   2          }
- 215   1          else
- 216   1          {
- 217   2              if(timecnt) timecnt--;
- 218   2              else
- 219   2              {
- 220   3                  if(F_PUFF_ON)
- 221   3                  {
- 222   4                      F_PUFF_ON = 0;      // 吸烟动作结束
- 223   4                      
- 224   4                      if(ui_index==UI_SMOKE)      // 
- 225   4                      {
- 226   5                          UI_Index_Set(UI_SMOKE_STOP, WorkTime_10mS_Cnt_SET_S(1));
- 227   5                          if(BAT_Level <= 10)     // 低电量提示
- 228   5                          {
- 229   6                              UI_Index_Set(UI_LOW_BAT, WorkTime_10mS_Cnt_SET_S(2));
- 230   6                          }
- 231   5                      }
- 232   4                      F_HEAT_ON = 0;
- 233   4                      HeatStep = HEAT_STEP_OFF;
- 234   4                      FlagSmoke = Reset_Value_Normal;
- 235   4                      PWM_ALL_Off();
- 236   4                      F_PWM1_EN = 0;
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 5   
+ 204   5                          if(out_mode == OUT_MODE_POWER)
+ 205   5                          {
+ 206   6                              F_PWM1_EN = 1;
+ 207   6                              F_PWM2_EN = 1;
+ 208   6                          }
+ 209   5                          else
+ 210   5                          {
+ 211   6                              if(F_HEATER_SWITCH) F_PWM1_EN = 1;
+ 212   6                              else F_PWM2_EN = 1;
+ 213   6                          }
+ 214   5                      }
+ 215   4                  }
+ 216   3              }
+ 217   2          }
+ 218   1          else
+ 219   1          {
+ 220   2              if(timecnt) timecnt--;
+ 221   2              else
+ 222   2              {
+ 223   3                  if(F_PUFF_ON)
+ 224   3                  {
+ 225   4                      F_PUFF_ON = 0;      // 吸烟动作结束
+ 226   4                      
+ 227   4                      if(ui_index==UI_SMOKE)      // 
+ 228   4                      {
+ 229   5                          UI_Index_Set(UI_SMOKE_STOP, WorkTime_10mS_Cnt_SET_S(1));
+ 230   5                          if(BAT_Level <= 10)     // 低电量提示
+ 231   5                          {
+ 232   6                              UI_Index_Set(UI_LOW_BAT, WorkTime_10mS_Cnt_SET_S(2));
+ 233   6                          }
+ 234   5                      }
+ 235   4                      F_HEAT_ON = 0;
+ 236   4                      HeatStep = HEAT_STEP_OFF;
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 5   
 
- 237   4                      F_PWM2_EN = 0;
- 238   4                      F_HEATER_SWITCH = !F_HEATER_SWITCH;         // 抽吸结束后切换加热方向          
+ 237   4                      FlagSmoke = Reset_Value_Normal;
+ 238   4                      PWM_ALL_Off();
+ 239   4                      F_PWM1_EN = 0;
+ 240   4                      F_PWM2_EN = 0;
+ 241   4                      F_HEATER_SWITCH = !F_HEATER_SWITCH;         // 抽吸结束后切换加热方向          
              -   
- 239   4                  }
- 240   3              }
- 241   2          }
- 242   1      }
- 243          
- 244          
- 245          /**
- 246           * @brief 备份短路数据
- 247           * @param None
- 248           * @retval None
- 249           * @note   
- 250           * @warning 
- 251           */
- 252          void Data_Backup_Short(void)
- 253          {
- 254   1          uint16_t temp1,temp2;
- 255   1      
- 256   1          if(last_mode != out_mode)
- 257   1          {
- 258   2              last_mode = out_mode;
- 259   2              if(F_LOAD_TOUCH)
- 260   2              {
- 261   3                  PIN_ADC1_SET_ADC();   //adc口配置
- 262   3                  Delay_16nop();
- 263   3                  FlagSmoke = Reset_Value_Short;        //LVR复位标志位
- 264   3                  PWM1_HEAT_ON();
- 265   3                  PWM2_HEAT_ON();
- 266   3                  temp1 = ADC_Sample(ADC1_CH_P2_1,0);
- 267   3                  temp2 = ADC_Sample(ADC2_CH_P1_5,0);         
- 268   3                  PWM1_HEAT_OFF();
- 269   3                  PWM2_HEAT_OFF();
- 270   3                  if(temp1 < LOW_OR_SHORT_AD_CHECK_R || temp2 < LOW_OR_SHORT_AD_CHECK_R)  //短路检测
- 271   3                  {
- 272   4      
- 273   4                  }
- 274   3                  else
- 275   3                  {
- 276   4                      Prg_IO_Init_Prog();
- 277   4                      Prg_TM0_Init_Prog();
- 278   4                      Prg_CMPinit_Prog();
- 279   4                      BM1A02_EEPROM_Write_WithRetry(0x30,&out_mode,1,3);
- 280   4                  }
- 281   3                  FlagSmoke = Reset_Value_Normal;
- 282   3              }
- 283   2          }
- 284   1      }
- 285          
- 286          
- 287          // /**
- 288          // * @brief 从短路数据中恢复
- 289          // * @param  None
- 290          // * @retval None
- 291          // * @note   
- 292          // * @warning 
- 293          // */
- 294          // void Data_Download_Short(void)
- 295          // {
- 296          // uint32_t buff;
- 297          
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 6   
+ 242   4                  }
+ 243   3              }
+ 244   2          }
+ 245   1      }
+ 246          
+ 247          
+ 248          /**
+ 249           * @brief 备份短路数据
+ 250           * @param None
+ 251           * @retval None
+ 252           * @note   
+ 253           * @warning 
+ 254           */
+ 255          void Data_Backup_Short(void)
+ 256          {
+ 257   1          uint16_t temp1,temp2;
+ 258   1      
+ 259   1          if(last_mode != out_mode)
+ 260   1          {
+ 261   2              last_mode = out_mode;
+ 262   2              if(F_LOAD_TOUCH)
+ 263   2              {
+ 264   3                  PIN_ADC1_SET_ADC();   //adc口配置
+ 265   3                  Delay_16nop();
+ 266   3                  FlagSmoke = Reset_Value_Short;        //LVR复位标志位
+ 267   3                  PWM1_HEAT_ON();
+ 268   3                  PWM2_HEAT_ON();
+ 269   3                  temp1 = ADC_Sample(ADC1_CH_P2_1,0);
+ 270   3                  temp2 = ADC_Sample(ADC2_CH_P1_5,0);         
+ 271   3                  PWM1_HEAT_OFF();
+ 272   3                  PWM2_HEAT_OFF();
+ 273   3                  if(temp1 < LOW_OR_SHORT_AD_CHECK_R || temp2 < LOW_OR_SHORT_AD_CHECK_R)  //短路检测
+ 274   3                  {
+ 275   4      
+ 276   4                  }
+ 277   3                  else
+ 278   3                  {
+ 279   4                      Prg_IO_Init_Prog();
+ 280   4                      Prg_TM0_Init_Prog();
+ 281   4                      Prg_CMPinit_Prog();
+ 282   4                      BM1A02_EEPROM_Write_WithRetry(0x30,&out_mode,1,3);
+ 283   4                  }
+ 284   3                  FlagSmoke = Reset_Value_Normal;
+ 285   3              }
+ 286   2          }
+ 287   1      }
+ 288          
+ 289          
+ 290          // /**
+ 291          // * @brief 从短路数据中恢复
+ 292          // * @param  None
+ 293          // * @retval None
+ 294          // * @note   
+ 295          // * @warning 
+ 296          // */
+ 297          // void Data_Download_Short(void)
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 6   
 
- 298          //  BAT_Level=(uint8_t)(BAT_Level_Reset);
- 299          
- 300          //  buff=NoInit_buff;
- 301          //  if(buff&((uint32_t)0x01))
- 302          //    F_DEVICE_ON_OFF=DEVICE_ON;
- 303          //  if(buff&((uint32_t)0x02))
- 304          //    F_DISCREET_IN=1;
- 305          //  buff>>=8;
- 306          //  out_mode=(uint8_t)(buff);
- 307          // }
- 308          
- 309          /**
- 310           * @brief 跳转开路设置
- 311           * @param  None
- 312           * @retval None
- 313           * @note   
- 314           * @warning 
- 315           */
- 316          void Goto_Open_Set(void)
- 317          {
- 318   1        F_HEAT_ON=0;
- 319   1        PWM_ALL_Off();
- 320   1        HeatStep=HEAT_STEP_OFF;
- 321   1        UI_Index_Set(UI_OPEN_LOAD,WorkTime_10mS_Cnt_SET_S(2));
- 322   1        F_HEAT_CHK_R=0;
- 323   1      }
- 324          
- 325          /**
- 326           * @brief 跳转短路设置
- 327           * @param  None
- 328           * @retval None
- 329           * @note   
- 330           * @warning 
- 331           */
- 332          void Goto_Short_Set(void)
- 333          {
- 334   1        F_HEAT_ON=0;
- 335   1        PWM_ALL_Off();
- 336   1          FlagSmoke = Reset_Value_Normal;
- 337   1        HeatStep=HEAT_STEP_OFF;
- 338   1        UI_Index_Set(UI_SHORT,WorkTime_10mS_Cnt_SET_S(2));
- 339   1        F_HEAT_CHK_R=0;
- 340   1      }
- 341          
- 342          
- 343          
- 344          
- 345          uint16_t Smoke_Time;
- 346          uint16_t buff1;
- 347          uint16_t buff2;
- 348          volatile uint16_t Buff_mV_1;
- 349          volatile uint16_t Buff_mV_2;
- 350          uint8_t pwmstep=0;
- 351          
- 352          void Heat_Function(void)
- 353          {
- 354   1          uint16_t Buff_mV;
- 355   1          uint32_t target_power_buff;
- 356   1      
- 357   1          /* 检测是否吸烟 */
- 358   1          Puff_Function();
- 359   1      
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 7   
+ 298          // {
+ 299          // uint32_t buff;
+ 300          
+ 301          //  BAT_Level=(uint8_t)(BAT_Level_Reset);
+ 302          
+ 303          //  buff=NoInit_buff;
+ 304          //  if(buff&((uint32_t)0x01))
+ 305          //    F_DEVICE_ON_OFF=DEVICE_ON;
+ 306          //  if(buff&((uint32_t)0x02))
+ 307          //    F_DISCREET_IN=1;
+ 308          //  buff>>=8;
+ 309          //  out_mode=(uint8_t)(buff);
+ 310          // }
+ 311          
+ 312          /**
+ 313           * @brief 跳转开路设置
+ 314           * @param  None
+ 315           * @retval None
+ 316           * @note   
+ 317           * @warning 
+ 318           */
+ 319          void Goto_Open_Set(void)
+ 320          {
+ 321   1        F_HEAT_ON=0;
+ 322   1        PWM_ALL_Off();
+ 323   1          F_LOADSHORT = 1;
+ 324   1        HeatStep=HEAT_STEP_OFF;
+ 325   1        UI_Index_Set(UI_OPEN_LOAD,WorkTime_10mS_Cnt_SET_S(2));
+ 326   1        F_HEAT_CHK_R=0;
+ 327   1      }
+ 328          
+ 329          /**
+ 330           * @brief 跳转短路设置
+ 331           * @param  None
+ 332           * @retval None
+ 333           * @note   
+ 334           * @warning 
+ 335           */
+ 336          void Goto_Short_Set(void)
+ 337          {
+ 338   1        F_HEAT_ON=0;
+ 339   1        PWM_ALL_Off();
+ 340   1          F_LOADSHORT = 1;
+ 341   1          FlagSmoke = Reset_Value_Normal;
+ 342   1        HeatStep=HEAT_STEP_OFF;
+ 343   1        UI_Index_Set(UI_SHORT,WorkTime_10mS_Cnt_SET_S(2));
+ 344   1        F_HEAT_CHK_R=0;
+ 345   1      }
+ 346          
+ 347          
+ 348          
+ 349          
+ 350          uint16_t smoke_time;
+ 351          uint16_t buff1;
+ 352          uint16_t buff2;
+ 353          volatile uint16_t Buff_mV_1;
+ 354          volatile uint16_t Buff_mV_2;
+ 355          uint8_t pwmstep=0;
+ 356          
+ 357          void Heat_Function(void)
+ 358          {
+ 359   1          uint16_t Buff_mV;
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 7   
 
- 360   1          /* 进行PWM判断和输出 */
- 361   1          switch(HeatStep)
- 362   1          {
- 363   2              case HEAT_STEP_OFF:
- 364   2              {
- 365   3                  PWM_ALL_Off();
- 366   3                  F_HEAT_CHK_R = 0;
- 367   3      
- 368   3                  if(F_HEAT_ON)
- 369   3                  {
- 370   4                      HeatStep = HEAT_STEP_CHK_R;
- 371   4                  }
- 372   3              }
- 373   2              break;
- 374   2              case HEAT_STEP_CHK_R:
- 375   2              {
- 376   3                  HeatStep = HEAT_STEP_PWM;
- 377   3                  
- 378   3                  /* 工作之前检测电池电压，小于3.3V，直接电量置零 */
- 379   3                  /* 不需要在空闲期间一直检测，而是在工作前一刻检测就行 */
- 380   3                  if(Bat_Voltage_mV_Static < Voltage_V_To_mV(3.300))
- 381   3                      BAT_Level = 0;
- 382   3                  if(BAT_Level <= 0)
- 383   3                  {
- 384   4                      F_HEAT_ON = 0;
- 385   4                      HeatStep = HEAT_STEP_OFF;
- 386   4                      UI_Index_Set(UI_LOW_BAT_ALARM, WorkTime_10mS_Cnt_SET_S(2));
- 387   4                      PWM_ALL_Off();
- 388   4                      return;
- 389   4                  }
- 390   3      
- 391   3                  /* 检测加密烟弹是否接入 */
- 392   3                  if(F_LOAD_TOUCH == 0)
- 393   3                  {
- 394   4                      Goto_Open_Set();
- 395   4                      return;
- 396   4                  }
- 397   3      
- 398   3                  target_power_buff = TARGET_TAB_[out_mode];
- 399   3      
- 400   3                  F_HEAT_CHK_R = 1;       // 检测进行中
- 401   3      
- 402   3                  LED_PIN_ALL_Input();        // 隔离LED驱动,避免对短路/开路检测的干扰,在LED_Dr
+ 360   1          uint32_t target_power_buff;
+ 361   1          uint16_t bg_volt_ad;
+ 362   1      
+ 363   1          /* 检测是否吸烟 */
+ 364   1          Puff_Function();
+ 365   1      
+ 366   1          /* 进行PWM判断和输出 */
+ 367   1          switch(HeatStep)
+ 368   1          {
+ 369   2              case HEAT_STEP_OFF:
+ 370   2              {
+ 371   3                  PWM_ALL_Off();
+ 372   3                  F_HEAT_CHK_R = 0;
+ 373   3      
+ 374   3                  if(F_HEAT_ON)
+ 375   3                  {
+ 376   4                      HeatStep = HEAT_STEP_CHK_R;
+ 377   4                  }
+ 378   3              }
+ 379   2              break;
+ 380   2              case HEAT_STEP_CHK_R:
+ 381   2              {
+ 382   3                  HeatStep = HEAT_STEP_PWM;
+ 383   3                  
+ 384   3                  /* 工作之前检测电池电压，小于3.3V，直接电量置零 */
+ 385   3                  /* 不需要在空闲期间一直检测，而是在工作前一刻检测就行 */
+ 386   3                  if(bat_volt < Voltage_V_To_mV(3.300))
+ 387   3                      BAT_Level = 0;
+ 388   3                  if(BAT_Level <= 0)
+ 389   3                  {
+ 390   4                      F_HEAT_ON = 0;
+ 391   4                      HeatStep = HEAT_STEP_OFF;
+ 392   4                      UI_Index_Set(UI_LOW_BAT_ALARM, WorkTime_10mS_Cnt_SET_S(2));
+ 393   4                      PWM_ALL_Off();
+ 394   4                      return;
+ 395   4                  }
+ 396   3      
+ 397   3                  /* 检测加密烟弹是否接入 */
+ 398   3                  if(F_LOAD_TOUCH == 0)
+ 399   3                  {
+ 400   4                      Goto_Open_Set();
+ 401   4                      return;
+ 402   4                  }
+ 403   3      
+ 404   3                  target_power_buff = TARGET_TAB_[out_mode];
+ 405   3      
+ 406   3                  F_HEAT_CHK_R = 1;       // 检测进行中
+ 407   3      
+ 408   3                  LED_PIN_ALL_Input();        // 隔离LED驱动,避免对短路/开路检测的干扰,在LED_Dr
              -v中也有检测标志位判断,在检测期间不会驱动LED
- 403   3                  bsp_delay_100us(2);
- 404   3      
- 405   3      #if(LOAD_OPEN_DETECT_IO)        // 是否开启开路检测
-                          PIN_ADC1_SET_WAKEUP();
-                          PIN_ADC2_SET_WAKEUP();
-                          PWM1_HEAT_OFF();         // 关闭PWM输出
-                          PWM2_HEAT_OFF();         // 关闭PWM输出
-                          bsp_delay_100us(5);
-                          if(ADC1 == 1 || ADC2 == 1)      // 开路检测,有负载的话会拉低IO
-                          {
-                              Goto_Open_Set();
-                              return;
-                          }
-                          PIN_ADC1_SET_ADC();
-                          PIN_ADC2_SET_ADC();     // 返回ADC设置
-              
-              #endif
- 420   3      
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 8   
+ 409   3                  bsp_delay_100us(2);
+ 410   3      
+ 411   3      #if(LOAD_OPEN_DETECT_IO)        // 是否开启开路检测
+ 412   3                  PIN_ADC1_SET_WAKEUP();
+ 413   3                  PIN_ADC2_SET_WAKEUP();
+ 414   3                  PWM1_HEAT_OFF();         // 关闭PWM输出
+ 415   3                  PWM2_HEAT_OFF();         // 关闭PWM输出
+ 416   3                  bsp_delay_100us(5);
+ 417   3                  if(ADC1 == 1 || ADC2 == 1)      // 开路检测,有负载的话会拉低IO
+ 418   3                  {
+ 419   4                      Goto_Open_Set();
+ 420   4                      return; 
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 8   
 
- 421   3                  bsp_delay_100us(1);
- 422   3                  FlagSmoke = Reset_Value_Short;        //LVR复位标志位
- 423   3                  PWM1_HEAT_ON();         // 开启PWM输出
- 424   3                  PWM2_HEAT_ON();
- 425   3                  ADC_Sample(ADC1_CHANNEL, 0);   // 利用转换来延时
- 426   3                  buff1 = ADC_Sample(ADC1_CHANNEL,0);
- 427   3                  ADC_Sample(ADC2_CHANNEL, 0);   // 利用转换来延时
- 428   3                  buff2 = ADC_Sample(ADC2_CHANNEL,0);
- 429   3      
- 430   3      #if(LOAD_SHORT_DETECT_IO)        // 是否开启短路检测
-                          if(buff1 < LOW_OR_SHORT_AD_CHECK_R || buff2 < LOW_OR_SHORT_AD_CHECK_R)
-                          {
-                              Goto_Short_Set();
-                              return;
-                          }
-              #endif
- 437   3                  PWM1_HEAT_OFF();
- 438   3                  PWM2_HEAT_OFF();
- 439   3                  FlagSmoke = Reset_Value_Normal;
- 440   3      
- 441   3                  Buff_mV = Bat_Voltage_mV_Static;
- 442   3                  heat_pwm1_duty=PWM_Duty_Calculate(target_power_buff, Buff_mV);
- 443   3                  heat_on_time[0] = heat_pwm1_duty/2;
- 444   3                  heat_on_time[1] = heat_on_time[0];
- 445   3                  cur_heat_on_time[0] = heat_on_time[0];
- 446   3                  heat_pwm2_duty=PWM_Duty_Calculate(target_power_buff, Buff_mV);
- 447   3                  heat_on_time[2] = heat_pwm2_duty;
- 448   3                  heat_on_time[3] = heat_on_time[2];
- 449   3                  cur_heat_on_time[1] = heat_on_time[2];
- 450   3                  
- 451   3                  F_HEAT_CHK_R = 0;   // 检测完毕
- 452   3              }
- 453   2              break;
- 454   2              case HEAT_STEP_PWM:
- 455   2              {
- 456   3                  target_power_buff = TARGET_TAB_[out_mode];
- 457   3      
- 458   3              /* 计算功率输出占空比 */
- 459   3              if(pwmstep==0) // 20ms更新一次
- 460   3              {
- 461   4                  Buff_mV_1 = Voltage_mV_Calculate_1(Bat_Voltage_Static_AD, buff1, _Vref_mV);
- 462   4                  Buff_mV_2 = Voltage_mV_Calculate_1(Bat_Voltage_Static_AD, buff2, _Vref_mV);
- 463   4      
- 464   4              }
- 465   3              else if(pwmstep==2)
- 466   3              {
- 467   4                  heat_pwm1_duty = PWM_Duty_Calculate(target_power_buff, Buff_mV_1);
- 468   4                  heat_pwm2_duty = PWM_Duty_Calculate(target_power_buff, Buff_mV_2);
- 469   4              }
- 470   3              else
- 471   3              {
- 472   4                  pwmstep=0;
- 473   4              }
- 474   3      
- 475   3              /* 检测吸烟是否超时 */
- 476   3              if(Smoke_Time >= 1000)
- 477   3              {
- 478   4                  Smoke_Time = 0;
- 479   4                  F_HEAT_ON = 0;
- 480   4                  HeatStep = HEAT_STEP_OFF;
- 481   4                  PWM_ALL_Off();
- 482   4                  UI_Index_Set(UI_SMOKE_TIME_OUT, WorkTime_10mS_Cnt_SET_S(2));
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 9   
+ 421   4                  }
+ 422   3                  PIN_ADC1_SET_ADC();
+ 423   3                  PIN_ADC2_SET_ADC();     // 返回ADC设置
+ 424   3      #endif
+ 425   3      
+ 426   3                  bsp_delay_100us(1);
+ 427   3                  FlagSmoke = Reset_Value_Short;        //LVR复位标志位
+ 428   3                  PWM1_HEAT_ON();         // 开启PWM输出
+ 429   3                  PWM2_HEAT_ON();
+ 430   3                  ADC_Sample(ADC1_CH_P2_1, 0);   // 利用转换来延时
+ 431   3                  buff1 = ADC_Sample(ADC1_CH_P2_1,0);
+ 432   3                  ADC_Sample(ADC2_CH_P1_5, 0);   // 利用转换来延时
+ 433   3                  buff2 = ADC_Sample(ADC2_CH_P1_5,0);
+ 434   3      
+ 435   3      #if(LOAD_SHORT_DETECT_IO)        // 是否开启短路检测
+ 436   3                  if(buff1 < LOW_OR_SHORT_AD_CHECK_R || buff2 < LOW_OR_SHORT_AD_CHECK_R)
+ 437   3                  {
+ 438   4                      Goto_Short_Set();
+ 439   4                      return;
+ 440   4                  }
+ 441   3                  // if(buff1 > LOW_OR_OPEN_AD_WORK || buff2 > LOW_OR_OPEN_AD_WORK)
+ 442   3                  // {
+ 443   3                  //     Goto_Open_Set();
+ 444   3                  //     return;
+ 445   3                  // }
+ 446   3      #endif
+ 447   3                  PWM1_HEAT_OFF();
+ 448   3                  PWM2_HEAT_OFF();
+ 449   3                  FlagSmoke = Reset_Value_Normal;
+ 450   3      
+ 451   3                  Buff_mV = bat_volt;
+ 452   3                  heat_pwm1_duty=cal_out_heat_duty(Buff_mV, target_power_buff);
+ 453   3                  heat_on_time[0] = heat_pwm1_duty/2;
+ 454   3                  heat_on_time[1] = heat_on_time[0];
+ 455   3                  cur_heat_on_time[0] = heat_on_time[0];
+ 456   3                  heat_pwm2_duty=cal_out_heat_duty(Buff_mV, target_power_buff);
+ 457   3                  heat_on_time[2] = heat_pwm2_duty;
+ 458   3                  heat_on_time[3] = heat_on_time[2];
+ 459   3                  cur_heat_on_time[1] = heat_on_time[2];
+ 460   3                  
+ 461   3                  F_HEAT_CHK_R = 0;   // 检测完毕
+ 462   3              }
+ 463   2              break;
+ 464   2              case HEAT_STEP_PWM:
+ 465   2              {
+ 466   3                  target_power_buff = TARGET_TAB_[out_mode];
+ 467   3                  bg_volt_ad = ADC_Sample(ADC_CH_BG,1);
+ 468   3              /* 计算功率输出占空比 */
+ 469   3              if(pwmstep==0) // 20ms更新一次
+ 470   3              {
+ 471   4                  Buff_mV_1 = cal_out_vout(buff1, bg_volt_ad);
+ 472   4                  Buff_mV_2 = cal_out_vout(buff2, bg_volt_ad);
+ 473   4      
+ 474   4              }
+ 475   3              else if(pwmstep==2)
+ 476   3              {
+ 477   4                  heat_pwm1_duty = cal_out_heat_duty(Buff_mV_1, target_power_buff);
+ 478   4                  heat_pwm2_duty = cal_out_heat_duty(Buff_mV_2, target_power_buff);
+ 479   4              }
+ 480   3              else
+ 481   3              {
+ 482   4                  pwmstep=0;
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 9   
 
  483   4              }
  484   3      
- 485   3              /* 检测电池是否过低 */
- 486   3              if(BAT_Level<=0)
+ 485   3              /* 检测吸烟是否超时 */
+ 486   3              if(smoke_time >= 1000)
  487   3              {
- 488   4                  F_HEAT_ON=0;
- 489   4                  HeatStep=HEAT_STEP_OFF;
- 490   4                  UI_Index_Set(UI_LOW_BAT_ALARM,WorkTime_10mS_Cnt_SET_S(2));
+ 488   4                  smoke_time = 0;
+ 489   4                  F_HEAT_ON = 0;
+ 490   4                  HeatStep = HEAT_STEP_OFF;
  491   4                  PWM_ALL_Off();
- 492   4              }
- 493   3          }
- 494   2          break;
- 495   2          }
- 496   1      }
- 497          
+ 492   4                  UI_Index_Set(UI_SMOKE_TIME_OUT, WorkTime_10mS_Cnt_SET_S(2));
+ 493   4              }
+ 494   3          }
+ 495   2          break;
+ 496   2          }
+ 497   1      }
  498          
  499          
- 500          #define LOW_OR_SHORT_AD_WORK 3600//3750//3895//3900
- 501          
- 502          /**
- 503           * @brief 持续获得负载电压的AD值
- 504           * @param   None
- 505           * @retval  None
- 506           * @note   同时判断输出时是否短路
- 507           * @warning 
- 508           */
- 509          void Load_AD_Function(void)
- 510          {
- 511   1      uint16_t adbuff1;
- 512   1      uint16_t adbuff2;
- 513   1      
- 514   1        if((2<=heat_pwm_cnt)&&((heat_pwm_cnt+3)<(cur_heat_on_time[0])))
- 515   1        {
- 516   2          if(F_PWM_ACT_1)
- 517   2          {
- 518   3            adbuff1=ADC_Sample(ADC1_CHANNEL, 0);
- 519   3            if(adbuff1<LOW_OR_SHORT_AD_WORK)
- 520   3            {
- 521   4              adbuff1=ADC_Sample(ADC1_CHANNEL, 0);
- 522   4              if(adbuff1<LOW_OR_SHORT_AD_WORK)
- 523   4              {
- 524   5                Goto_Short_Set();
- 525   5              }
- 526   4            }
- 527   3      
- 528   3            if(heat_pwm_cnt>=10)
- 529   3            {
- 530   4              if(F_PWM_ACT_GET_AD==1)
- 531   4              {
- 532   5                F_PWM_ACT_GET_AD=0;
- 533   5                          buff1 = ADC_Sample(ADC1_CHANNEL,0);
- 534   5              }
- 535   4            }
- 536   3          }
- 537   2        }
- 538   1      
- 539   1          if((2<=heat_pwm_cnt)&&((heat_pwm_cnt+3)<(cur_heat_on_time[1])))
- 540   1          {
- 541   2              if(F_PWM_ACT_2)
- 542   2              {
- 543   3                  adbuff2=ADC_Sample(ADC2_CHANNEL, 0);
- 544   3                  if(adbuff2<LOW_OR_SHORT_AD_WORK)
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 10  
+ 500          
+ 501          #define LOW_OR_SHORT_AD_WORK 3600//3750//3895//3900
+ 502          
+ 503          /**
+ 504           * @brief 持续获得负载电压的AD值
+ 505           * @param   None
+ 506           * @retval  None
+ 507           * @note   同时判断输出时是否短路
+ 508           * @warning 
+ 509           */
+ 510          void Load_AD_Function(void)
+ 511          {
+ 512   1      uint16_t adbuff1;
+ 513   1      uint16_t adbuff2;
+ 514   1      
+ 515   1        if((2<=heat_pwm_cnt)&&((heat_pwm_cnt+3)<(cur_heat_on_time[0])))
+ 516   1        {
+ 517   2          if(F_PWM_ACT_1)
+ 518   2          {
+ 519   3            adbuff1=ADC_Sample(ADC1_CH_P2_1, 0);
+ 520   3            if(adbuff1<LOW_OR_SHORT_AD_WORK)
+ 521   3            {
+ 522   4              adbuff1=ADC_Sample(ADC1_CH_P2_1, 0);
+ 523   4              if(adbuff1<LOW_OR_SHORT_AD_WORK)
+ 524   4              {
+ 525   5                Goto_Short_Set();
+ 526   5              }
+ 527   4            }
+ 528   3      
+ 529   3            if(heat_pwm_cnt>=10)
+ 530   3            {
+ 531   4              if(F_PWM_ACT_GET_AD==1)
+ 532   4              {
+ 533   5                F_PWM_ACT_GET_AD=0;
+ 534   5                          buff1 = ADC_Sample(ADC1_CH_P2_1,0);
+ 535   5              }
+ 536   4            }
+ 537   3          }
+ 538   2        }
+ 539   1      
+ 540   1          if((2<=heat_pwm_cnt)&&((heat_pwm_cnt+3)<(cur_heat_on_time[1])))
+ 541   1          {
+ 542   2              if(F_PWM_ACT_2)
+ 543   2              {
+ 544   3                  adbuff2=ADC_Sample(ADC2_CH_P1_5, 0);
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 10  
 
- 545   3                  {
- 546   4                      Goto_Short_Set();
- 547   4                  }
- 548   3              }
- 549   2      
- 550   2              if(heat_pwm_cnt>=10)
- 551   2              {
- 552   3                  if(F_PWM_ACT_GET_AD==1)
- 553   3                  {
- 554   4                      F_PWM_ACT_GET_AD=0;
- 555   4                      buff2 = ADC_Sample(ADC2_CHANNEL,0);
- 556   4                  }
- 557   3              }
- 558   2          }
- 559   1      }
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 11  
+ 545   3                  if(adbuff2<LOW_OR_SHORT_AD_WORK)
+ 546   3                  {
+ 547   4                      Goto_Short_Set();
+ 548   4                  }
+ 549   3              }
+ 550   2      
+ 551   2              if(heat_pwm_cnt>=10)
+ 552   2              {
+ 553   3                  if(F_PWM_ACT_GET_AD==1)
+ 554   3                  {
+ 555   4                      F_PWM_ACT_GET_AD=0;
+ 556   4                      buff2 = ADC_Sample(ADC2_CH_P1_5,0);
+ 557   4                  }
+ 558   3              }
+ 559   2          }
+ 560   1      }
+ 561          
+ 562          
+ 563          
+ 564          /**
+ 565           * @brief 检测工作中电池是否过低
+ 566           * @param   None
+ 567           * @retval  None
+ 568           * @note   电池电压低于2.95V时，认为电池过低
+ 569           * @warning 
+ 570           */
+ 571          void lowbat_check(void)
+ 572          {
+ 573   1          uint16_t temp;
+ 574   1          static uint8_t bat_low_cnt = 0;
+ 575   1          static uint8_t bat_low_filter_cnt = 0;
+ 576   1          static uint16_t low_sum_bat_adc = 0;
+ 577   1      
+ 578   1          if(HeatStep == HEAT_STEP_PWM && F_LOADSHORT == 0 && smoke_time < 1000)
+ 579   1          {
+ 580   2              temp = ADC_Sample(ADC_CH_BG,1);
+ 581   2              low_sum_bat_adc += temp;
+ 582   2              bat_low_cnt++;
+ 583   2              if(bat_low_cnt >= 8)
+ 584   2              {
+ 585   3                  bat_low_cnt = 0;
+ 586   3                  low_sum_bat_adc >>= 3;
+ 587   3                  temp = cal_out_bat_volt(low_sum_bat_adc);   // 电池电压值
+ 588   3                  // temp = 2945;
+ 589   3                  low_sum_bat_adc = 0;
+ 590   3      
+ 591   3                  if(temp < 2950)
+ 592   3                  {
+ 593   4                      bat_low_filter_cnt++;
+ 594   4                      if(bat_low_filter_cnt >= 5)
+ 595   4                      {
+ 596   5                          BAT_Level = 0;
+ 597   5                          F_HEAT_ON = 0;
+ 598   5                          PWM_ALL_Off();
+ 599   5                          HeatStep = HEAT_STEP_OFF;
+ 600   5                          UI_Index_Set(UI_LOW_BAT_ALARM,WorkTime_10mS_Cnt_SET_S(2));
+ 601   5                      }
+ 602   4                  }
+ 603   3              }
+ 604   2          }
+ 605   1      }
+ 606          
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 11  
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
@@ -601,10 +648,8 @@ FlagSmoke. . . . . . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
 Device_OnOff_Def . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
 UI_SMOKE . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
-_Voltage_mV_Calculate_1. . . . . . . .  EXTERN   CODE   PROC     -----  -----
 P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
-heat_pwm_cnt . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0001H  1
-Bat_Voltage_Static_AD. . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
+heat_pwm_cnt . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0005H  1
 P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
 P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
 _mainFlag. . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
@@ -621,21 +666,29 @@ Load_AD_Function . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   adbuff1. . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
   adbuff2. . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
 UI_POWER_UP. . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-pwmstep. . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0002H  1
+pwmstep. . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0006H  1
 _bsp_delay_100us . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 Prg_IO_Init_Prog . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 PWM_POWER1 . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00B4H  1
+P1_5 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      0095H  1
 HEAT_STEP_PWM. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 PWM_POWER2 . . . . . . . . . . . . . .  ABSBIT   -----  BIT      0092H  1
 _BM1A02_EEPROM_Write_WithRetry . . . .  EXTERN   CODE   PROC     -----  -----
-_Vref_mV . . . . . . . . . . . . . . .  EXTERN   CODE   U_INT    -----  2
 IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
+_cal_out_heat_duty . . . . . . . . . .  PUBLIC   CODE   PROC     0019H  -----
+  V_volt . . . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0000H  2
+  t_pwr. . . . . . . . . . . . . . . .  AUTO     XDATA  U_LONG   0002H  4
+  temp . . . . . . . . . . . . . . . .  AUTO     XDATA  U_LONG   0006H  4
+_cal_out_vout. . . . . . . . . . . . .  PUBLIC   CODE   PROC     000DH  -----
+  vout_adc . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
+  adc_bg . . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0082H  2
+  temp . . . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
 Goto_Short_Set . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
 Goto_Open_Set. . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
 Prg_CMPinit_Prog . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
-cur_heat_on_time . . . . . . . . . . .  PUBLIC   XDATA  ARRAY    0003H  2
-HeatStep . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0005H  1
+cur_heat_on_time . . . . . . . . . . .  PUBLIC   XDATA  ARRAY    0007H  2
+HeatStep . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
 UI_MAIN. . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_SMOKE_STOP. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
@@ -643,18 +696,12 @@ Data_Backup_Short. . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   temp1. . . . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0000H  2
   temp2. . . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
 UI_LOW_BAT . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
   gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
   bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
-  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
-  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
-  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
-__packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
-  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
-  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
-  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 12  
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 12  
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
@@ -663,35 +710,43 @@ NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
   bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
   bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
   check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
-HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+__packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
+  gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
+  bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+  bomb_oil_amount. . . . . . . . . . .  MEMBER   -----  U_INT    0002H  2
+  bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
+  bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
+  check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
 PWM_ALL_Off. . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0007H  -----
 flag_1 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
+_cal_out_bat_volt. . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 flag_2 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
 flag_3 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
 UI_DEVICE_ON . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 Heat_Function. . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   Buff_mV. . . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0000H  2
   target_power_buff. . . . . . . . . .  AUTO     XDATA  U_LONG   0002H  4
+  bg_volt_ad . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0006H  2
 DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 BAT_Level. . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
 HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+smoke_time . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    0009H  2
 UI_OPEN_LOAD . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
-heat_pwm1_duty . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0006H  1
+heat_pwm1_duty . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   000BH  1
 TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
-heat_pwm2_duty . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0007H  1
-Buff_mV_1. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    0008H  2
-Buff_mV_2. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    000AH  2
-Battery_Voltage_mV . . . . . . . . . .  PUBLIC   XDATA  U_INT    000CH  2
+heat_pwm2_duty . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   000CH  1
+Buff_mV_1. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    000DH  2
+Buff_mV_2. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    000FH  2
 CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
-last_mode. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   000EH  1
+last_mode. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0011H  1
 Puff_Function. . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   timecnt. . . . . . . . . . . . . . .  STATIC   XDATA  U_CHAR   0000H  1
-F2msAorB . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   000FH  1
-Bat_Voltage_mV_Static. . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
-smoke_test_flag. . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0010H  1
+F2msAorB . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0012H  1
+smoke_test_flag. . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0013H  1
 P2MOD10. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009EH  1
 LED_PIN_ALL_Input. . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+P1MOD54. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009CH  1
 Prg_TM0_Init_Prog. . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 RunLoad_TypeDef. . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  3
   LoadOld. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
@@ -701,47 +756,51 @@ Data_t . . . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
   data1. . . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   Data_bit . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
 HEAT_STEP_OPEN . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-buff1. . . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    0011H  2
-buff2. . . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    0013H  2
+buff1. . . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    0014H  2
+buff2. . . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    0016H  2
 UI_CHARGER_OUT . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+MIC. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00B2H  1
 ui_index . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
 UI_OFF . . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R1 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R2 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-HEAT_STEP_CHK_R3 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-TARGET_TAB_. . . . . . . . . . . . . .  PUBLIC   XDATA  ARRAY    0015H  8
-out_mode . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   001DH  1
-Heat_PWM_Drv . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
-T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
-heat_pwm_cnt_period. . . . . . . . . .  PUBLIC   XDATA  U_CHAR   001EH  1
-UI_Index_Def . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
-UI_SMOKE_TIME_OUT. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-UI_DEVICE_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-C51 COMPILER V9.54   PWM_HEAT                                                              02/03/2026 10:40:16 PAGE 13  
+C51 COMPILER V9.54   PWM_HEAT                                                              03/03/2026 19:19:21 PAGE 13  
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
 
 
+HEAT_STEP_CHK_R3 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+bat_volt . . . . . . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
+TARGET_TAB_. . . . . . . . . . . . . .  PUBLIC   XDATA  ARRAY    0018H  8
+out_mode . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+Heat_PWM_Drv . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
+heat_pwm_cnt_period. . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0020H  1
+UI_Index_Def . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+UI_SMOKE_TIME_OUT. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+UI_DEVICE_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+lowbat_check . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  temp . . . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
+  bat_low_cnt. . . . . . . . . . . . .  STATIC   XDATA  U_CHAR   0001H  1
+  bat_low_filter_cnt . . . . . . . . .  STATIC   XDATA  U_CHAR   0002H  1
+  low_sum_bat_adc. . . . . . . . . . .  STATIC   XDATA  U_INT    0003H  2
 DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-_PWM_Duty_Calculate. . . . . . . . . .  PUBLIC   CODE   PROC     001AH  -----
-  Target_Power_mW. . . . . . . . . . .  AUTO     XDATA  U_LONG   0000H  4
-  V_volt . . . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0004H  2
-  buff . . . . . . . . . . . . . . . .  AUTO     XDATA  U_LONG   0006H  4
-Smoke_Time . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    001FH  2
 heat_on_time . . . . . . . . . . . . .  PUBLIC   XDATA  ARRAY    0021H  4
 UI_CHARGER_IN. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_LOW_BAT_ALARM . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+ADC1 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00A0H  1
 Heater_STEP. . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
+ADC2 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      0095H  1
 PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
 HEAT_STEP_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 ui_step. . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =   1806    ----
+   CODE SIZE        =   2032    ----
    CONSTANT SIZE    =   ----    ----
-   XDATA SIZE       =     37      18
+   XDATA SIZE       =     37      20
    PDATA SIZE       =   ----    ----
    DATA SIZE        =   ----    ----
    IDATA SIZE       =   ----    ----

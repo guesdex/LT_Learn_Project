@@ -1,20 +1,20 @@
 
 
-HI-TECH Software PIC Macro Assembler V9.82 build 9453 
-                                                                                                           Tue Jan 13 16:31:03 2026
+HI-TECH Software PIC Macro Assembler V9.83 build 10920 
+                                                                                                           Wed Feb 25 11:21:59 2026
 
 
      1                           
-     2                           	; HI-TECH C Compiler for PIC10/12/16 MCUs V9.82
+     2                           	; HI-TECH C Compiler for PIC10/12/16 MCUs V9.83
      3                           	; Copyright (C) 1984-2011 HI-TECH Software
-     4                           
-     5                           	; Auto-generated runtime startup code for final link stage.
-     6                           
-     7                           	;
-     8                           	; Compiler options:
-     9                           	;
-    10                           	; \
-    11                           	; @C:\Program Files (x86)\HI-TECH Software\PICC\9.82\bin\longcmdline1.cmd
+     4                           	;Serial no. HCPICP-111111
+     5                           
+     6                           	; Auto-generated runtime startup code for final link stage.
+     7                           
+     8                           	;
+     9                           	; Compiler options:
+    10                           	;
+    11                           	; @E:\LT\Soft\HI-TECH Software\PICC\9.83\bin\longcmdline1.cmd
     12                           	;
     13                           
     14                           
@@ -69,12 +69,12 @@ HI-TECH Software PIC Macro Assembler V9.82 build 9453
     63  0011                     _exit
     64                           	psect	end_init
     65                           	global start_initialization
-    66  0011  118A  2894         	ljmp start_initialization	;jump to C runtime clear & initialization
+    66  0011  118A  2A07         	ljmp start_initialization	;jump to C runtime clear & initialization
 
 
-HI-TECH Software PICC Macro Assembler V9.82 build 9453 
-Symbol Table                                                                                               Tue Jan 13 16:31:03 2026
+HI-TECH Software PICC Macro Assembler V9.83 build 10920 
+Symbol Table                                                                                               Wed Feb 25 11:21:59 2026
 
-               _main 0043                 _exit 0011                 start 0011  start_initialization 0094  
+               _main 021A                 _exit 0011                 start 0011  start_initialization 0207  
            intlevel0 0000             intlevel1 0000             intlevel2 0000             intlevel3 0000  
            intlevel4 0000             intlevel5 0000             reset_vec 0000  

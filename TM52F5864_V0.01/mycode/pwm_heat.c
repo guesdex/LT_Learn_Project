@@ -5,19 +5,7 @@
 // uint32_t BAT_Level_Reset __attribute__ ((at(0xEE10)));
 // uint32_t NoInit_buff __attribute__ ((at(0xEE20)));
 
-uint16_t Battery_Voltage_mV;
-Heater_STEP HeatStep;
 
-
-#define ADC1_CHANNEL 0x13
-#define ADC2_CHANNEL 0x14
-
-#define DUTY_MAX    128
-
-#define BATTERY_VOLTAGE 4200
-
-
-xdata volatile uint8_t out_mode;
 uint8_t last_mode;
 
 uint8_t heat_pwm1_duty = 0;
@@ -52,7 +40,7 @@ void Heat_PWM_Drv(void)
         }
 
         /* 一个周期结束，重新赋值占空比 */
-        if(++heat_pwm_cnt_period >= DUTY_MAX)
+        if(++heat_pwm_cnt_period >= Heat_PWM_Duty_MAX)
         {
             heat_pwm_cnt_period = 0;
             F_PWM_ACT_GET_AD = 1;
@@ -137,26 +125,41 @@ void PWM_ALL_Off()
 
 
 /**
- * @brief   	计算PWM占空比
- * @param   	Target_Power_mW：目标功率（mW）
- * @param   	Max_Power_mW：最大功率（mW）
- * @param   	Max_Duty：最大占空比
- * @retval  	PWM占空比
- * @note        PWM占空比 = 目标功率/最大功率*最大占空比
+ * @brief   	计算输出电压
+ * @param   	vout_adc：输出电压ADC值
+ * @param   	adc_bg：额定电压ADC值
+ * @retval  	输出电压（mV）
+ * @note        输出电压 = 输出电压ADC值*1200/额定电压ADC值
  * @warning 
  */
-uint8_t PWM_Duty_Calculate(uint32_t Target_Power_mW, uint16_t V_volt)
+uint16_t cal_out_vout(uint16_t vout_adc, uint16_t adc_bg)
 {
-uint32_t buff;
+	uint16_t temp;
+	temp = ((uint32_t)(vout_adc)*1180/adc_bg);
+	return temp;
+}
 
-	buff=0;
-	buff=(Target_Power_mW/V_volt/V_volt);
-	if(buff < 20)
-		buff = 20;
-	if(buff > Heat_PWM_Duty_MAX)
-		buff = Heat_PWM_Duty_MAX;
 
-	return (uint8_t)(buff);
+
+/**
+ * @brief   	计算PWM占空比
+ * @param   	V_volt：输出电压（mV）
+ * @param   	t_pwr：目标功率（mW）
+ * @retval  	PWM占空比
+ * @note        PWM占空比 = 目标功率/输出电压^2
+ * @warning 
+ */
+uint8_t cal_out_heat_duty(uint16_t V_volt, uint32_t t_pwr)
+{
+	uint32_t temp;
+	temp = (t_pwr/V_volt/V_volt);
+
+	if(temp < 2)
+		temp = 2;
+	if(temp >= Heat_PWM_Duty_MAX)
+		temp = Heat_PWM_Duty_MAX;
+	
+	return (uint8_t)(temp);
 }
 
 
@@ -174,11 +177,10 @@ void Puff_Function(void)
     static uint8_t timecnt;
 
     if(F_CHARGE_IN || F_DEVICE_ON_OFF == DEVICE_OFF) return;     // 充电中不允许抽烟,设备关闭时不允许抽烟
-    if(ui_index == UI_POWER_UP) return;                         // 上电期间不能抽烟
     if((ui_index == UI_DEVICE_ON)&&(ui_step < 2)) return;       // 有动画显示期间不能抽烟
 
-//   if(MIC == 1)         // 检测到吸烟动作
-   if(smoke_test_flag)
+    if(MIC == 1)         // 检测到吸烟动作
+    // if(smoke_test_flag)
     {
         if(++timecnt < 3);
         else
@@ -190,9 +192,10 @@ void Puff_Function(void)
                 if(ui_index != UI_SMOKE)    // 如果已经在抽吸，不重复执行，防止吸烟时的咪头气流不稳定抖动
                 {
                     F_HEAT_ON = 1;
-                    Smoke_Time=0;
+                    smoke_time=0;
                     HeatStep = HEAT_STEP_OFF;
                     UI_Index_Set(UI_SMOKE, WorkTime_10mS_Cnt_SET_S(3));
+                    F_LOADSHORT = 0;
                     F_PUFF_MIC = 1;
                     F_PWM1_EN = 0;
                     F_PWM2_EN = 0;
@@ -317,6 +320,7 @@ void Goto_Open_Set(void)
 {
 	F_HEAT_ON=0;
 	PWM_ALL_Off();
+    F_LOADSHORT = 1;
 	HeatStep=HEAT_STEP_OFF;
 	UI_Index_Set(UI_OPEN_LOAD,WorkTime_10mS_Cnt_SET_S(2));
 	F_HEAT_CHK_R=0;
@@ -333,6 +337,7 @@ void Goto_Short_Set(void)
 {
 	F_HEAT_ON=0;
 	PWM_ALL_Off();
+    F_LOADSHORT = 1;
     FlagSmoke = Reset_Value_Normal;
 	HeatStep=HEAT_STEP_OFF;
 	UI_Index_Set(UI_SHORT,WorkTime_10mS_Cnt_SET_S(2));
@@ -342,7 +347,7 @@ void Goto_Short_Set(void)
 
 
 
-uint16_t Smoke_Time;
+uint16_t smoke_time;
 uint16_t buff1;
 uint16_t buff2;
 volatile uint16_t Buff_mV_1;
@@ -353,6 +358,7 @@ void Heat_Function(void)
 {
     uint16_t Buff_mV;
     uint32_t target_power_buff;
+    uint16_t bg_volt_ad;
 
     /* 检测是否吸烟 */
     Puff_Function();
@@ -377,7 +383,7 @@ void Heat_Function(void)
             
             /* 工作之前检测电池电压，小于3.3V，直接电量置零 */
             /* 不需要在空闲期间一直检测，而是在工作前一刻检测就行 */
-            if(Bat_Voltage_mV_Static < Voltage_V_To_mV(3.300))
+            if(bat_volt < Voltage_V_To_mV(3.300))
                 BAT_Level = 0;
             if(BAT_Level <= 0)
             {
@@ -411,21 +417,20 @@ void Heat_Function(void)
             if(ADC1 == 1 || ADC2 == 1)      // 开路检测,有负载的话会拉低IO
             {
                 Goto_Open_Set();
-                return;
+                return; 
             }
             PIN_ADC1_SET_ADC();
             PIN_ADC2_SET_ADC();     // 返回ADC设置
-
 #endif
 
             bsp_delay_100us(1);
             FlagSmoke = Reset_Value_Short;				//LVR复位标志位
             PWM1_HEAT_ON();         // 开启PWM输出
             PWM2_HEAT_ON();
-            ADC_Sample(ADC1_CHANNEL, 0);   // 利用转换来延时
-            buff1 = ADC_Sample(ADC1_CHANNEL,0);
-            ADC_Sample(ADC2_CHANNEL, 0);   // 利用转换来延时
-            buff2 = ADC_Sample(ADC2_CHANNEL,0);
+            ADC_Sample(ADC1_CH_P2_1, 0);   // 利用转换来延时
+            buff1 = ADC_Sample(ADC1_CH_P2_1,0);
+            ADC_Sample(ADC2_CH_P1_5, 0);   // 利用转换来延时
+            buff2 = ADC_Sample(ADC2_CH_P1_5,0);
 
 #if(LOAD_SHORT_DETECT_IO)        // 是否开启短路检测
             if(buff1 < LOW_OR_SHORT_AD_CHECK_R || buff2 < LOW_OR_SHORT_AD_CHECK_R)
@@ -433,17 +438,22 @@ void Heat_Function(void)
                 Goto_Short_Set();
                 return;
             }
+            // if(buff1 > LOW_OR_OPEN_AD_WORK || buff2 > LOW_OR_OPEN_AD_WORK)
+            // {
+            //     Goto_Open_Set();
+            //     return;
+            // }
 #endif
             PWM1_HEAT_OFF();
             PWM2_HEAT_OFF();
             FlagSmoke = Reset_Value_Normal;
 
-            Buff_mV = Bat_Voltage_mV_Static;
-            heat_pwm1_duty=PWM_Duty_Calculate(target_power_buff, Buff_mV);
+            Buff_mV = bat_volt;
+            heat_pwm1_duty=cal_out_heat_duty(Buff_mV, target_power_buff);
             heat_on_time[0] = heat_pwm1_duty/2;
             heat_on_time[1] = heat_on_time[0];
             cur_heat_on_time[0] = heat_on_time[0];
-            heat_pwm2_duty=PWM_Duty_Calculate(target_power_buff, Buff_mV);
+            heat_pwm2_duty=cal_out_heat_duty(Buff_mV, target_power_buff);
             heat_on_time[2] = heat_pwm2_duty;
             heat_on_time[3] = heat_on_time[2];
             cur_heat_on_time[1] = heat_on_time[2];
@@ -454,18 +464,18 @@ void Heat_Function(void)
         case HEAT_STEP_PWM:
         {
             target_power_buff = TARGET_TAB_[out_mode];
-
+            bg_volt_ad = ADC_Sample(ADC_CH_BG,1);
         /* 计算功率输出占空比 */
         if(pwmstep==0) // 20ms更新一次
         {
-            Buff_mV_1 = Voltage_mV_Calculate_1(Bat_Voltage_Static_AD, buff1, _Vref_mV);
-            Buff_mV_2 = Voltage_mV_Calculate_1(Bat_Voltage_Static_AD, buff2, _Vref_mV);
+            Buff_mV_1 = cal_out_vout(buff1, bg_volt_ad);
+            Buff_mV_2 = cal_out_vout(buff2, bg_volt_ad);
 
         }
         else if(pwmstep==2)
         {
-            heat_pwm1_duty = PWM_Duty_Calculate(target_power_buff, Buff_mV_1);
-            heat_pwm2_duty = PWM_Duty_Calculate(target_power_buff, Buff_mV_2);
+            heat_pwm1_duty = cal_out_heat_duty(Buff_mV_1, target_power_buff);
+            heat_pwm2_duty = cal_out_heat_duty(Buff_mV_2, target_power_buff);
         }
         else
         {
@@ -473,22 +483,13 @@ void Heat_Function(void)
         }
 
         /* 检测吸烟是否超时 */
-        if(Smoke_Time >= 1000)
+        if(smoke_time >= 1000)
         {
-            Smoke_Time = 0;
+            smoke_time = 0;
             F_HEAT_ON = 0;
             HeatStep = HEAT_STEP_OFF;
             PWM_ALL_Off();
             UI_Index_Set(UI_SMOKE_TIME_OUT, WorkTime_10mS_Cnt_SET_S(2));
-        }
-
-        /* 检测电池是否过低 */
-        if(BAT_Level<=0)
-        {
-            F_HEAT_ON=0;
-            HeatStep=HEAT_STEP_OFF;
-            UI_Index_Set(UI_LOW_BAT_ALARM,WorkTime_10mS_Cnt_SET_S(2));
-            PWM_ALL_Off();
         }
     }
     break;
@@ -515,10 +516,10 @@ uint16_t adbuff2;
 	{
 		if(F_PWM_ACT_1)
 		{
-			adbuff1=ADC_Sample(ADC1_CHANNEL, 0);
+			adbuff1=ADC_Sample(ADC1_CH_P2_1, 0);
 			if(adbuff1<LOW_OR_SHORT_AD_WORK)
 			{
-				adbuff1=ADC_Sample(ADC1_CHANNEL, 0);
+				adbuff1=ADC_Sample(ADC1_CH_P2_1, 0);
 				if(adbuff1<LOW_OR_SHORT_AD_WORK)
 				{
 					Goto_Short_Set();
@@ -530,7 +531,7 @@ uint16_t adbuff2;
 				if(F_PWM_ACT_GET_AD==1)
 				{
 					F_PWM_ACT_GET_AD=0;
-                    buff1 = ADC_Sample(ADC1_CHANNEL,0);
+                    buff1 = ADC_Sample(ADC1_CH_P2_1,0);
 				}
 			}
 		}
@@ -540,7 +541,7 @@ uint16_t adbuff2;
     {
         if(F_PWM_ACT_2)
         {
-            adbuff2=ADC_Sample(ADC2_CHANNEL, 0);
+            adbuff2=ADC_Sample(ADC2_CH_P1_5, 0);
             if(adbuff2<LOW_OR_SHORT_AD_WORK)
             {
                 Goto_Short_Set();
@@ -552,8 +553,54 @@ uint16_t adbuff2;
             if(F_PWM_ACT_GET_AD==1)
             {
                 F_PWM_ACT_GET_AD=0;
-                buff2 = ADC_Sample(ADC2_CHANNEL,0);
+                buff2 = ADC_Sample(ADC2_CH_P1_5,0);
             }
         }
     }
 }
+
+
+
+/**
+ * @brief 检测工作中电池是否过低
+ * @param   None
+ * @retval  None
+ * @note   电池电压低于2.95V时，认为电池过低
+ * @warning 
+ */
+void lowbat_check(void)
+{
+    uint16_t temp;
+    static uint8_t bat_low_cnt = 0;
+    static uint8_t bat_low_filter_cnt = 0;
+    static uint16_t low_sum_bat_adc = 0;
+
+    if(HeatStep == HEAT_STEP_PWM && F_LOADSHORT == 0 && smoke_time < 1000)
+    {
+        temp = ADC_Sample(ADC_CH_BG,1);
+        low_sum_bat_adc += temp;
+        bat_low_cnt++;
+        if(bat_low_cnt >= 8)
+        {
+            bat_low_cnt = 0;
+            low_sum_bat_adc >>= 3;
+            temp = cal_out_bat_volt(low_sum_bat_adc);   // 电池电压值
+            // temp = 2945;
+            low_sum_bat_adc = 0;
+
+            if(temp < 2950)
+            {
+                bat_low_filter_cnt++;
+                if(bat_low_filter_cnt >= 5)
+                {
+                    BAT_Level = 0;
+                    F_HEAT_ON = 0;
+                    PWM_ALL_Off();
+                    HeatStep = HEAT_STEP_OFF;
+                    UI_Index_Set(UI_LOW_BAT_ALARM,WorkTime_10mS_Cnt_SET_S(2));
+                }
+            }
+        }
+    }
+}
+

@@ -1,0 +1,11 @@
+extern ??? Dis_Bat_Level(unsigned char);
+extern unsigned char Dis_Device_On(void);
+extern unsigned char Dis_Device_Off(void);
+extern ??? Dis_PowerUp(void);
+extern ??? Dis_Switch_On(void);
+extern ??? Dis_Smoke(void);
+extern unsigned char Dis_Smoke_Stop(void);
+extern unsigned char Dis_Smoke_TimeOut(void);
+extern ??? Dis_ChargerIn(void);
+extern ??? UI_Index_Set(enum , unsigned int);
+extern ??? lcd_mcg(void);

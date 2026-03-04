@@ -13,7 +13,7 @@ uint8_t Dis_Charge_Step;		// 充电状态步骤
  * @note   充电头检测函数，用于检测充电头是否插入
  * @warning  None
  */
-void Charge_In_Detect(void)
+void charge_in_detect(void)
 {
     static uint8_t cnt;
     if(USB_CON == 1)
@@ -37,15 +37,13 @@ void Charge_In_Detect(void)
  * @note   充电功能函数，用于检测充电头是否插入，插入与拔出的动画显示，以及充电是否完成
  * @warning  None
  */
-void Charge_Funtion(void)
+void charge_mng(void)
 {
     uint8_t i;
     static uint16_t fullcnt = 0;            // 充电检测完成计数
     static uint16_t full_dis_cnt = 0;       // 充电显示完成计数，递减，到0时，充电完成
 
-    Charge_In_Detect();
-
-    if(ui_index == UI_POWER_UP) return;      // 上电时执行显示动画期间，不执行充电功能
+    charge_in_detect();
 
 	/* 充电头插入与拔出后显示操作 */
     if(F_CHARGE_IN)
@@ -53,8 +51,6 @@ void Charge_Funtion(void)
         if(F_CHARGE_IN_ACT == 0)				// 刚插入后操作
         {
             F_CHARGE_IN_ACT = 1;
-
-            if(ui_index == UI_POWER_UP) return;      // 上电时执行显示动画期间，不显示充电
 
             UI_Index_Set(UI_CHARGER_IN,WorkTime_10mS_Cnt_SET_S(3));      // 上电时执行显示动画后，执行充电动画
             F_BAT_UPDATE_OFF = 1;
@@ -70,7 +66,7 @@ void Charge_Funtion(void)
 			F_CHARGE_BREATH = 0;
             if(F_DEVICE_ON_OFF == DEVICE_ON)
 			{
-				UI_Index_Set(UI_MAIN, WorkTime_10mS_Cnt_SET_S(1));
+				UI_Index_Set(UI_CHARGER_OUT, WorkTime_10mS_Cnt_SET_S(1));
 			}
             else
 			{
@@ -86,7 +82,7 @@ void Charge_Funtion(void)
 	{
 		i=0;
 
-		if((CHARGE_STATUS==1)&&(Bat_Voltage_mV_Static>Voltage_V_To_mV(4.150)))       // 检测到充电完成且电池电压大于4.130V
+		if(bat_volt>=Voltage_V_To_mV(4.140))       // 检测到充电完成且电池电压大于4.140V
 		{
 			i=1;
 		}
@@ -122,7 +118,7 @@ void Charge_Funtion(void)
 			full_dis_cnt=FULL_MAX_T;
 			if(BAT_Level==BAT_Level_MAX)                // 再检测电量是否充满
 			{
-				full_dis_cnt=FULL_DIS_T;//10300;        // 10.3s
+				full_dis_cnt=FULL_DIS_T;//10300;        // 3.3s
 				Dis_Charge_Step=2;//3;
 			}
 		}
@@ -136,7 +132,7 @@ void Charge_Funtion(void)
 		}
 		else if(Dis_Charge_Step==2)
 		{
-			if(full_dis_cnt)full_dis_cnt--;         // 10.3s倒计时
+			if(full_dis_cnt)full_dis_cnt--;         // 3.3s倒计时
 			if(full_dis_cnt==0)
 			{
 				Dis_Charge_Step=3;                  // 充电完成

@@ -1,0 +1,2691 @@
+
+# 1 "E:\LT\Learn_project\TM56F8152\VS-325\led_drv.c"
+
+# 15 "E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h"
+volatile unsigned char INDF @ 0x000;
+
+
+volatile unsigned char TM0 @ 0x001;
+
+
+volatile unsigned char PCL @ 0x002;
+
+
+volatile unsigned char STATUS @ 0x003;
+
+volatile bit IRP @ ((unsigned)&STATUS*8)+7;
+volatile bit RP1 @ ((unsigned)&STATUS*8)+6;
+volatile bit RP0 @ ((unsigned)&STATUS*8)+5;
+volatile bit TO @ ((unsigned)&STATUS*8)+4;
+volatile bit PD @ ((unsigned)&STATUS*8)+3;
+volatile bit Z @ ((unsigned)&STATUS*8)+2;
+volatile bit DC @ ((unsigned)&STATUS*8)+1;
+volatile bit C @ ((unsigned)&STATUS*8)+0;
+
+
+volatile union {
+struct {
+unsigned C :1;
+unsigned DC :1;
+unsigned Z :1;
+unsigned PD :1;
+unsigned TO :1;
+unsigned RP : 2;
+unsigned IRP : 1;
+};
+struct {
+unsigned : 5;
+unsigned RP0 : 1;
+unsigned RP1 : 1;
+};
+} STATUSbits @ 0x003;
+
+volatile unsigned char FSR @ 0x004;
+
+
+volatile unsigned char PAD @ 0x005;
+
+volatile bit PAD7 @ ((unsigned)&PAD*8)+7;
+volatile bit PAD6 @ ((unsigned)&PAD*8)+6;
+volatile bit PAD5 @ ((unsigned)&PAD*8)+5;
+volatile bit PAD4 @ ((unsigned)&PAD*8)+4;
+volatile bit PAD3 @ ((unsigned)&PAD*8)+3;
+volatile bit PAD2 @ ((unsigned)&PAD*8)+2;
+volatile bit PAD1 @ ((unsigned)&PAD*8)+1;
+volatile bit PAD0 @ ((unsigned)&PAD*8)+0;
+
+volatile bit PA7 @ ((unsigned)&PAD*8)+7;
+volatile bit PA6 @ ((unsigned)&PAD*8)+6;
+volatile bit PA5 @ ((unsigned)&PAD*8)+5;
+volatile bit PA4 @ ((unsigned)&PAD*8)+4;
+volatile bit PA3 @ ((unsigned)&PAD*8)+3;
+volatile bit PA2 @ ((unsigned)&PAD*8)+2;
+volatile bit PA1 @ ((unsigned)&PAD*8)+1;
+volatile bit PA0 @ ((unsigned)&PAD*8)+0;
+
+volatile unsigned char PBD @ 0x006;
+
+volatile bit PBD7 @ ((unsigned)&PBD*8)+7;
+volatile bit PBD6 @ ((unsigned)&PBD*8)+6;
+volatile bit PBD5 @ ((unsigned)&PBD*8)+5;
+volatile bit PBD4 @ ((unsigned)&PBD*8)+4;
+volatile bit PBD3 @ ((unsigned)&PBD*8)+3;
+volatile bit PBD2 @ ((unsigned)&PBD*8)+2;
+volatile bit PBD1 @ ((unsigned)&PBD*8)+1;
+volatile bit PBD0 @ ((unsigned)&PBD*8)+0;
+
+volatile bit PB7 @ ((unsigned)&PBD*8)+7;
+volatile bit PB6 @ ((unsigned)&PBD*8)+6;
+volatile bit PB5 @ ((unsigned)&PBD*8)+5;
+volatile bit PB4 @ ((unsigned)&PBD*8)+4;
+volatile bit PB3 @ ((unsigned)&PBD*8)+3;
+volatile bit PB2 @ ((unsigned)&PBD*8)+2;
+volatile bit PB1 @ ((unsigned)&PBD*8)+1;
+volatile bit PB0 @ ((unsigned)&PBD*8)+0;
+
+volatile unsigned char PDD @ 0x007;
+
+volatile bit PDD1 @ ((unsigned)&PDD*8)+1;
+volatile bit PDD0 @ ((unsigned)&PDD*8)+0;
+
+volatile bit PD1 @ ((unsigned)&PDD*8)+1;
+volatile bit PD0 @ ((unsigned)&PDD*8)+0;
+
+volatile unsigned char PCLATH @ 0x00A;
+
+volatile bit GPR3 @ ((unsigned)&PCLATH*8)+7;
+volatile bit GPR2 @ ((unsigned)&PCLATH*8)+6;
+volatile bit GPR1 @ ((unsigned)&PCLATH*8)+5;
+volatile bit GPR0 @ ((unsigned)&PCLATH*8)+4;
+volatile bit PCLATH3 @ ((unsigned)&PCLATH*8)+3;
+volatile bit PCLATH2 @ ((unsigned)&PCLATH*8)+2;
+volatile bit PCLATH1 @ ((unsigned)&PCLATH*8)+1;
+volatile bit PCLATH0 @ ((unsigned)&PCLATH*8)+0;
+
+
+volatile union {
+struct {
+unsigned PCLATH :4;
+unsigned GPR :4;
+};
+struct {
+unsigned PCLATH0 :1;
+unsigned PCLATH1 :1;
+unsigned PCLATH2 :1;
+unsigned PCLATH3 :1;
+unsigned GPR0 :1;
+unsigned GPR1 :1;
+unsigned GPR2 :1;
+unsigned GPR3 :1;
+};
+} PCLATHbits @ 0x00A;
+
+volatile unsigned char INTIE @ 0x00B;
+
+volatile bit ADCIE @ ((unsigned)&INTIE*8)+7;
+volatile bit T2IE @ ((unsigned)&INTIE*8)+6;
+volatile bit TM1IE @ ((unsigned)&INTIE*8)+5;
+volatile bit TM0IE @ ((unsigned)&INTIE*8)+4;
+volatile bit WKTIE @ ((unsigned)&INTIE*8)+3;
+volatile bit INT2IE @ ((unsigned)&INTIE*8)+2;
+volatile bit INT1IE @ ((unsigned)&INTIE*8)+1;
+volatile bit INT0IE @ ((unsigned)&INTIE*8)+0;
+
+
+volatile union {
+struct {
+unsigned INT0IE :1;
+unsigned INT1IE :1;
+unsigned INT2IE :1;
+unsigned WKTIE :1;
+unsigned TM0IE :1;
+unsigned TM1IE :1;
+unsigned T2IE :1;
+unsigned ADCIE :1;
+};
+} INTIEbits @ 0x00B;
+
+volatile unsigned char INTIF @ 0x00C;
+
+volatile bit ADCIF @ ((unsigned)&INTIF*8)+7;
+volatile bit T2IF @ ((unsigned)&INTIF*8)+6;
+volatile bit TM1IF @ ((unsigned)&INTIF*8)+5;
+volatile bit TM0IF @ ((unsigned)&INTIF*8)+4;
+volatile bit WKTIF @ ((unsigned)&INTIF*8)+3;
+volatile bit INT2IF @ ((unsigned)&INTIF*8)+2;
+volatile bit INT1IF @ ((unsigned)&INTIF*8)+1;
+volatile bit INT0IF @ ((unsigned)&INTIF*8)+0;
+
+
+volatile union {
+struct {
+unsigned INT0IF :1;
+unsigned INT1IF :1;
+unsigned INT2IF :1;
+unsigned WKTIF :1;
+unsigned TM0IF :1;
+unsigned TM1IF :1;
+unsigned T2IF :1;
+unsigned ADCIF :1;
+};
+} INTIFbits @ 0x00C;
+
+volatile unsigned char INTIE1 @ 0x00D;
+
+volatile bit CMPIE @ ((unsigned)&INTIE1*8)+4;
+volatile bit TKIE @ ((unsigned)&INTIE1*8)+2;
+volatile bit PWMIE @ ((unsigned)&INTIE1*8)+1;
+volatile bit LVDIE @ ((unsigned)&INTIE1*8)+0;
+
+
+volatile union {
+struct {
+unsigned LVDIE :1;
+unsigned PWMIE :1;
+unsigned TKIE :1;
+unsigned :1;
+unsigned CMPIE :1;
+unsigned :3;
+};
+} INTIE1bits @ 0x00D;
+
+volatile unsigned char INTIF1 @ 0x00E;
+
+volatile bit CMPIF @ ((unsigned)&INTIF1*8)+4;
+volatile bit TKIF @ ((unsigned)&INTIF1*8)+2;
+volatile bit PWMIF @ ((unsigned)&INTIF1*8)+1;
+volatile bit LVDIF @ ((unsigned)&INTIF1*8)+0;
+
+
+volatile union {
+struct {
+unsigned LVDIF :1;
+unsigned PWMIF :1;
+unsigned TKIF :1;
+unsigned :1;
+unsigned CMPIF :1;
+unsigned :3;
+};
+} INTIF1bits @ 0x00E;
+
+volatile unsigned char CLKCTL @ 0x00F;
+
+volatile bit SCKTYPE @ ((unsigned)&CLKCTL*8)+7;
+volatile bit FCKTYPE @ ((unsigned)&CLKCTL*8)+6;
+volatile bit SLOWSTP @ ((unsigned)&CLKCTL*8)+4;
+volatile bit FASTSTP @ ((unsigned)&CLKCTL*8)+3;
+volatile bit CPUCKS @ ((unsigned)&CLKCTL*8)+2;
+volatile bit CPUPSC1 @ ((unsigned)&CLKCTL*8)+1;
+volatile bit CPUPSC0 @ ((unsigned)&CLKCTL*8)+0;
+
+
+volatile union {
+struct {
+unsigned CPUPSC :2;
+unsigned CPUCKS :1;
+unsigned FASTSTP :1;
+unsigned SLOWSTP :1;
+unsigned :1;
+unsigned FCKTYPE :1;
+unsigned SCKTYPE :1;
+};
+struct {
+unsigned CPUPSC0 :1;
+unsigned CPUPSC1 :1;
+};
+} CLKCTLbits @ 0x00F;
+
+volatile unsigned char TM0RLD @ 0x010;
+
+
+volatile unsigned char TM0CTL @ 0x011;
+
+volatile bit TM0STP @ ((unsigned)&TM0CTL*8)+6;
+volatile bit TM0EDG @ ((unsigned)&TM0CTL*8)+5;
+volatile bit TM0CKS @ ((unsigned)&TM0CTL*8)+4;
+volatile bit TM0PSC3 @ ((unsigned)&TM0CTL*8)+3;
+volatile bit TM0PSC2 @ ((unsigned)&TM0CTL*8)+2;
+volatile bit TM0PSC1 @ ((unsigned)&TM0CTL*8)+1;
+volatile bit TM0PSC0 @ ((unsigned)&TM0CTL*8)+0;
+
+
+volatile union {
+struct {
+unsigned TM0PSC :4;
+unsigned TM0CKS :1;
+unsigned TM0EDG :1;
+unsigned TM0STP :1;
+unsigned :1;
+};
+struct {
+unsigned TM0PSC0 :1;
+unsigned TM0PSC1 :1;
+unsigned TM0PSC2 :1;
+unsigned TM0PSC3 :1;
+};
+} TM0CTLbits @ 0x011;
+
+volatile unsigned char TM1 @ 0x012;
+
+
+volatile unsigned char TM1RLD @ 0x013;
+
+
+volatile unsigned char TM1CTL @ 0x014;
+
+volatile bit TM1STP @ ((unsigned)&TM1CTL*8)+6;
+volatile bit TM1PSC3 @ ((unsigned)&TM1CTL*8)+3;
+volatile bit TM1PSC2 @ ((unsigned)&TM1CTL*8)+2;
+volatile bit TM1PSC1 @ ((unsigned)&TM1CTL*8)+1;
+volatile bit TM1PSC0 @ ((unsigned)&TM1CTL*8)+0;
+
+
+volatile union {
+struct {
+unsigned TM1PSC :4;
+unsigned :2;
+unsigned TM1STP :1;
+unsigned :1;
+};
+struct {
+unsigned TM1PSC0 :1;
+unsigned TM1PSC1 :1;
+unsigned TM1PSC2 :1;
+unsigned TM1PSC3 :1;
+};
+} TM1CTLbits @ 0x014;
+
+volatile unsigned char T2CTL @ 0x015;
+
+volatile bit T2CLR @ ((unsigned)&T2CTL*8)+4;
+volatile bit T2CKS1 @ ((unsigned)&T2CTL*8)+3;
+volatile bit T2CKS0 @ ((unsigned)&T2CTL*8)+2;
+volatile bit T2PSC1 @ ((unsigned)&T2CTL*8)+1;
+volatile bit T2PSC0 @ ((unsigned)&T2CTL*8)+0;
+
+
+volatile union {
+struct {
+unsigned T2PSC :2;
+unsigned T2CKS :2;
+unsigned T2CLR :1;
+unsigned :3;
+};
+struct {
+unsigned T2PSC0 :1;
+unsigned T2PSC1 :1;
+unsigned T2CKS0 :1;
+unsigned T2CKS1 :1;
+};
+} T2CTLbits @ 0x015;
+
+volatile unsigned char LVCTL @ 0x016;
+
+volatile bit LVDF @ ((unsigned)&LVCTL*8)+7;
+volatile bit LVDHYS @ ((unsigned)&LVCTL*8)+6;
+volatile bit LVRSAV @ ((unsigned)&LVCTL*8)+5;
+volatile bit LVDSAV @ ((unsigned)&LVCTL*8)+4;
+volatile bit LVDS3 @ ((unsigned)&LVCTL*8)+3;
+volatile bit LVDS2 @ ((unsigned)&LVCTL*8)+2;
+volatile bit LVDS1 @ ((unsigned)&LVCTL*8)+1;
+volatile bit LVDS0 @ ((unsigned)&LVCTL*8)+0;
+
+
+volatile union {
+struct {
+unsigned LVDS :4;
+unsigned LVDSAV :1;
+unsigned LVRSAV :1;
+unsigned LVDHYS :1;
+unsigned LVDF :1;
+};
+struct {
+unsigned LVDS0 :1;
+unsigned LVDS1 :1;
+unsigned LVDS2 :1;
+unsigned LVDS3 :1;
+};
+} LVCTLbits @ 0x016;
+
+volatile unsigned char ADCDH @ 0x017;
+
+
+volatile unsigned char ADCTL @ 0x018;
+
+volatile bit ADCDL3 @ ((unsigned)&ADCTL*8)+7;
+volatile bit ADCDL2 @ ((unsigned)&ADCTL*8)+6;
+volatile bit ADCDL1 @ ((unsigned)&ADCTL*8)+5;
+volatile bit ADCDL0 @ ((unsigned)&ADCTL*8)+4;
+volatile bit ADST @ ((unsigned)&ADCTL*8)+3;
+volatile bit ADCKS2 @ ((unsigned)&ADCTL*8)+2;
+volatile bit ADCKS1 @ ((unsigned)&ADCTL*8)+1;
+volatile bit ADCKS0 @ ((unsigned)&ADCTL*8)+0;
+
+
+volatile union {
+struct {
+unsigned ADCKS :3;
+unsigned ADST :1;
+unsigned ADCDL :4;
+};
+struct {
+unsigned ADCKS0 :1;
+unsigned ADCKS1 :1;
+unsigned ADCKS2 :1;
+unsigned :1;
+unsigned ADCDL0 :1;
+unsigned ADCDL1 :1;
+unsigned ADCDL2 :1;
+unsigned ADCDL3 :1;
+};
+} ADCTLbits @ 0x018;
+
+volatile unsigned char ADCTL2 @ 0x019;
+
+volatile bit ADVREFS1 @ ((unsigned)&ADCTL2*8)+7;
+volatile bit ADVREFS0 @ ((unsigned)&ADCTL2*8)+6;
+volatile bit ADCHS4 @ ((unsigned)&ADCTL2*8)+4;
+volatile bit ADCHS3 @ ((unsigned)&ADCTL2*8)+3;
+volatile bit ADCHS2 @ ((unsigned)&ADCTL2*8)+2;
+volatile bit ADCHS1 @ ((unsigned)&ADCTL2*8)+1;
+volatile bit ADCHS0 @ ((unsigned)&ADCTL2*8)+0;
+
+
+volatile union {
+struct {
+unsigned ADCHS :5;
+unsigned :1;
+unsigned ADVREFS :2;
+};
+struct {
+unsigned ADCHS0 :1;
+unsigned ADCHS1 :1;
+unsigned ADCHS2 :1;
+unsigned ADCHS3 :1;
+unsigned ADCHS4 :1;
+unsigned :1;
+unsigned ADVREFS0 :1;
+unsigned ADVREFS1 :1;
+};
+} ADCTL2bits @ 0x019;
+
+volatile unsigned char TKDL @ 0x01A;
+
+
+volatile unsigned char TKDH @ 0x01B;
+
+volatile bit TKDH3 @ ((unsigned)&TKDH*8)+3;
+volatile bit TKDH2 @ ((unsigned)&TKDH*8)+2;
+volatile bit TKDH1 @ ((unsigned)&TKDH*8)+1;
+volatile bit TKDH0 @ ((unsigned)&TKDH*8)+0;
+
+
+volatile union {
+struct {
+unsigned TKDH :4;
+unsigned :4;
+};
+struct {
+unsigned TKDH0 :1;
+unsigned TKDH1 :1;
+unsigned TKDH2 :1;
+unsigned TKDH3 :1;
+};
+} TKDHbits @ 0x01B;
+
+volatile unsigned char TKCTL @ 0x01E;
+
+volatile bit TKFJMP @ ((unsigned)&TKCTL*8)+7;
+volatile bit JMPVAL2 @ ((unsigned)&TKCTL*8)+6;
+volatile bit JMPVAL1 @ ((unsigned)&TKCTL*8)+5;
+volatile bit JMPVAL0 @ ((unsigned)&TKCTL*8)+4;
+volatile bit CTKREFC2 @ ((unsigned)&TKCTL*8)+2;
+volatile bit CTKREFC1 @ ((unsigned)&TKCTL*8)+1;
+volatile bit CTKREFC0 @ ((unsigned)&TKCTL*8)+0;
+
+
+volatile union {
+struct {
+unsigned CTKREFC :3;
+unsigned :1;
+unsigned JMPVAL :3;
+unsigned TKFJMP :1;
+};
+struct {
+unsigned CTKREFC0 :1;
+unsigned CTKREFC1 :1;
+unsigned CTKREFC2 :1;
+unsigned :1;
+unsigned JMPVAL0 :1;
+unsigned JMPVAL1 :1;
+unsigned JMPVAL2 :1;
+};
+} TKCTLbits @ 0x01E;
+
+volatile unsigned char TKCTL2 @ 0x01F;
+
+volatile bit CTKPD @ ((unsigned)&TKCTL2*8)+7;
+volatile bit TKSOC @ ((unsigned)&TKCTL2*8)+6;
+volatile bit TKEOC @ ((unsigned)&TKCTL2*8)+5;
+volatile bit TKCHS3 @ ((unsigned)&TKCTL2*8)+3;
+volatile bit TKCHS2 @ ((unsigned)&TKCTL2*8)+2;
+volatile bit TKCHS1 @ ((unsigned)&TKCTL2*8)+1;
+volatile bit TKCHS0 @ ((unsigned)&TKCTL2*8)+0;
+
+
+volatile union {
+struct {
+unsigned TKCHS :4;
+unsigned :1;
+unsigned TKEOC :1;
+unsigned TKSOC :1;
+unsigned CTKPD :1;
+};
+struct {
+unsigned TKCHS0 :1;
+unsigned TKCHS1 :1;
+unsigned TKCHS2 :1;
+unsigned TKCHS3 :1;
+};
+} TKCTL2bits @ 0x01F;
+
+volatile unsigned char OPTION @ 0x081;
+
+volatile bit HWAUTO @ ((unsigned)&OPTION*8)+7;
+volatile bit INT0EDG @ ((unsigned)&OPTION*8)+6;
+volatile bit INT1EDG @ ((unsigned)&OPTION*8)+5;
+volatile bit WDTPSC1 @ ((unsigned)&OPTION*8)+3;
+volatile bit WDTPSC0 @ ((unsigned)&OPTION*8)+2;
+volatile bit WKTPSC1 @ ((unsigned)&OPTION*8)+1;
+volatile bit WKTPSC0 @ ((unsigned)&OPTION*8)+0;
+
+
+volatile union {
+struct {
+unsigned WKTPSC :2;
+unsigned WDTPSC :2;
+unsigned :1;
+unsigned INT1EDG :1;
+unsigned INT0EDG :1;
+unsigned HWAUTO :1;
+};
+struct {
+unsigned WKTPSC0 :1;
+unsigned WKTPSC1 :1;
+unsigned WDTPSC0 :1;
+unsigned WDTPSC1 :1;
+};
+} OPTIONbits @ 0x081;
+
+volatile unsigned char PAMOD10 @ 0x085;
+
+volatile bit PA1MOD3 @ ((unsigned)&PAMOD10*8)+7;
+volatile bit PA1MOD2 @ ((unsigned)&PAMOD10*8)+6;
+volatile bit PA1MOD1 @ ((unsigned)&PAMOD10*8)+5;
+volatile bit PA1MOD0 @ ((unsigned)&PAMOD10*8)+4;
+volatile bit PA0MOD3 @ ((unsigned)&PAMOD10*8)+3;
+volatile bit PA0MOD2 @ ((unsigned)&PAMOD10*8)+2;
+volatile bit PA0MOD1 @ ((unsigned)&PAMOD10*8)+1;
+volatile bit PA0MOD0 @ ((unsigned)&PAMOD10*8)+0;
+
+
+volatile union {
+struct {
+unsigned PA0MOD :4;
+unsigned PA1MOD :4;
+};
+struct {
+unsigned PA0MOD0 :1;
+unsigned PA0MOD1 :1;
+unsigned PA0MOD2 :1;
+unsigned PA0MOD3 :1;
+unsigned PA1MOD0 :1;
+unsigned PA1MOD1 :1;
+unsigned PA1MOD2 :1;
+unsigned PA1MOD3 :1;
+};
+} PAMOD10bits @ 0x085;
+
+volatile unsigned char PAMOD32 @ 0x086;
+
+volatile bit PA3MOD3 @ ((unsigned)&PAMOD32*8)+7;
+volatile bit PA3MOD2 @ ((unsigned)&PAMOD32*8)+6;
+volatile bit PA3MOD1 @ ((unsigned)&PAMOD32*8)+5;
+volatile bit PA3MOD0 @ ((unsigned)&PAMOD32*8)+4;
+volatile bit PA2MOD3 @ ((unsigned)&PAMOD32*8)+3;
+volatile bit PA2MOD2 @ ((unsigned)&PAMOD32*8)+2;
+volatile bit PA2MOD1 @ ((unsigned)&PAMOD32*8)+1;
+volatile bit PA2MOD0 @ ((unsigned)&PAMOD32*8)+0;
+
+
+volatile union {
+struct {
+unsigned PA2MOD :4;
+unsigned PA3MOD :4;
+};
+struct {
+unsigned PA2MOD0 :1;
+unsigned PA2MOD1 :1;
+unsigned PA2MOD2 :1;
+unsigned PA2MOD3 :1;
+unsigned PA3MOD0 :1;
+unsigned PA3MOD1 :1;
+unsigned PA3MOD2 :1;
+unsigned PA3MOD3 :1;
+};
+} PAMOD32bits @ 0x086;
+
+volatile unsigned char PAMOD54 @ 0x087;
+
+volatile bit PA5MOD3 @ ((unsigned)&PAMOD54*8)+7;
+volatile bit PA5MOD2 @ ((unsigned)&PAMOD54*8)+6;
+volatile bit PA5MOD1 @ ((unsigned)&PAMOD54*8)+5;
+volatile bit PA5MOD0 @ ((unsigned)&PAMOD54*8)+4;
+volatile bit PA4MOD3 @ ((unsigned)&PAMOD54*8)+3;
+volatile bit PA4MOD2 @ ((unsigned)&PAMOD54*8)+2;
+volatile bit PA4MOD1 @ ((unsigned)&PAMOD54*8)+1;
+volatile bit PA4MOD0 @ ((unsigned)&PAMOD54*8)+0;
+
+
+volatile union {
+struct {
+unsigned PA4MOD :4;
+unsigned PA5MOD :4;
+};
+struct {
+unsigned PA4MOD0 :1;
+unsigned PA4MOD1 :1;
+unsigned PA4MOD2 :1;
+unsigned PA4MOD3 :1;
+unsigned PA5MOD0 :1;
+unsigned PA5MOD1 :1;
+unsigned PA5MOD2 :1;
+unsigned PA5MOD3 :1;
+};
+} PAMOD54bits @ 0x087;
+
+volatile unsigned char PAMOD76 @ 0x088;
+
+volatile bit PA7MOD3 @ ((unsigned)&PAMOD76*8)+7;
+volatile bit PA7MOD2 @ ((unsigned)&PAMOD76*8)+6;
+volatile bit PA7MOD1 @ ((unsigned)&PAMOD76*8)+5;
+volatile bit PA7MOD0 @ ((unsigned)&PAMOD76*8)+4;
+volatile bit PA6MOD3 @ ((unsigned)&PAMOD76*8)+3;
+volatile bit PA6MOD2 @ ((unsigned)&PAMOD76*8)+2;
+volatile bit PA6MOD1 @ ((unsigned)&PAMOD76*8)+1;
+volatile bit PA6MOD0 @ ((unsigned)&PAMOD76*8)+0;
+
+
+volatile union {
+struct {
+unsigned PA6MOD :4;
+unsigned PA7MOD :4;
+};
+struct {
+unsigned PA6MOD0 :1;
+unsigned PA6MOD1 :1;
+unsigned PA6MOD2 :1;
+unsigned PA6MOD3 :1;
+unsigned PA7MOD0 :1;
+unsigned PA7MOD1 :1;
+unsigned PA7MOD2 :1;
+unsigned PA7MOD3 :1;
+};
+} PAMOD76bits @ 0x088;
+
+volatile unsigned char PWMCTL @ 0x089;
+
+volatile bit PWMEN @ ((unsigned)&PWMCTL*8)+7;
+volatile bit PWM0OM1 @ ((unsigned)&PWMCTL*8)+5;
+volatile bit PWM0OM0 @ ((unsigned)&PWMCTL*8)+4;
+volatile bit PWM0DZ3 @ ((unsigned)&PWMCTL*8)+3;
+volatile bit PWM0DZ2 @ ((unsigned)&PWMCTL*8)+2;
+volatile bit PWM0DZ1 @ ((unsigned)&PWMCTL*8)+1;
+volatile bit PWM0DZ0 @ ((unsigned)&PWMCTL*8)+0;
+
+
+volatile union {
+struct {
+unsigned PWM0DZ :4;
+unsigned PWM0OM :2;
+unsigned :1;
+unsigned PWMEN :1;
+};
+struct {
+unsigned PWM0DZ0 :1;
+unsigned PWM0DZ1 :1;
+unsigned PWM0DZ2 :1;
+unsigned PWM0DZ3 :1;
+unsigned PWM0OM0 :1;
+unsigned PWM0OM1 :1;
+};
+} PWMCTLbits @ 0x089;
+
+volatile unsigned char PBMOD10 @ 0x08C;
+
+volatile bit PB1MOD3 @ ((unsigned)&PBMOD10*8)+7;
+volatile bit PB1MOD2 @ ((unsigned)&PBMOD10*8)+6;
+volatile bit PB1MOD1 @ ((unsigned)&PBMOD10*8)+5;
+volatile bit PB1MOD0 @ ((unsigned)&PBMOD10*8)+4;
+volatile bit PB0MOD3 @ ((unsigned)&PBMOD10*8)+3;
+volatile bit PB0MOD2 @ ((unsigned)&PBMOD10*8)+2;
+volatile bit PB0MOD1 @ ((unsigned)&PBMOD10*8)+1;
+volatile bit PB0MOD0 @ ((unsigned)&PBMOD10*8)+0;
+
+
+volatile union {
+struct {
+unsigned PB0MOD :4;
+unsigned PB1MOD :4;
+};
+struct {
+unsigned PB0MOD0 :1;
+unsigned PB0MOD1 :1;
+unsigned PB0MOD2 :1;
+unsigned PB0MOD3 :1;
+unsigned PB1MOD0 :1;
+unsigned PB1MOD1 :1;
+unsigned PB1MOD2 :1;
+unsigned PB1MOD3 :1;
+};
+} PBMOD10bits @ 0x08C;
+
+volatile unsigned char PBMOD32 @ 0x08D;
+
+volatile bit PB3MOD3 @ ((unsigned)&PBMOD32*8)+7;
+volatile bit PB3MOD2 @ ((unsigned)&PBMOD32*8)+6;
+volatile bit PB3MOD1 @ ((unsigned)&PBMOD32*8)+5;
+volatile bit PB3MOD0 @ ((unsigned)&PBMOD32*8)+4;
+volatile bit PB2MOD3 @ ((unsigned)&PBMOD32*8)+3;
+volatile bit PB2MOD2 @ ((unsigned)&PBMOD32*8)+2;
+volatile bit PB2MOD1 @ ((unsigned)&PBMOD32*8)+1;
+volatile bit PB2MOD0 @ ((unsigned)&PBMOD32*8)+0;
+
+
+volatile union {
+struct {
+unsigned PB2MOD :4;
+unsigned PB3MOD :4;
+};
+struct {
+unsigned PB2MOD0 :1;
+unsigned PB2MOD1 :1;
+unsigned PB2MOD2 :1;
+unsigned PB2MOD3 :1;
+unsigned PB3MOD0 :1;
+unsigned PB3MOD1 :1;
+unsigned PB3MOD2 :1;
+unsigned PB3MOD3 :1;
+};
+} PBMOD32bits @ 0x08D;
+
+volatile unsigned char PBMOD54 @ 0x08E;
+
+volatile bit PB5MOD3 @ ((unsigned)&PBMOD54*8)+7;
+volatile bit PB5MOD2 @ ((unsigned)&PBMOD54*8)+6;
+volatile bit PB5MOD1 @ ((unsigned)&PBMOD54*8)+5;
+volatile bit PB5MOD0 @ ((unsigned)&PBMOD54*8)+4;
+volatile bit PB4MOD3 @ ((unsigned)&PBMOD54*8)+3;
+volatile bit PB4MOD2 @ ((unsigned)&PBMOD54*8)+2;
+volatile bit PB4MOD1 @ ((unsigned)&PBMOD54*8)+1;
+volatile bit PB4MOD0 @ ((unsigned)&PBMOD54*8)+0;
+
+
+volatile union {
+struct {
+unsigned PB4MOD :4;
+unsigned PB5MOD :4;
+};
+struct {
+unsigned PB4MOD0 :1;
+unsigned PB4MOD1 :1;
+unsigned PB4MOD2 :1;
+unsigned PB4MOD3 :1;
+unsigned PB5MOD0 :1;
+unsigned PB5MOD1 :1;
+unsigned PB5MOD2 :1;
+unsigned PB5MOD3 :1;
+};
+} PBMOD54bits @ 0x08E;
+
+volatile unsigned char PBMOD76 @ 0x08F;
+
+volatile bit PB7MOD3 @ ((unsigned)&PBMOD76*8)+7;
+volatile bit PB7MOD2 @ ((unsigned)&PBMOD76*8)+6;
+volatile bit PB7MOD1 @ ((unsigned)&PBMOD76*8)+5;
+volatile bit PB7MOD0 @ ((unsigned)&PBMOD76*8)+4;
+volatile bit PB6MOD3 @ ((unsigned)&PBMOD76*8)+3;
+volatile bit PB6MOD2 @ ((unsigned)&PBMOD76*8)+2;
+volatile bit PB6MOD1 @ ((unsigned)&PBMOD76*8)+1;
+volatile bit PB6MOD0 @ ((unsigned)&PBMOD76*8)+0;
+
+
+volatile union {
+struct {
+unsigned PB6MOD :4;
+unsigned PB7MOD :4;
+};
+struct {
+unsigned PB6MOD0 :1;
+unsigned PB6MOD1 :1;
+unsigned PB6MOD2 :1;
+unsigned PB6MOD3 :1;
+unsigned PB7MOD0 :1;
+unsigned PB7MOD1 :1;
+unsigned PB7MOD2 :1;
+unsigned PB7MOD3 :1;
+};
+} PBMOD76bits @ 0x08F;
+
+volatile unsigned char PDMOD10 @ 0x090;
+
+volatile bit PD1MOD3 @ ((unsigned)&PDMOD10*8)+7;
+volatile bit PD1MOD2 @ ((unsigned)&PDMOD10*8)+6;
+volatile bit PD1MOD1 @ ((unsigned)&PDMOD10*8)+5;
+volatile bit PD1MOD0 @ ((unsigned)&PDMOD10*8)+4;
+volatile bit PD0MOD3 @ ((unsigned)&PDMOD10*8)+3;
+volatile bit PD0MOD2 @ ((unsigned)&PDMOD10*8)+2;
+volatile bit PD0MOD1 @ ((unsigned)&PDMOD10*8)+1;
+volatile bit PD0MOD0 @ ((unsigned)&PDMOD10*8)+0;
+
+
+volatile union {
+struct {
+unsigned PD0MOD :4;
+unsigned PD1MOD :4;
+};
+struct {
+unsigned PD0MOD0 :1;
+unsigned PD0MOD1 :1;
+unsigned PD0MOD2 :1;
+unsigned PD0MOD3 :1;
+unsigned PD1MOD0 :1;
+unsigned PD1MOD1 :1;
+unsigned PD1MOD2 :1;
+unsigned PD1MOD3 :1;
+};
+} PDMOD10bits @ 0x090;
+
+volatile unsigned char OPTION2 @ 0x091;
+
+volatile bit PWMCKS1 @ ((unsigned)&OPTION2*8)+5;
+volatile bit PWMCKS0 @ ((unsigned)&OPTION2*8)+4;
+volatile bit INT2SEL @ ((unsigned)&OPTION2*8)+2;
+volatile bit INT1SEL @ ((unsigned)&OPTION2*8)+1;
+volatile bit INT0SEL @ ((unsigned)&OPTION2*8)+0;
+
+
+volatile union {
+struct {
+unsigned INT0SEL :1;
+unsigned INT1SEL :1;
+unsigned INT2SEL :1;
+unsigned :1;
+unsigned PWMCKS :2;
+unsigned :2;
+};
+struct {
+unsigned INTx_SEL :3;
+unsigned :1;
+unsigned PWMCKS0 :1;
+unsigned PWMCKS1 :1;
+};
+} OPTION2bits @ 0x091;
+
+volatile unsigned char PWMPRDH @ 0x092;
+
+
+volatile unsigned char PWMPRDL @ 0x093;
+
+
+volatile unsigned char PWM0DH @ 0x094;
+
+
+volatile unsigned char PWM0DL @ 0x095;
+
+
+volatile unsigned char PWM1DH @ 0x096;
+
+
+volatile unsigned char PWM1DL @ 0x097;
+
+
+volatile unsigned char PWM2DH @ 0x098;
+
+
+volatile unsigned char PWM2DL @ 0x099;
+
+
+volatile unsigned char PWM3DH @ 0x09A;
+
+
+volatile unsigned char PWM3DL @ 0x09B;
+
+
+volatile unsigned char PWM4DH @ 0x09C;
+
+
+volatile unsigned char PWM4DL @ 0x09D;
+
+
+volatile unsigned char PWM5DH @ 0x09E;
+
+
+volatile unsigned char PWM5DL @ 0x09F;
+
+volatile unsigned char PINMOD @ 0x105;
+volatile bit HSINK @ ((unsigned)&PINMOD*8)+2;
+volatile bit OPOE @ ((unsigned)&PINMOD*8)+1;
+volatile bit VBGOE @ ((unsigned)&PINMOD*8)+0;
+
+
+volatile union {
+struct {
+unsigned VBGOE :1;
+unsigned OPOE :1;
+unsigned HSINK :1;
+unsigned :5;
+};
+} PINMODbits @ 0x105;
+
+
+volatile unsigned char OPCTL @ 0x108;
+
+volatile bit PDOPA @ ((unsigned)&OPCTL*8)+7;
+volatile bit SOPP1 @ ((unsigned)&OPCTL*8)+6;
+volatile bit SOPP0 @ ((unsigned)&OPCTL*8)+5;
+volatile bit SOTV @ ((unsigned)&OPCTL*8)+4;
+volatile bit SOPG1 @ ((unsigned)&OPCTL*8)+3;
+volatile bit SOPG0 @ ((unsigned)&OPCTL*8)+2;
+volatile bit SOPM1 @ ((unsigned)&OPCTL*8)+1;
+volatile bit SOPM0 @ ((unsigned)&OPCTL*8)+0;
+
+
+volatile union {
+struct {
+unsigned SOPM :2;
+unsigned SOPG :2;
+unsigned SOTV :1;
+unsigned SOPP :2;
+unsigned PDOPA :1;
+};
+struct {
+unsigned SOPM0 :1;
+unsigned SOPM1 :1;
+unsigned SOPG0 :1;
+unsigned SOPG1 :1;
+unsigned :1;
+unsigned SOPP0 :1;
+unsigned SOPP1 :1;
+};
+} OPCTLbits @ 0x108;
+
+volatile unsigned char LVRPD @ 0x109;
+
+volatile bit PORPDF @ ((unsigned)&LVRPD*8)+1;
+volatile bit LVRPDF @ ((unsigned)&LVRPD*8)+0;
+
+
+volatile union {
+struct {
+unsigned LVRPDF :1;
+unsigned PORPDF :1;
+unsigned :6;
+};
+} LVRPDbits @ 0x109;
+
+volatile unsigned char PCH @ 0x10C;
+
+volatile bit PCH3 @ ((unsigned)&PCH*8)+3;
+volatile bit PCH2 @ ((unsigned)&PCH*8)+2;
+volatile bit PCH1 @ ((unsigned)&PCH*8)+1;
+volatile bit PCH0 @ ((unsigned)&PCH*8)+0;
+
+
+volatile union {
+struct {
+unsigned PCH :4;
+unsigned :4;
+};
+struct {
+unsigned PCH0 :1;
+unsigned PCH1 :1;
+unsigned PCH2 :1;
+unsigned PCH3 :1;
+};
+} PCHbits @ 0x10C;
+
+volatile unsigned char OPTRIM @ 0x10D;
+
+
+volatile unsigned char BGTRIM @ 0x10E;
+
+
+volatile unsigned char IRCF @ 0x10F;
+
+
+volatile unsigned char CFG0B @ 0x110;
+
+
+volatile unsigned char DPL @ 0x185;
+
+
+volatile unsigned char DPH @ 0x186;
+
+
+volatile unsigned char CRCDL @ 0x187;
+
+
+volatile unsigned char CRCDH @ 0x188;
+
+
+volatile unsigned char CRCIN @ 0x189;
+
+
+volatile unsigned char TABR @ 0x18C;
+
+
+volatile unsigned char CMPCTL @ 0x18D;
+
+volatile bit PDCMP @ ((unsigned)&CMPCTL*8)+7;
+volatile bit CMPOX @ ((unsigned)&CMPCTL*8)+6;
+volatile bit CMPOE @ ((unsigned)&CMPCTL*8)+5;
+volatile bit CMPINV @ ((unsigned)&CMPCTL*8)+4;
+volatile bit CMPTRIG1 @ ((unsigned)&CMPCTL*8)+3;
+volatile bit CMPTRIG0 @ ((unsigned)&CMPCTL*8)+2;
+volatile bit CMPDBS1 @ ((unsigned)&CMPCTL*8)+1;
+volatile bit CMPDBS0 @ ((unsigned)&CMPCTL*8)+0;
+
+
+volatile union {
+struct {
+unsigned CMPDBS :2;
+unsigned CMPTRIG :2;
+unsigned CMPINV :1;
+unsigned CMPOE :1;
+unsigned CMPOX :1;
+unsigned PDCMP :1;
+};
+struct {
+unsigned CMPDBS0 :1;
+unsigned CMPDBS1 :1;
+unsigned CMPTRIG0 :1;
+unsigned CMPTRIG1 :1;
+};
+struct {
+unsigned :2;
+unsigned INVTRIG :3;
+};
+} CMPCTLbits @ 0x18D;
+
+volatile unsigned char CMPPNS @ 0x18E;
+
+volatile bit SCMPN @ ((unsigned)&CMPPNS*8)+7;
+volatile bit SCIN2 @ ((unsigned)&CMPPNS*8)+6;
+volatile bit SCIN1 @ ((unsigned)&CMPPNS*8)+5;
+volatile bit SCIN0 @ ((unsigned)&CMPPNS*8)+4;
+volatile bit OPOF @ ((unsigned)&CMPPNS*8)+3;
+volatile bit SCIP2 @ ((unsigned)&CMPPNS*8)+2;
+volatile bit SCIP1 @ ((unsigned)&CMPPNS*8)+1;
+volatile bit SCIP0 @ ((unsigned)&CMPPNS*8)+0;
+
+
+volatile union {
+struct {
+unsigned SCIP :3;
+unsigned OPOF :1;
+unsigned SCIN :3;
+unsigned SCMPN :1;
+};
+struct {
+unsigned SCIP0 :1;
+unsigned SCIP1 :1;
+unsigned SCIP2 :1;
+unsigned :1;
+unsigned SCIN0 :1;
+unsigned SCIN1 :1;
+unsigned SCIN2 :1;
+};
+struct {
+unsigned CINP :4;
+unsigned CINN :4;
+};
+} CMPPNSbits @ 0x18E;
+
+volatile unsigned char DACTL @ 0x18F;
+
+volatile bit SVRF @ ((unsigned)&DACTL*8)+7;
+volatile bit SVL6 @ ((unsigned)&DACTL*8)+6;
+volatile bit SVL5 @ ((unsigned)&DACTL*8)+5;
+volatile bit SVL4 @ ((unsigned)&DACTL*8)+4;
+volatile bit SVL3 @ ((unsigned)&DACTL*8)+3;
+volatile bit SVL2 @ ((unsigned)&DACTL*8)+2;
+volatile bit SVL1 @ ((unsigned)&DACTL*8)+1;
+volatile bit SVL0 @ ((unsigned)&DACTL*8)+0;
+
+
+volatile union {
+struct {
+unsigned SVL :7;
+unsigned SVRF :1;
+};
+struct {
+unsigned SVL0 :1;
+unsigned SVL1 :1;
+unsigned SVL2 :1;
+unsigned SVL3 :1;
+unsigned SVL4 :1;
+unsigned SVL5 :1;
+unsigned SVL6 :1;
+};
+} DACTLbits @ 0x18F;
+
+volatile unsigned char EEPCTL @ 0x190;
+
+volatile bit EEPTO @ ((unsigned)&EEPCTL*8)+7;
+volatile bit EEPTE1 @ ((unsigned)&EEPCTL*8)+1;
+volatile bit EEPTE0 @ ((unsigned)&EEPCTL*8)+0;
+
+
+volatile union {
+struct {
+unsigned EEPTE :2;
+unsigned :5;
+unsigned EEPTO :1;
+};
+struct {
+unsigned EEPTE0 :1;
+unsigned EEPTE1 :1;
+};
+} EEPCTLbits @ 0x190;
+
+volatile unsigned char EEPEN @ 0x191;
+
+volatile bit EEPEN0 @ ((unsigned)&EEPEN*8)+0;
+
+
+volatile union {
+struct {
+unsigned EEPEN :8;
+};
+} EEPENbits @ 0x191;
+
+volatile unsigned char EEPDT @ 0x192;
+
+volatile bit EEPDT7 @ ((unsigned)&EEPDT*8)+7;
+volatile bit EEPDT6 @ ((unsigned)&EEPDT*8)+6;
+volatile bit EEPDT5 @ ((unsigned)&EEPDT*8)+5;
+volatile bit EEPDT4 @ ((unsigned)&EEPDT*8)+4;
+volatile bit EEPDT3 @ ((unsigned)&EEPDT*8)+3;
+volatile bit EEPDT2 @ ((unsigned)&EEPDT*8)+2;
+volatile bit EEPDT1 @ ((unsigned)&EEPDT*8)+1;
+volatile bit EEPDT0 @ ((unsigned)&EEPDT*8)+0;
+
+
+volatile union {
+struct {
+unsigned EEPDT :8;
+};
+struct {
+unsigned EEPDT0 :1;
+unsigned EEPDT1 :1;
+unsigned EEPDT2 :1;
+unsigned EEPDT3 :1;
+unsigned EEPDT4 :1;
+unsigned EEPDT5 :1;
+unsigned EEPDT6 :1;
+unsigned EEPDT7 :1;
+};
+} EEPDTbits @ 0x192;
+
+
+
+
+volatile unsigned char indf @ 0x000;
+
+
+volatile unsigned char tm0 @ 0x001;
+
+
+volatile unsigned char pcl @ 0x002;
+
+
+volatile unsigned char status @ 0x003;
+
+volatile bit irp @ ((unsigned)&status*8)+7;
+volatile bit rp1 @ ((unsigned)&status*8)+6;
+volatile bit rp0 @ ((unsigned)&status*8)+5;
+volatile bit to @ ((unsigned)&status*8)+4;
+volatile bit pd @ ((unsigned)&status*8)+3;
+volatile bit z @ ((unsigned)&status*8)+2;
+volatile bit dc @ ((unsigned)&status*8)+1;
+volatile bit c @ ((unsigned)&status*8)+0;
+
+
+volatile union {
+struct {
+unsigned c :1;
+unsigned dc :1;
+unsigned z :1;
+unsigned pd :1;
+unsigned to :1;
+unsigned rp : 2;
+unsigned irp : 1;
+};
+struct {
+unsigned : 5;
+unsigned rp0 : 1;
+unsigned rp1 : 1;
+};
+} statusbits @ 0x003;
+
+volatile unsigned char fsr @ 0x004;
+
+
+volatile unsigned char pad @ 0x005;
+
+volatile bit pad7 @ ((unsigned)&pad*8)+7;
+volatile bit pad6 @ ((unsigned)&pad*8)+6;
+volatile bit pad5 @ ((unsigned)&pad*8)+5;
+volatile bit pad4 @ ((unsigned)&pad*8)+4;
+volatile bit pad3 @ ((unsigned)&pad*8)+3;
+volatile bit pad2 @ ((unsigned)&pad*8)+2;
+volatile bit pad1 @ ((unsigned)&pad*8)+1;
+volatile bit pad0 @ ((unsigned)&pad*8)+0;
+
+volatile bit pa7 @ ((unsigned)&pad*8)+7;
+volatile bit pa6 @ ((unsigned)&pad*8)+6;
+volatile bit pa5 @ ((unsigned)&pad*8)+5;
+volatile bit pa4 @ ((unsigned)&pad*8)+4;
+volatile bit pa3 @ ((unsigned)&pad*8)+3;
+volatile bit pa2 @ ((unsigned)&pad*8)+2;
+volatile bit pa1 @ ((unsigned)&pad*8)+1;
+volatile bit pa0 @ ((unsigned)&pad*8)+0;
+
+volatile unsigned char pbd @ 0x006;
+
+volatile bit pbd7 @ ((unsigned)&pbd*8)+7;
+volatile bit pbd6 @ ((unsigned)&pbd*8)+6;
+volatile bit pbd5 @ ((unsigned)&pbd*8)+5;
+volatile bit pbd4 @ ((unsigned)&pbd*8)+4;
+volatile bit pbd3 @ ((unsigned)&pbd*8)+3;
+volatile bit pbd2 @ ((unsigned)&pbd*8)+2;
+volatile bit pbd1 @ ((unsigned)&pbd*8)+1;
+volatile bit pbd0 @ ((unsigned)&pbd*8)+0;
+
+volatile bit pb7 @ ((unsigned)&pbd*8)+7;
+volatile bit pb6 @ ((unsigned)&pbd*8)+6;
+volatile bit pb5 @ ((unsigned)&pbd*8)+5;
+volatile bit pb4 @ ((unsigned)&pbd*8)+4;
+volatile bit pb3 @ ((unsigned)&pbd*8)+3;
+volatile bit pb2 @ ((unsigned)&pbd*8)+2;
+volatile bit pb1 @ ((unsigned)&pbd*8)+1;
+volatile bit pb0 @ ((unsigned)&pbd*8)+0;
+
+volatile unsigned char pdd @ 0x007;
+
+volatile bit pdd1 @ ((unsigned)&pdd*8)+1;
+volatile bit pdd0 @ ((unsigned)&pdd*8)+0;
+
+volatile bit pd1 @ ((unsigned)&pdd*8)+1;
+volatile bit pd0 @ ((unsigned)&pdd*8)+0;
+
+volatile unsigned char pclath @ 0x00a;
+
+volatile bit gpr3 @ ((unsigned)&pclath*8)+7;
+volatile bit gpr2 @ ((unsigned)&pclath*8)+6;
+volatile bit gpr1 @ ((unsigned)&pclath*8)+5;
+volatile bit gpr0 @ ((unsigned)&pclath*8)+4;
+volatile bit pclath3 @ ((unsigned)&pclath*8)+3;
+volatile bit pclath2 @ ((unsigned)&pclath*8)+2;
+volatile bit pclath1 @ ((unsigned)&pclath*8)+1;
+volatile bit pclath0 @ ((unsigned)&pclath*8)+0;
+
+
+volatile union {
+struct {
+unsigned pclath :4;
+unsigned gpr :4;
+};
+struct {
+unsigned pclath0 :1;
+unsigned pclath1 :1;
+unsigned pclath2 :1;
+unsigned pclath3 :1;
+unsigned gpr0 :1;
+unsigned gpr1 :1;
+unsigned gpr2 :1;
+unsigned gpr3 :1;
+};
+} pclathbits @ 0x00a;
+
+volatile unsigned char intie @ 0x00b;
+
+volatile bit adcie @ ((unsigned)&intie*8)+7;
+volatile bit t2ie @ ((unsigned)&intie*8)+6;
+volatile bit tm1ie @ ((unsigned)&intie*8)+5;
+volatile bit tm0ie @ ((unsigned)&intie*8)+4;
+volatile bit wktie @ ((unsigned)&intie*8)+3;
+volatile bit int2ie @ ((unsigned)&intie*8)+2;
+volatile bit int1ie @ ((unsigned)&intie*8)+1;
+volatile bit int0ie @ ((unsigned)&intie*8)+0;
+
+
+volatile union {
+struct {
+unsigned int0ie :1;
+unsigned int1ie :1;
+unsigned int2ie :1;
+unsigned wktie :1;
+unsigned tm0ie :1;
+unsigned tm1ie :1;
+unsigned t2ie :1;
+unsigned adcie :1;
+};
+} intiebits @ 0x00b;
+
+volatile unsigned char intif @ 0x00c;
+
+volatile bit adcif @ ((unsigned)&intif*8)+7;
+volatile bit t2if @ ((unsigned)&intif*8)+6;
+volatile bit tm1if @ ((unsigned)&intif*8)+5;
+volatile bit tm0if @ ((unsigned)&intif*8)+4;
+volatile bit wktif @ ((unsigned)&intif*8)+3;
+volatile bit int2if @ ((unsigned)&intif*8)+2;
+volatile bit int1if @ ((unsigned)&intif*8)+1;
+volatile bit int0if @ ((unsigned)&intif*8)+0;
+
+
+volatile union {
+struct {
+unsigned int0if :1;
+unsigned int1if :1;
+unsigned int2if :1;
+unsigned wktif :1;
+unsigned tm0if :1;
+unsigned tm1if :1;
+unsigned t2if :1;
+unsigned adcif :1;
+};
+} intifbits @ 0x00c;
+
+volatile unsigned char intie1 @ 0x00d;
+
+volatile bit cmpie @ ((unsigned)&intie1*8)+4;
+volatile bit tkie @ ((unsigned)&intie1*8)+2;
+volatile bit pwmie @ ((unsigned)&intie1*8)+1;
+volatile bit lvdie @ ((unsigned)&intie1*8)+0;
+
+
+volatile union {
+struct {
+unsigned lvdie :1;
+unsigned pwmie :1;
+unsigned tkie :1;
+unsigned :1;
+unsigned cmpie :1;
+unsigned :3;
+};
+} intie1bits @ 0x00d;
+
+volatile unsigned char intif1 @ 0x00e;
+
+volatile bit cmpif @ ((unsigned)&intif1*8)+4;
+volatile bit tkif @ ((unsigned)&intif1*8)+2;
+volatile bit pwmif @ ((unsigned)&intif1*8)+1;
+volatile bit lvdif @ ((unsigned)&intif1*8)+0;
+
+
+volatile union {
+struct {
+unsigned lvdif :1;
+unsigned pwmif :1;
+unsigned tkif :1;
+unsigned :1;
+unsigned cmpif :1;
+unsigned :3;
+};
+} intif1bits @ 0x00e;
+
+volatile unsigned char clkctl @ 0x00f;
+
+volatile bit scktype @ ((unsigned)&clkctl*8)+7;
+volatile bit fcktype @ ((unsigned)&clkctl*8)+6;
+volatile bit slowstp @ ((unsigned)&clkctl*8)+4;
+volatile bit faststp @ ((unsigned)&clkctl*8)+3;
+volatile bit cpucks @ ((unsigned)&clkctl*8)+2;
+volatile bit cpupsc1 @ ((unsigned)&clkctl*8)+1;
+volatile bit cpupsc0 @ ((unsigned)&clkctl*8)+0;
+
+
+volatile union {
+struct {
+unsigned cpupsc :2;
+unsigned cpucks :1;
+unsigned faststp :1;
+unsigned slowstp :1;
+unsigned :1;
+unsigned fcktype :1;
+unsigned scktype :1;
+};
+struct {
+unsigned cpupsc0 :1;
+unsigned cpupsc1 :1;
+};
+} clkctlbits @ 0x00f;
+
+volatile unsigned char tm0rld @ 0x010;
+
+
+volatile unsigned char tm0ctl @ 0x011;
+
+volatile bit tm0stp @ ((unsigned)&tm0ctl*8)+6;
+volatile bit tm0edg @ ((unsigned)&tm0ctl*8)+5;
+volatile bit tm0cks @ ((unsigned)&tm0ctl*8)+4;
+volatile bit tm0psc3 @ ((unsigned)&tm0ctl*8)+3;
+volatile bit tm0psc2 @ ((unsigned)&tm0ctl*8)+2;
+volatile bit tm0psc1 @ ((unsigned)&tm0ctl*8)+1;
+volatile bit tm0psc0 @ ((unsigned)&tm0ctl*8)+0;
+
+
+volatile union {
+struct {
+unsigned tm0psc :4;
+unsigned tm0cks :1;
+unsigned tm0edg :1;
+unsigned tm0stp :1;
+unsigned :1;
+};
+struct {
+unsigned tm0psc0 :1;
+unsigned tm0psc1 :1;
+unsigned tm0psc2 :1;
+unsigned tm0psc3 :1;
+};
+} tm0ctlbits @ 0x011;
+
+volatile unsigned char tm1 @ 0x012;
+
+
+volatile unsigned char tm1rld @ 0x013;
+
+
+volatile unsigned char tm1ctl @ 0x014;
+
+volatile bit tm1stp @ ((unsigned)&tm1ctl*8)+6;
+volatile bit tm1psc3 @ ((unsigned)&tm1ctl*8)+3;
+volatile bit tm1psc2 @ ((unsigned)&tm1ctl*8)+2;
+volatile bit tm1psc1 @ ((unsigned)&tm1ctl*8)+1;
+volatile bit tm1psc0 @ ((unsigned)&tm1ctl*8)+0;
+
+
+volatile union {
+struct {
+unsigned tm1psc :4;
+unsigned :2;
+unsigned tm1stp :1;
+unsigned :1;
+};
+struct {
+unsigned tm1psc0 :1;
+unsigned tm1psc1 :1;
+unsigned tm1psc2 :1;
+unsigned tm1psc3 :1;
+};
+} tm1ctlbits @ 0x014;
+
+volatile unsigned char t2ctl @ 0x015;
+
+volatile bit t2clr @ ((unsigned)&t2ctl*8)+4;
+volatile bit t2cks1 @ ((unsigned)&t2ctl*8)+3;
+volatile bit t2cks0 @ ((unsigned)&t2ctl*8)+2;
+volatile bit t2psc1 @ ((unsigned)&t2ctl*8)+1;
+volatile bit t2psc0 @ ((unsigned)&t2ctl*8)+0;
+
+
+volatile union {
+struct {
+unsigned t2psc :2;
+unsigned t2cks :2;
+unsigned t2clr :1;
+unsigned :3;
+};
+struct {
+unsigned t2psc0 :1;
+unsigned t2psc1 :1;
+unsigned t2cks0 :1;
+unsigned t2cks1 :1;
+};
+} t2ctlbits @ 0x015;
+
+volatile unsigned char lvctl @ 0x016;
+
+volatile bit lvdf @ ((unsigned)&lvctl*8)+7;
+volatile bit lvdhys @ ((unsigned)&lvctl*8)+6;
+volatile bit lvrsav @ ((unsigned)&lvctl*8)+5;
+volatile bit lvdsav @ ((unsigned)&lvctl*8)+4;
+volatile bit lvds3 @ ((unsigned)&lvctl*8)+3;
+volatile bit lvds2 @ ((unsigned)&lvctl*8)+2;
+volatile bit lvds1 @ ((unsigned)&lvctl*8)+1;
+volatile bit lvds0 @ ((unsigned)&lvctl*8)+0;
+
+
+volatile union {
+struct {
+unsigned lvds :4;
+unsigned lvdsav :1;
+unsigned lvrsav :1;
+unsigned lvdhys :1;
+unsigned lvdf :1;
+};
+struct {
+unsigned lvds0 :1;
+unsigned lvds1 :1;
+unsigned lvds2 :1;
+unsigned lvds3 :1;
+};
+} lvctlbits @ 0x016;
+
+volatile unsigned char adcdh @ 0x017;
+
+
+volatile unsigned char adctl @ 0x018;
+
+volatile bit adcdl3 @ ((unsigned)&adctl*8)+7;
+volatile bit adcdl2 @ ((unsigned)&adctl*8)+6;
+volatile bit adcdl1 @ ((unsigned)&adctl*8)+5;
+volatile bit adcdl0 @ ((unsigned)&adctl*8)+4;
+volatile bit adst @ ((unsigned)&adctl*8)+3;
+volatile bit adcks2 @ ((unsigned)&adctl*8)+2;
+volatile bit adcks1 @ ((unsigned)&adctl*8)+1;
+volatile bit adcks0 @ ((unsigned)&adctl*8)+0;
+
+
+volatile union {
+struct {
+unsigned adcks :3;
+unsigned adst :1;
+unsigned adcdl :4;
+};
+struct {
+unsigned adcks0 :1;
+unsigned adcks1 :1;
+unsigned adcks2 :1;
+unsigned :1;
+unsigned adcdl0 :1;
+unsigned adcdl1 :1;
+unsigned adcdl2 :1;
+unsigned adcdl3 :1;
+};
+} adctlbits @ 0x018;
+
+volatile unsigned char adctl2 @ 0x019;
+
+volatile bit advrefs1 @ ((unsigned)&adctl2*8)+7;
+volatile bit advrefs0 @ ((unsigned)&adctl2*8)+6;
+volatile bit adchs4 @ ((unsigned)&adctl2*8)+4;
+volatile bit adchs3 @ ((unsigned)&adctl2*8)+3;
+volatile bit adchs2 @ ((unsigned)&adctl2*8)+2;
+volatile bit adchs1 @ ((unsigned)&adctl2*8)+1;
+volatile bit adchs0 @ ((unsigned)&adctl2*8)+0;
+
+
+volatile union {
+struct {
+unsigned adchs :5;
+unsigned :1;
+unsigned advrefs :2;
+};
+struct {
+unsigned adchs0 :1;
+unsigned adchs1 :1;
+unsigned adchs2 :1;
+unsigned adchs3 :1;
+unsigned adchs4 :1;
+unsigned :1;
+unsigned advrefs0 :1;
+unsigned advrefs1 :1;
+};
+} adctl2bits @ 0x019;
+
+volatile unsigned char tkdl @ 0x01a;
+
+
+volatile unsigned char tkdh @ 0x01b;
+
+volatile bit tkdh3 @ ((unsigned)&tkdh*8)+3;
+volatile bit tkdh2 @ ((unsigned)&tkdh*8)+2;
+volatile bit tkdh1 @ ((unsigned)&tkdh*8)+1;
+volatile bit tkdh0 @ ((unsigned)&tkdh*8)+0;
+
+
+volatile union {
+struct {
+unsigned tkdh :4;
+unsigned :4;
+};
+struct {
+unsigned tkdh0 :1;
+unsigned tkdh1 :1;
+unsigned tkdh2 :1;
+unsigned tkdh3 :1;
+};
+} tkdhbits @ 0x01b;
+
+volatile unsigned char tkctl @ 0x01e;
+
+volatile bit tkfjmp @ ((unsigned)&tkctl*8)+7;
+volatile bit jmpval2 @ ((unsigned)&tkctl*8)+6;
+volatile bit jmpval1 @ ((unsigned)&tkctl*8)+5;
+volatile bit jmpval0 @ ((unsigned)&tkctl*8)+4;
+volatile bit ctkrefc2 @ ((unsigned)&tkctl*8)+2;
+volatile bit ctkrefc1 @ ((unsigned)&tkctl*8)+1;
+volatile bit ctkrefc0 @ ((unsigned)&tkctl*8)+0;
+
+
+volatile union {
+struct {
+unsigned ctkrefc :3;
+unsigned :1;
+unsigned jmpval :3;
+unsigned tkfjmp :1;
+};
+struct {
+unsigned ctkrefc0 :1;
+unsigned ctkrefc1 :1;
+unsigned ctkrefc2 :1;
+unsigned :1;
+unsigned jmpval0 :1;
+unsigned jmpval1 :1;
+unsigned jmpval2 :1;
+};
+} tkctlbits @ 0x01e;
+
+volatile unsigned char tkctl2 @ 0x01f;
+
+volatile bit ctkpd @ ((unsigned)&tkctl2*8)+7;
+volatile bit tksoc @ ((unsigned)&tkctl2*8)+6;
+volatile bit tkeoc @ ((unsigned)&tkctl2*8)+5;
+volatile bit tkchs3 @ ((unsigned)&tkctl2*8)+3;
+volatile bit tkchs2 @ ((unsigned)&tkctl2*8)+2;
+volatile bit tkchs1 @ ((unsigned)&tkctl2*8)+1;
+volatile bit tkchs0 @ ((unsigned)&tkctl2*8)+0;
+
+
+volatile union {
+struct {
+unsigned tkchs :4;
+unsigned :1;
+unsigned tkeoc :1;
+unsigned tksoc :1;
+unsigned ctkpd :1;
+};
+struct {
+unsigned tkchs0 :1;
+unsigned tkchs1 :1;
+unsigned tkchs2 :1;
+unsigned tkchs3 :1;
+};
+} tkctl2bits @ 0x01f;
+
+volatile unsigned char option @ 0x081;
+
+volatile bit hwauto @ ((unsigned)&option*8)+7;
+volatile bit int0edg @ ((unsigned)&option*8)+6;
+volatile bit int1edg @ ((unsigned)&option*8)+5;
+volatile bit wdtpsc1 @ ((unsigned)&option*8)+3;
+volatile bit wdtpsc0 @ ((unsigned)&option*8)+2;
+volatile bit wktpsc1 @ ((unsigned)&option*8)+1;
+volatile bit wktpsc0 @ ((unsigned)&option*8)+0;
+
+
+volatile union {
+struct {
+unsigned wktpsc :2;
+unsigned wdtpsc :2;
+unsigned :1;
+unsigned int1edg :1;
+unsigned int0edg :1;
+unsigned hwauto :1;
+};
+struct {
+unsigned wktpsc0 :1;
+unsigned wktpsc1 :1;
+unsigned wdtpsc0 :1;
+unsigned wdtpsc1 :1;
+};
+} optionbits @ 0x081;
+
+volatile unsigned char pamod10 @ 0x085;
+
+volatile bit pa1mod3 @ ((unsigned)&pamod10*8)+7;
+volatile bit pa1mod2 @ ((unsigned)&pamod10*8)+6;
+volatile bit pa1mod1 @ ((unsigned)&pamod10*8)+5;
+volatile bit pa1mod0 @ ((unsigned)&pamod10*8)+4;
+volatile bit pa0mod3 @ ((unsigned)&pamod10*8)+3;
+volatile bit pa0mod2 @ ((unsigned)&pamod10*8)+2;
+volatile bit pa0mod1 @ ((unsigned)&pamod10*8)+1;
+volatile bit pa0mod0 @ ((unsigned)&pamod10*8)+0;
+
+
+volatile union {
+struct {
+unsigned pa0mod :4;
+unsigned pa1mod :4;
+};
+struct {
+unsigned pa0mod0 :1;
+unsigned pa0mod1 :1;
+unsigned pa0mod2 :1;
+unsigned pa0mod3 :1;
+unsigned pa1mod0 :1;
+unsigned pa1mod1 :1;
+unsigned pa1mod2 :1;
+unsigned pa1mod3 :1;
+};
+} pamod10bits @ 0x085;
+
+volatile unsigned char pamod32 @ 0x086;
+
+volatile bit pa3mod3 @ ((unsigned)&pamod32*8)+7;
+volatile bit pa3mod2 @ ((unsigned)&pamod32*8)+6;
+volatile bit pa3mod1 @ ((unsigned)&pamod32*8)+5;
+volatile bit pa3mod0 @ ((unsigned)&pamod32*8)+4;
+volatile bit pa2mod3 @ ((unsigned)&pamod32*8)+3;
+volatile bit pa2mod2 @ ((unsigned)&pamod32*8)+2;
+volatile bit pa2mod1 @ ((unsigned)&pamod32*8)+1;
+volatile bit pa2mod0 @ ((unsigned)&pamod32*8)+0;
+
+
+volatile union {
+struct {
+unsigned pa2mod :4;
+unsigned pa3mod :4;
+};
+struct {
+unsigned pa2mod0 :1;
+unsigned pa2mod1 :1;
+unsigned pa2mod2 :1;
+unsigned pa2mod3 :1;
+unsigned pa3mod0 :1;
+unsigned pa3mod1 :1;
+unsigned pa3mod2 :1;
+unsigned pa3mod3 :1;
+};
+} pamod32bits @ 0x086;
+
+volatile unsigned char pamod54 @ 0x087;
+
+volatile bit pa5mod3 @ ((unsigned)&pamod54*8)+7;
+volatile bit pa5mod2 @ ((unsigned)&pamod54*8)+6;
+volatile bit pa5mod1 @ ((unsigned)&pamod54*8)+5;
+volatile bit pa5mod0 @ ((unsigned)&pamod54*8)+4;
+volatile bit pa4mod3 @ ((unsigned)&pamod54*8)+3;
+volatile bit pa4mod2 @ ((unsigned)&pamod54*8)+2;
+volatile bit pa4mod1 @ ((unsigned)&pamod54*8)+1;
+volatile bit pa4mod0 @ ((unsigned)&pamod54*8)+0;
+
+
+volatile union {
+struct {
+unsigned pa4mod :4;
+unsigned pa5mod :4;
+};
+struct {
+unsigned pa4mod0 :1;
+unsigned pa4mod1 :1;
+unsigned pa4mod2 :1;
+unsigned pa4mod3 :1;
+unsigned pa5mod0 :1;
+unsigned pa5mod1 :1;
+unsigned pa5mod2 :1;
+unsigned pa5mod3 :1;
+};
+} pamod54bits @ 0x087;
+
+volatile unsigned char pamod76 @ 0x088;
+
+volatile bit pa7mod3 @ ((unsigned)&pamod76*8)+7;
+volatile bit pa7mod2 @ ((unsigned)&pamod76*8)+6;
+volatile bit pa7mod1 @ ((unsigned)&pamod76*8)+5;
+volatile bit pa7mod0 @ ((unsigned)&pamod76*8)+4;
+volatile bit pa6mod3 @ ((unsigned)&pamod76*8)+3;
+volatile bit pa6mod2 @ ((unsigned)&pamod76*8)+2;
+volatile bit pa6mod1 @ ((unsigned)&pamod76*8)+1;
+volatile bit pa6mod0 @ ((unsigned)&pamod76*8)+0;
+
+
+volatile union {
+struct {
+unsigned pa6mod :4;
+unsigned pa7mod :4;
+};
+struct {
+unsigned pa6mod0 :1;
+unsigned pa6mod1 :1;
+unsigned pa6mod2 :1;
+unsigned pa6mod3 :1;
+unsigned pa7mod0 :1;
+unsigned pa7mod1 :1;
+unsigned pa7mod2 :1;
+unsigned pa7mod3 :1;
+};
+} pamod76bits @ 0x088;
+
+volatile unsigned char pwmctl @ 0x089;
+
+volatile bit pwmen @ ((unsigned)&pwmctl*8)+7;
+volatile bit pwm0om1 @ ((unsigned)&pwmctl*8)+5;
+volatile bit pwm0om0 @ ((unsigned)&pwmctl*8)+4;
+volatile bit pwm0dz3 @ ((unsigned)&pwmctl*8)+3;
+volatile bit pwm0dz2 @ ((unsigned)&pwmctl*8)+2;
+volatile bit pwm0dz1 @ ((unsigned)&pwmctl*8)+1;
+volatile bit pwm0dz0 @ ((unsigned)&pwmctl*8)+0;
+
+
+volatile union {
+struct {
+unsigned pwm0dz :4;
+unsigned pwm0om :2;
+unsigned :1;
+unsigned pwmen :1;
+};
+struct {
+unsigned pwm0dz0 :1;
+unsigned pwm0dz1 :1;
+unsigned pwm0dz2 :1;
+unsigned pwm0dz3 :1;
+unsigned pwm0om0 :1;
+unsigned pwm0om1 :1;
+};
+} pwmctlbits @ 0x089;
+
+volatile unsigned char pbmod10 @ 0x08c;
+
+volatile bit pb1mod3 @ ((unsigned)&pbmod10*8)+7;
+volatile bit pb1mod2 @ ((unsigned)&pbmod10*8)+6;
+volatile bit pb1mod1 @ ((unsigned)&pbmod10*8)+5;
+volatile bit pb1mod0 @ ((unsigned)&pbmod10*8)+4;
+volatile bit pb0mod3 @ ((unsigned)&pbmod10*8)+3;
+volatile bit pb0mod2 @ ((unsigned)&pbmod10*8)+2;
+volatile bit pb0mod1 @ ((unsigned)&pbmod10*8)+1;
+volatile bit pb0mod0 @ ((unsigned)&pbmod10*8)+0;
+
+
+volatile union {
+struct {
+unsigned pb0mod :4;
+unsigned pb1mod :4;
+};
+struct {
+unsigned pb0mod0 :1;
+unsigned pb0mod1 :1;
+unsigned pb0mod2 :1;
+unsigned pb0mod3 :1;
+unsigned pb1mod0 :1;
+unsigned pb1mod1 :1;
+unsigned pb1mod2 :1;
+unsigned pb1mod3 :1;
+};
+} pbmod10bits @ 0x08c;
+
+volatile unsigned char pbmod32 @ 0x08d;
+
+volatile bit pb3mod3 @ ((unsigned)&pbmod32*8)+7;
+volatile bit pb3mod2 @ ((unsigned)&pbmod32*8)+6;
+volatile bit pb3mod1 @ ((unsigned)&pbmod32*8)+5;
+volatile bit pb3mod0 @ ((unsigned)&pbmod32*8)+4;
+volatile bit pb2mod3 @ ((unsigned)&pbmod32*8)+3;
+volatile bit pb2mod2 @ ((unsigned)&pbmod32*8)+2;
+volatile bit pb2mod1 @ ((unsigned)&pbmod32*8)+1;
+volatile bit pb2mod0 @ ((unsigned)&pbmod32*8)+0;
+
+
+volatile union {
+struct {
+unsigned pb2mod :4;
+unsigned pb3mod :4;
+};
+struct {
+unsigned pb2mod0 :1;
+unsigned pb2mod1 :1;
+unsigned pb2mod2 :1;
+unsigned pb2mod3 :1;
+unsigned pb3mod0 :1;
+unsigned pb3mod1 :1;
+unsigned pb3mod2 :1;
+unsigned pb3mod3 :1;
+};
+} pbmod32bits @ 0x08d;
+
+volatile unsigned char pbmod54 @ 0x08e;
+
+volatile bit pb5mod3 @ ((unsigned)&pbmod54*8)+7;
+volatile bit pb5mod2 @ ((unsigned)&pbmod54*8)+6;
+volatile bit pb5mod1 @ ((unsigned)&pbmod54*8)+5;
+volatile bit pb5mod0 @ ((unsigned)&pbmod54*8)+4;
+volatile bit pb4mod3 @ ((unsigned)&pbmod54*8)+3;
+volatile bit pb4mod2 @ ((unsigned)&pbmod54*8)+2;
+volatile bit pb4mod1 @ ((unsigned)&pbmod54*8)+1;
+volatile bit pb4mod0 @ ((unsigned)&pbmod54*8)+0;
+
+
+volatile union {
+struct {
+unsigned pb4mod :4;
+unsigned pb5mod :4;
+};
+struct {
+unsigned pb4mod0 :1;
+unsigned pb4mod1 :1;
+unsigned pb4mod2 :1;
+unsigned pb4mod3 :1;
+unsigned pb5mod0 :1;
+unsigned pb5mod1 :1;
+unsigned pb5mod2 :1;
+unsigned pb5mod3 :1;
+};
+} pbmod54bits @ 0x08e;
+
+volatile unsigned char pbmod76 @ 0x08f;
+
+volatile bit pb7mod3 @ ((unsigned)&pbmod76*8)+7;
+volatile bit pb7mod2 @ ((unsigned)&pbmod76*8)+6;
+volatile bit pb7mod1 @ ((unsigned)&pbmod76*8)+5;
+volatile bit pb7mod0 @ ((unsigned)&pbmod76*8)+4;
+volatile bit pb6mod3 @ ((unsigned)&pbmod76*8)+3;
+volatile bit pb6mod2 @ ((unsigned)&pbmod76*8)+2;
+volatile bit pb6mod1 @ ((unsigned)&pbmod76*8)+1;
+volatile bit pb6mod0 @ ((unsigned)&pbmod76*8)+0;
+
+
+volatile union {
+struct {
+unsigned pb6mod :4;
+unsigned pb7mod :4;
+};
+struct {
+unsigned pb6mod0 :1;
+unsigned pb6mod1 :1;
+unsigned pb6mod2 :1;
+unsigned pb6mod3 :1;
+unsigned pb7mod0 :1;
+unsigned pb7mod1 :1;
+unsigned pb7mod2 :1;
+unsigned pb7mod3 :1;
+};
+} pbmod76bits @ 0x08f;
+
+volatile unsigned char pdmod10 @ 0x090;
+
+volatile bit pd1mod3 @ ((unsigned)&pdmod10*8)+7;
+volatile bit pd1mod2 @ ((unsigned)&pdmod10*8)+6;
+volatile bit pd1mod1 @ ((unsigned)&pdmod10*8)+5;
+volatile bit pd1mod0 @ ((unsigned)&pdmod10*8)+4;
+volatile bit pd0mod3 @ ((unsigned)&pdmod10*8)+3;
+volatile bit pd0mod2 @ ((unsigned)&pdmod10*8)+2;
+volatile bit pd0mod1 @ ((unsigned)&pdmod10*8)+1;
+volatile bit pd0mod0 @ ((unsigned)&pdmod10*8)+0;
+
+
+volatile union {
+struct {
+unsigned pd0mod :4;
+unsigned pd1mod :4;
+};
+struct {
+unsigned pd0mod0 :1;
+unsigned pd0mod1 :1;
+unsigned pd0mod2 :1;
+unsigned pd0mod3 :1;
+unsigned pd1mod0 :1;
+unsigned pd1mod1 :1;
+unsigned pd1mod2 :1;
+unsigned pd1mod3 :1;
+};
+} pdmod10bits @ 0x090;
+
+volatile unsigned char option2 @ 0x091;
+
+volatile bit pwmcks1 @ ((unsigned)&option2*8)+5;
+volatile bit pwmcks0 @ ((unsigned)&option2*8)+4;
+volatile bit int2sel @ ((unsigned)&option2*8)+2;
+volatile bit int1sel @ ((unsigned)&option2*8)+1;
+volatile bit int0sel @ ((unsigned)&option2*8)+0;
+
+
+volatile union {
+struct {
+unsigned int0sel :1;
+unsigned int1sel :1;
+unsigned int2sel :1;
+unsigned :1;
+unsigned pwmcks :2;
+unsigned :2;
+};
+struct {
+unsigned intxsel :3;
+unsigned :1;
+unsigned pwmcks0 :1;
+unsigned pwmcks1 :1;
+};
+} option2bits @ 0x091;
+
+volatile unsigned char pwmprdh @ 0x092;
+
+
+volatile unsigned char pwmprdl @ 0x093;
+
+
+volatile unsigned char pwm0dh @ 0x094;
+
+
+volatile unsigned char pwm0dl @ 0x095;
+
+
+volatile unsigned char pwm1dh @ 0x096;
+
+
+volatile unsigned char pwm1dl @ 0x097;
+
+
+volatile unsigned char pwm2dh @ 0x098;
+
+
+volatile unsigned char pwm2dl @ 0x099;
+
+
+volatile unsigned char pwm3dh @ 0x09a;
+
+
+volatile unsigned char pwm3dl @ 0x09b;
+
+
+volatile unsigned char pwm4dh @ 0x09c;
+
+
+volatile unsigned char pwm4dl @ 0x09d;
+
+
+volatile unsigned char pwm5dh @ 0x09e;
+
+
+volatile unsigned char pwm5dl @ 0x09f;
+
+volatile unsigned char pinmod @ 0x105;
+volatile bit hsink @ ((unsigned)&pinmod*8)+2;
+volatile bit opoe @ ((unsigned)&pinmod*8)+1;
+volatile bit vbgoe @ ((unsigned)&pinmod*8)+0;
+
+
+volatile union {
+struct {
+unsigned vbgoe :1;
+unsigned opoe :1;
+unsigned hsink :1;
+unsigned :5;
+};
+} pinmodbits @ 0x105;
+
+
+volatile unsigned char opctl @ 0x108;
+
+volatile bit pdopa @ ((unsigned)&opctl*8)+7;
+volatile bit sopp1 @ ((unsigned)&opctl*8)+6;
+volatile bit sopp0 @ ((unsigned)&opctl*8)+5;
+volatile bit sotv @ ((unsigned)&opctl*8)+4;
+volatile bit sopg1 @ ((unsigned)&opctl*8)+3;
+volatile bit sopg0 @ ((unsigned)&opctl*8)+2;
+volatile bit sopm1 @ ((unsigned)&opctl*8)+1;
+volatile bit sopm0 @ ((unsigned)&opctl*8)+0;
+
+
+volatile union {
+struct {
+unsigned sopm :2;
+unsigned sopg :2;
+unsigned sotv :1;
+unsigned sopp :2;
+unsigned pdopa :1;
+};
+struct {
+unsigned sopm0 :1;
+unsigned sopm1 :1;
+unsigned sopg0 :1;
+unsigned sopg1 :1;
+unsigned :1;
+unsigned sopp0 :1;
+unsigned sopp1 :1;
+};
+} opctlbits @ 0x108;
+
+volatile unsigned char lvrpd @ 0x109;
+
+volatile bit porpdf @ ((unsigned)&lvrpd*8)+1;
+volatile bit lvrpdf @ ((unsigned)&lvrpd*8)+0;
+
+
+volatile union {
+struct {
+unsigned lvrpdf :1;
+unsigned porpdf :1;
+unsigned :6;
+};
+} lvrpdbits @ 0x109;
+
+volatile unsigned char pch @ 0x10c;
+
+volatile bit pch3 @ ((unsigned)&pch*8)+3;
+volatile bit pch2 @ ((unsigned)&pch*8)+2;
+volatile bit pch1 @ ((unsigned)&pch*8)+1;
+volatile bit pch0 @ ((unsigned)&pch*8)+0;
+
+
+volatile union {
+struct {
+unsigned pch :4;
+unsigned :4;
+};
+struct {
+unsigned pch0 :1;
+unsigned pch1 :1;
+unsigned pch2 :1;
+unsigned pch3 :1;
+};
+} pchbits @ 0x10c;
+
+volatile unsigned char optrim @ 0x10d;
+
+
+volatile unsigned char bgtrim @ 0x10e;
+
+
+volatile unsigned char ircf @ 0x10f;
+
+
+volatile unsigned char cfg0b @ 0x110;
+
+
+volatile unsigned char dpl @ 0x185;
+
+
+volatile unsigned char dph @ 0x186;
+
+
+volatile unsigned char crcdl @ 0x187;
+
+
+volatile unsigned char crcdh @ 0x188;
+
+
+volatile unsigned char crcin @ 0x189;
+
+
+volatile unsigned char tabr @ 0x18c;
+
+
+volatile unsigned char cmpctl @ 0x18d;
+
+volatile bit pdcmp @ ((unsigned)&cmpctl*8)+7;
+volatile bit cmpox @ ((unsigned)&cmpctl*8)+6;
+volatile bit cmpoe @ ((unsigned)&cmpctl*8)+5;
+volatile bit cmpinv @ ((unsigned)&cmpctl*8)+4;
+volatile bit cmptrig1 @ ((unsigned)&cmpctl*8)+3;
+volatile bit cmptrig0 @ ((unsigned)&cmpctl*8)+2;
+volatile bit cmpdbs1 @ ((unsigned)&cmpctl*8)+1;
+volatile bit cmpdbs0 @ ((unsigned)&cmpctl*8)+0;
+
+
+volatile union {
+struct {
+unsigned cmpdbs :2;
+unsigned cmptrig :2;
+unsigned cmpinv :1;
+unsigned cmpoe :1;
+unsigned cmpox :1;
+unsigned pdcmp :1;
+};
+struct {
+unsigned cmpdbs0 :1;
+unsigned cmpdbs1 :1;
+unsigned cmptrig0 :1;
+unsigned cmptrig1 :1;
+};
+} cmpctlbits @ 0x18d;
+
+volatile unsigned char cmppns @ 0x18e;
+
+volatile bit scmpn @ ((unsigned)&cmppns*8)+7;
+volatile bit scin2 @ ((unsigned)&cmppns*8)+6;
+volatile bit scin1 @ ((unsigned)&cmppns*8)+5;
+volatile bit scin0 @ ((unsigned)&cmppns*8)+4;
+volatile bit opof @ ((unsigned)&cmppns*8)+3;
+volatile bit scip2 @ ((unsigned)&cmppns*8)+2;
+volatile bit scip1 @ ((unsigned)&cmppns*8)+1;
+volatile bit scip0 @ ((unsigned)&cmppns*8)+0;
+
+
+volatile union {
+struct {
+unsigned scip :3;
+unsigned opof :1;
+unsigned scin :3;
+unsigned scmpn :1;
+};
+struct {
+unsigned scip0 :1;
+unsigned scip1 :1;
+unsigned scip2 :1;
+unsigned :1;
+unsigned scin0 :1;
+unsigned scin1 :1;
+unsigned scin2 :1;
+};
+struct {
+unsigned cinp :4;
+unsigned cinn :4;
+};
+} cmppnsbits @ 0x18e;
+
+volatile unsigned char dactl @ 0x18f;
+
+volatile bit svrf @ ((unsigned)&dactl*8)+7;
+volatile bit svl6 @ ((unsigned)&dactl*8)+6;
+volatile bit svl5 @ ((unsigned)&dactl*8)+5;
+volatile bit svl4 @ ((unsigned)&dactl*8)+4;
+volatile bit svl3 @ ((unsigned)&dactl*8)+3;
+volatile bit svl2 @ ((unsigned)&dactl*8)+2;
+volatile bit svl1 @ ((unsigned)&dactl*8)+1;
+volatile bit svl0 @ ((unsigned)&dactl*8)+0;
+
+
+volatile union {
+struct {
+unsigned svl :7;
+unsigned svrf :1;
+};
+struct {
+unsigned svl0 :1;
+unsigned svl1 :1;
+unsigned svl2 :1;
+unsigned svl3 :1;
+unsigned svl4 :1;
+unsigned svl5 :1;
+unsigned svl6 :1;
+};
+} dactlbits @ 0x18f;
+
+volatile unsigned char eepctl @ 0x190;
+
+volatile bit eepto @ ((unsigned)&eepctl*8)+7;
+volatile bit eepte1 @ ((unsigned)&eepctl*8)+1;
+volatile bit eepte0 @ ((unsigned)&eepctl*8)+0;
+
+
+volatile union {
+struct {
+unsigned eepte :2;
+unsigned :5;
+unsigned eepto :1;
+};
+struct {
+unsigned eepte0 :1;
+unsigned eepte1 :1;
+};
+} eepctlbits @ 0x190;
+
+volatile unsigned char eepen @ 0x191;
+
+volatile bit eepen0 @ ((unsigned)&eepen*8)+0;
+
+
+volatile union {
+struct {
+unsigned eepen :8;
+};
+} eepenbits @ 0x191;
+
+volatile unsigned char eepdt @ 0x192;
+
+volatile bit eepdt7 @ ((unsigned)&eepdt*8)+7;
+volatile bit eepdt6 @ ((unsigned)&eepdt*8)+6;
+volatile bit eepdt5 @ ((unsigned)&eepdt*8)+5;
+volatile bit eepdt4 @ ((unsigned)&eepdt*8)+4;
+volatile bit eepdt3 @ ((unsigned)&eepdt*8)+3;
+volatile bit eepdt2 @ ((unsigned)&eepdt*8)+2;
+volatile bit eepdt1 @ ((unsigned)&eepdt*8)+1;
+volatile bit eepdt0 @ ((unsigned)&eepdt*8)+0;
+
+
+volatile union {
+struct {
+unsigned eepdt :8;
+};
+struct {
+unsigned eepdt0 :1;
+unsigned eepdt1 :1;
+unsigned eepdt2 :1;
+unsigned eepdt3 :1;
+unsigned eepdt4 :1;
+unsigned eepdt5 :1;
+unsigned eepdt6 :1;
+unsigned eepdt7 :1;
+};
+} eepdtbits @ 0x192;
+
+# 192 "E:\LT\Learn_project\TM56F8152\VS-325\sys_init.h"
+void Delay_16nop(void);
+void DelayXms(unsigned char x);
+void bsp_clock_init(void);
+void bsp_gpio_init(void);
+void bsp_timer0_init(void);
+void bsp_lvd_iwdg_init(void);
+
+void sys_init(void);
+
+# 38 "E:\LT\Learn_project\TM56F8152\VS-325\adc_drv.h"
+unsigned int ADC_Sample(unsigned char ADC_CHx,unsigned char Filter);
+
+# 130 "E:\LT\Learn_project\TM56F8152\VS-325\led_drv.h"
+typedef union
+{
+unsigned char data1;
+struct
+{
+unsigned char bit0 : 1;
+unsigned char bit1 : 1;
+unsigned char bit2 : 1;
+unsigned char bit3 : 1;
+unsigned char bit4 : 1;
+unsigned char bit5 : 1;
+unsigned char bit6 : 1;
+unsigned char bit7 : 1;
+}Data_bit;
+}Data_t;
+
+
+
+extern Data_t LED_Data[7];
+extern unsigned char breathcnt;
+extern unsigned char dutycnt;
+
+
+
+void LED_PIN_ALL_Input(void);
+void LED_Drv(void);
+void LED_All_Set(unsigned char disbuff);
+
+# 38 "E:\LT\Learn_project\TM56F8152\VS-325\key.h"
+extern unsigned char last_switch;
+
+
+void key_drv(void);
+unsigned char switch_read(void);
+void switch_drv(void);
+
+# 13 "E:\LT\Soft\HI-TECH Software\PICC\9.83\include\stdint.h"
+typedef signed char int8_t;
+
+# 20
+typedef signed int int16_t;
+
+# 27
+typedef signed short long int int24_t;
+
+# 34
+typedef signed long int int32_t;
+
+# 53
+typedef unsigned short long int uint24_t;
+
+# 67
+typedef signed char int_least8_t;
+
+# 74
+typedef signed int int_least16_t;
+
+# 81
+typedef signed short long int int_least24_t;
+
+# 88
+typedef signed long int int_least32_t;
+
+# 95
+typedef unsigned char uint_least8_t;
+
+# 101
+typedef unsigned int uint_least16_t;
+
+# 107
+typedef unsigned short long int uint_least24_t;
+
+# 113
+typedef unsigned long int uint_least32_t;
+
+# 122
+typedef signed char int_fast8_t;
+
+# 129
+typedef signed int int_fast16_t;
+
+# 136
+typedef signed short long int int_fast24_t;
+
+# 143
+typedef signed long int int_fast32_t;
+
+# 150
+typedef unsigned char uint_fast8_t;
+
+# 156
+typedef unsigned int uint_fast16_t;
+
+# 162
+typedef unsigned short long int uint_fast24_t;
+
+# 168
+typedef unsigned long int uint_fast32_t;
+
+# 174
+typedef int32_t intmax_t;
+
+
+
+
+typedef unsigned long uintmax_t;
+
+
+
+
+typedef int16_t intptr_t;
+
+
+
+
+typedef unsigned int uintptr_t;
+
+# 23 "E:\LT\Learn_project\TM56F8152\VS-325\display.h"
+typedef enum
+{
+UI_OFF = 0,
+UI_POWER_UP,
+UI_MAIN,
+UI_SMOKE,
+UI_SMOKE_STOP,
+UI_SMOKE_TIME_OUT,
+UI_CHARGER_IN,
+UI_CHARGER_OUT,
+UI_CHARGER_FULL,
+UI_LOW_BAT,
+UI_SHORT,
+UI_OPEN_LOAD,
+UI_LOW_BAT_ALARM,
+UI_DEVICE_ON,
+UI_DEVICE_OFF,
+}UI_Index_Def;
+
+
+typedef enum
+{
+DEVICE_OFF = 0,
+DEVICE_ON,
+}Device_OnOff_Def;
+
+
+
+extern UI_Index_Def ui_index;
+extern Device_OnOff_Def Device_OnOff;
+extern unsigned int ui_time_cnt;
+extern unsigned char ui_step;
+
+
+
+void UI_Index_Set(UI_Index_Def index_mode, unsigned int worktime);
+void lcd_mcg(void);
+
+# 55 "E:\LT\Learn_project\TM56F8152\VS-325\bat_management.h"
+extern volatile unsigned int bat_volt;
+
+extern const unsigned int BAT_LEV_TAB[10];
+
+extern const unsigned int _Vref_mV;
+
+
+unsigned int cal_out_bat_volt(unsigned int adc_bg);
+unsigned char get_cur_bat_lev(unsigned int cur_bat_volt);
+unsigned char get_init_bat_lev(void);
+void cal_bat_lev(void);
+
+# 30 "E:\LT\Learn_project\TM56F8152\VS-325\charge.h"
+extern unsigned char Dis_Charge_Step;
+extern unsigned int charge_ad;
+
+void charge_in_detect(void);
+void charge_mng(void);
+
+# 55 "E:\LT\Learn_project\TM56F8152\VS-325\pwm_heat.h"
+extern unsigned int Smoke_Time;
+extern unsigned char pwmstep;
+
+
+
+
+void bsp_pwm_heat_init(void);
+void Heat_PWM_Drv(void);
+void Heat_PWM_Out(unsigned char out_mode);
+void Heat_Function(void);
+void PWM_ALL_Off(void);
+void Load_AD_Function(void);
+void Data_Download_Short(void);
+void Goto_Short_Set(void);
+
+# 28 "E:\LT\Learn_project\TM56F8152\VS-325\function.h"
+typedef enum
+{
+HEAT_STEP_OFF = 0,
+HEAT_STEP_CHK_R,
+HEAT_STEP_CHK_R_ON,
+HEAT_STEP_CHK_R1,
+HEAT_STEP_CHK_R2,
+HEAT_STEP_CHK_R3,
+HEAT_STEP_PWM,
+HEAT_STEP_OPEN,
+HEAT_STEP_SHORT,
+} Heater_STEP;
+
+
+
+
+extern unsigned char time_cnt_1ms;
+extern unsigned char time_cnt_2ms;
+extern unsigned char time_cnt_10ms;
+extern unsigned int time_test_cnt;
+
+extern volatile unsigned int FlagSmoke;
+extern volatile unsigned char out_mode;
+extern volatile unsigned char BAT_Level;
+extern Heater_STEP HeatStep;
+extern unsigned int sleeptime;
+extern unsigned char work_mode;
+
+void my_main(void);
+
+# 27 "E:\LT\Learn_project\TM56F8152\VS-325\sleep.h"
+void APP_PwrEnterStopMode(void);
+void Sleep_Function(void);
+
+# 68 "E:\LT\Learn_project\TM56F8152\VS-325\prj.h"
+typedef union{
+unsigned char all8bit;
+struct{
+unsigned char _bit0: 1;
+unsigned char _bit1: 1;
+unsigned char _bit2: 1;
+unsigned char _bit3: 1;
+unsigned char _bit4: 1;
+unsigned char _bit5: 1;
+unsigned char _bit6: 1;
+unsigned char _bit7: 1;
+}_bit;
+}_mainFlag;
+
+
+typedef struct
+{
+unsigned char LoadOld;
+unsigned char LoadNew;
+unsigned char LoadCnt;
+}RunLoad_TypeDef;
+
+
+extern _mainFlag flag_Time1;
+extern _mainFlag flag_1;
+extern _mainFlag flag_2;
+extern _mainFlag flag_3;
+
+# 4 "E:\LT\Learn_project\TM56F8152\VS-325\led_drv.c"
+Data_t LED_Data[7];
+
+# 14
+void LED_PIN_ALL_Input(void)
+{
+PAD7 = 1;;PAMOD76 = PAMOD76 & 0x0F | 0x10;;
+PAD0 = 1;;PAMOD10 = PAMOD10 & 0xF0 | 0x01;;
+PDD1 = 1;;PDMOD10 = PDMOD10 & 0x0F | 0x10;;
+PDD0 = 1;;PDMOD10 = PDMOD10 & 0xF0 | 0x01;;
+PBD7 = 1;;PBMOD76 = PBMOD76 & 0x0F | 0x10;;
+PAD2 = 1;;PAMOD32 = PAMOD32 & 0xF0 | 0x01;;
+}
+
+
+unsigned char breathcnt = 0;
+unsigned char dutycnt = 35;
+
+# 36
+void LED_Drv(void)
+{
+static unsigned char led_drv_step = 0;
+static unsigned char cnt;
+
+if(++cnt<2) return;
+cnt = 0;
+
+if(flag_1._bit._bit1) return;
+
+LED_PIN_ALL_Input();
+
+led_drv_step++;
+
+switch (led_drv_step)
+{
+case 1:
+{
+if(LED_Data[0].Data_bit.bit0){PAD0 = 1;;PAMOD10 = PAMOD10 & 0xF0 | 0x06;;}
+if(LED_Data[0].Data_bit.bit1){PDD1 = 1;;PDMOD10 = PDMOD10 & 0x0F | 0x60;;}
+if(LED_Data[0].Data_bit.bit2){PDD0 = 1;;PDMOD10 = PDMOD10 & 0xF0 | 0x06;;}
+if(LED_Data[0].Data_bit.bit3){PBD7 = 1;;PBMOD76 = PBMOD76 & 0x0F | 0x60;;}
+if(LED_Data[0].Data_bit.bit4){PAD2 = 1;;PAMOD32 = PAMOD32 & 0xF0 | 0x06;;}
+
+PAD7 = 0;;PAMOD76 = PAMOD76 & 0x0F | 0x60;;
+}
+break;
+case 2:
+{
+if(LED_Data[1].Data_bit.bit0){PAD7 = 1;;PAMOD76 = PAMOD76 & 0x0F | 0x60;;}
+if(LED_Data[1].Data_bit.bit1){PDD1 = 1;;PDMOD10 = PDMOD10 & 0x0F | 0x60;;}
+if(LED_Data[1].Data_bit.bit2){PDD0 = 1;;PDMOD10 = PDMOD10 & 0xF0 | 0x06;;}
+if(LED_Data[1].Data_bit.bit3){PBD7 = 1;;PBMOD76 = PBMOD76 & 0x0F | 0x60;;}
+if(LED_Data[1].Data_bit.bit4){PAD2 = 1;;PAMOD32 = PAMOD32 & 0xF0 | 0x06;;}
+
+PAD0 = 0;;PAMOD10 = PAMOD10 & 0xF0 | 0x06;;
+}
+break;
+case 3:
+{
+if(LED_Data[2].Data_bit.bit0){PAD7 = 1;;PAMOD76 = PAMOD76 & 0x0F | 0x60;;}
+if(LED_Data[2].Data_bit.bit1){PAD0 = 1;;PAMOD10 = PAMOD10 & 0xF0 | 0x06;;}
+if(LED_Data[2].Data_bit.bit2){PDD0 = 1;;PDMOD10 = PDMOD10 & 0xF0 | 0x06;;}
+if(LED_Data[2].Data_bit.bit3){PBD7 = 1;;PBMOD76 = PBMOD76 & 0x0F | 0x60;;}
+if(LED_Data[2].Data_bit.bit4){PAD2 = 1;;PAMOD32 = PAMOD32 & 0xF0 | 0x06;;}
+
+PDD1 = 0;;PDMOD10 = PDMOD10 & 0x0F | 0x60;;
+}
+break;
+case 4:
+{
+if(LED_Data[3].Data_bit.bit0){PAD7 = 1;;PAMOD76 = PAMOD76 & 0x0F | 0x60;;}
+
+if(LED_Data[3].Data_bit.bit2){PDD1 = 1;;PDMOD10 = PDMOD10 & 0x0F | 0x60;;}
+
+if(LED_Data[3].Data_bit.bit4){PAD2 = 1;;PAMOD32 = PAMOD32 & 0xF0 | 0x06;;}
+
+PDD0 = 0;;PDMOD10 = PDMOD10 & 0xF0 | 0x06;;
+}
+break;
+case 5:
+{
+
+if(LED_Data[4].Data_bit.bit1){PAD0 = 1;;PAMOD10 = PAMOD10 & 0xF0 | 0x06;;}
+
+if(LED_Data[4].Data_bit.bit3){PDD0 = 1;;PDMOD10 = PDMOD10 & 0xF0 | 0x06;;}
+if(LED_Data[4].Data_bit.bit4){PAD2 = 1;;PAMOD32 = PAMOD32 & 0xF0 | 0x06;;}
+
+PBD7 = 0;;PBMOD76 = PBMOD76 & 0x0F | 0x60;;
+}
+break;
+case 6:
+{
+if(LED_Data[5].Data_bit.bit0){PAD7 = 1;;PAMOD76 = PAMOD76 & 0x0F | 0x60;;}
+if(LED_Data[5].Data_bit.bit1){PAD0 = 1;;PAMOD10 = PAMOD10 & 0xF0 | 0x06;;}
+if(LED_Data[5].Data_bit.bit2){PDD1 = 1;;PDMOD10 = PDMOD10 & 0x0F | 0x60;;}
+if(LED_Data[5].Data_bit.bit3){PDD0 = 1;;PDMOD10 = PDMOD10 & 0xF0 | 0x06;;}
+if(LED_Data[5].Data_bit.bit4){PBD7 = 1;;PBMOD76 = PBMOD76 & 0x0F | 0x60;;}
+
+PAD2 = 0;;PAMOD32 = PAMOD32 & 0xF0 | 0x06;;
+}
+break;
+case 7:
+{
+
+if(flag_2._bit._bit6)
+{
+breathcnt++;
+if(breathcnt > 100) breathcnt = 0;
+}
+else {breathcnt = 0;}
+if(breathcnt < dutycnt)
+{
+if(LED_Data[3].Data_bit.bit1){PAD0 = 1;;PAMOD10 = PAMOD10 & 0xF0 | 0x06;;}
+if(LED_Data[3].Data_bit.bit3){PBD7 = 1;;PBMOD76 = PBMOD76 & 0x0F | 0x60;;}
+PDD0 = 0;;PDMOD10 = PDMOD10 & 0xF0 | 0x06;;
+}
+}
+break;
+case 8:
+{
+if(breathcnt < dutycnt)
+{
+if(LED_Data[4].Data_bit.bit0){PAD7 = 1;;PAMOD76 = PAMOD76 & 0x0F | 0x60;;}
+if(LED_Data[4].Data_bit.bit2){PDD1 = 1;;PDMOD10 = PDMOD10 & 0x0F | 0x60;;}
+PBD7 = 0;;PBMOD76 = PBMOD76 & 0x0F | 0x60;;
+}
+led_drv_step=0;
+}
+break;
+default:
+led_drv_step = 0;
+break;
+}
+}
+
+
+
+void LED_All_Set(unsigned char disbuff)
+{
+unsigned char i;
+for(i=0;i<7;i++)
+{
+LED_Data[i].data1 = disbuff;
+}
+}
+

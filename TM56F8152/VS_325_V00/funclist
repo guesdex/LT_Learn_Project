@@ -1,6 +1,13 @@
-_isr_rec: CODE, 19 0 48
-_main: CODE, 67 0 27
-_bsp_clock_init: CODE, 94 0 27
-_timer0_init: CODE, 121 0 17
-_gpio_light_init: CODE, 138 0 10
-Total: 129
+_sys_init: CODE, 382 0 7
+_Delay_16nop: CODE, 420 0 17
+_bsp_gpio_init: CODE, 458 0 39
+_bsp_timer0_init: CODE, 389 0 16
+_main: CODE, 538 0 12
+_test: CODE, 507 0 12
+_bsp_clock_init: CODE, 405 0 15
+_LED_PIN_ALL_Input: CODE, 304 0 42
+_timer0_int: CODE, 19 0 47
+_LED_Drv: CODE, 66 0 238
+_my_main: CODE, 497 0 4294967188
+_bsp_lvd_iwdg_init: CODE, 437 0 21
+Total: 358

@@ -54,21 +54,14 @@
 
 
 /***************************** 4. 外部变量声明 ****************************************/
-extern volatile uint16_t Bat_Voltage_Static_AD;             // 参考电压的AD转换值
-extern volatile uint16_t Bat_Voltage_mV_Static;             // 电源电压的实际电压值（mV）
-
-extern uint16_t AD_1V2_16ms;
-
-extern xdata volatile uint8_t BAT_Level;
+extern volatile uint16_t bat_volt;		// 电池电压（mV）
 extern code const uint16_t BAT_LEV_TAB[10];       // 电池等级对应百分比表
 
-extern code const uint16_t _Vref_mV;
-
 /***************************** 5. 函数声明 ********************************************/
-void AD_1V18_Function(void);
-void BAT_Level_Detect(void);
-void BAT_Level_PowerUp_Delay(uint16_t AD_reference);
-uint16_t Voltage_mV_Calculate_1(uint16_t AD_Ref, uint16_t AD_Voltage, uint16_t Vref_mV_);
+uint16_t cal_out_bat_volt(uint16_t adc_bg);
+uint8_t get_cur_bat_lev(uint16_t cur_bat_volt);
+uint8_t get_init_bat_lev(void);
+void cal_bat_lev(void);
 
 
 #endif

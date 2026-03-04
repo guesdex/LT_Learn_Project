@@ -1,0 +1,4101 @@
+
+;.CHIP  TM56F8152
+
+	org 0h
+
+	BCF     $a,$3   		; 0000, 318a
+	GOTO    $11     		; 0001, 2811
+	NOP             		; 0002, 0000
+	NOP             		; 0003, 0000
+	MOVWF   $7e     		; 0004, 00fe
+	SWAPF   $3,$0   		; 0005, 0e03
+	MOVWF   $76     		; 0006, 00f6
+	MOVFW   $4      		; 0007, 0804
+	MOVWF   $77     		; 0008, 00f7
+	MOVFW   $a      		; 0009, 080a
+	MOVWF   $78     		; 000A, 00f8
+	BCF     $3,$5   		; 000B, 3283
+	BCF     $3,$6   		; 000C, 3303
+	MOVFW   $7f     		; 000D, 087f
+	MOVWF   $79     		; 000E, 00f9
+	BSF     $a,$3   		; 000F, 358a
+	GOTO    $5A6    		; 0010, 2da6
+	BSF     $a,$3   		; 0011, 358a
+	GOTO    $187    		; 0012, 2987
+	MOVFW   $3f     		; 0013, 083f
+	XORLW   $6      		; 0014, 1d06
+	BTFSC   $3,$2   		; 0015, 3903
+	RET             		; 0016, 0040
+	MOVLW   $e      		; 0017, 190e
+	CLRF    $57     		; 0018, 01d7
+	INCF    $57,$1  		; 0019, 0ad7
+	CALL    $29D    		; 001A, 229d
+	BCF     $a,$3   		; 001B, 318a
+	MOVFW   $58     		; 001C, 0858
+	BSF     $3,$5   		; 001D, 3683
+	BSF     $3,$6   		; 001E, 3703
+	MOVWF   $26     		; 001F, 00a6
+	BCF     $3,$5   		; 0020, 3283
+	BCF     $3,$6   		; 0021, 3303
+	MOVFW   $57     		; 0022, 0857
+	BSF     $3,$5   		; 0023, 3683
+	BSF     $3,$6   		; 0024, 3703
+	MOVWF   $25     		; 0025, 00a5
+	BCF     $3,$5   		; 0026, 3283
+	BCF     $3,$6   		; 0027, 3303
+	MOVFW   $51     		; 0028, 0851
+	BTFSC   $3,$2   		; 0029, 3903
+	GOTO    $132    		; 002A, 2932
+	BSF     $3,$5   		; 002B, 3683
+	BSF     $3,$6   		; 002C, 3703
+	MOVFW   $26     		; 002D, 0826
+	BCF     $3,$5   		; 002E, 3283
+	BCF     $3,$6   		; 002F, 3303
+	SUBWF   $32,$0  		; 0030, 0232
+	BTFSS   $3,$2   		; 0031, 3d03
+	GOTO    $39     		; 0032, 2839
+	BSF     $3,$5   		; 0033, 3683
+	BSF     $3,$6   		; 0034, 3703
+	MOVFW   $25     		; 0035, 0825
+	BCF     $3,$5   		; 0036, 3283
+	BCF     $3,$6   		; 0037, 3303
+	SUBWF   $31,$0  		; 0038, 0231
+	BSF     $3,$5   		; 0039, 3683
+	BTFSC   $3,$0   		; 003A, 3803
+	GOTO    $3E     		; 003B, 283e
+	CALL    $7CC    		; 003C, 27cc
+	BCF     $a,$3   		; 003D, 318a
+	MOVFW   $34     		; 003E, 0834
+	BSF     $3,$5   		; 003F, 3683
+	BSF     $3,$6   		; 0040, 3703
+	SUBWF   $26,$0  		; 0041, 0226
+	BTFSS   $3,$2   		; 0042, 3d03
+	GOTO    $4A     		; 0043, 284a
+	BCF     $3,$5   		; 0044, 3283
+	BCF     $3,$6   		; 0045, 3303
+	MOVFW   $33     		; 0046, 0833
+	BSF     $3,$5   		; 0047, 3683
+	BSF     $3,$6   		; 0048, 3703
+	SUBWF   $25,$0  		; 0049, 0225
+	BTFSC   $3,$0   		; 004A, 3803
+	GOTO    $4F     		; 004B, 284f
+	MOVFW   $26     		; 004C, 0826
+	CALL    $7E3    		; 004D, 27e3
+	BCF     $a,$3   		; 004E, 318a
+	BSF     $3,$5   		; 004F, 3683
+	BSF     $3,$6   		; 0050, 3703
+	MOVFW   $25     		; 0051, 0825
+	BCF     $3,$6   		; 0052, 3303
+	ADDWF   $2c,$1  		; 0053, 07ac
+	BTFSC   $3,$0   		; 0054, 3803
+	INCF    $2d,$1  		; 0055, 0aad
+	BSF     $3,$6   		; 0056, 3703
+	MOVFW   $26     		; 0057, 0826
+	BCF     $3,$6   		; 0058, 3303
+	ADDWF   $2d,$1  		; 0059, 07ad
+	BCF     $3,$5   		; 005A, 3283
+	MOVLW   $a      		; 005B, 190a
+	INCF    $51,$1  		; 005C, 0ad1
+	SUBWF   $51,$0  		; 005D, 0251
+	BTFSS   $3,$0   		; 005E, 3c03
+	RET             		; 005F, 0040
+	CLRF    $51     		; 0060, 01d1
+	MOVFW   $31     		; 0061, 0831
+	BSF     $3,$5   		; 0062, 3683
+	SUBWF   $2c,$1  		; 0063, 02ac
+	BCF     $3,$5   		; 0064, 3283
+	MOVFW   $32     		; 0065, 0832
+	BSF     $3,$5   		; 0066, 3683
+	BTFSS   $3,$0   		; 0067, 3c03
+	DECF    $2d,$1  		; 0068, 03ad
+	SUBWF   $2d,$1  		; 0069, 02ad
+	BCF     $3,$5   		; 006A, 3283
+	MOVFW   $33     		; 006B, 0833
+	BSF     $3,$5   		; 006C, 3683
+	SUBWF   $2c,$1  		; 006D, 02ac
+	BCF     $3,$5   		; 006E, 3283
+	MOVFW   $34     		; 006F, 0834
+	BSF     $3,$5   		; 0070, 3683
+	BTFSS   $3,$0   		; 0071, 3c03
+	DECF    $2d,$1  		; 0072, 03ad
+	SUBWF   $2d,$1  		; 0073, 02ad
+	BCF     $3,$0   		; 0074, 3003
+	RRF     $2d,$1  		; 0075, 0cad
+	RRF     $2c,$1  		; 0076, 0cac
+	BCF     $3,$0   		; 0077, 3003
+	RRF     $2d,$1  		; 0078, 0cad
+	RRF     $2c,$1  		; 0079, 0cac
+	BCF     $3,$0   		; 007A, 3003
+	RRF     $2d,$1  		; 007B, 0cad
+	RRF     $2c,$1  		; 007C, 0cac
+	MOVFW   $2d     		; 007D, 082d
+	BCF     $3,$5   		; 007E, 3283
+	MOVWF   $65     		; 007F, 00e5
+	BSF     $3,$5   		; 0080, 3683
+	MOVFW   $2c     		; 0081, 082c
+	BCF     $3,$5   		; 0082, 3283
+	MOVWF   $64     		; 0083, 00e4
+	CALL    $228    		; 0084, 2228
+	BCF     $a,$3   		; 0085, 318a
+	MOVFW   $65     		; 0086, 0865
+	MOVWF   $28     		; 0087, 00a8
+	MOVFW   $64     		; 0088, 0864
+	MOVWF   $27     		; 0089, 00a7
+	BTFSS   $42,$0  		; 008A, 3c42
+	GOTO    $104    		; 008B, 2904
+	MOVFW   $27     		; 008C, 0827
+	ADDLW   $92     		; 008D, 1c92
+	BSF     $3,$5   		; 008E, 3683
+	BSF     $3,$6   		; 008F, 3703
+	MOVWF   $20     		; 0090, 00a0
+	BCF     $3,$5   		; 0091, 3283
+	BCF     $3,$6   		; 0092, 3303
+	MOVFW   $28     		; 0093, 0828
+	BTFSC   $3,$0   		; 0094, 3803
+	ADDLW   $1      		; 0095, 1c01
+	ADDLW   $ff     		; 0096, 1cff
+	BSF     $3,$5   		; 0097, 3683
+	BSF     $3,$6   		; 0098, 3703
+	MOVWF   $21     		; 0099, 00a1
+	CLRF    $22     		; 009A, 01a2
+	CLRF    $23     		; 009B, 01a3
+	BCF     $3,$5   		; 009C, 3283
+	BCF     $3,$6   		; 009D, 3303
+	MOVWF   $5f     		; 009E, 00df
+	BSF     $3,$5   		; 009F, 3683
+	BSF     $3,$6   		; 00A0, 3703
+	MOVFW   $20     		; 00A1, 0820
+	BCF     $3,$5   		; 00A2, 3283
+	BCF     $3,$6   		; 00A3, 3303
+	MOVWF   $5e     		; 00A4, 00de
+	CALL    $145    		; 00A5, 2145
+	BCF     $a,$3   		; 00A6, 318a
+	BSF     $3,$5   		; 00A7, 3683
+	BSF     $3,$6   		; 00A8, 3703
+	MOVWF   $24     		; 00A9, 00a4
+	MOVLW   $0      		; 00AA, 1900
+	BCF     $3,$5   		; 00AB, 3283
+	BCF     $3,$6   		; 00AC, 3303
+	SUBWF   $2a,$0  		; 00AD, 022a
+	MOVLW   $64     		; 00AE, 1964
+	BTFSC   $3,$2   		; 00AF, 3903
+	SUBWF   $29,$0  		; 00B0, 0229
+	BTFSC   $3,$0   		; 00B1, 3803
+	GOTO    $C9     		; 00B2, 28c9
+	INCF    $2f,$0  		; 00B3, 0a2f
+	BTFSC   $3,$2   		; 00B4, 3903
+	INCF    $30,$0  		; 00B5, 0a30
+	BTFSC   $3,$2   		; 00B6, 3903
+	GOTO    $BB     		; 00B7, 28bb
+	INCF    $2f,$1  		; 00B8, 0aaf
+	BTFSC   $3,$2   		; 00B9, 3903
+	INCF    $30,$1  		; 00BA, 0ab0
+	MOVLW   $0      		; 00BB, 1900
+	SUBWF   $30,$0  		; 00BC, 0230
+	MOVLW   $64     		; 00BD, 1964
+	BTFSC   $3,$2   		; 00BE, 3903
+	SUBWF   $2f,$0  		; 00BF, 022f
+	BTFSS   $3,$0   		; 00C0, 3c03
+	RET             		; 00C1, 0040
+	MOVLW   $64     		; 00C2, 1964
+	CLRF    $2f     		; 00C3, 01af
+	CLRF    $30     		; 00C4, 01b0
+	SUBWF   $3c,$0  		; 00C5, 023c
+	BTFSS   $3,$0   		; 00C6, 3c03
+	INCF    $3c,$1  		; 00C7, 0abc
+	RET             		; 00C8, 0040
+	BSF     $3,$5   		; 00C9, 3683
+	BSF     $3,$6   		; 00CA, 3703
+	MOVFW   $24     		; 00CB, 0824
+	BCF     $3,$5   		; 00CC, 3283
+	BCF     $3,$6   		; 00CD, 3303
+	SUBWF   $3c,$0  		; 00CE, 023c
+	BTFSC   $3,$0   		; 00CF, 3803
+	GOTO    $FF     		; 00D0, 28ff
+	INCF    $2f,$0  		; 00D1, 0a2f
+	BTFSC   $3,$2   		; 00D2, 3903
+	INCF    $30,$0  		; 00D3, 0a30
+	BTFSC   $3,$2   		; 00D4, 3903
+	GOTO    $D9     		; 00D5, 28d9
+	INCF    $2f,$1  		; 00D6, 0aaf
+	BTFSC   $3,$2   		; 00D7, 3903
+	INCF    $30,$1  		; 00D8, 0ab0
+	MOVLW   $0      		; 00D9, 1900
+	BSF     $3,$5   		; 00DA, 3683
+	BSF     $3,$6   		; 00DB, 3703
+	SUBWF   $23,$0  		; 00DC, 0223
+	BTFSS   $3,$2   		; 00DD, 3d03
+	GOTO    $E9     		; 00DE, 28e9
+	MOVLW   $0      		; 00DF, 1900
+	SUBWF   $22,$0  		; 00E0, 0222
+	BTFSS   $3,$2   		; 00E1, 3d03
+	GOTO    $E9     		; 00E2, 28e9
+	MOVLW   $f      		; 00E3, 190f
+	SUBWF   $21,$0  		; 00E4, 0221
+	BTFSS   $3,$2   		; 00E5, 3d03
+	GOTO    $E9     		; 00E6, 28e9
+	MOVLW   $d2     		; 00E7, 19d2
+	SUBWF   $20,$0  		; 00E8, 0220
+	BTFSS   $3,$0   		; 00E9, 3c03
+	GOTO    $EF     		; 00EA, 28ef
+	MOVLW   $96     		; 00EB, 1996
+	MOVWF   $25     		; 00EC, 00a5
+	CLRF    $26     		; 00ED, 01a6
+	GOTO    $F3     		; 00EE, 28f3
+	MOVLW   $2c     		; 00EF, 192c
+	MOVWF   $25     		; 00F0, 00a5
+	MOVLW   $1      		; 00F1, 1901
+	MOVWF   $26     		; 00F2, 00a6
+	MOVFW   $26     		; 00F3, 0826
+	BCF     $3,$5   		; 00F4, 3283
+	BCF     $3,$6   		; 00F5, 3303
+	SUBWF   $30,$0  		; 00F6, 0230
+	BTFSS   $3,$2   		; 00F7, 3d03
+	GOTO    $C0     		; 00F8, 28c0
+	BSF     $3,$5   		; 00F9, 3683
+	BSF     $3,$6   		; 00FA, 3703
+	MOVFW   $25     		; 00FB, 0825
+	BCF     $3,$5   		; 00FC, 3283
+	BCF     $3,$6   		; 00FD, 3303
+	GOTO    $BF     		; 00FE, 28bf
+	BCF     $3,$5   		; 00FF, 3283
+	BCF     $3,$6   		; 0100, 3303
+	CLRF    $2f     		; 0101, 01af
+	CLRF    $30     		; 0102, 01b0
+	RET             		; 0103, 0040
+	MOVFW   $28     		; 0104, 0828
+	MOVWF   $5f     		; 0105, 00df
+	MOVFW   $27     		; 0106, 0827
+	MOVWF   $5e     		; 0107, 00de
+	CALL    $145    		; 0108, 2145
+	BCF     $a,$3   		; 0109, 318a
+	BSF     $3,$5   		; 010A, 3683
+	BSF     $3,$6   		; 010B, 3703
+	MOVWF   $24     		; 010C, 00a4
+	BCF     $3,$5   		; 010D, 3283
+	BCF     $3,$6   		; 010E, 3303
+	MOVFW   $3c     		; 010F, 083c
+	BSF     $3,$5   		; 0110, 3683
+	BSF     $3,$6   		; 0111, 3703
+	SUBWF   $24,$0  		; 0112, 0224
+	BTFSC   $3,$0   		; 0113, 3803
+	GOTO    $FF     		; 0114, 28ff
+	BCF     $3,$5   		; 0115, 3283
+	BCF     $3,$6   		; 0116, 3303
+	INCF    $2f,$0  		; 0117, 0a2f
+	BTFSC   $3,$2   		; 0118, 3903
+	INCF    $30,$0  		; 0119, 0a30
+	BTFSC   $3,$2   		; 011A, 3903
+	GOTO    $11F    		; 011B, 291f
+	INCF    $2f,$1  		; 011C, 0aaf
+	BTFSC   $3,$2   		; 011D, 3903
+	INCF    $30,$1  		; 011E, 0ab0
+	MOVLW   $0      		; 011F, 1900
+	SUBWF   $30,$0  		; 0120, 0230
+	MOVLW   $f      		; 0121, 190f
+	BTFSC   $3,$2   		; 0122, 3903
+	SUBWF   $2f,$0  		; 0123, 022f
+	BTFSS   $3,$0   		; 0124, 3c03
+	RET             		; 0125, 0040
+	CLRF    $2f     		; 0126, 01af
+	CLRF    $30     		; 0127, 01b0
+	MOVFW   $3c     		; 0128, 083c
+	BSF     $3,$5   		; 0129, 3683
+	BSF     $3,$6   		; 012A, 3703
+	SUBWF   $24,$0  		; 012B, 0224
+	BTFSC   $3,$0   		; 012C, 3803
+	RET             		; 012D, 0040
+	BCF     $3,$5   		; 012E, 3283
+	BCF     $3,$6   		; 012F, 3303
+	DECF    $3c,$1  		; 0130, 03bc
+	RET             		; 0131, 0040
+	BSF     $3,$5   		; 0132, 3683
+	CALL    $7CC    		; 0133, 27cc
+	BCF     $a,$3   		; 0134, 318a
+	BSF     $3,$5   		; 0135, 3683
+	BSF     $3,$6   		; 0136, 3703
+	MOVFW   $26     		; 0137, 0826
+	CALL    $7E3    		; 0138, 27e3
+	BSF     $3,$5   		; 0139, 3683
+	BSF     $3,$6   		; 013A, 3703
+	MOVFW   $26     		; 013B, 0826
+	BCF     $3,$6   		; 013C, 3303
+	MOVWF   $2d     		; 013D, 00ad
+	BSF     $3,$6   		; 013E, 3703
+	MOVFW   $25     		; 013F, 0825
+	BCF     $3,$6   		; 0140, 3303
+	MOVWF   $2c     		; 0141, 00ac
+	BCF     $3,$5   		; 0142, 3283
+	INCF    $51,$1  		; 0143, 0ad1
+	RET             		; 0144, 0040
+	CLRF    $6a     		; 0145, 01ea
+	MOVLW   $a      		; 0146, 190a
+	SUBWF   $6a,$0  		; 0147, 026a
+	BTFSC   $3,$0   		; 0148, 3803
+	GOTO    $15F    		; 0149, 295f
+	BCF     $3,$0   		; 014A, 3003
+	RLF     $6a,$0  		; 014B, 0d6a
+	ADDLW   $1      		; 014C, 1c01
+	MOVWF   $4      		; 014D, 0084
+	BSF     $a,$3   		; 014E, 358a
+	CALL    $0      		; 014F, 2000
+	BCF     $a,$3   		; 0150, 318a
+	MOVWF   $60     		; 0151, 00e0
+	BSF     $a,$3   		; 0152, 358a
+	CALL    $0      		; 0153, 2000
+	BCF     $a,$3   		; 0154, 318a
+	MOVWF   $61     		; 0155, 00e1
+	SUBWF   $5f,$0  		; 0156, 025f
+	BTFSS   $3,$2   		; 0157, 3d03
+	GOTO    $15B    		; 0158, 295b
+	MOVFW   $60     		; 0159, 0860
+	SUBWF   $5e,$0  		; 015A, 025e
+	BTFSS   $3,$0   		; 015B, 3c03
+	GOTO    $15F    		; 015C, 295f
+	INCF    $6a,$1  		; 015D, 0aea
+	GOTO    $146    		; 015E, 2946
+	MOVLW   $a      		; 015F, 190a
+	MOVWF   $57     		; 0160, 00d7
+	MOVFW   $6a     		; 0161, 086a
+	CALL    $21A    		; 0162, 221a
+	BCF     $a,$3   		; 0163, 318a
+	MOVWF   $65     		; 0164, 00e5
+	MOVLW   $a      		; 0165, 190a
+	SUBWF   $6a,$0  		; 0166, 026a
+	BTFSC   $3,$0   		; 0167, 3803
+	GOTO    $1D5    		; 0168, 29d5
+	TSTF    $6a     		; 0169, 08ea
+	BTFSS   $3,$2   		; 016A, 3d03
+	GOTO    $198    		; 016B, 2998
+	MOVLW   $c      		; 016C, 190c
+	SUBWF   $5f,$0  		; 016D, 025f
+	MOVLW   $e5     		; 016E, 19e5
+	BTFSC   $3,$2   		; 016F, 3903
+	SUBWF   $5e,$0  		; 0170, 025e
+	BTFSS   $3,$0   		; 0171, 3c03
+	GOTO    $1D5    		; 0172, 29d5
+	MOVFW   $5f     		; 0173, 085f
+	MOVWF   $67     		; 0174, 00e7
+	MOVFW   $5e     		; 0175, 085e
+	MOVWF   $66     		; 0176, 00e6
+	MOVLW   $1c     		; 0177, 191c
+	ADDWF   $66,$1  		; 0178, 07e6
+	BTFSC   $3,$0   		; 0179, 3803
+	INCF    $67,$1  		; 017A, 0ae7
+	MOVLW   $f3     		; 017B, 19f3
+	ADDWF   $67,$1  		; 017C, 07e7
+	MOVLW   $a      		; 017D, 190a
+	MOVWF   $57     		; 017E, 00d7
+	CLRF    $58     		; 017F, 01d8
+	MOVFW   $67     		; 0180, 0867
+	MOVWF   $5a     		; 0181, 00da
+	MOVFW   $66     		; 0182, 0866
+	MOVWF   $59     		; 0183, 00d9
+	CALL    $1D7    		; 0184, 21d7
+	BCF     $a,$3   		; 0185, 318a
+	MOVFW   $58     		; 0186, 0858
+	MOVWF   $67     		; 0187, 00e7
+	MOVFW   $57     		; 0188, 0857
+	MOVWF   $66     		; 0189, 00e6
+	MOVLW   $aa     		; 018A, 19aa
+	MOVWF   $57     		; 018B, 00d7
+	CLRF    $58     		; 018C, 01d8
+	MOVFW   $67     		; 018D, 0867
+	MOVWF   $5a     		; 018E, 00da
+	MOVFW   $66     		; 018F, 0866
+	MOVWF   $59     		; 0190, 00d9
+	CALL    $1F0    		; 0191, 21f0
+	BCF     $a,$3   		; 0192, 318a
+	MOVFW   $58     		; 0193, 0858
+	MOVWF   $67     		; 0194, 00e7
+	MOVFW   $57     		; 0195, 0857
+	MOVWF   $66     		; 0196, 00e6
+	GOTO    $1D4    		; 0197, 29d4
+	CALL    $7ED    		; 0198, 27ed
+	BSF     $a,$3   		; 0199, 358a
+	CALL    $0      		; 019A, 2000
+	BCF     $a,$3   		; 019B, 318a
+	MOVWF   $60     		; 019C, 00e0
+	BCF     $3,$0   		; 019D, 3003
+	RLF     $6a,$0  		; 019E, 0d6a
+	ADDLW   $1      		; 019F, 1c01
+	MOVWF   $4      		; 01A0, 0084
+	BSF     $a,$3   		; 01A1, 358a
+	CALL    $0      		; 01A2, 2000
+	BCF     $a,$3   		; 01A3, 318a
+	MOVWF   $61     		; 01A4, 00e1
+	MOVFW   $60     		; 01A5, 0860
+	SUBWF   $61,$0  		; 01A6, 0261
+	MOVWF   $64     		; 01A7, 00e4
+	MOVFW   $5f     		; 01A8, 085f
+	MOVWF   $69     		; 01A9, 00e9
+	MOVFW   $5e     		; 01AA, 085e
+	MOVWF   $68     		; 01AB, 00e8
+	CALL    $7ED    		; 01AC, 27ed
+	BSF     $a,$3   		; 01AD, 358a
+	CALL    $0      		; 01AE, 2000
+	BCF     $a,$3   		; 01AF, 318a
+	MOVWF   $60     		; 01B0, 00e0
+	BSF     $a,$3   		; 01B1, 358a
+	CALL    $0      		; 01B2, 2000
+	BCF     $a,$3   		; 01B3, 318a
+	MOVWF   $61     		; 01B4, 00e1
+	MOVFW   $60     		; 01B5, 0860
+	SUBWF   $68,$1  		; 01B6, 02e8
+	MOVFW   $61     		; 01B7, 0861
+	BTFSS   $3,$0   		; 01B8, 3c03
+	DECF    $69,$1  		; 01B9, 03e9
+	SUBWF   $69,$1  		; 01BA, 02e9
+	MOVLW   $a      		; 01BB, 190a
+	MOVWF   $57     		; 01BC, 00d7
+	CLRF    $58     		; 01BD, 01d8
+	MOVFW   $69     		; 01BE, 0869
+	MOVWF   $5a     		; 01BF, 00da
+	MOVFW   $68     		; 01C0, 0868
+	MOVWF   $59     		; 01C1, 00d9
+	CALL    $1D7    		; 01C2, 21d7
+	BCF     $a,$3   		; 01C3, 318a
+	MOVFW   $58     		; 01C4, 0858
+	MOVWF   $69     		; 01C5, 00e9
+	MOVFW   $57     		; 01C6, 0857
+	MOVWF   $68     		; 01C7, 00e8
+	MOVFW   $64     		; 01C8, 0864
+	MOVWF   $57     		; 01C9, 00d7
+	CLRF    $58     		; 01CA, 01d8
+	MOVFW   $69     		; 01CB, 0869
+	MOVWF   $5a     		; 01CC, 00da
+	MOVFW   $68     		; 01CD, 0868
+	MOVWF   $59     		; 01CE, 00d9
+	CALL    $1F0    		; 01CF, 21f0
+	MOVFW   $58     		; 01D0, 0858
+	MOVWF   $69     		; 01D1, 00e9
+	MOVFW   $57     		; 01D2, 0857
+	MOVWF   $68     		; 01D3, 00e8
+	ADDWF   $65,$1  		; 01D4, 07e5
+	MOVFW   $65     		; 01D5, 0865
+	RET             		; 01D6, 0040
+	CLRF    $5b     		; 01D7, 01db
+	CLRF    $5c     		; 01D8, 01dc
+	BTFSS   $57,$0  		; 01D9, 3c57
+	GOTO    $1E1    		; 01DA, 29e1
+	MOVFW   $59     		; 01DB, 0859
+	ADDWF   $5b,$1  		; 01DC, 07db
+	BTFSC   $3,$0   		; 01DD, 3803
+	INCF    $5c,$1  		; 01DE, 0adc
+	MOVFW   $5a     		; 01DF, 085a
+	ADDWF   $5c,$1  		; 01E0, 07dc
+	BCF     $3,$0   		; 01E1, 3003
+	RLF     $59,$1  		; 01E2, 0dd9
+	RLF     $5a,$1  		; 01E3, 0dda
+	BCF     $3,$0   		; 01E4, 3003
+	RRF     $58,$1  		; 01E5, 0cd8
+	RRF     $57,$1  		; 01E6, 0cd7
+	MOVFW   $58     		; 01E7, 0858
+	IORWF   $57,$0  		; 01E8, 0457
+	BTFSS   $3,$2   		; 01E9, 3d03
+	GOTO    $1D9    		; 01EA, 29d9
+	MOVFW   $5c     		; 01EB, 085c
+	MOVWF   $58     		; 01EC, 00d8
+	MOVFW   $5b     		; 01ED, 085b
+	MOVWF   $57     		; 01EE, 00d7
+	RET             		; 01EF, 0040
+	CLRF    $5c     		; 01F0, 01dc
+	CLRF    $5d     		; 01F1, 01dd
+	MOVFW   $58     		; 01F2, 0858
+	IORWF   $57,$0  		; 01F3, 0457
+	BTFSC   $3,$2   		; 01F4, 3903
+	GOTO    $215    		; 01F5, 2a15
+	CLRF    $5b     		; 01F6, 01db
+	INCF    $5b,$1  		; 01F7, 0adb
+	BTFSC   $58,$7  		; 01F8, 3bd8
+	GOTO    $1FE    		; 01F9, 29fe
+	BCF     $3,$0   		; 01FA, 3003
+	RLF     $57,$1  		; 01FB, 0dd7
+	RLF     $58,$1  		; 01FC, 0dd8
+	GOTO    $1F7    		; 01FD, 29f7
+	BCF     $3,$0   		; 01FE, 3003
+	RLF     $5c,$1  		; 01FF, 0ddc
+	RLF     $5d,$1  		; 0200, 0ddd
+	MOVFW   $58     		; 0201, 0858
+	SUBWF   $5a,$0  		; 0202, 025a
+	BTFSS   $3,$2   		; 0203, 3d03
+	GOTO    $207    		; 0204, 2a07
+	MOVFW   $57     		; 0205, 0857
+	SUBWF   $59,$0  		; 0206, 0259
+	BTFSS   $3,$0   		; 0207, 3c03
+	GOTO    $211    		; 0208, 2a11
+	MOVFW   $57     		; 0209, 0857
+	SUBWF   $59,$1  		; 020A, 02d9
+	MOVFW   $58     		; 020B, 0858
+	BTFSS   $3,$0   		; 020C, 3c03
+	DECF    $5a,$1  		; 020D, 03da
+	SUBWF   $5a,$1  		; 020E, 02da
+	BSF     $5c,$0  		; 020F, 345c
+	BCF     $3,$0   		; 0210, 3003
+	RRF     $58,$1  		; 0211, 0cd8
+	RRF     $57,$1  		; 0212, 0cd7
+	DECFSZ  $5b,$1  		; 0213, 0bdb
+	GOTO    $1FE    		; 0214, 29fe
+	MOVFW   $5d     		; 0215, 085d
+	MOVWF   $58     		; 0216, 00d8
+	MOVFW   $5c     		; 0217, 085c
+	MOVWF   $57     		; 0218, 00d7
+	RET             		; 0219, 0040
+	MOVWF   $59     		; 021A, 00d9
+	CLRF    $58     		; 021B, 01d8
+	MOVFW   $57     		; 021C, 0857
+	BTFSC   $59,$0  		; 021D, 3859
+	ADDWF   $58,$1  		; 021E, 07d8
+	BCF     $3,$0   		; 021F, 3003
+	RLF     $57,$1  		; 0220, 0dd7
+	BCF     $3,$0   		; 0221, 3003
+	RRF     $59,$1  		; 0222, 0cd9
+	TSTF    $59     		; 0223, 08d9
+	BTFSS   $3,$2   		; 0224, 3d03
+	GOTO    $21C    		; 0225, 2a1c
+	MOVFW   $58     		; 0226, 0858
+	RET             		; 0227, 0040
+	MOVFW   $64     		; 0228, 0864
+	MOVWF   $57     		; 0229, 00d7
+	MOVFW   $65     		; 022A, 0865
+	MOVWF   $58     		; 022B, 00d8
+	MOVLW   $4b     		; 022C, 194b
+	CLRF    $59     		; 022D, 01d9
+	CLRF    $5a     		; 022E, 01da
+	CLRF    $5e     		; 022F, 01de
+	MOVWF   $5d     		; 0230, 00dd
+	CLRF    $5c     		; 0231, 01dc
+	CLRF    $5b     		; 0232, 01db
+	CALL    $31E    		; 0233, 231e
+	MOVFW   $58     		; 0234, 0858
+	MOVWF   $65     		; 0235, 00e5
+	MOVFW   $57     		; 0236, 0857
+	MOVWF   $64     		; 0237, 00e4
+	RET             		; 0238, 0040
+	MOVLW   $2      		; 0239, 1902
+	SUBWF   $47,$0  		; 023A, 0247
+	BTFSS   $3,$0   		; 023B, 3c03
+	GOTO    $270    		; 023C, 2a70
+	MOVFW   $47     		; 023D, 0847
+	CALL    $7D8    		; 023E, 27d8
+	BCF     $a,$3   		; 023F, 318a
+	BTFSS   $3,$2   		; 0240, 3d03
+	GOTO    $244    		; 0241, 2a44
+	MOVFW   $2b     		; 0242, 082b
+	SUBWF   $65,$0  		; 0243, 0265
+	BTFSC   $3,$0   		; 0244, 3803
+	GOTO    $270    		; 0245, 2a70
+	BCF     $3,$5   		; 0246, 3283
+	BCF     $3,$6   		; 0247, 3303
+	BTFSS   $41,$5  		; 0248, 3ec1
+	GOTO    $270    		; 0249, 2a70
+	MOVLW   $4      		; 024A, 1904
+	CLRF    $57     		; 024B, 01d7
+	CALL    $29D    		; 024C, 229d
+	BCF     $a,$3   		; 024D, 318a
+	CALL    $7F2    		; 024E, 27f2
+	BCF     $a,$3   		; 024F, 318a
+	MOVLW   $e      		; 0250, 190e
+	SUBWF   $6b,$0  		; 0251, 026b
+	MOVLW   $10     		; 0252, 1910
+	BTFSC   $3,$2   		; 0253, 3903
+	SUBWF   $6a,$0  		; 0254, 026a
+	BTFSC   $3,$0   		; 0255, 3803
+	GOTO    $266    		; 0256, 2a66
+	MOVLW   $4      		; 0257, 1904
+	CLRF    $57     		; 0258, 01d7
+	CALL    $29D    		; 0259, 229d
+	BCF     $a,$3   		; 025A, 318a
+	CALL    $7F2    		; 025B, 27f2
+	BCF     $a,$3   		; 025C, 318a
+	MOVLW   $e      		; 025D, 190e
+	SUBWF   $6b,$0  		; 025E, 026b
+	MOVLW   $10     		; 025F, 1910
+	BTFSC   $3,$2   		; 0260, 3903
+	SUBWF   $6a,$0  		; 0261, 026a
+	BTFSC   $3,$0   		; 0262, 3803
+	GOTO    $266    		; 0263, 2a66
+	CALL    $304    		; 0264, 2304
+	BCF     $a,$3   		; 0265, 318a
+	MOVLW   $a      		; 0266, 190a
+	SUBWF   $47,$0  		; 0267, 0247
+	BTFSC   $3,$0   		; 0268, 3803
+	BTFSS   $43,$0  		; 0269, 3c43
+	GOTO    $270    		; 026A, 2a70
+	MOVLW   $4      		; 026B, 1904
+	BCF     $43,$0  		; 026C, 3043
+	CLRF    $57     		; 026D, 01d7
+	CALL    $29D    		; 026E, 229d
+	BCF     $a,$3   		; 026F, 318a
+	MOVLW   $2      		; 0270, 1902
+	BCF     $3,$5   		; 0271, 3283
+	BCF     $3,$6   		; 0272, 3303
+	SUBWF   $47,$0  		; 0273, 0247
+	BTFSS   $3,$0   		; 0274, 3c03
+	RET             		; 0275, 0040
+	MOVFW   $47     		; 0276, 0847
+	CALL    $7D8    		; 0277, 27d8
+	BCF     $a,$3   		; 0278, 318a
+	BTFSS   $3,$2   		; 0279, 3d03
+	GOTO    $27D    		; 027A, 2a7d
+	MOVFW   $2c     		; 027B, 082c
+	SUBWF   $65,$0  		; 027C, 0265
+	BTFSC   $3,$0   		; 027D, 3803
+	RET             		; 027E, 0040
+	BCF     $3,$5   		; 027F, 3283
+	BCF     $3,$6   		; 0280, 3303
+	BTFSS   $41,$6  		; 0281, 3f41
+	GOTO    $294    		; 0282, 2a94
+	MOVLW   $9      		; 0283, 1909
+	CLRF    $57     		; 0284, 01d7
+	CALL    $29D    		; 0285, 229d
+	BCF     $a,$3   		; 0286, 318a
+	MOVFW   $58     		; 0287, 0858
+	MOVWF   $69     		; 0288, 00e9
+	MOVFW   $57     		; 0289, 0857
+	MOVWF   $68     		; 028A, 00e8
+	MOVLW   $e      		; 028B, 190e
+	SUBWF   $69,$0  		; 028C, 0269
+	MOVLW   $10     		; 028D, 1910
+	BTFSC   $3,$2   		; 028E, 3903
+	SUBWF   $68,$0  		; 028F, 0268
+	BTFSC   $3,$0   		; 0290, 3803
+	GOTO    $294    		; 0291, 2a94
+	CALL    $304    		; 0292, 2304
+	BCF     $a,$3   		; 0293, 318a
+	MOVLW   $a      		; 0294, 190a
+	SUBWF   $47,$0  		; 0295, 0247
+	BTFSC   $3,$0   		; 0296, 3803
+	BTFSS   $43,$0  		; 0297, 3c43
+	RET             		; 0298, 0040
+	MOVLW   $9      		; 0299, 1909
+	BCF     $43,$0  		; 029A, 3043
+	CLRF    $57     		; 029B, 01d7
+	GOTO    $29D    		; 029C, 2a9d
+	MOVWF   $5b     		; 029D, 00db
+	MOVLW   $10     		; 029E, 1910
+	CLRF    $5f     		; 029F, 01df
+	MOVWF   $60     		; 02A0, 00e0
+	MOVLW   $e0     		; 02A1, 19e0
+	CLRF    $61     		; 02A2, 01e1
+	CLRF    $62     		; 02A3, 01e2
+	CLRF    $5c     		; 02A4, 01dc
+	CLRF    $5d     		; 02A5, 01dd
+	CLRF    $5e     		; 02A6, 01de
+	ANDWF   $19,$1  		; 02A7, 0599
+	MOVFW   $5b     		; 02A8, 085b
+	IORWF   $19,$1  		; 02A9, 0499
+	BSF     $18,$3  		; 02AA, 3598
+	BTFSC   $18,$3  		; 02AB, 3998
+	GOTO    $2AB    		; 02AC, 2aab
+	MOVFW   $17     		; 02AD, 0817
+	MOVWF   $63     		; 02AE, 00e3
+	MOVLW   $f0     		; 02AF, 19f0
+	CLRF    $64     		; 02B0, 01e4
+	SWAPF   $63,$1  		; 02B1, 0ee3
+	SWAPF   $64,$1  		; 02B2, 0ee4
+	ANDWF   $64,$1  		; 02B3, 05e4
+	MOVFW   $63     		; 02B4, 0863
+	ANDLW   $f      		; 02B5, 1b0f
+	IORWF   $64,$1  		; 02B6, 04e4
+	MOVLW   $f0     		; 02B7, 19f0
+	ANDWF   $63,$1  		; 02B8, 05e3
+	SWAPF   $18,$0  		; 02B9, 0e18
+	ANDLW   $f      		; 02BA, 1b0f
+	IORWF   $63,$1  		; 02BB, 04e3
+	MOVFW   $60     		; 02BC, 0860
+	SUBWF   $64,$0  		; 02BD, 0264
+	BTFSS   $3,$2   		; 02BE, 3d03
+	GOTO    $2C2    		; 02BF, 2ac2
+	MOVFW   $5f     		; 02C0, 085f
+	SUBWF   $63,$0  		; 02C1, 0263
+	BTFSC   $3,$0   		; 02C2, 3803
+	GOTO    $2C8    		; 02C3, 2ac8
+	MOVFW   $64     		; 02C4, 0864
+	MOVWF   $60     		; 02C5, 00e0
+	MOVFW   $63     		; 02C6, 0863
+	MOVWF   $5f     		; 02C7, 00df
+	MOVFW   $62     		; 02C8, 0862
+	SUBWF   $64,$0  		; 02C9, 0264
+	BTFSS   $3,$2   		; 02CA, 3d03
+	GOTO    $2CE    		; 02CB, 2ace
+	MOVFW   $61     		; 02CC, 0861
+	SUBWF   $63,$0  		; 02CD, 0263
+	BTFSS   $3,$0   		; 02CE, 3c03
+	GOTO    $2D4    		; 02CF, 2ad4
+	MOVFW   $64     		; 02D0, 0864
+	MOVWF   $62     		; 02D1, 00e2
+	MOVFW   $63     		; 02D2, 0863
+	MOVWF   $61     		; 02D3, 00e1
+	MOVFW   $63     		; 02D4, 0863
+	ADDWF   $5c,$1  		; 02D5, 07dc
+	BTFSC   $3,$0   		; 02D6, 3803
+	INCF    $5d,$1  		; 02D7, 0add
+	MOVFW   $64     		; 02D8, 0864
+	ADDWF   $5d,$1  		; 02D9, 07dd
+	MOVFW   $57     		; 02DA, 0857
+	BTFSC   $3,$2   		; 02DB, 3903
+	GOTO    $2E2    		; 02DC, 2ae2
+	MOVLW   $4      		; 02DD, 1904
+	INCF    $5e,$1  		; 02DE, 0ade
+	SUBWF   $5e,$0  		; 02DF, 025e
+	BTFSS   $3,$0   		; 02E0, 3c03
+	GOTO    $2AA    		; 02E1, 2aaa
+	MOVFW   $57     		; 02E2, 0857
+	BTFSC   $3,$2   		; 02E3, 3903
+	GOTO    $2FF    		; 02E4, 2aff
+	MOVFW   $61     		; 02E5, 0861
+	ADDWF   $5f,$0  		; 02E6, 075f
+	MOVWF   $59     		; 02E7, 00d9
+	MOVFW   $62     		; 02E8, 0862
+	BTFSC   $3,$0   		; 02E9, 3803
+	INCF    $62,$0  		; 02EA, 0a62
+	ADDWF   $60,$0  		; 02EB, 0760
+	MOVWF   $5a     		; 02EC, 00da
+	COMF    $59,$1  		; 02ED, 09d9
+	COMF    $5a,$1  		; 02EE, 09da
+	INCF    $59,$1  		; 02EF, 0ad9
+	BTFSC   $3,$2   		; 02F0, 3903
+	INCF    $5a,$1  		; 02F1, 0ada
+	MOVFW   $59     		; 02F2, 0859
+	MOVWF   $63     		; 02F3, 00e3
+	MOVFW   $5a     		; 02F4, 085a
+	MOVWF   $64     		; 02F5, 00e4
+	MOVFW   $5c     		; 02F6, 085c
+	ADDWF   $63,$1  		; 02F7, 07e3
+	BTFSC   $3,$0   		; 02F8, 3803
+	INCF    $64,$1  		; 02F9, 0ae4
+	MOVFW   $5d     		; 02FA, 085d
+	ADDWF   $64,$1  		; 02FB, 07e4
+	BCF     $3,$0   		; 02FC, 3003
+	RRF     $64,$1  		; 02FD, 0ce4
+	RRF     $63,$1  		; 02FE, 0ce3
+	MOVFW   $64     		; 02FF, 0864
+	MOVWF   $58     		; 0300, 00d8
+	MOVFW   $63     		; 0301, 0863
+	MOVWF   $57     		; 0302, 00d7
+	RET             		; 0303, 0040
+	BCF     $3,$5   		; 0304, 3283
+	BCF     $41,$2  		; 0305, 3141
+	CALL    $316    		; 0306, 2316
+	BCF     $a,$3   		; 0307, 318a
+	MOVLW   $55     		; 0308, 1955
+	BSF     $3,$5   		; 0309, 3683
+	MOVWF   $28     		; 030A, 00a8
+	MOVLW   $aa     		; 030B, 19aa
+	MOVWF   $29     		; 030C, 00a9
+	BCF     $3,$5   		; 030D, 3283
+	MOVLW   $c8     		; 030E, 19c8
+	CLRF    $3f     		; 030F, 01bf
+	MOVWF   $57     		; 0310, 00d7
+	MOVLW   $a      		; 0311, 190a
+	CLRF    $58     		; 0312, 01d8
+	CALL    $53D    		; 0313, 253d
+	BCF     $41,$1  		; 0314, 30c1
+	RET             		; 0315, 0040
+	BCF     $3,$5   		; 0316, 3283
+	BSF     $6,$4   		; 0317, 3606
+	BSF     $6,$1   		; 0318, 3486
+	CLRF    $45     		; 0319, 01c5
+	CLRF    $46     		; 031A, 01c6
+	BCF     $41,$5  		; 031B, 32c1
+	BCF     $41,$6  		; 031C, 3341
+	RET             		; 031D, 0040
+	CLRF    $5f     		; 031E, 01df
+	CLRF    $60     		; 031F, 01e0
+	CLRF    $61     		; 0320, 01e1
+	CLRF    $62     		; 0321, 01e2
+	MOVFW   $5a     		; 0322, 085a
+	IORWF   $59,$0  		; 0323, 0459
+	IORWF   $58,$0  		; 0324, 0458
+	IORWF   $57,$0  		; 0325, 0457
+	BTFSC   $3,$2   		; 0326, 3903
+	GOTO    $35D    		; 0327, 2b5d
+	CLRF    $63     		; 0328, 01e3
+	INCF    $63,$1  		; 0329, 0ae3
+	BTFSC   $5a,$7  		; 032A, 3bda
+	GOTO    $332    		; 032B, 2b32
+	BCF     $3,$0   		; 032C, 3003
+	RLF     $57,$1  		; 032D, 0dd7
+	RLF     $58,$1  		; 032E, 0dd8
+	RLF     $59,$1  		; 032F, 0dd9
+	RLF     $5a,$1  		; 0330, 0dda
+	GOTO    $329    		; 0331, 2b29
+	BCF     $3,$0   		; 0332, 3003
+	RLF     $5f,$1  		; 0333, 0ddf
+	RLF     $60,$1  		; 0334, 0de0
+	RLF     $61,$1  		; 0335, 0de1
+	RLF     $62,$1  		; 0336, 0de2
+	MOVFW   $5a     		; 0337, 085a
+	SUBWF   $5e,$0  		; 0338, 025e
+	BTFSS   $3,$2   		; 0339, 3d03
+	GOTO    $345    		; 033A, 2b45
+	MOVFW   $59     		; 033B, 0859
+	SUBWF   $5d,$0  		; 033C, 025d
+	BTFSS   $3,$2   		; 033D, 3d03
+	GOTO    $345    		; 033E, 2b45
+	MOVFW   $58     		; 033F, 0858
+	SUBWF   $5c,$0  		; 0340, 025c
+	BTFSS   $3,$2   		; 0341, 3d03
+	GOTO    $345    		; 0342, 2b45
+	MOVFW   $57     		; 0343, 0857
+	SUBWF   $5b,$0  		; 0344, 025b
+	BTFSS   $3,$0   		; 0345, 3c03
+	GOTO    $357    		; 0346, 2b57
+	MOVFW   $57     		; 0347, 0857
+	SUBWF   $5b,$1  		; 0348, 02db
+	MOVFW   $58     		; 0349, 0858
+	BTFSS   $3,$0   		; 034A, 3c03
+	INCFSZ  $58,$0  		; 034B, 0f58
+	SUBWF   $5c,$1  		; 034C, 02dc
+	MOVFW   $59     		; 034D, 0859
+	BTFSS   $3,$0   		; 034E, 3c03
+	INCFSZ  $59,$0  		; 034F, 0f59
+	SUBWF   $5d,$1  		; 0350, 02dd
+	MOVFW   $5a     		; 0351, 085a
+	BTFSS   $3,$0   		; 0352, 3c03
+	INCFSZ  $5a,$0  		; 0353, 0f5a
+	SUBWF   $5e,$1  		; 0354, 02de
+	BSF     $5f,$0  		; 0355, 345f
+	BCF     $3,$0   		; 0356, 3003
+	RRF     $5a,$1  		; 0357, 0cda
+	RRF     $59,$1  		; 0358, 0cd9
+	RRF     $58,$1  		; 0359, 0cd8
+	RRF     $57,$1  		; 035A, 0cd7
+	DECFSZ  $63,$1  		; 035B, 0be3
+	GOTO    $332    		; 035C, 2b32
+	MOVFW   $62     		; 035D, 0862
+	MOVWF   $5a     		; 035E, 00da
+	MOVFW   $61     		; 035F, 0861
+	MOVWF   $59     		; 0360, 00d9
+	MOVFW   $60     		; 0361, 0860
+	MOVWF   $58     		; 0362, 00d8
+	MOVFW   $5f     		; 0363, 085f
+	MOVWF   $57     		; 0364, 00d7
+	RET             		; 0365, 0040
+	CALL    $785    		; 0366, 2785
+	BCF     $a,$3   		; 0367, 318a
+	GOTO    $3A2    		; 0368, 2ba2
+	MOVLW   $2c     		; 0369, 192c
+	MOVWF   $57     		; 036A, 00d7
+	MOVLW   $1      		; 036B, 1901
+	MOVWF   $58     		; 036C, 00d8
+	CALL    $53D    		; 036D, 253d
+	BCF     $a,$3   		; 036E, 318a
+	CLRF    $50     		; 036F, 01d0
+	INCF    $50,$1  		; 0370, 0ad0
+	GOTO    $39F    		; 0371, 2b9f
+	BTFSS   $44,$7  		; 0372, 3fc4
+	GOTO    $37F    		; 0373, 2b7f
+	BCF     $44,$7  		; 0374, 33c4
+	CALL    $490    		; 0375, 2490
+	BSF     $a,$3   		; 0376, 358a
+	CALL    $333    		; 0377, 2333
+	BCF     $a,$3   		; 0378, 318a
+	CALL    $3B3    		; 0379, 23b3
+	BSF     $a,$3   		; 037A, 358a
+	CALL    $28F    		; 037B, 228f
+	BCF     $a,$3   		; 037C, 318a
+	CALL    $13     		; 037D, 2013
+	BCF     $a,$3   		; 037E, 318a
+	CALL    $7AB    		; 037F, 27ab
+	BCF     $a,$3   		; 0380, 318a
+	CALL    $239    		; 0381, 2239
+	BCF     $a,$3   		; 0382, 318a
+	BCF     $3,$5   		; 0383, 3283
+	BCF     $3,$6   		; 0384, 3303
+	MOVFW   $2e     		; 0385, 082e
+	IORWF   $2d,$0  		; 0386, 042d
+	BTFSS   $3,$2   		; 0387, 3d03
+	GOTO    $38F    		; 0388, 2b8f
+	BTFSS   $42,$0  		; 0389, 3c42
+	GOTO    $393    		; 038A, 2b93
+	MOVFW   $3d     		; 038B, 083d
+	XORLW   $3      		; 038C, 1d03
+	BTFSC   $3,$2   		; 038D, 3903
+	GOTO    $393    		; 038E, 2b93
+	MOVLW   $c8     		; 038F, 19c8
+	BSF     $3,$5   		; 0390, 3683
+	MOVWF   $36     		; 0391, 00b6
+	CLRF    $37     		; 0392, 01b7
+	BSF     $3,$5   		; 0393, 3683
+	MOVFW   $37     		; 0394, 0837
+	IORWF   $36,$0  		; 0395, 0436
+	BTFSS   $3,$2   		; 0396, 3d03
+	GOTO    $39F    		; 0397, 2b9f
+	MOVLW   $2      		; 0398, 1902
+	BCF     $3,$5   		; 0399, 3283
+	MOVWF   $50     		; 039A, 00d0
+	GOTO    $39F    		; 039B, 2b9f
+	BSF     $a,$3   		; 039C, 358a
+	CALL    $3DA    		; 039D, 23da
+	BCF     $a,$3   		; 039E, 318a
+	BCF     $3,$5   		; 039F, 3283
+	BTFSC   $44,$5  		; 03A0, 3ac4
+	GOTO    $3AE    		; 03A1, 2bae
+	MOVFW   $50     		; 03A2, 0850
+	XORLW   $0      		; 03A3, 1d00
+	BTFSC   $3,$2   		; 03A4, 3903
+	GOTO    $369    		; 03A5, 2b69
+	XORLW   $1      		; 03A6, 1d01
+	BTFSC   $3,$2   		; 03A7, 3903
+	GOTO    $372    		; 03A8, 2b72
+	XORLW   $3      		; 03A9, 1d03
+	BTFSC   $3,$2   		; 03AA, 3903
+	GOTO    $39C    		; 03AB, 2b9c
+	GOTO    $39F    		; 03AC, 2b9f
+	GOTO    $39F    		; 03AD, 2b9f
+	CLRWDT          		; 03AE, 1e04
+	BCF     $3,$5   		; 03AF, 3283
+	BCF     $3,$6   		; 03B0, 3303
+	BCF     $44,$5  		; 03B1, 32c4
+	GOTO    $3A2    		; 03B2, 2ba2
+	CALL    $750    		; 03B3, 2750
+	BCF     $a,$3   		; 03B4, 318a
+	MOVWF   $68     		; 03B5, 00e8
+	XORWF   $49,$0  		; 03B6, 0649
+	BTFSC   $3,$2   		; 03B7, 3903
+	GOTO    $414    		; 03B8, 2c14
+	MOVLW   $3      		; 03B9, 1903
+	INCF    $56,$1  		; 03BA, 0ad6
+	SUBWF   $56,$0  		; 03BB, 0256
+	BTFSS   $3,$0   		; 03BC, 3c03
+	RET             		; 03BD, 0040
+	DECF    $49,$0  		; 03BE, 0349
+	BTFSC   $3,$2   		; 03BF, 3903
+	GOTO    $3C6    		; 03C0, 2bc6
+	DECFSZ  $68,$0  		; 03C1, 0b68
+	GOTO    $3C6    		; 03C2, 2bc6
+	BCF     $43,$3  		; 03C3, 31c3
+	BSF     $43,$1  		; 03C4, 34c3
+	GOTO    $3D0    		; 03C5, 2bd0
+	MOVFW   $49     		; 03C6, 0849
+	XORLW   $2      		; 03C7, 1d02
+	BTFSC   $3,$2   		; 03C8, 3903
+	GOTO    $3D2    		; 03C9, 2bd2
+	MOVFW   $68     		; 03CA, 0868
+	XORLW   $2      		; 03CB, 1d02
+	BTFSS   $3,$2   		; 03CC, 3d03
+	GOTO    $3D2    		; 03CD, 2bd2
+	BSF     $43,$3  		; 03CE, 35c3
+	BCF     $43,$1  		; 03CF, 30c3
+	BCF     $43,$2  		; 03D0, 3143
+	GOTO    $3DD    		; 03D1, 2bdd
+	MOVFW   $49     		; 03D2, 0849
+	XORLW   $3      		; 03D3, 1d03
+	BTFSC   $3,$2   		; 03D4, 3903
+	GOTO    $3DD    		; 03D5, 2bdd
+	MOVFW   $68     		; 03D6, 0868
+	XORLW   $3      		; 03D7, 1d03
+	BTFSS   $3,$2   		; 03D8, 3d03
+	GOTO    $3DD    		; 03D9, 2bdd
+	BCF     $43,$3  		; 03DA, 31c3
+	BCF     $43,$1  		; 03DB, 30c3
+	BSF     $43,$2  		; 03DC, 3543
+	CLRF    $56     		; 03DD, 01d6
+	MOVFW   $68     		; 03DE, 0868
+	MOVWF   $49     		; 03DF, 00c9
+	MOVFW   $4f     		; 03E0, 084f
+	XORLW   $d      		; 03E1, 1d0d
+	BTFSS   $3,$2   		; 03E2, 3d03
+	GOTO    $3E8    		; 03E3, 2be8
+	MOVLW   $2      		; 03E4, 1902
+	SUBWF   $74,$0  		; 03E5, 0274
+	BTFSS   $3,$0   		; 03E6, 3c03
+	RET             		; 03E7, 0040
+	MOVFW   $4f     		; 03E8, 084f
+	XORLW   $e      		; 03E9, 1d0e
+	BTFSS   $3,$2   		; 03EA, 3d03
+	GOTO    $3F0    		; 03EB, 2bf0
+	MOVLW   $2      		; 03EC, 1902
+	SUBWF   $74,$0  		; 03ED, 0274
+	BTFSS   $3,$0   		; 03EE, 3c03
+	RET             		; 03EF, 0040
+	DECFSZ  $4f,$0  		; 03F0, 0b4f
+	GOTO    $3F3    		; 03F1, 2bf3
+	RET             		; 03F2, 0040
+	MOVFW   $4f     		; 03F3, 084f
+	XORLW   $3      		; 03F4, 1d03
+	BTFSC   $3,$2   		; 03F5, 3903
+	RET             		; 03F6, 0040
+	BTFSC   $43,$3  		; 03F7, 39c3
+	BTFSC   $43,$4  		; 03F8, 3a43
+	GOTO    $401    		; 03F9, 2c01
+	MOVLW   $64     		; 03FA, 1964
+	BSF     $43,$4  		; 03FB, 3643
+	MOVWF   $57     		; 03FC, 00d7
+	MOVLW   $d      		; 03FD, 190d
+	CLRF    $58     		; 03FE, 01d8
+	CALL    $53D    		; 03FF, 253d
+	BCF     $a,$3   		; 0400, 318a
+	BTFSC   $43,$2  		; 0401, 3943
+	BTFSC   $43,$4  		; 0402, 3a43
+	GOTO    $40B    		; 0403, 2c0b
+	MOVLW   $64     		; 0404, 1964
+	BSF     $43,$4  		; 0405, 3643
+	MOVWF   $57     		; 0406, 00d7
+	MOVLW   $d      		; 0407, 190d
+	CLRF    $58     		; 0408, 01d8
+	CALL    $53D    		; 0409, 253d
+	BCF     $a,$3   		; 040A, 318a
+	BTFSC   $43,$1  		; 040B, 38c3
+	BTFSS   $43,$4  		; 040C, 3e43
+	RET             		; 040D, 0040
+	MOVLW   $64     		; 040E, 1964
+	BCF     $43,$4  		; 040F, 3243
+	MOVWF   $57     		; 0410, 00d7
+	MOVLW   $e      		; 0411, 190e
+	CLRF    $58     		; 0412, 01d8
+	GOTO    $53D    		; 0413, 2d3d
+	CLRF    $56     		; 0414, 01d6
+	RET             		; 0415, 0040
+	BCF     $3,$5   		; 0416, 3283
+	BCF     $3,$6   		; 0417, 3303
+	BTFSS   $42,$0  		; 0418, 3c42
+	BTFSS   $43,$4  		; 0419, 3e43
+	RET             		; 041A, 0040
+	DECFSZ  $4f,$0  		; 041B, 0b4f
+	GOTO    $41E    		; 041C, 2c1e
+	RET             		; 041D, 0040
+	MOVFW   $4f     		; 041E, 084f
+	XORLW   $d      		; 041F, 1d0d
+	BTFSS   $3,$2   		; 0420, 3d03
+	GOTO    $426    		; 0421, 2c26
+	MOVLW   $2      		; 0422, 1902
+	SUBWF   $74,$0  		; 0423, 0274
+	BTFSS   $3,$0   		; 0424, 3c03
+	RET             		; 0425, 0040
+	MOVFW   $4b     		; 0426, 084b
+	BTFSC   $3,$2   		; 0427, 3903
+	GOTO    $45E    		; 0428, 2c5e
+	MOVLW   $3      		; 0429, 1903
+	INCF    $3b,$1  		; 042A, 0abb
+	SUBWF   $3b,$0  		; 042B, 023b
+	BTFSC   $3,$0   		; 042C, 3803
+	BTFSC   $41,$3  		; 042D, 39c1
+	RET             		; 042E, 0040
+	BSF     $41,$3  		; 042F, 35c1
+	MOVFW   $4f     		; 0430, 084f
+	XORLW   $3      		; 0431, 1d03
+	BTFSC   $3,$2   		; 0432, 3903
+	RET             		; 0433, 0040
+	MOVLW   $2c     		; 0434, 192c
+	BSF     $41,$2  		; 0435, 3541
+	CLRF    $3f     		; 0436, 01bf
+	MOVWF   $57     		; 0437, 00d7
+	MOVLW   $1      		; 0438, 1901
+	MOVWF   $58     		; 0439, 00d8
+	MOVLW   $3      		; 043A, 1903
+	CALL    $53D    		; 043B, 253d
+	BCF     $a,$3   		; 043C, 318a
+	MOVLW   $57     		; 043D, 1957
+	BSF     $43,$6  		; 043E, 3743
+	BCF     $43,$5  		; 043F, 32c3
+	BCF     $42,$4  		; 0440, 3242
+	BSF     $3,$5   		; 0441, 3683
+	MOVWF   $35     		; 0442, 00b5
+	MOVLW   $ba     		; 0443, 19ba
+	MOVWF   $34     		; 0444, 00b4
+	MOVLW   $c0     		; 0445, 19c0
+	MOVWF   $33     		; 0446, 00b3
+	MOVLW   $80     		; 0447, 1980
+	MOVWF   $32     		; 0448, 00b2
+	MOVLW   $53     		; 0449, 1953
+	MOVWF   $31     		; 044A, 00b1
+	MOVLW   $e4     		; 044B, 19e4
+	MOVWF   $30     		; 044C, 00b0
+	MOVLW   $48     		; 044D, 1948
+	MOVWF   $2f     		; 044E, 00af
+	MOVLW   $0      		; 044F, 1900
+	CLRF    $2e     		; 0450, 01ae
+	BCF     $3,$5   		; 0451, 3283
+	TSTF    $4a     		; 0452, 08ca
+	BTFSS   $3,$2   		; 0453, 3d03
+	GOTO    $458    		; 0454, 2c58
+	BSF     $43,$5  		; 0455, 36c3
+	BSF     $42,$4  		; 0456, 3642
+	RET             		; 0457, 0040
+	BTFSS   $42,$5  		; 0458, 3ec2
+	GOTO    $45C    		; 0459, 2c5c
+	BSF     $43,$5  		; 045A, 36c3
+	RET             		; 045B, 0040
+	BSF     $42,$4  		; 045C, 3642
+	RET             		; 045D, 0040
+	MOVFW   $3b     		; 045E, 083b
+	BTFSC   $3,$2   		; 045F, 3903
+	GOTO    $463    		; 0460, 2c63
+	DECF    $3b,$1  		; 0461, 03bb
+	RET             		; 0462, 0040
+	BTFSS   $41,$3  		; 0463, 3dc1
+	RET             		; 0464, 0040
+	BCF     $41,$3  		; 0465, 31c1
+	MOVFW   $4f     		; 0466, 084f
+	XORLW   $3      		; 0467, 1d03
+	BTFSS   $3,$2   		; 0468, 3d03
+	GOTO    $47A    		; 0469, 2c7a
+	MOVLW   $64     		; 046A, 1964
+	MOVWF   $57     		; 046B, 00d7
+	MOVLW   $4      		; 046C, 1904
+	CLRF    $58     		; 046D, 01d8
+	CALL    $53D    		; 046E, 253d
+	BCF     $a,$3   		; 046F, 318a
+	MOVLW   $b      		; 0470, 190b
+	SUBWF   $3c,$0  		; 0471, 023c
+	BTFSC   $3,$0   		; 0472, 3803
+	GOTO    $47A    		; 0473, 2c7a
+	MOVLW   $c8     		; 0474, 19c8
+	MOVWF   $57     		; 0475, 00d7
+	MOVLW   $9      		; 0476, 1909
+	CLRF    $58     		; 0477, 01d8
+	CALL    $53D    		; 0478, 253d
+	BCF     $a,$3   		; 0479, 318a
+	MOVLW   $55     		; 047A, 1955
+	BCF     $41,$2  		; 047B, 3141
+	CLRF    $3f     		; 047C, 01bf
+	BSF     $3,$5   		; 047D, 3683
+	MOVWF   $28     		; 047E, 00a8
+	MOVLW   $aa     		; 047F, 19aa
+	MOVWF   $29     		; 0480, 00a9
+	CALL    $316    		; 0481, 2316
+	MOVLW   $0      		; 0482, 1900
+	BCF     $43,$5  		; 0483, 32c3
+	BCF     $42,$4  		; 0484, 3242
+	BTFSS   $42,$5  		; 0485, 3ec2
+	MOVLW   $1      		; 0486, 1901
+	MOVWF   $5a     		; 0487, 00da
+	SWAPF   $5a,$1  		; 0488, 0eda
+	RLF     $5a,$1  		; 0489, 0dda
+	MOVFW   $42     		; 048A, 0842
+	XORWF   $5a,$0  		; 048B, 065a
+	ANDLW   $df     		; 048C, 1bdf
+	XORWF   $5a,$0  		; 048D, 065a
+	MOVWF   $42     		; 048E, 00c2
+	RET             		; 048F, 0040
+	MOVFW   $4f     		; 0490, 084f
+	XORLW   $0      		; 0491, 1d00
+	BTFSC   $3,$2   		; 0492, 3903
+	GOTO    $4AE    		; 0493, 2cae
+	XORLW   $1      		; 0494, 1d01
+	BTFSC   $3,$2   		; 0495, 3903
+	GOTO    $4B8    		; 0496, 2cb8
+	XORLW   $3      		; 0497, 1d03
+	BTFSC   $3,$2   		; 0498, 3903
+	GOTO    $4D4    		; 0499, 2cd4
+	XORLW   $1      		; 049A, 1d01
+	BTFSC   $3,$2   		; 049B, 3903
+	GOTO    $4DE    		; 049C, 2cde
+	XORLW   $7      		; 049D, 1d07
+	BTFSC   $3,$2   		; 049E, 3903
+	GOTO    $4ED    		; 049F, 2ced
+	XORLW   $1      		; 04A0, 1d01
+	BTFSC   $3,$2   		; 04A1, 3903
+	GOTO    $4FF    		; 04A2, 2cff
+	XORLW   $3      		; 04A3, 1d03
+	BTFSC   $3,$2   		; 04A4, 3903
+	GOTO    $511    		; 04A5, 2d11
+	XORLW   $b      		; 04A6, 1d0b
+	BTFSC   $3,$2   		; 04A7, 3903
+	GOTO    $513    		; 04A8, 2d13
+	XORLW   $3      		; 04A9, 1d03
+	BTFSC   $3,$2   		; 04AA, 3903
+	GOTO    $527    		; 04AB, 2d27
+	GOTO    $539    		; 04AC, 2d39
+	RET             		; 04AD, 0040
+	MOVLW   $0      		; 04AE, 1900
+	CALL    $60D    		; 04AF, 260d
+	BCF     $a,$3   		; 04B0, 318a
+	BTFSS   $42,$0  		; 04B1, 3c42
+	RET             		; 04B2, 0040
+	MOVLW   $c8     		; 04B3, 19c8
+	MOVWF   $57     		; 04B4, 00d7
+	MOVLW   $6      		; 04B5, 1906
+	CLRF    $58     		; 04B6, 01d8
+	GOTO    $53D    		; 04B7, 2d3d
+	MOVLW   $0      		; 04B8, 1900
+	SUBWF   $2e,$0  		; 04B9, 022e
+	MOVLW   $9      		; 04BA, 1909
+	BTFSC   $3,$2   		; 04BB, 3903
+	SUBWF   $2d,$0  		; 04BC, 022d
+	BTFSS   $3,$0   		; 04BD, 3c03
+	GOTO    $4C2    		; 04BE, 2cc2
+	CALL    $718    		; 04BF, 2718
+	BCF     $a,$3   		; 04C0, 318a
+	GOTO    $4C5    		; 04C1, 2cc5
+	MOVLW   $0      		; 04C2, 1900
+	CALL    $60D    		; 04C3, 260d
+	BCF     $a,$3   		; 04C4, 318a
+	MOVFW   $2e     		; 04C5, 082e
+	IORWF   $2d,$0  		; 04C6, 042d
+	BTFSS   $3,$2   		; 04C7, 3d03
+	RET             		; 04C8, 0040
+	MOVLW   $a      		; 04C9, 190a
+	MOVWF   $57     		; 04CA, 00d7
+	MOVLW   $0      		; 04CB, 1900
+	CLRF    $58     		; 04CC, 01d8
+	CALL    $53D    		; 04CD, 253d
+	BSF     $a,$3   		; 04CE, 358a
+	CALL    $1AE    		; 04CF, 21ae
+	BCF     $3,$5   		; 04D0, 3283
+	BCF     $3,$6   		; 04D1, 3303
+	MOVWF   $3c     		; 04D2, 00bc
+	RET             		; 04D3, 0040
+	CALL    $71A    		; 04D4, 271a
+	BCF     $a,$3   		; 04D5, 318a
+	MOVFW   $2e     		; 04D6, 082e
+	IORWF   $2d,$0  		; 04D7, 042d
+	BTFSS   $3,$2   		; 04D8, 3d03
+	RET             		; 04D9, 0040
+	MOVLW   $0      		; 04DA, 1900
+	CLRF    $57     		; 04DB, 01d7
+	CLRF    $58     		; 04DC, 01d8
+	GOTO    $53D    		; 04DD, 2d3d
+	MOVLW   $c8     		; 04DE, 19c8
+	MOVWF   $2d     		; 04DF, 00ad
+	CLRF    $2e     		; 04E0, 01ae
+	BSF     $a,$3   		; 04E1, 358a
+	CALL    $49A    		; 04E2, 249a
+	BCF     $a,$3   		; 04E3, 318a
+	BCF     $3,$5   		; 04E4, 3283
+	MOVFW   $2e     		; 04E5, 082e
+	IORWF   $2d,$0  		; 04E6, 042d
+	BTFSS   $3,$2   		; 04E7, 3d03
+	RET             		; 04E8, 0040
+	MOVLW   $0      		; 04E9, 1900
+	CLRF    $57     		; 04EA, 01d7
+	CLRF    $58     		; 04EB, 01d8
+	GOTO    $53D    		; 04EC, 2d3d
+	MOVLW   $64     		; 04ED, 1964
+	MOVWF   $2d     		; 04EE, 00ad
+	CLRF    $2e     		; 04EF, 01ae
+	CALL    $61D    		; 04F0, 261d
+	BCF     $a,$3   		; 04F1, 318a
+	XORLW   $0      		; 04F2, 1d00
+	BTFSC   $3,$2   		; 04F3, 3903
+	GOTO    $4F7    		; 04F4, 2cf7
+	CLRF    $2d     		; 04F5, 01ad
+	CLRF    $2e     		; 04F6, 01ae
+	MOVFW   $2e     		; 04F7, 082e
+	IORWF   $2d,$0  		; 04F8, 042d
+	BTFSS   $3,$2   		; 04F9, 3d03
+	RET             		; 04FA, 0040
+	MOVLW   $0      		; 04FB, 1900
+	CLRF    $57     		; 04FC, 01d7
+	CLRF    $58     		; 04FD, 01d8
+	GOTO    $53D    		; 04FE, 2d3d
+	MOVLW   $c8     		; 04FF, 19c8
+	MOVWF   $2d     		; 0500, 00ad
+	CLRF    $2e     		; 0501, 01ae
+	CALL    $547    		; 0502, 2547
+	BCF     $a,$3   		; 0503, 318a
+	XORLW   $0      		; 0504, 1d00
+	BTFSC   $3,$2   		; 0505, 3903
+	GOTO    $509    		; 0506, 2d09
+	CLRF    $2d     		; 0507, 01ad
+	CLRF    $2e     		; 0508, 01ae
+	MOVFW   $2e     		; 0509, 082e
+	IORWF   $2d,$0  		; 050A, 042d
+	BTFSS   $3,$2   		; 050B, 3d03
+	RET             		; 050C, 0040
+	MOVLW   $0      		; 050D, 1900
+	CLRF    $57     		; 050E, 01d7
+	CLRF    $58     		; 050F, 01d8
+	GOTO    $53D    		; 0510, 2d3d
+	BSF     $a,$3   		; 0511, 358a
+	GOTO    $1F6    		; 0512, 29f6
+	MOVLW   $64     		; 0513, 1964
+	MOVWF   $2d     		; 0514, 00ad
+	CLRF    $2e     		; 0515, 01ae
+	CALL    $63A    		; 0516, 263a
+	BCF     $a,$3   		; 0517, 318a
+	XORLW   $0      		; 0518, 1d00
+	BTFSC   $3,$2   		; 0519, 3903
+	GOTO    $51D    		; 051A, 2d1d
+	CLRF    $2d     		; 051B, 01ad
+	CLRF    $2e     		; 051C, 01ae
+	MOVFW   $2e     		; 051D, 082e
+	IORWF   $2d,$0  		; 051E, 042d
+	BTFSS   $3,$2   		; 051F, 3d03
+	RET             		; 0520, 0040
+	MOVLW   $2c     		; 0521, 192c
+	MOVWF   $57     		; 0522, 00d7
+	MOVLW   $1      		; 0523, 1901
+	MOVWF   $58     		; 0524, 00d8
+	MOVLW   $2      		; 0525, 1902
+	GOTO    $53D    		; 0526, 2d3d
+	MOVLW   $64     		; 0527, 1964
+	MOVWF   $2d     		; 0528, 00ad
+	CLRF    $2e     		; 0529, 01ae
+	CALL    $6A9    		; 052A, 26a9
+	BCF     $a,$3   		; 052B, 318a
+	XORLW   $0      		; 052C, 1d00
+	BTFSC   $3,$2   		; 052D, 3903
+	GOTO    $531    		; 052E, 2d31
+	CLRF    $2d     		; 052F, 01ad
+	CLRF    $2e     		; 0530, 01ae
+	MOVFW   $2e     		; 0531, 082e
+	IORWF   $2d,$0  		; 0532, 042d
+	BTFSS   $3,$2   		; 0533, 3d03
+	RET             		; 0534, 0040
+	MOVLW   $0      		; 0535, 1900
+	CLRF    $57     		; 0536, 01d7
+	CLRF    $58     		; 0537, 01d8
+	GOTO    $53D    		; 0538, 2d3d
+	MOVLW   $0      		; 0539, 1900
+	CLRF    $57     		; 053A, 01d7
+	CLRF    $58     		; 053B, 01d8
+	GOTO    $53D    		; 053C, 2d3d
+	MOVWF   $59     		; 053D, 00d9
+	MOVWF   $4f     		; 053E, 00cf
+	MOVFW   $58     		; 053F, 0858
+	MOVWF   $2e     		; 0540, 00ae
+	MOVFW   $57     		; 0541, 0857
+	MOVWF   $2d     		; 0542, 00ad
+	CLRF    $74     		; 0543, 01f4
+	CLRF    $40     		; 0544, 01c0
+	CLRF    $6c     		; 0545, 01ec
+	RET             		; 0546, 0040
+	CLRF    $59     		; 0547, 01d9
+	GOTO    $603    		; 0548, 2e03
+	MOVLW   $0      		; 0549, 1900
+	CALL    $60D    		; 054A, 260d
+	BCF     $a,$3   		; 054B, 318a
+	INCF    $74,$1  		; 054C, 0af4
+	CLRF    $70     		; 054D, 01f0
+	CLRF    $71     		; 054E, 01f1
+	GOTO    $60B    		; 054F, 2e0b
+	INCF    $70,$1  		; 0550, 0af0
+	BTFSC   $3,$2   		; 0551, 3903
+	INCF    $71,$1  		; 0552, 0af1
+	MOVLW   $0      		; 0553, 1900
+	SUBWF   $71,$0  		; 0554, 0271
+	MOVLW   $1e     		; 0555, 191e
+	BTFSC   $3,$2   		; 0556, 3903
+	SUBWF   $70,$0  		; 0557, 0270
+	BTFSC   $3,$0   		; 0558, 3803
+	GOTO    $55E    		; 0559, 2d5e
+	MOVLW   $ff     		; 055A, 19ff
+	CALL    $60D    		; 055B, 260d
+	BCF     $a,$3   		; 055C, 318a
+	GOTO    $60B    		; 055D, 2e0b
+	MOVLW   $0      		; 055E, 1900
+	SUBWF   $71,$0  		; 055F, 0271
+	MOVLW   $3c     		; 0560, 193c
+	BTFSC   $3,$2   		; 0561, 3903
+	SUBWF   $70,$0  		; 0562, 0270
+	MOVLW   $0      		; 0563, 1900
+	BTFSC   $3,$0   		; 0564, 3803
+	GOTO    $569    		; 0565, 2d69
+	CALL    $60D    		; 0566, 260d
+	BCF     $a,$3   		; 0567, 318a
+	GOTO    $60B    		; 0568, 2e0b
+	SUBWF   $71,$0  		; 0569, 0271
+	MOVLW   $5a     		; 056A, 195a
+	BTFSC   $3,$2   		; 056B, 3903
+	SUBWF   $70,$0  		; 056C, 0270
+	BTFSC   $3,$0   		; 056D, 3803
+	GOTO    $573    		; 056E, 2d73
+	MOVLW   $ff     		; 056F, 19ff
+	CALL    $60D    		; 0570, 260d
+	BCF     $a,$3   		; 0571, 318a
+	GOTO    $60B    		; 0572, 2e0b
+	MOVLW   $0      		; 0573, 1900
+	SUBWF   $71,$0  		; 0574, 0271
+	MOVLW   $78     		; 0575, 1978
+	BTFSC   $3,$2   		; 0576, 3903
+	SUBWF   $70,$0  		; 0577, 0270
+	MOVLW   $0      		; 0578, 1900
+	BTFSC   $3,$0   		; 0579, 3803
+	GOTO    $57E    		; 057A, 2d7e
+	CALL    $60D    		; 057B, 260d
+	BCF     $a,$3   		; 057C, 318a
+	GOTO    $60B    		; 057D, 2e0b
+	SUBWF   $71,$0  		; 057E, 0271
+	MOVLW   $96     		; 057F, 1996
+	BTFSC   $3,$2   		; 0580, 3903
+	SUBWF   $70,$0  		; 0581, 0270
+	BTFSC   $3,$0   		; 0582, 3803
+	GOTO    $588    		; 0583, 2d88
+	MOVLW   $ff     		; 0584, 19ff
+	CALL    $60D    		; 0585, 260d
+	BCF     $a,$3   		; 0586, 318a
+	GOTO    $60B    		; 0587, 2e0b
+	MOVLW   $0      		; 0588, 1900
+	SUBWF   $71,$0  		; 0589, 0271
+	MOVLW   $b4     		; 058A, 19b4
+	BTFSC   $3,$2   		; 058B, 3903
+	SUBWF   $70,$0  		; 058C, 0270
+	MOVLW   $0      		; 058D, 1900
+	BTFSC   $3,$0   		; 058E, 3803
+	GOTO    $593    		; 058F, 2d93
+	CALL    $60D    		; 0590, 260d
+	BCF     $a,$3   		; 0591, 318a
+	GOTO    $60B    		; 0592, 2e0b
+	SUBWF   $71,$0  		; 0593, 0271
+	MOVLW   $d2     		; 0594, 19d2
+	BTFSC   $3,$2   		; 0595, 3903
+	SUBWF   $70,$0  		; 0596, 0270
+	BTFSC   $3,$0   		; 0597, 3803
+	GOTO    $59D    		; 0598, 2d9d
+	MOVLW   $ff     		; 0599, 19ff
+	CALL    $60D    		; 059A, 260d
+	BCF     $a,$3   		; 059B, 318a
+	GOTO    $60B    		; 059C, 2e0b
+	MOVLW   $0      		; 059D, 1900
+	SUBWF   $71,$0  		; 059E, 0271
+	MOVLW   $f0     		; 059F, 19f0
+	BTFSC   $3,$2   		; 05A0, 3903
+	SUBWF   $70,$0  		; 05A1, 0270
+	BTFSC   $3,$0   		; 05A2, 3803
+	GOTO    $5A8    		; 05A3, 2da8
+	MOVLW   $0      		; 05A4, 1900
+	CALL    $60D    		; 05A5, 260d
+	BCF     $a,$3   		; 05A6, 318a
+	GOTO    $60B    		; 05A7, 2e0b
+	MOVLW   $1      		; 05A8, 1901
+	SUBWF   $71,$0  		; 05A9, 0271
+	MOVLW   $e      		; 05AA, 190e
+	BTFSC   $3,$2   		; 05AB, 3903
+	SUBWF   $70,$0  		; 05AC, 0270
+	BTFSC   $3,$0   		; 05AD, 3803
+	GOTO    $5B3    		; 05AE, 2db3
+	MOVLW   $ff     		; 05AF, 19ff
+	CALL    $60D    		; 05B0, 260d
+	BCF     $a,$3   		; 05B1, 318a
+	GOTO    $60B    		; 05B2, 2e0b
+	MOVLW   $1      		; 05B3, 1901
+	SUBWF   $71,$0  		; 05B4, 0271
+	MOVLW   $2c     		; 05B5, 192c
+	BTFSC   $3,$2   		; 05B6, 3903
+	SUBWF   $70,$0  		; 05B7, 0270
+	BTFSC   $3,$0   		; 05B8, 3803
+	GOTO    $5BE    		; 05B9, 2dbe
+	MOVLW   $0      		; 05BA, 1900
+	CALL    $60D    		; 05BB, 260d
+	BCF     $a,$3   		; 05BC, 318a
+	GOTO    $60B    		; 05BD, 2e0b
+	MOVLW   $1      		; 05BE, 1901
+	SUBWF   $71,$0  		; 05BF, 0271
+	MOVLW   $4a     		; 05C0, 194a
+	BTFSC   $3,$2   		; 05C1, 3903
+	SUBWF   $70,$0  		; 05C2, 0270
+	BTFSC   $3,$0   		; 05C3, 3803
+	GOTO    $5C9    		; 05C4, 2dc9
+	MOVLW   $ff     		; 05C5, 19ff
+	CALL    $60D    		; 05C6, 260d
+	BCF     $a,$3   		; 05C7, 318a
+	GOTO    $60B    		; 05C8, 2e0b
+	MOVLW   $1      		; 05C9, 1901
+	SUBWF   $71,$0  		; 05CA, 0271
+	MOVLW   $68     		; 05CB, 1968
+	BTFSC   $3,$2   		; 05CC, 3903
+	SUBWF   $70,$0  		; 05CD, 0270
+	BTFSC   $3,$0   		; 05CE, 3803
+	GOTO    $5D4    		; 05CF, 2dd4
+	MOVLW   $0      		; 05D0, 1900
+	CALL    $60D    		; 05D1, 260d
+	BCF     $a,$3   		; 05D2, 318a
+	GOTO    $60B    		; 05D3, 2e0b
+	MOVLW   $1      		; 05D4, 1901
+	SUBWF   $71,$0  		; 05D5, 0271
+	MOVLW   $86     		; 05D6, 1986
+	BTFSC   $3,$2   		; 05D7, 3903
+	SUBWF   $70,$0  		; 05D8, 0270
+	BTFSC   $3,$0   		; 05D9, 3803
+	GOTO    $5DF    		; 05DA, 2ddf
+	MOVLW   $ff     		; 05DB, 19ff
+	CALL    $60D    		; 05DC, 260d
+	BCF     $a,$3   		; 05DD, 318a
+	GOTO    $60B    		; 05DE, 2e0b
+	MOVLW   $1      		; 05DF, 1901
+	SUBWF   $71,$0  		; 05E0, 0271
+	MOVLW   $a4     		; 05E1, 19a4
+	BTFSC   $3,$2   		; 05E2, 3903
+	SUBWF   $70,$0  		; 05E3, 0270
+	BTFSC   $3,$0   		; 05E4, 3803
+	GOTO    $5EA    		; 05E5, 2dea
+	MOVLW   $0      		; 05E6, 1900
+	CALL    $60D    		; 05E7, 260d
+	BCF     $a,$3   		; 05E8, 318a
+	GOTO    $60B    		; 05E9, 2e0b
+	MOVLW   $1      		; 05EA, 1901
+	SUBWF   $71,$0  		; 05EB, 0271
+	MOVLW   $c2     		; 05EC, 19c2
+	BTFSC   $3,$2   		; 05ED, 3903
+	SUBWF   $70,$0  		; 05EE, 0270
+	BTFSC   $3,$0   		; 05EF, 3803
+	GOTO    $5F5    		; 05F0, 2df5
+	MOVLW   $ff     		; 05F1, 19ff
+	CALL    $60D    		; 05F2, 260d
+	BCF     $a,$3   		; 05F3, 318a
+	GOTO    $60B    		; 05F4, 2e0b
+	MOVLW   $1      		; 05F5, 1901
+	SUBWF   $71,$0  		; 05F6, 0271
+	MOVLW   $e0     		; 05F7, 19e0
+	BTFSC   $3,$2   		; 05F8, 3903
+	SUBWF   $70,$0  		; 05F9, 0270
+	BTFSC   $3,$0   		; 05FA, 3803
+	GOTO    $600    		; 05FB, 2e00
+	MOVLW   $0      		; 05FC, 1900
+	CALL    $60D    		; 05FD, 260d
+	BCF     $a,$3   		; 05FE, 318a
+	GOTO    $60B    		; 05FF, 2e0b
+	CLRF    $59     		; 0600, 01d9
+	INCF    $59,$1  		; 0601, 0ad9
+	GOTO    $60B    		; 0602, 2e0b
+	MOVFW   $74     		; 0603, 0874
+	XORLW   $0      		; 0604, 1d00
+	BTFSC   $3,$2   		; 0605, 3903
+	GOTO    $549    		; 0606, 2d49
+	XORLW   $1      		; 0607, 1d01
+	BTFSC   $3,$2   		; 0608, 3903
+	GOTO    $550    		; 0609, 2d50
+	GOTO    $60B    		; 060A, 2e0b
+	MOVFW   $59     		; 060B, 0859
+	RET             		; 060C, 0040
+	BCF     $3,$5   		; 060D, 3283
+	BCF     $3,$6   		; 060E, 3303
+	MOVWF   $57     		; 060F, 00d7
+	CLRF    $58     		; 0610, 01d8
+	MOVFW   $58     		; 0611, 0858
+	ADDLW   $20     		; 0612, 1c20
+	MOVWF   $4      		; 0613, 0084
+	MOVFW   $57     		; 0614, 0857
+	BCF     $3,$7   		; 0615, 3383
+	MOVWF   $0      		; 0616, 0080
+	MOVLW   $7      		; 0617, 1907
+	INCF    $58,$1  		; 0618, 0ad8
+	SUBWF   $58,$0  		; 0619, 0258
+	BTFSC   $3,$0   		; 061A, 3803
+	RET             		; 061B, 0040
+	GOTO    $611    		; 061C, 2e11
+	CLRF    $57     		; 061D, 01d7
+	GOTO    $630    		; 061E, 2e30
+	CLRF    $70     		; 061F, 01f0
+	CLRF    $71     		; 0620, 01f1
+	INCF    $74,$1  		; 0621, 0af4
+	GOTO    $638    		; 0622, 2e38
+	INCF    $70,$1  		; 0623, 0af0
+	BTFSC   $3,$2   		; 0624, 3903
+	INCF    $71,$1  		; 0625, 0af1
+	MOVLW   $0      		; 0626, 1900
+	SUBWF   $71,$0  		; 0627, 0271
+	MOVLW   $97     		; 0628, 1997
+	BTFSC   $3,$2   		; 0629, 3903
+	SUBWF   $70,$0  		; 062A, 0270
+	BTFSS   $3,$0   		; 062B, 3c03
+	GOTO    $638    		; 062C, 2e38
+	CLRF    $57     		; 062D, 01d7
+	INCF    $57,$1  		; 062E, 0ad7
+	GOTO    $638    		; 062F, 2e38
+	MOVFW   $74     		; 0630, 0874
+	XORLW   $0      		; 0631, 1d00
+	BTFSC   $3,$2   		; 0632, 3903
+	GOTO    $61F    		; 0633, 2e1f
+	XORLW   $1      		; 0634, 1d01
+	BTFSC   $3,$2   		; 0635, 3903
+	GOTO    $623    		; 0636, 2e23
+	GOTO    $638    		; 0637, 2e38
+	MOVFW   $57     		; 0638, 0857
+	RET             		; 0639, 0040
+	CLRF    $59     		; 063A, 01d9
+	GOTO    $69F    		; 063B, 2e9f
+	MOVLW   $0      		; 063C, 1900
+	CALL    $60D    		; 063D, 260d
+	BCF     $a,$3   		; 063E, 318a
+	CLRF    $70     		; 063F, 01f0
+	CLRF    $71     		; 0640, 01f1
+	INCF    $74,$1  		; 0641, 0af4
+	GOTO    $6A7    		; 0642, 2ea7
+	INCF    $70,$1  		; 0643, 0af0
+	BTFSC   $3,$2   		; 0644, 3903
+	INCF    $71,$1  		; 0645, 0af1
+	MOVLW   $0      		; 0646, 1900
+	SUBWF   $71,$0  		; 0647, 0271
+	MOVLW   $6      		; 0648, 1906
+	BTFSC   $3,$2   		; 0649, 3903
+	SUBWF   $70,$0  		; 064A, 0270
+	BTFSC   $3,$0   		; 064B, 3803
+	GOTO    $651    		; 064C, 2e51
+	BSF     $20,$0  		; 064D, 3420
+	BSF     $20,$1  		; 064E, 34a0
+	BSF     $20,$2  		; 064F, 3520
+	GOTO    $6A7    		; 0650, 2ea7
+	MOVLW   $0      		; 0651, 1900
+	SUBWF   $71,$0  		; 0652, 0271
+	MOVLW   $c      		; 0653, 190c
+	BTFSC   $3,$2   		; 0654, 3903
+	SUBWF   $70,$0  		; 0655, 0270
+	BTFSC   $3,$0   		; 0656, 3803
+	GOTO    $65E    		; 0657, 2e5e
+	BSF     $21,$0  		; 0658, 3421
+	BSF     $21,$1  		; 0659, 34a1
+	BSF     $22,$4  		; 065A, 3622
+	BSF     $24,$2  		; 065B, 3524
+	BSF     $23,$0  		; 065C, 3423
+	GOTO    $6A7    		; 065D, 2ea7
+	MOVLW   $0      		; 065E, 1900
+	SUBWF   $71,$0  		; 065F, 0271
+	MOVLW   $12     		; 0660, 1912
+	BTFSC   $3,$2   		; 0661, 3903
+	SUBWF   $70,$0  		; 0662, 0270
+	BTFSC   $3,$0   		; 0663, 3803
+	GOTO    $66F    		; 0664, 2e6f
+	BSF     $22,$3  		; 0665, 35a2
+	BSF     $24,$1  		; 0666, 34a4
+	BSF     $24,$3  		; 0667, 35a4
+	BSF     $23,$1  		; 0668, 34a3
+	BSF     $21,$2  		; 0669, 3521
+	BSF     $22,$2  		; 066A, 3522
+	BSF     $24,$0  		; 066B, 3424
+	BSF     $23,$2  		; 066C, 3523
+	BSF     $21,$3  		; 066D, 35a1
+	GOTO    $6A7    		; 066E, 2ea7
+	MOVLW   $0      		; 066F, 1900
+	SUBWF   $71,$0  		; 0670, 0271
+	MOVLW   $18     		; 0671, 1918
+	BTFSC   $3,$2   		; 0672, 3903
+	SUBWF   $70,$0  		; 0673, 0270
+	BTFSC   $3,$0   		; 0674, 3803
+	GOTO    $67C    		; 0675, 2e7c
+	BSF     $23,$4  		; 0676, 3623
+	BSF     $23,$3  		; 0677, 35a3
+	BSF     $22,$1  		; 0678, 34a2
+	BSF     $22,$0  		; 0679, 3422
+	BSF     $21,$4  		; 067A, 3621
+	GOTO    $6A7    		; 067B, 2ea7
+	MOVLW   $0      		; 067C, 1900
+	SUBWF   $71,$0  		; 067D, 0271
+	MOVLW   $1e     		; 067E, 191e
+	BTFSC   $3,$2   		; 067F, 3903
+	SUBWF   $70,$0  		; 0680, 0270
+	BTFSC   $3,$0   		; 0681, 3803
+	GOTO    $687    		; 0682, 2e87
+	BSF     $20,$3  		; 0683, 35a0
+	BSF     $20,$4  		; 0684, 3620
+	BSF     $24,$4  		; 0685, 3624
+	GOTO    $6A7    		; 0686, 2ea7
+	MOVLW   $0      		; 0687, 1900
+	SUBWF   $71,$0  		; 0688, 0271
+	MOVLW   $24     		; 0689, 1924
+	BTFSC   $3,$2   		; 068A, 3903
+	SUBWF   $70,$0  		; 068B, 0270
+	BTFSC   $3,$0   		; 068C, 3803
+	GOTO    $690    		; 068D, 2e90
+	BSF     $25,$0  		; 068E, 3425
+	GOTO    $6A7    		; 068F, 2ea7
+	MOVLW   $0      		; 0690, 1900
+	SUBWF   $71,$0  		; 0691, 0271
+	MOVLW   $2a     		; 0692, 192a
+	BTFSC   $3,$2   		; 0693, 3903
+	SUBWF   $70,$0  		; 0694, 0270
+	BTFSC   $3,$0   		; 0695, 3803
+	GOTO    $69C    		; 0696, 2e9c
+	BSF     $25,$1  		; 0697, 34a5
+	BSF     $25,$2  		; 0698, 3525
+	BSF     $25,$3  		; 0699, 35a5
+	BSF     $25,$4  		; 069A, 3625
+	GOTO    $6A7    		; 069B, 2ea7
+	CLRF    $59     		; 069C, 01d9
+	INCF    $59,$1  		; 069D, 0ad9
+	GOTO    $6A7    		; 069E, 2ea7
+	MOVFW   $74     		; 069F, 0874
+	XORLW   $0      		; 06A0, 1d00
+	BTFSC   $3,$2   		; 06A1, 3903
+	GOTO    $63C    		; 06A2, 2e3c
+	XORLW   $1      		; 06A3, 1d01
+	BTFSC   $3,$2   		; 06A4, 3903
+	GOTO    $643    		; 06A5, 2e43
+	GOTO    $6A7    		; 06A6, 2ea7
+	MOVFW   $59     		; 06A7, 0859
+	RET             		; 06A8, 0040
+	CLRF    $59     		; 06A9, 01d9
+	GOTO    $70E    		; 06AA, 2f0e
+	MOVLW   $ff     		; 06AB, 19ff
+	CALL    $60D    		; 06AC, 260d
+	BCF     $a,$3   		; 06AD, 318a
+	CLRF    $70     		; 06AE, 01f0
+	CLRF    $71     		; 06AF, 01f1
+	INCF    $74,$1  		; 06B0, 0af4
+	GOTO    $716    		; 06B1, 2f16
+	INCF    $70,$1  		; 06B2, 0af0
+	BTFSC   $3,$2   		; 06B3, 3903
+	INCF    $71,$1  		; 06B4, 0af1
+	MOVLW   $0      		; 06B5, 1900
+	SUBWF   $71,$0  		; 06B6, 0271
+	MOVLW   $6      		; 06B7, 1906
+	BTFSC   $3,$2   		; 06B8, 3903
+	SUBWF   $70,$0  		; 06B9, 0270
+	BTFSC   $3,$0   		; 06BA, 3803
+	GOTO    $6C1    		; 06BB, 2ec1
+	BCF     $25,$1  		; 06BC, 30a5
+	BCF     $25,$2  		; 06BD, 3125
+	BCF     $25,$3  		; 06BE, 31a5
+	BCF     $25,$4  		; 06BF, 3225
+	GOTO    $716    		; 06C0, 2f16
+	MOVLW   $0      		; 06C1, 1900
+	SUBWF   $71,$0  		; 06C2, 0271
+	MOVLW   $c      		; 06C3, 190c
+	BTFSC   $3,$2   		; 06C4, 3903
+	SUBWF   $70,$0  		; 06C5, 0270
+	BTFSC   $3,$0   		; 06C6, 3803
+	GOTO    $6CA    		; 06C7, 2eca
+	BCF     $25,$0  		; 06C8, 3025
+	GOTO    $716    		; 06C9, 2f16
+	MOVLW   $0      		; 06CA, 1900
+	SUBWF   $71,$0  		; 06CB, 0271
+	MOVLW   $12     		; 06CC, 1912
+	BTFSC   $3,$2   		; 06CD, 3903
+	SUBWF   $70,$0  		; 06CE, 0270
+	BTFSC   $3,$0   		; 06CF, 3803
+	GOTO    $6D5    		; 06D0, 2ed5
+	BCF     $20,$3  		; 06D1, 31a0
+	BCF     $20,$4  		; 06D2, 3220
+	BCF     $24,$4  		; 06D3, 3224
+	GOTO    $716    		; 06D4, 2f16
+	MOVLW   $0      		; 06D5, 1900
+	SUBWF   $71,$0  		; 06D6, 0271
+	MOVLW   $18     		; 06D7, 1918
+	BTFSC   $3,$2   		; 06D8, 3903
+	SUBWF   $70,$0  		; 06D9, 0270
+	BTFSC   $3,$0   		; 06DA, 3803
+	GOTO    $6E2    		; 06DB, 2ee2
+	BCF     $23,$4  		; 06DC, 3223
+	BCF     $23,$3  		; 06DD, 31a3
+	BCF     $22,$1  		; 06DE, 30a2
+	BCF     $22,$0  		; 06DF, 3022
+	BCF     $21,$4  		; 06E0, 3221
+	GOTO    $716    		; 06E1, 2f16
+	MOVLW   $0      		; 06E2, 1900
+	SUBWF   $71,$0  		; 06E3, 0271
+	MOVLW   $1e     		; 06E4, 191e
+	BTFSC   $3,$2   		; 06E5, 3903
+	SUBWF   $70,$0  		; 06E6, 0270
+	BTFSC   $3,$0   		; 06E7, 3803
+	GOTO    $6F3    		; 06E8, 2ef3
+	BCF     $22,$3  		; 06E9, 31a2
+	BCF     $24,$1  		; 06EA, 30a4
+	BCF     $24,$3  		; 06EB, 31a4
+	BCF     $23,$1  		; 06EC, 30a3
+	BCF     $21,$2  		; 06ED, 3121
+	BCF     $22,$2  		; 06EE, 3122
+	BCF     $24,$0  		; 06EF, 3024
+	BCF     $23,$2  		; 06F0, 3123
+	BCF     $21,$3  		; 06F1, 31a1
+	GOTO    $716    		; 06F2, 2f16
+	MOVLW   $0      		; 06F3, 1900
+	SUBWF   $71,$0  		; 06F4, 0271
+	MOVLW   $24     		; 06F5, 1924
+	BTFSC   $3,$2   		; 06F6, 3903
+	SUBWF   $70,$0  		; 06F7, 0270
+	BTFSC   $3,$0   		; 06F8, 3803
+	GOTO    $700    		; 06F9, 2f00
+	BCF     $21,$0  		; 06FA, 3021
+	BCF     $21,$1  		; 06FB, 30a1
+	BCF     $22,$4  		; 06FC, 3222
+	BCF     $24,$2  		; 06FD, 3124
+	BCF     $23,$0  		; 06FE, 3023
+	GOTO    $716    		; 06FF, 2f16
+	MOVLW   $0      		; 0700, 1900
+	SUBWF   $71,$0  		; 0701, 0271
+	MOVLW   $2a     		; 0702, 192a
+	BTFSC   $3,$2   		; 0703, 3903
+	SUBWF   $70,$0  		; 0704, 0270
+	BTFSC   $3,$0   		; 0705, 3803
+	GOTO    $70B    		; 0706, 2f0b
+	BCF     $20,$0  		; 0707, 3020
+	BCF     $20,$1  		; 0708, 30a0
+	BCF     $20,$2  		; 0709, 3120
+	GOTO    $716    		; 070A, 2f16
+	CLRF    $59     		; 070B, 01d9
+	INCF    $59,$1  		; 070C, 0ad9
+	GOTO    $716    		; 070D, 2f16
+	MOVFW   $74     		; 070E, 0874
+	XORLW   $0      		; 070F, 1d00
+	BTFSC   $3,$2   		; 0710, 3903
+	GOTO    $6AB    		; 0711, 2eab
+	XORLW   $1      		; 0712, 1d01
+	BTFSC   $3,$2   		; 0713, 3903
+	GOTO    $6B2    		; 0714, 2eb2
+	GOTO    $716    		; 0715, 2f16
+	MOVFW   $59     		; 0716, 0859
+	RET             		; 0717, 0040
+	MOVLW   $ff     		; 0718, 19ff
+	GOTO    $60D    		; 0719, 2e0d
+	MOVFW   $74     		; 071A, 0874
+	XORLW   $0      		; 071B, 1d00
+	BTFSC   $3,$2   		; 071C, 3903
+	GOTO    $722    		; 071D, 2f22
+	XORLW   $1      		; 071E, 1d01
+	BTFSC   $3,$2   		; 071F, 3903
+	GOTO    $727    		; 0720, 2f27
+	GOTO    $74F    		; 0721, 2f4f
+	MOVLW   $0      		; 0722, 1900
+	INCF    $74,$1  		; 0723, 0af4
+	CLRF    $70     		; 0724, 01f0
+	CLRF    $71     		; 0725, 01f1
+	GOTO    $60D    		; 0726, 2e0d
+	TSTF    $4a     		; 0727, 08ca
+	BTFSS   $3,$2   		; 0728, 3d03
+	GOTO    $732    		; 0729, 2f32
+	BSF     $20,$0  		; 072A, 3420
+	BSF     $20,$1  		; 072B, 34a0
+	BSF     $20,$2  		; 072C, 3520
+	BCF     $20,$3  		; 072D, 31a0
+	BCF     $20,$4  		; 072E, 3220
+	BCF     $24,$4  		; 072F, 3224
+	BCF     $42,$6  		; 0730, 3342
+	GOTO    $739    		; 0731, 2f39
+	BSF     $20,$3  		; 0732, 35a0
+	BSF     $20,$4  		; 0733, 3620
+	BSF     $24,$4  		; 0734, 3624
+	BCF     $20,$0  		; 0735, 3020
+	BCF     $20,$1  		; 0736, 30a0
+	BCF     $20,$2  		; 0737, 3120
+	BSF     $42,$6  		; 0738, 3742
+	BSF     $21,$0  		; 0739, 3421
+	BSF     $21,$1  		; 073A, 34a1
+	BSF     $21,$2  		; 073B, 3521
+	BSF     $21,$3  		; 073C, 35a1
+	BSF     $21,$4  		; 073D, 3621
+	BSF     $22,$0  		; 073E, 3422
+	BSF     $22,$1  		; 073F, 34a2
+	BSF     $22,$2  		; 0740, 3522
+	BSF     $22,$3  		; 0741, 35a2
+	BSF     $22,$4  		; 0742, 3622
+	BSF     $23,$0  		; 0743, 3423
+	BSF     $23,$1  		; 0744, 34a3
+	BSF     $23,$2  		; 0745, 3523
+	BSF     $23,$3  		; 0746, 35a3
+	BSF     $23,$4  		; 0747, 3623
+	BSF     $24,$0  		; 0748, 3424
+	BSF     $24,$1  		; 0749, 34a4
+	BSF     $24,$2  		; 074A, 3524
+	BSF     $24,$3  		; 074B, 35a4
+	BSF     $25,$0  		; 074C, 3425
+	MOVFW   $3c     		; 074D, 083c
+	GOTO    $7AC    		; 074E, 2fac
+	RET             		; 074F, 0040
+	MOVLW   $b      		; 0750, 190b
+	CLRF    $65     		; 0751, 01e5
+	CLRF    $57     		; 0752, 01d7
+	CALL    $29D    		; 0753, 229d
+	BCF     $a,$3   		; 0754, 318a
+	MOVFW   $58     		; 0755, 0858
+	MOVWF   $67     		; 0756, 00e7
+	MOVFW   $57     		; 0757, 0857
+	MOVWF   $66     		; 0758, 00e6
+	MOVLW   $3      		; 0759, 1903
+	SUBWF   $67,$0  		; 075A, 0267
+	MOVLW   $21     		; 075B, 1921
+	BTFSC   $3,$2   		; 075C, 3903
+	SUBWF   $66,$0  		; 075D, 0266
+	BTFSS   $3,$0   		; 075E, 3c03
+	GOTO    $76A    		; 075F, 2f6a
+	MOVLW   $3      		; 0760, 1903
+	SUBWF   $67,$0  		; 0761, 0267
+	MOVLW   $84     		; 0762, 1984
+	BTFSC   $3,$2   		; 0763, 3903
+	SUBWF   $66,$0  		; 0764, 0266
+	BTFSC   $3,$0   		; 0765, 3803
+	GOTO    $76A    		; 0766, 2f6a
+	CLRF    $65     		; 0767, 01e5
+	INCF    $65,$1  		; 0768, 0ae5
+	GOTO    $783    		; 0769, 2f83
+	MOVLW   $5      		; 076A, 1905
+	SUBWF   $67,$0  		; 076B, 0267
+	MOVLW   $33     		; 076C, 1933
+	BTFSC   $3,$2   		; 076D, 3903
+	SUBWF   $66,$0  		; 076E, 0266
+	BTFSS   $3,$0   		; 076F, 3c03
+	GOTO    $77A    		; 0770, 2f7a
+	MOVLW   $5      		; 0771, 1905
+	SUBWF   $67,$0  		; 0772, 0267
+	MOVLW   $96     		; 0773, 1996
+	BTFSC   $3,$2   		; 0774, 3903
+	SUBWF   $66,$0  		; 0775, 0266
+	BTFSC   $3,$0   		; 0776, 3803
+	GOTO    $77A    		; 0777, 2f7a
+	MOVLW   $2      		; 0778, 1902
+	GOTO    $782    		; 0779, 2f82
+	MOVLW   $0      		; 077A, 1900
+	SUBWF   $67,$0  		; 077B, 0267
+	MOVLW   $64     		; 077C, 1964
+	BTFSC   $3,$2   		; 077D, 3903
+	SUBWF   $66,$0  		; 077E, 0266
+	BTFSC   $3,$0   		; 077F, 3803
+	GOTO    $783    		; 0780, 2f83
+	MOVLW   $3      		; 0781, 1903
+	MOVWF   $65     		; 0782, 00e5
+	MOVFW   $65     		; 0783, 0865
+	RET             		; 0784, 0040
+	BCF     $3,$5   		; 0785, 3283
+	MOVLW   $c8     		; 0786, 19c8
+	CLRF    $41     		; 0787, 01c1
+	CLRF    $42     		; 0788, 01c2
+	CLRF    $43     		; 0789, 01c3
+	BSF     $3,$5   		; 078A, 3683
+	MOVWF   $36     		; 078B, 00b6
+	CLRF    $37     		; 078C, 01b7
+	CALL    $316    		; 078D, 2316
+	BCF     $a,$3   		; 078E, 318a
+	BCF     $41,$2  		; 078F, 3141
+	CLRF    $3f     		; 0790, 01bf
+	BSF     $3,$5   		; 0791, 3683
+	MOVFW   $29     		; 0792, 0829
+	XORLW   $55     		; 0793, 1d55
+	MOVLW   $aa     		; 0794, 19aa
+	BTFSC   $3,$2   		; 0795, 3903
+	XORWF   $28,$0  		; 0796, 0628
+	BTFSS   $3,$2   		; 0797, 3d03
+	GOTO    $79E    		; 0798, 2f9e
+	MOVLW   $55     		; 0799, 1955
+	MOVWF   $28     		; 079A, 00a8
+	MOVLW   $aa     		; 079B, 19aa
+	MOVWF   $29     		; 079C, 00a9
+	GOTO    $304    		; 079D, 2b04
+	BCF     $3,$5   		; 079E, 3283
+	CLRF    $50     		; 079F, 01d0
+	CLRF    $4a     		; 07A0, 01ca
+	BCF     $43,$7  		; 07A1, 33c3
+	CALL    $750    		; 07A2, 2750
+	BCF     $a,$3   		; 07A3, 318a
+	MOVWF   $49     		; 07A4, 00c9
+	DECFSZ  $49,$0  		; 07A5, 0b49
+	GOTO    $7A9    		; 07A6, 2fa9
+	BCF     $43,$4  		; 07A7, 3243
+	RET             		; 07A8, 0040
+	BSF     $43,$4  		; 07A9, 3643
+	RET             		; 07AA, 0040
+	GOTO    $416    		; 07AB, 2c16
+	MOVWF   $57     		; 07AC, 00d7
+	MOVLW   $64     		; 07AD, 1964
+	SUBWF   $57,$0  		; 07AE, 0257
+	BTFSS   $3,$0   		; 07AF, 3c03
+	GOTO    $7B6    		; 07B0, 2fb6
+	BSF     $25,$1  		; 07B1, 34a5
+	BSF     $25,$2  		; 07B2, 3525
+	BSF     $25,$3  		; 07B3, 35a5
+	BSF     $25,$4  		; 07B4, 3625
+	RET             		; 07B5, 0040
+	MOVLW   $4b     		; 07B6, 194b
+	SUBWF   $57,$0  		; 07B7, 0257
+	BTFSS   $3,$0   		; 07B8, 3c03
+	GOTO    $7BF    		; 07B9, 2fbf
+	BSF     $25,$1  		; 07BA, 34a5
+	BSF     $25,$2  		; 07BB, 3525
+	BSF     $25,$3  		; 07BC, 35a5
+	BCF     $25,$4  		; 07BD, 3225
+	RET             		; 07BE, 0040
+	MOVLW   $32     		; 07BF, 1932
+	SUBWF   $57,$0  		; 07C0, 0257
+	BSF     $25,$1  		; 07C1, 34a5
+	BTFSS   $3,$0   		; 07C2, 3c03
+	GOTO    $7C8    		; 07C3, 2fc8
+	BSF     $25,$2  		; 07C4, 3525
+	BCF     $25,$3  		; 07C5, 31a5
+	BCF     $25,$4  		; 07C6, 3225
+	RET             		; 07C7, 0040
+	BCF     $25,$2  		; 07C8, 3125
+	BCF     $25,$3  		; 07C9, 31a5
+	BCF     $25,$4  		; 07CA, 3225
+	RET             		; 07CB, 0040
+	BSF     $3,$6   		; 07CC, 3703
+	MOVFW   $26     		; 07CD, 0826
+	BCF     $3,$5   		; 07CE, 3283
+	BCF     $3,$6   		; 07CF, 3303
+	MOVWF   $32     		; 07D0, 00b2
+	BSF     $3,$5   		; 07D1, 3683
+	BSF     $3,$6   		; 07D2, 3703
+	MOVFW   $25     		; 07D3, 0825
+	BCF     $3,$5   		; 07D4, 3283
+	BCF     $3,$6   		; 07D5, 3303
+	MOVWF   $31     		; 07D6, 00b1
+	RET             		; 07D7, 0040
+	ADDLW   $3      		; 07D8, 1c03
+	MOVWF   $65     		; 07D9, 00e5
+	MOVLW   $0      		; 07DA, 1900
+	BTFSC   $3,$0   		; 07DB, 3803
+	MOVLW   $1      		; 07DC, 1901
+	MOVWF   $66     		; 07DD, 00e6
+	XORLW   $80     		; 07DE, 1d80
+	MOVWF   $67     		; 07DF, 00e7
+	MOVLW   $80     		; 07E0, 1980
+	SUBWF   $67,$0  		; 07E1, 0267
+	RET             		; 07E2, 0040
+	BCF     $3,$5   		; 07E3, 3283
+	BCF     $3,$6   		; 07E4, 3303
+	MOVWF   $34     		; 07E5, 00b4
+	BSF     $3,$5   		; 07E6, 3683
+	BSF     $3,$6   		; 07E7, 3703
+	MOVFW   $25     		; 07E8, 0825
+	BCF     $3,$5   		; 07E9, 3283
+	BCF     $3,$6   		; 07EA, 3303
+	MOVWF   $33     		; 07EB, 00b3
+	RET             		; 07EC, 0040
+	BCF     $3,$0   		; 07ED, 3003
+	RLF     $6a,$0  		; 07EE, 0d6a
+	ADDLW   $ff     		; 07EF, 1cff
+	MOVWF   $4      		; 07F0, 0084
+	RET             		; 07F1, 0040
+	MOVFW   $58     		; 07F2, 0858
+	MOVWF   $6b     		; 07F3, 00eb
+	MOVFW   $57     		; 07F4, 0857
+	MOVWF   $6a     		; 07F5, 00ea
+	RET             		; 07F6, 0040
+	CLRWDT          		; 07F7, 1e04
+	CLRF    $0      		; 07F8, 0180
+	INCF    $4,$1   		; 07F9, 0a84
+	XORWF   $4,$0   		; 07FA, 0604
+	BTFSC   $3,$2   		; 07FB, 3903
+	RETLW   $0      		; 07FC, 1800
+	XORWF   $4,$0   		; 07FD, 0604
+	GOTO    $7F8    		; 07FE, 2ff8
+	NOP             		; 07FF, 0000
+	MOVLW   $8      		; 0800, 1908
+	MOVWF   $a      		; 0801, 008a
+	MOVFW   $4      		; 0802, 0804
+	INCF    $4,$1   		; 0803, 0a84
+	ADDWF   $2,$1   		; 0804, 0782
+	RETLW   $0      		; 0805, 1800
+	RETLW   $ac     		; 0806, 18ac
+	RETLW   $d      		; 0807, 180d
+	RETLW   $10     		; 0808, 1810
+	RETLW   $e      		; 0809, 180e
+	RETLW   $42     		; 080A, 1842
+	RETLW   $e      		; 080B, 180e
+	RETLW   $74     		; 080C, 1874
+	RETLW   $e      		; 080D, 180e
+	RETLW   $92     		; 080E, 1892
+	RETLW   $e      		; 080F, 180e
+	RETLW   $b0     		; 0810, 18b0
+	RETLW   $e      		; 0811, 180e
+	RETLW   $ce     		; 0812, 18ce
+	RETLW   $e      		; 0813, 180e
+	RETLW   $a      		; 0814, 180a
+	RETLW   $f      		; 0815, 180f
+	RETLW   $5a     		; 0816, 185a
+	RETLW   $f      		; 0817, 180f
+	RETLW   $d2     		; 0818, 18d2
+	RETLW   $f      		; 0819, 180f
+	NOP             		; 081A, 0000
+	NOP             		; 081B, 0000
+	NOP             		; 081C, 0000
+	NOP             		; 081D, 0000
+	NOP             		; 081E, 0000
+	NOP             		; 081F, 0000
+	NOP             		; 0820, 0000
+	NOP             		; 0821, 0000
+	NOP             		; 0822, 0000
+	NOP             		; 0823, 0000
+	NOP             		; 0824, 0000
+	NOP             		; 0825, 0000
+	NOP             		; 0826, 0000
+	NOP             		; 0827, 0000
+	NOP             		; 0828, 0000
+	NOP             		; 0829, 0000
+	NOP             		; 082A, 0000
+	NOP             		; 082B, 0000
+	NOP             		; 082C, 0000
+	NOP             		; 082D, 0000
+	NOP             		; 082E, 0000
+	NOP             		; 082F, 0000
+	NOP             		; 0830, 0000
+	NOP             		; 0831, 0000
+	NOP             		; 0832, 0000
+	NOP             		; 0833, 0000
+	NOP             		; 0834, 0000
+	NOP             		; 0835, 0000
+	NOP             		; 0836, 0000
+	NOP             		; 0837, 0000
+	NOP             		; 0838, 0000
+	NOP             		; 0839, 0000
+	NOP             		; 083A, 0000
+	NOP             		; 083B, 0000
+	NOP             		; 083C, 0000
+	NOP             		; 083D, 0000
+	NOP             		; 083E, 0000
+	NOP             		; 083F, 0000
+	NOP             		; 0840, 0000
+	NOP             		; 0841, 0000
+	NOP             		; 0842, 0000
+	NOP             		; 0843, 0000
+	NOP             		; 0844, 0000
+	NOP             		; 0845, 0000
+	NOP             		; 0846, 0000
+	NOP             		; 0847, 0000
+	NOP             		; 0848, 0000
+	NOP             		; 0849, 0000
+	NOP             		; 084A, 0000
+	NOP             		; 084B, 0000
+	NOP             		; 084C, 0000
+	NOP             		; 084D, 0000
+	NOP             		; 084E, 0000
+	NOP             		; 084F, 0000
+	NOP             		; 0850, 0000
+	NOP             		; 0851, 0000
+	NOP             		; 0852, 0000
+	NOP             		; 0853, 0000
+	NOP             		; 0854, 0000
+	NOP             		; 0855, 0000
+	NOP             		; 0856, 0000
+	NOP             		; 0857, 0000
+	NOP             		; 0858, 0000
+	NOP             		; 0859, 0000
+	NOP             		; 085A, 0000
+	NOP             		; 085B, 0000
+	NOP             		; 085C, 0000
+	NOP             		; 085D, 0000
+	NOP             		; 085E, 0000
+	NOP             		; 085F, 0000
+	NOP             		; 0860, 0000
+	NOP             		; 0861, 0000
+	NOP             		; 0862, 0000
+	NOP             		; 0863, 0000
+	NOP             		; 0864, 0000
+	NOP             		; 0865, 0000
+	NOP             		; 0866, 0000
+	NOP             		; 0867, 0000
+	NOP             		; 0868, 0000
+	NOP             		; 0869, 0000
+	NOP             		; 086A, 0000
+	NOP             		; 086B, 0000
+	NOP             		; 086C, 0000
+	NOP             		; 086D, 0000
+	NOP             		; 086E, 0000
+	NOP             		; 086F, 0000
+	NOP             		; 0870, 0000
+	NOP             		; 0871, 0000
+	NOP             		; 0872, 0000
+	NOP             		; 0873, 0000
+	NOP             		; 0874, 0000
+	NOP             		; 0875, 0000
+	NOP             		; 0876, 0000
+	NOP             		; 0877, 0000
+	NOP             		; 0878, 0000
+	NOP             		; 0879, 0000
+	NOP             		; 087A, 0000
+	NOP             		; 087B, 0000
+	NOP             		; 087C, 0000
+	NOP             		; 087D, 0000
+	NOP             		; 087E, 0000
+	NOP             		; 087F, 0000
+	NOP             		; 0880, 0000
+	NOP             		; 0881, 0000
+	NOP             		; 0882, 0000
+	NOP             		; 0883, 0000
+	NOP             		; 0884, 0000
+	NOP             		; 0885, 0000
+	NOP             		; 0886, 0000
+	NOP             		; 0887, 0000
+	NOP             		; 0888, 0000
+	NOP             		; 0889, 0000
+	NOP             		; 088A, 0000
+	NOP             		; 088B, 0000
+	NOP             		; 088C, 0000
+	NOP             		; 088D, 0000
+	NOP             		; 088E, 0000
+	NOP             		; 088F, 0000
+	NOP             		; 0890, 0000
+	NOP             		; 0891, 0000
+	NOP             		; 0892, 0000
+	NOP             		; 0893, 0000
+	NOP             		; 0894, 0000
+	NOP             		; 0895, 0000
+	NOP             		; 0896, 0000
+	NOP             		; 0897, 0000
+	NOP             		; 0898, 0000
+	NOP             		; 0899, 0000
+	NOP             		; 089A, 0000
+	NOP             		; 089B, 0000
+	NOP             		; 089C, 0000
+	NOP             		; 089D, 0000
+	NOP             		; 089E, 0000
+	NOP             		; 089F, 0000
+	NOP             		; 08A0, 0000
+	NOP             		; 08A1, 0000
+	NOP             		; 08A2, 0000
+	NOP             		; 08A3, 0000
+	NOP             		; 08A4, 0000
+	NOP             		; 08A5, 0000
+	NOP             		; 08A6, 0000
+	NOP             		; 08A7, 0000
+	NOP             		; 08A8, 0000
+	NOP             		; 08A9, 0000
+	NOP             		; 08AA, 0000
+	NOP             		; 08AB, 0000
+	NOP             		; 08AC, 0000
+	NOP             		; 08AD, 0000
+	NOP             		; 08AE, 0000
+	NOP             		; 08AF, 0000
+	NOP             		; 08B0, 0000
+	NOP             		; 08B1, 0000
+	NOP             		; 08B2, 0000
+	NOP             		; 08B3, 0000
+	NOP             		; 08B4, 0000
+	NOP             		; 08B5, 0000
+	NOP             		; 08B6, 0000
+	NOP             		; 08B7, 0000
+	NOP             		; 08B8, 0000
+	NOP             		; 08B9, 0000
+	NOP             		; 08BA, 0000
+	NOP             		; 08BB, 0000
+	NOP             		; 08BC, 0000
+	NOP             		; 08BD, 0000
+	NOP             		; 08BE, 0000
+	NOP             		; 08BF, 0000
+	NOP             		; 08C0, 0000
+	NOP             		; 08C1, 0000
+	NOP             		; 08C2, 0000
+	NOP             		; 08C3, 0000
+	NOP             		; 08C4, 0000
+	NOP             		; 08C5, 0000
+	NOP             		; 08C6, 0000
+	NOP             		; 08C7, 0000
+	NOP             		; 08C8, 0000
+	NOP             		; 08C9, 0000
+	NOP             		; 08CA, 0000
+	NOP             		; 08CB, 0000
+	NOP             		; 08CC, 0000
+	NOP             		; 08CD, 0000
+	NOP             		; 08CE, 0000
+	NOP             		; 08CF, 0000
+	NOP             		; 08D0, 0000
+	NOP             		; 08D1, 0000
+	NOP             		; 08D2, 0000
+	NOP             		; 08D3, 0000
+	NOP             		; 08D4, 0000
+	NOP             		; 08D5, 0000
+	NOP             		; 08D6, 0000
+	NOP             		; 08D7, 0000
+	NOP             		; 08D8, 0000
+	NOP             		; 08D9, 0000
+	NOP             		; 08DA, 0000
+	NOP             		; 08DB, 0000
+	NOP             		; 08DC, 0000
+	NOP             		; 08DD, 0000
+	NOP             		; 08DE, 0000
+	NOP             		; 08DF, 0000
+	NOP             		; 08E0, 0000
+	NOP             		; 08E1, 0000
+	NOP             		; 08E2, 0000
+	NOP             		; 08E3, 0000
+	NOP             		; 08E4, 0000
+	NOP             		; 08E5, 0000
+	NOP             		; 08E6, 0000
+	NOP             		; 08E7, 0000
+	NOP             		; 08E8, 0000
+	NOP             		; 08E9, 0000
+	NOP             		; 08EA, 0000
+	NOP             		; 08EB, 0000
+	NOP             		; 08EC, 0000
+	NOP             		; 08ED, 0000
+	NOP             		; 08EE, 0000
+	NOP             		; 08EF, 0000
+	NOP             		; 08F0, 0000
+	NOP             		; 08F1, 0000
+	NOP             		; 08F2, 0000
+	NOP             		; 08F3, 0000
+	NOP             		; 08F4, 0000
+	NOP             		; 08F5, 0000
+	NOP             		; 08F6, 0000
+	NOP             		; 08F7, 0000
+	NOP             		; 08F8, 0000
+	NOP             		; 08F9, 0000
+	NOP             		; 08FA, 0000
+	NOP             		; 08FB, 0000
+	NOP             		; 08FC, 0000
+	NOP             		; 08FD, 0000
+	NOP             		; 08FE, 0000
+	NOP             		; 08FF, 0000
+	NOP             		; 0900, 0000
+	NOP             		; 0901, 0000
+	NOP             		; 0902, 0000
+	NOP             		; 0903, 0000
+	NOP             		; 0904, 0000
+	NOP             		; 0905, 0000
+	NOP             		; 0906, 0000
+	NOP             		; 0907, 0000
+	NOP             		; 0908, 0000
+	NOP             		; 0909, 0000
+	NOP             		; 090A, 0000
+	NOP             		; 090B, 0000
+	NOP             		; 090C, 0000
+	NOP             		; 090D, 0000
+	NOP             		; 090E, 0000
+	NOP             		; 090F, 0000
+	NOP             		; 0910, 0000
+	NOP             		; 0911, 0000
+	NOP             		; 0912, 0000
+	NOP             		; 0913, 0000
+	NOP             		; 0914, 0000
+	NOP             		; 0915, 0000
+	NOP             		; 0916, 0000
+	NOP             		; 0917, 0000
+	NOP             		; 0918, 0000
+	NOP             		; 0919, 0000
+	NOP             		; 091A, 0000
+	NOP             		; 091B, 0000
+	NOP             		; 091C, 0000
+	NOP             		; 091D, 0000
+	NOP             		; 091E, 0000
+	NOP             		; 091F, 0000
+	NOP             		; 0920, 0000
+	NOP             		; 0921, 0000
+	NOP             		; 0922, 0000
+	NOP             		; 0923, 0000
+	NOP             		; 0924, 0000
+	NOP             		; 0925, 0000
+	NOP             		; 0926, 0000
+	NOP             		; 0927, 0000
+	NOP             		; 0928, 0000
+	NOP             		; 0929, 0000
+	NOP             		; 092A, 0000
+	NOP             		; 092B, 0000
+	NOP             		; 092C, 0000
+	NOP             		; 092D, 0000
+	NOP             		; 092E, 0000
+	NOP             		; 092F, 0000
+	NOP             		; 0930, 0000
+	NOP             		; 0931, 0000
+	NOP             		; 0932, 0000
+	NOP             		; 0933, 0000
+	NOP             		; 0934, 0000
+	NOP             		; 0935, 0000
+	NOP             		; 0936, 0000
+	NOP             		; 0937, 0000
+	NOP             		; 0938, 0000
+	NOP             		; 0939, 0000
+	NOP             		; 093A, 0000
+	NOP             		; 093B, 0000
+	NOP             		; 093C, 0000
+	NOP             		; 093D, 0000
+	NOP             		; 093E, 0000
+	NOP             		; 093F, 0000
+	NOP             		; 0940, 0000
+	NOP             		; 0941, 0000
+	NOP             		; 0942, 0000
+	NOP             		; 0943, 0000
+	NOP             		; 0944, 0000
+	NOP             		; 0945, 0000
+	NOP             		; 0946, 0000
+	NOP             		; 0947, 0000
+	NOP             		; 0948, 0000
+	NOP             		; 0949, 0000
+	NOP             		; 094A, 0000
+	NOP             		; 094B, 0000
+	NOP             		; 094C, 0000
+	NOP             		; 094D, 0000
+	NOP             		; 094E, 0000
+	NOP             		; 094F, 0000
+	NOP             		; 0950, 0000
+	NOP             		; 0951, 0000
+	NOP             		; 0952, 0000
+	NOP             		; 0953, 0000
+	NOP             		; 0954, 0000
+	NOP             		; 0955, 0000
+	NOP             		; 0956, 0000
+	NOP             		; 0957, 0000
+	NOP             		; 0958, 0000
+	NOP             		; 0959, 0000
+	NOP             		; 095A, 0000
+	NOP             		; 095B, 0000
+	NOP             		; 095C, 0000
+	NOP             		; 095D, 0000
+	NOP             		; 095E, 0000
+	NOP             		; 095F, 0000
+	NOP             		; 0960, 0000
+	NOP             		; 0961, 0000
+	NOP             		; 0962, 0000
+	NOP             		; 0963, 0000
+	NOP             		; 0964, 0000
+	NOP             		; 0965, 0000
+	NOP             		; 0966, 0000
+	NOP             		; 0967, 0000
+	NOP             		; 0968, 0000
+	NOP             		; 0969, 0000
+	NOP             		; 096A, 0000
+	NOP             		; 096B, 0000
+	NOP             		; 096C, 0000
+	NOP             		; 096D, 0000
+	NOP             		; 096E, 0000
+	NOP             		; 096F, 0000
+	NOP             		; 0970, 0000
+	NOP             		; 0971, 0000
+	NOP             		; 0972, 0000
+	NOP             		; 0973, 0000
+	NOP             		; 0974, 0000
+	NOP             		; 0975, 0000
+	NOP             		; 0976, 0000
+	NOP             		; 0977, 0000
+	NOP             		; 0978, 0000
+	NOP             		; 0979, 0000
+	NOP             		; 097A, 0000
+	CLRWDT          		; 097B, 1e04
+	CLRF    $b      		; 097C, 018b
+	BCF     $3,$5   		; 097D, 3283
+	BCF     $3,$6   		; 097E, 3303
+	CLRF    $d      		; 097F, 018d
+	BSF     $a,$3   		; 0980, 358a
+	CALL    $45D    		; 0981, 245d
+	BSF     $a,$3   		; 0982, 358a
+	BCF     $a,$3   		; 0983, 318a
+	CALL    $366    		; 0984, 2366
+	BCF     $a,$3   		; 0985, 318a
+	GOTO    $11     		; 0986, 2811
+	MOVLW   $20     		; 0987, 1920
+	CLRF    $70     		; 0988, 01f0
+	CLRF    $71     		; 0989, 01f1
+	CLRF    $72     		; 098A, 01f2
+	CLRF    $73     		; 098B, 01f3
+	CLRF    $74     		; 098C, 01f4
+	BCF     $3,$7   		; 098D, 3383
+	MOVWF   $4      		; 098E, 0084
+	MOVLW   $57     		; 098F, 1957
+	BCF     $a,$3   		; 0990, 318a
+	CALL    $7F7    		; 0991, 27f7
+	BSF     $a,$3   		; 0992, 358a
+	MOVLW   $a0     		; 0993, 19a0
+	MOVWF   $4      		; 0994, 0084
+	MOVLW   $ae     		; 0995, 19ae
+	BCF     $a,$3   		; 0996, 318a
+	CALL    $7F7    		; 0997, 27f7
+	BSF     $3,$5   		; 0998, 3683
+	MOVLW   $48     		; 0999, 1948
+	CLRF    $2e     		; 099A, 01ae
+	MOVWF   $2f     		; 099B, 00af
+	MOVLW   $e4     		; 099C, 19e4
+	MOVWF   $30     		; 099D, 00b0
+	MOVLW   $53     		; 099E, 1953
+	MOVWF   $31     		; 099F, 00b1
+	MOVLW   $80     		; 09A0, 1980
+	MOVWF   $32     		; 09A1, 00b2
+	MOVLW   $c0     		; 09A2, 19c0
+	MOVWF   $33     		; 09A3, 00b3
+	MOVLW   $ba     		; 09A4, 19ba
+	MOVWF   $34     		; 09A5, 00b4
+	MOVLW   $57     		; 09A6, 1957
+	MOVWF   $35     		; 09A7, 00b5
+	BCF     $3,$5   		; 09A8, 3283
+	MOVLW   $23     		; 09A9, 1923
+	MOVWF   $6c     		; 09AA, 00ec
+	CLRF    $3      		; 09AB, 0183
+	BSF     $a,$3   		; 09AC, 358a
+	GOTO    $17B    		; 09AD, 297b
+	MOVLW   $e      		; 09AE, 190e
+	CLRF    $57     		; 09AF, 01d7
+	INCF    $57,$1  		; 09B0, 0ad7
+	BCF     $a,$3   		; 09B1, 318a
+	CALL    $29D    		; 09B2, 229d
+	BSF     $a,$3   		; 09B3, 358a
+	MOVFW   $58     		; 09B4, 0858
+	BSF     $3,$5   		; 09B5, 3683
+	BSF     $3,$6   		; 09B6, 3703
+	MOVWF   $21     		; 09B7, 00a1
+	BCF     $3,$5   		; 09B8, 3283
+	BCF     $3,$6   		; 09B9, 3303
+	MOVFW   $57     		; 09BA, 0857
+	BSF     $3,$5   		; 09BB, 3683
+	BSF     $3,$6   		; 09BC, 3703
+	MOVWF   $20     		; 09BD, 00a0
+	MOVFW   $21     		; 09BE, 0821
+	BCF     $3,$5   		; 09BF, 3283
+	BCF     $3,$6   		; 09C0, 3303
+	MOVWF   $65     		; 09C1, 00e5
+	BSF     $3,$5   		; 09C2, 3683
+	BSF     $3,$6   		; 09C3, 3703
+	MOVFW   $20     		; 09C4, 0820
+	BCF     $3,$5   		; 09C5, 3283
+	BCF     $3,$6   		; 09C6, 3303
+	MOVWF   $64     		; 09C7, 00e4
+	BCF     $a,$3   		; 09C8, 318a
+	CALL    $228    		; 09C9, 2228
+	BSF     $a,$3   		; 09CA, 358a
+	MOVFW   $65     		; 09CB, 0865
+	BSF     $3,$5   		; 09CC, 3683
+	BSF     $3,$6   		; 09CD, 3703
+	MOVWF   $23     		; 09CE, 00a3
+	BCF     $3,$5   		; 09CF, 3283
+	BCF     $3,$6   		; 09D0, 3303
+	MOVFW   $64     		; 09D1, 0864
+	BSF     $3,$5   		; 09D2, 3683
+	BSF     $3,$6   		; 09D3, 3703
+	MOVWF   $22     		; 09D4, 00a2
+	MOVFW   $23     		; 09D5, 0823
+	BCF     $3,$5   		; 09D6, 3283
+	BCF     $3,$6   		; 09D7, 3303
+	MOVWF   $5f     		; 09D8, 00df
+	BSF     $3,$5   		; 09D9, 3683
+	BSF     $3,$6   		; 09DA, 3703
+	MOVFW   $22     		; 09DB, 0822
+	BCF     $3,$5   		; 09DC, 3283
+	BCF     $3,$6   		; 09DD, 3303
+	MOVWF   $5e     		; 09DE, 00de
+	BCF     $a,$3   		; 09DF, 318a
+	CALL    $145    		; 09E0, 2145
+	BSF     $a,$3   		; 09E1, 358a
+	BSF     $3,$5   		; 09E2, 3683
+	BSF     $3,$6   		; 09E3, 3703
+	MOVWF   $24     		; 09E4, 00a4
+	XORLW   $64     		; 09E5, 1d64
+	BTFSS   $3,$2   		; 09E6, 3d03
+	GOTO    $1F4    		; 09E7, 29f4
+	MOVLW   $10     		; 09E8, 1910
+	SUBWF   $23,$0  		; 09E9, 0223
+	MOVLW   $19     		; 09EA, 1919
+	BTFSC   $3,$2   		; 09EB, 3903
+	SUBWF   $22,$0  		; 09EC, 0222
+	BTFSC   $3,$0   		; 09ED, 3803
+	GOTO    $1F4    		; 09EE, 29f4
+	MOVLW   $2      		; 09EF, 1902
+	SUBWF   $24,$0  		; 09F0, 0224
+	BTFSS   $3,$0   		; 09F1, 3c03
+	GOTO    $1F4    		; 09F2, 29f4
+	DECF    $24,$1  		; 09F3, 03a4
+	MOVFW   $24     		; 09F4, 0824
+	RET             		; 09F5, 0040
+	MOVFW   $74     		; 09F6, 0874
+	XORLW   $0      		; 09F7, 1d00
+	BTFSC   $3,$2   		; 09F8, 3903
+	GOTO    $1FE    		; 09F9, 29fe
+	XORLW   $1      		; 09FA, 1d01
+	BTFSC   $3,$2   		; 09FB, 3903
+	GOTO    $277    		; 09FC, 2a77
+	GOTO    $28E    		; 09FD, 2a8e
+	MOVLW   $0      		; 09FE, 1900
+	BCF     $a,$3   		; 09FF, 318a
+	CALL    $60D    		; 0A00, 260d
+	BSF     $a,$3   		; 0A01, 358a
+	INCF    $74,$1  		; 0A02, 0af4
+	CLRF    $3d     		; 0A03, 01bd
+	CLRF    $70     		; 0A04, 01f0
+	CLRF    $71     		; 0A05, 01f1
+	GOTO    $274    		; 0A06, 2a74
+	MOVLW   $0      		; 0A07, 1900
+	SUBWF   $71,$0  		; 0A08, 0271
+	MOVLW   $32     		; 0A09, 1932
+	BTFSC   $3,$2   		; 0A0A, 3903
+	SUBWF   $70,$0  		; 0A0B, 0270
+	BTFSC   $3,$0   		; 0A0C, 3803
+	GOTO    $210    		; 0A0D, 2a10
+	BSF     $25,$0  		; 0A0E, 3425
+	GOTO    $21B    		; 0A0F, 2a1b
+	MOVLW   $0      		; 0A10, 1900
+	SUBWF   $71,$0  		; 0A11, 0271
+	MOVLW   $64     		; 0A12, 1964
+	BTFSC   $3,$2   		; 0A13, 3903
+	SUBWF   $70,$0  		; 0A14, 0270
+	BTFSC   $3,$0   		; 0A15, 3803
+	GOTO    $219    		; 0A16, 2a19
+	BCF     $25,$0  		; 0A17, 3025
+	GOTO    $21B    		; 0A18, 2a1b
+	CLRF    $70     		; 0A19, 01f0
+	CLRF    $71     		; 0A1A, 01f1
+	MOVLW   $32     		; 0A1B, 1932
+	SUBWF   $3c,$0  		; 0A1C, 023c
+	BTFSC   $3,$0   		; 0A1D, 3803
+	GOTO    $24F    		; 0A1E, 2a4f
+	MOVLW   $0      		; 0A1F, 1900
+	SUBWF   $73,$0  		; 0A20, 0273
+	MOVLW   $3e     		; 0A21, 193e
+	BTFSC   $3,$2   		; 0A22, 3903
+	SUBWF   $72,$0  		; 0A23, 0272
+	BTFSC   $3,$0   		; 0A24, 3803
+	GOTO    $22B    		; 0A25, 2a2b
+	BSF     $25,$1  		; 0A26, 34a5
+	BCF     $25,$2  		; 0A27, 3125
+	BCF     $25,$3  		; 0A28, 31a5
+	BCF     $25,$4  		; 0A29, 3225
+	RET             		; 0A2A, 0040
+	MOVLW   $0      		; 0A2B, 1900
+	SUBWF   $73,$0  		; 0A2C, 0273
+	MOVLW   $7c     		; 0A2D, 197c
+	BTFSC   $3,$2   		; 0A2E, 3903
+	SUBWF   $72,$0  		; 0A2F, 0272
+	BTFSC   $3,$0   		; 0A30, 3803
+	GOTO    $237    		; 0A31, 2a37
+	BSF     $25,$1  		; 0A32, 34a5
+	BSF     $25,$2  		; 0A33, 3525
+	BCF     $25,$3  		; 0A34, 31a5
+	BCF     $25,$4  		; 0A35, 3225
+	RET             		; 0A36, 0040
+	MOVLW   $0      		; 0A37, 1900
+	SUBWF   $73,$0  		; 0A38, 0273
+	MOVLW   $ba     		; 0A39, 19ba
+	BTFSC   $3,$2   		; 0A3A, 3903
+	SUBWF   $72,$0  		; 0A3B, 0272
+	BTFSC   $3,$0   		; 0A3C, 3803
+	GOTO    $243    		; 0A3D, 2a43
+	BSF     $25,$1  		; 0A3E, 34a5
+	BSF     $25,$2  		; 0A3F, 3525
+	BSF     $25,$3  		; 0A40, 35a5
+	BCF     $25,$4  		; 0A41, 3225
+	RET             		; 0A42, 0040
+	MOVLW   $0      		; 0A43, 1900
+	SUBWF   $73,$0  		; 0A44, 0273
+	MOVLW   $f8     		; 0A45, 19f8
+	BTFSC   $3,$2   		; 0A46, 3903
+	SUBWF   $72,$0  		; 0A47, 0272
+	BTFSC   $3,$0   		; 0A48, 3803
+	GOTO    $274    		; 0A49, 2a74
+	BSF     $25,$1  		; 0A4A, 34a5
+	BSF     $25,$2  		; 0A4B, 3525
+	BSF     $25,$3  		; 0A4C, 35a5
+	BSF     $25,$4  		; 0A4D, 3625
+	RET             		; 0A4E, 0040
+	MOVLW   $4b     		; 0A4F, 194b
+	SUBWF   $3c,$0  		; 0A50, 023c
+	BTFSC   $3,$0   		; 0A51, 3803
+	GOTO    $265    		; 0A52, 2a65
+	MOVLW   $0      		; 0A53, 1900
+	SUBWF   $73,$0  		; 0A54, 0273
+	MOVLW   $3e     		; 0A55, 193e
+	BTFSC   $3,$2   		; 0A56, 3903
+	SUBWF   $72,$0  		; 0A57, 0272
+	BTFSS   $3,$0   		; 0A58, 3c03
+	GOTO    $232    		; 0A59, 2a32
+	MOVLW   $0      		; 0A5A, 1900
+	SUBWF   $73,$0  		; 0A5B, 0273
+	MOVLW   $7c     		; 0A5C, 197c
+	BTFSC   $3,$2   		; 0A5D, 3903
+	SUBWF   $72,$0  		; 0A5E, 0272
+	BTFSS   $3,$0   		; 0A5F, 3c03
+	GOTO    $23E    		; 0A60, 2a3e
+	MOVLW   $0      		; 0A61, 1900
+	SUBWF   $73,$0  		; 0A62, 0273
+	MOVLW   $ba     		; 0A63, 19ba
+	GOTO    $246    		; 0A64, 2a46
+	MOVLW   $64     		; 0A65, 1964
+	SUBWF   $3c,$0  		; 0A66, 023c
+	BTFSC   $3,$0   		; 0A67, 3803
+	RET             		; 0A68, 0040
+	MOVLW   $0      		; 0A69, 1900
+	SUBWF   $73,$0  		; 0A6A, 0273
+	MOVLW   $3e     		; 0A6B, 193e
+	BTFSC   $3,$2   		; 0A6C, 3903
+	SUBWF   $72,$0  		; 0A6D, 0272
+	BTFSS   $3,$0   		; 0A6E, 3c03
+	GOTO    $23E    		; 0A6F, 2a3e
+	MOVLW   $0      		; 0A70, 1900
+	SUBWF   $73,$0  		; 0A71, 0273
+	MOVLW   $7c     		; 0A72, 197c
+	GOTO    $246    		; 0A73, 2a46
+	CLRF    $72     		; 0A74, 01f2
+	CLRF    $73     		; 0A75, 01f3
+	RET             		; 0A76, 0040
+	INCF    $70,$1  		; 0A77, 0af0
+	BTFSC   $3,$2   		; 0A78, 3903
+	INCF    $71,$1  		; 0A79, 0af1
+	INCF    $72,$1  		; 0A7A, 0af2
+	BTFSC   $3,$2   		; 0A7B, 3903
+	INCF    $73,$1  		; 0A7C, 0af3
+	MOVLW   $2      		; 0A7D, 1902
+	SUBWF   $3d,$0  		; 0A7E, 023d
+	BTFSS   $3,$0   		; 0A7F, 3c03
+	GOTO    $207    		; 0A80, 2a07
+	MOVFW   $3d     		; 0A81, 083d
+	XORLW   $2      		; 0A82, 1d02
+	BTFSS   $3,$2   		; 0A83, 3d03
+	GOTO    $28B    		; 0A84, 2a8b
+	BSF     $25,$1  		; 0A85, 34a5
+	BSF     $25,$2  		; 0A86, 3525
+	BSF     $25,$3  		; 0A87, 35a5
+	BSF     $25,$4  		; 0A88, 3625
+	BSF     $25,$0  		; 0A89, 3425
+	RET             		; 0A8A, 0040
+	MOVLW   $0      		; 0A8B, 1900
+	BCF     $a,$3   		; 0A8C, 318a
+	GOTO    $60D    		; 0A8D, 2e0d
+	RET             		; 0A8E, 0040
+	CALL    $314    		; 0A8F, 2314
+	BSF     $a,$3   		; 0A90, 358a
+	DECFSZ  $4f,$0  		; 0A91, 0b4f
+	GOTO    $294    		; 0A92, 2a94
+	RET             		; 0A93, 0040
+	BTFSS   $42,$0  		; 0A94, 3c42
+	GOTO    $2A2    		; 0A95, 2aa2
+	BTFSC   $42,$1  		; 0A96, 38c2
+	GOTO    $2B6    		; 0A97, 2ab6
+	BSF     $42,$1  		; 0A98, 34c2
+	DECFSZ  $4f,$0  		; 0A99, 0b4f
+	GOTO    $29C    		; 0A9A, 2a9c
+	RET             		; 0A9B, 0040
+	MOVLW   $2c     		; 0A9C, 192c
+	MOVWF   $57     		; 0A9D, 00d7
+	MOVLW   $1      		; 0A9E, 1901
+	MOVWF   $58     		; 0A9F, 00d8
+	MOVLW   $6      		; 0AA0, 1906
+	GOTO    $2B0    		; 0AA1, 2ab0
+	BTFSS   $42,$1  		; 0AA2, 3cc2
+	GOTO    $2B4    		; 0AA3, 2ab4
+	BCF     $42,$1  		; 0AA4, 30c2
+	BTFSS   $43,$4  		; 0AA5, 3e43
+	GOTO    $2AD    		; 0AA6, 2aad
+	MOVLW   $2c     		; 0AA7, 192c
+	MOVWF   $57     		; 0AA8, 00d7
+	MOVLW   $1      		; 0AA9, 1901
+	MOVWF   $58     		; 0AAA, 00d8
+	MOVLW   $2      		; 0AAB, 1902
+	GOTO    $2B0    		; 0AAC, 2ab0
+	MOVLW   $0      		; 0AAD, 1900
+	CLRF    $57     		; 0AAE, 01d7
+	CLRF    $58     		; 0AAF, 01d8
+	BCF     $a,$3   		; 0AB0, 318a
+	CALL    $53D    		; 0AB1, 253d
+	BSF     $a,$3   		; 0AB2, 358a
+	CLRF    $3d     		; 0AB3, 01bd
+	CLRF    $37     		; 0AB4, 01b7
+	CLRF    $38     		; 0AB5, 01b8
+	BTFSS   $42,$1  		; 0AB6, 3cc2
+	GOTO    $2E4    		; 0AB7, 2ae4
+	MOVLW   $10     		; 0AB8, 1910
+	CLRF    $65     		; 0AB9, 01e5
+	SUBWF   $28,$0  		; 0ABA, 0228
+	MOVLW   $37     		; 0ABB, 1937
+	BTFSC   $3,$2   		; 0ABC, 3903
+	SUBWF   $27,$0  		; 0ABD, 0227
+	BTFSS   $3,$0   		; 0ABE, 3c03
+	GOTO    $2C2    		; 0ABF, 2ac2
+	CLRF    $65     		; 0AC0, 01e5
+	INCF    $65,$1  		; 0AC1, 0ae5
+	MOVFW   $65     		; 0AC2, 0865
+	BTFSC   $3,$2   		; 0AC3, 3903
+	GOTO    $2D4    		; 0AC4, 2ad4
+	MOVLW   $17     		; 0AC5, 1917
+	SUBWF   $38,$0  		; 0AC6, 0238
+	MOVLW   $70     		; 0AC7, 1970
+	BTFSC   $3,$2   		; 0AC8, 3903
+	SUBWF   $37,$0  		; 0AC9, 0237
+	BTFSC   $3,$0   		; 0ACA, 3803
+	GOTO    $2D0    		; 0ACB, 2ad0
+	INCF    $37,$1  		; 0ACC, 0ab7
+	BTFSC   $3,$2   		; 0ACD, 3903
+	INCF    $38,$1  		; 0ACE, 0ab8
+	GOTO    $2E4    		; 0ACF, 2ae4
+	BTFSC   $42,$3  		; 0AD0, 39c2
+	GOTO    $2E4    		; 0AD1, 2ae4
+	BSF     $42,$3  		; 0AD2, 35c2
+	GOTO    $2E4    		; 0AD3, 2ae4
+	MOVLW   $0      		; 0AD4, 1900
+	SUBWF   $38,$0  		; 0AD5, 0238
+	MOVLW   $65     		; 0AD6, 1965
+	BTFSC   $3,$2   		; 0AD7, 3903
+	SUBWF   $37,$0  		; 0AD8, 0237
+	BTFSS   $3,$0   		; 0AD9, 3c03
+	GOTO    $2E2    		; 0ADA, 2ae2
+	MOVLW   $64     		; 0ADB, 1964
+	SUBWF   $37,$1  		; 0ADC, 02b7
+	MOVLW   $0      		; 0ADD, 1900
+	BTFSS   $3,$0   		; 0ADE, 3c03
+	DECF    $38,$1  		; 0ADF, 03b8
+	SUBWF   $38,$1  		; 0AE0, 02b8
+	GOTO    $2E4    		; 0AE1, 2ae4
+	CLRF    $37     		; 0AE2, 01b7
+	CLRF    $38     		; 0AE3, 01b8
+	BTFSS   $42,$1  		; 0AE4, 3cc2
+	RET             		; 0AE5, 0040
+	TSTF    $3d     		; 0AE6, 08bd
+	BTFSS   $3,$2   		; 0AE7, 3d03
+	GOTO    $2FC    		; 0AE8, 2afc
+	MOVLW   $10     		; 0AE9, 1910
+	INCF    $3d,$1  		; 0AEA, 0abd
+	BCF     $42,$3  		; 0AEB, 31c2
+	CLRF    $37     		; 0AEC, 01b7
+	CLRF    $38     		; 0AED, 01b8
+	MOVWF   $35     		; 0AEE, 00b5
+	MOVLW   $a4     		; 0AEF, 19a4
+	MOVWF   $36     		; 0AF0, 00b6
+	MOVFW   $3c     		; 0AF1, 083c
+	XORLW   $64     		; 0AF2, 1d64
+	BTFSS   $3,$2   		; 0AF3, 3d03
+	RET             		; 0AF4, 0040
+	MOVLW   $4a     		; 0AF5, 194a
+	MOVWF   $35     		; 0AF6, 00b5
+	MOVLW   $1      		; 0AF7, 1901
+	MOVWF   $36     		; 0AF8, 00b6
+	MOVLW   $2      		; 0AF9, 1902
+	MOVWF   $3d     		; 0AFA, 00bd
+	RET             		; 0AFB, 0040
+	DECFSZ  $3d,$0  		; 0AFC, 0b3d
+	GOTO    $2FF    		; 0AFD, 2aff
+	GOTO    $2F1    		; 0AFE, 2af1
+	MOVFW   $3d     		; 0AFF, 083d
+	XORLW   $2      		; 0B00, 1d02
+	BTFSS   $3,$2   		; 0B01, 3d03
+	RET             		; 0B02, 0040
+	MOVFW   $36     		; 0B03, 0836
+	IORWF   $35,$0  		; 0B04, 0435
+	BTFSC   $3,$2   		; 0B05, 3903
+	GOTO    $30D    		; 0B06, 2b0d
+	MOVLW   $1      		; 0B07, 1901
+	SUBWF   $35,$1  		; 0B08, 02b5
+	MOVLW   $0      		; 0B09, 1900
+	BTFSS   $3,$0   		; 0B0A, 3c03
+	DECF    $36,$1  		; 0B0B, 03b6
+	SUBWF   $36,$1  		; 0B0C, 02b6
+	MOVFW   $36     		; 0B0D, 0836
+	IORWF   $35,$0  		; 0B0E, 0435
+	BTFSS   $3,$2   		; 0B0F, 3d03
+	RET             		; 0B10, 0040
+	MOVLW   $3      		; 0B11, 1903
+	MOVWF   $3d     		; 0B12, 00bd
+	RET             		; 0B13, 0040
+	MOVLW   $c      		; 0B14, 190c
+	CLRF    $57     		; 0B15, 01d7
+	BCF     $a,$3   		; 0B16, 318a
+	CALL    $29D    		; 0B17, 229d
+	BSF     $a,$3   		; 0B18, 358a
+	MOVFW   $58     		; 0B19, 0858
+	MOVWF   $2a     		; 0B1A, 00aa
+	MOVFW   $57     		; 0B1B, 0857
+	MOVWF   $29     		; 0B1C, 00a9
+	MOVLW   $7      		; 0B1D, 1907
+	SUBWF   $2a,$0  		; 0B1E, 022a
+	MOVLW   $d1     		; 0B1F, 19d1
+	BTFSC   $3,$2   		; 0B20, 3903
+	SUBWF   $29,$0  		; 0B21, 0229
+	BTFSS   $3,$0   		; 0B22, 3c03
+	GOTO    $32C    		; 0B23, 2b2c
+	MOVLW   $1e     		; 0B24, 191e
+	SUBWF   $52,$0  		; 0B25, 0252
+	BTFSC   $3,$0   		; 0B26, 3803
+	GOTO    $32A    		; 0B27, 2b2a
+	INCF    $52,$1  		; 0B28, 0ad2
+	RET             		; 0B29, 0040
+	BCF     $42,$0  		; 0B2A, 3042
+	RET             		; 0B2B, 0040
+	MOVFW   $52     		; 0B2C, 0852
+	BTFSC   $3,$2   		; 0B2D, 3903
+	GOTO    $331    		; 0B2E, 2b31
+	DECF    $52,$1  		; 0B2F, 03d2
+	RET             		; 0B30, 0040
+	BSF     $42,$0  		; 0B31, 3442
+	RET             		; 0B32, 0040
+	CALL    $372    		; 0B33, 2372
+	BSF     $a,$3   		; 0B34, 358a
+	MOVWF   $5a     		; 0B35, 00da
+	MOVFW   $4f     		; 0B36, 084f
+	XORLW   $d      		; 0B37, 1d0d
+	BTFSS   $3,$2   		; 0B38, 3d03
+	GOTO    $33E    		; 0B39, 2b3e
+	MOVLW   $2      		; 0B3A, 1902
+	SUBWF   $74,$0  		; 0B3B, 0274
+	BTFSS   $3,$0   		; 0B3C, 3c03
+	RET             		; 0B3D, 0040
+	MOVFW   $4f     		; 0B3E, 084f
+	XORLW   $e      		; 0B3F, 1d0e
+	BTFSS   $3,$2   		; 0B40, 3d03
+	GOTO    $346    		; 0B41, 2b46
+	MOVLW   $2      		; 0B42, 1902
+	SUBWF   $74,$0  		; 0B43, 0274
+	BTFSS   $3,$0   		; 0B44, 3c03
+	RET             		; 0B45, 0040
+	DECFSZ  $4f,$0  		; 0B46, 0b4f
+	GOTO    $349    		; 0B47, 2b49
+	RET             		; 0B48, 0040
+	MOVFW   $4f     		; 0B49, 084f
+	XORLW   $3      		; 0B4A, 1d03
+	BTFSC   $3,$2   		; 0B4B, 3903
+	RET             		; 0B4C, 0040
+	DECFSZ  $5a,$0  		; 0B4D, 0b5a
+	GOTO    $367    		; 0B4E, 2b67
+	BTFSS   $43,$4  		; 0B4F, 3e43
+	RET             		; 0B50, 0040
+	MOVFW   $4f     		; 0B51, 084f
+	XORLW   $2      		; 0B52, 1d02
+	BTFSS   $3,$2   		; 0B53, 3d03
+	GOTO    $361    		; 0B54, 2b61
+	INCF    $4a,$1  		; 0B55, 0aca
+	MOVLW   $2      		; 0B56, 1902
+	SUBWF   $4a,$0  		; 0B57, 024a
+	BTFSC   $3,$0   		; 0B58, 3803
+	CLRF    $4a     		; 0B59, 01ca
+	MOVLW   $2c     		; 0B5A, 192c
+	MOVWF   $57     		; 0B5B, 00d7
+	MOVLW   $1      		; 0B5C, 1901
+	MOVWF   $58     		; 0B5D, 00d8
+	MOVLW   $2      		; 0B5E, 1902
+	BCF     $a,$3   		; 0B5F, 318a
+	GOTO    $53D    		; 0B60, 2d3d
+	MOVLW   $c8     		; 0B61, 19c8
+	MOVWF   $57     		; 0B62, 00d7
+	MOVLW   $2      		; 0B63, 1902
+	CLRF    $58     		; 0B64, 01d8
+	BCF     $a,$3   		; 0B65, 318a
+	GOTO    $53D    		; 0B66, 2d3d
+	MOVFW   $5a     		; 0B67, 085a
+	XORLW   $2      		; 0B68, 1d02
+	BTFSC   $3,$2   		; 0B69, 3903
+	BTFSS   $43,$4  		; 0B6A, 3e43
+	RET             		; 0B6B, 0040
+	MOVLW   $0      		; 0B6C, 1900
+	TSTF    $4b     		; 0B6D, 08cb
+	BTFSC   $3,$2   		; 0B6E, 3903
+	MOVLW   $1      		; 0B6F, 1901
+	MOVWF   $4b     		; 0B70, 00cb
+	RET             		; 0B71, 0040
+	CLRF    $57     		; 0B72, 01d7
+	CALL    $3C4    		; 0B73, 23c4
+	BSF     $a,$3   		; 0B74, 358a
+	MOVWF   $58     		; 0B75, 00d8
+	GOTO    $3B1    		; 0B76, 2bb1
+	DECFSZ  $58,$0  		; 0B77, 0b58
+	GOTO    $37D    		; 0B78, 2b7d
+	CLRF    $55     		; 0B79, 01d5
+	CLRF    $54     		; 0B7A, 01d4
+	INCF    $54,$1  		; 0B7B, 0ad4
+	GOTO    $3C2    		; 0B7C, 2bc2
+	MOVFW   $58     		; 0B7D, 0858
+	MOVWF   $57     		; 0B7E, 00d7
+	GOTO    $3C2    		; 0B7F, 2bc2
+	DECFSZ  $58,$0  		; 0B80, 0b58
+	GOTO    $386    		; 0B81, 2b86
+	MOVLW   $2      		; 0B82, 1902
+	MOVWF   $54     		; 0B83, 00d4
+	CLRF    $55     		; 0B84, 01d5
+	GOTO    $3C2    		; 0B85, 2bc2
+	MOVLW   $28     		; 0B86, 1928
+	INCF    $55,$1  		; 0B87, 0ad5
+	SUBWF   $55,$0  		; 0B88, 0255
+	BTFSS   $3,$0   		; 0B89, 3c03
+	GOTO    $3C2    		; 0B8A, 2bc2
+	CLRF    $57     		; 0B8B, 01d7
+	INCF    $57,$1  		; 0B8C, 0ad7
+	CLRF    $54     		; 0B8D, 01d4
+	GOTO    $3C2    		; 0B8E, 2bc2
+	DECFSZ  $58,$0  		; 0B8F, 0b58
+	GOTO    $393    		; 0B90, 2b93
+	MOVLW   $3      		; 0B91, 1903
+	GOTO    $383    		; 0B92, 2b83
+	MOVLW   $28     		; 0B93, 1928
+	INCF    $55,$1  		; 0B94, 0ad5
+	SUBWF   $55,$0  		; 0B95, 0255
+	BTFSS   $3,$0   		; 0B96, 3c03
+	GOTO    $3C2    		; 0B97, 2bc2
+	MOVLW   $2      		; 0B98, 1902
+	GOTO    $3AF    		; 0B99, 2baf
+	DECFSZ  $58,$0  		; 0B9A, 0b58
+	GOTO    $39E    		; 0B9B, 2b9e
+	MOVLW   $4      		; 0B9C, 1904
+	GOTO    $383    		; 0B9D, 2b83
+	MOVLW   $28     		; 0B9E, 1928
+	INCF    $55,$1  		; 0B9F, 0ad5
+	SUBWF   $55,$0  		; 0BA0, 0255
+	BTFSS   $3,$0   		; 0BA1, 3c03
+	GOTO    $3C2    		; 0BA2, 2bc2
+	MOVLW   $3      		; 0BA3, 1903
+	GOTO    $3AF    		; 0BA4, 2baf
+	DECFSZ  $58,$0  		; 0BA5, 0b58
+	GOTO    $3A9    		; 0BA6, 2ba9
+	MOVLW   $5      		; 0BA7, 1905
+	GOTO    $3AF    		; 0BA8, 2baf
+	MOVLW   $28     		; 0BA9, 1928
+	INCF    $55,$1  		; 0BAA, 0ad5
+	SUBWF   $55,$0  		; 0BAB, 0255
+	BTFSS   $3,$0   		; 0BAC, 3c03
+	GOTO    $3C2    		; 0BAD, 2bc2
+	MOVLW   $4      		; 0BAE, 1904
+	MOVWF   $57     		; 0BAF, 00d7
+	GOTO    $38D    		; 0BB0, 2b8d
+	MOVFW   $54     		; 0BB1, 0854
+	XORLW   $0      		; 0BB2, 1d00
+	BTFSC   $3,$2   		; 0BB3, 3903
+	GOTO    $377    		; 0BB4, 2b77
+	XORLW   $1      		; 0BB5, 1d01
+	BTFSC   $3,$2   		; 0BB6, 3903
+	GOTO    $380    		; 0BB7, 2b80
+	XORLW   $3      		; 0BB8, 1d03
+	BTFSC   $3,$2   		; 0BB9, 3903
+	GOTO    $38F    		; 0BBA, 2b8f
+	XORLW   $1      		; 0BBB, 1d01
+	BTFSC   $3,$2   		; 0BBC, 3903
+	GOTO    $39A    		; 0BBD, 2b9a
+	XORLW   $7      		; 0BBE, 1d07
+	BTFSC   $3,$2   		; 0BBF, 3903
+	GOTO    $3A5    		; 0BC0, 2ba5
+	GOTO    $3C2    		; 0BC1, 2bc2
+	MOVFW   $57     		; 0BC2, 0857
+	RET             		; 0BC3, 0040
+	BTFSC   $5,$3   		; 0BC4, 3985
+	GOTO    $3D0    		; 0BC5, 2bd0
+	MOVLW   $3      		; 0BC6, 1903
+	SUBWF   $53,$0  		; 0BC7, 0253
+	BTFSC   $3,$0   		; 0BC8, 3803
+	GOTO    $3CC    		; 0BC9, 2bcc
+	INCF    $53,$1  		; 0BCA, 0ad3
+	RETLW   $0      		; 0BCB, 1800
+	BTFSC   $42,$7  		; 0BCC, 3bc2
+	RETLW   $0      		; 0BCD, 1800
+	BSF     $42,$7  		; 0BCE, 37c2
+	RETLW   $0      		; 0BCF, 1800
+	MOVFW   $53     		; 0BD0, 0853
+	BTFSC   $3,$2   		; 0BD1, 3903
+	GOTO    $3D5    		; 0BD2, 2bd5
+	DECF    $53,$1  		; 0BD3, 03d3
+	RETLW   $0      		; 0BD4, 1800
+	BTFSS   $42,$7  		; 0BD5, 3fc2
+	RETLW   $0      		; 0BD6, 1800
+	MOVLW   $1      		; 0BD7, 1901
+	BCF     $42,$7  		; 0BD8, 33c2
+	RET             		; 0BD9, 0040
+	BCF     $3,$5   		; 0BDA, 3283
+	BTFSS   $5,$6   		; 0BDB, 3f05
+	GOTO    $3E0    		; 0BDC, 2be0
+	CLRF    $50     		; 0BDD, 01d0
+	INCF    $50,$1  		; 0BDE, 0ad0
+	RET             		; 0BDF, 0040
+	MOVLW   $c8     		; 0BE0, 19c8
+	BCF     $41,$2  		; 0BE1, 3141
+	BSF     $3,$5   		; 0BE2, 3683
+	MOVWF   $36     		; 0BE3, 00b6
+	MOVLW   $0      		; 0BE4, 1900
+	CLRF    $37     		; 0BE5, 01b7
+	BCF     $a,$3   		; 0BE6, 318a
+	CALL    $60D    		; 0BE7, 260d
+	BSF     $a,$3   		; 0BE8, 358a
+	BCF     $d,$0   		; 0BE9, 300d
+	CALL    $436    		; 0BEA, 2436
+	BSF     $a,$3   		; 0BEB, 358a
+	BTFSC   $5,$3   		; 0BEC, 3985
+	GOTO    $3F4    		; 0BED, 2bf4
+	BSF     $5,$3   		; 0BEE, 3585
+	BSF     $3,$5   		; 0BEF, 3683
+	MOVFW   $6      		; 0BF0, 0806
+	ANDLW   $f      		; 0BF1, 1b0f
+	IORLW   $90     		; 0BF2, 1a90
+	MOVWF   $6      		; 0BF3, 0086
+	BSF     $3,$5   		; 0BF4, 3683
+	MOVFW   $8      		; 0BF5, 0808
+	ANDLW   $f0     		; 0BF6, 1bf0
+	IORLW   $9      		; 0BF7, 1a09
+	MOVWF   $f      		; 0BF8, 008f
+	BCF     $3,$5   		; 0BF9, 3283
+	BSF     $6,$6   		; 0BFA, 3706
+	BSF     $3,$5   		; 0BFB, 3683
+	MOVFW   $7      		; 0BFC, 0807
+	ANDLW   $f      		; 0BFD, 1b0f
+	IORLW   $90     		; 0BFE, 1a90
+	MOVWF   $e      		; 0BFF, 008e
+	BCF     $3,$5   		; 0C00, 3283
+	BSF     $6,$5   		; 0C01, 3686
+	BSF     $11,$6  		; 0C02, 3711
+	BSF     $14,$6  		; 0C03, 3714
+	BSF     $15,$4  		; 0C04, 3615
+	BCF     $18,$3  		; 0C05, 3198
+	CLRF    $b      		; 0C06, 018b
+	CLRF    $d      		; 0C07, 018d
+	BSF     $f,$4   		; 0C08, 360f
+	CALL    $425    		; 0C09, 2425
+	BSF     $a,$3   		; 0C0A, 358a
+	SLEEP           		; 0C0B, 1e03
+	BCF     $3,$5   		; 0C0C, 3283
+	BCF     $3,$6   		; 0C0D, 3303
+	BCF     $f,$4   		; 0C0E, 320f
+	CALL    $425    		; 0C0F, 2425
+	BSF     $a,$3   		; 0C10, 358a
+	CALL    $45D    		; 0C11, 245d
+	BSF     $a,$3   		; 0C12, 358a
+	CALL    $425    		; 0C13, 2425
+	BSF     $a,$3   		; 0C14, 358a
+	CALL    $425    		; 0C15, 2425
+	BSF     $a,$3   		; 0C16, 358a
+	CALL    $425    		; 0C17, 2425
+	BSF     $a,$3   		; 0C18, 358a
+	CALL    $425    		; 0C19, 2425
+	BSF     $a,$3   		; 0C1A, 358a
+	CALL    $425    		; 0C1B, 2425
+	MOVLW   $0      		; 0C1C, 1900
+	BCF     $a,$3   		; 0C1D, 318a
+	CALL    $60D    		; 0C1E, 260d
+	CLRF    $50     		; 0C1F, 01d0
+	INCF    $50,$1  		; 0C20, 0ad0
+	BCF     $41,$2  		; 0C21, 3141
+	CLRF    $3f     		; 0C22, 01bf
+	BCF     $a,$3   		; 0C23, 318a
+	GOTO    $316    		; 0C24, 2b16
+	NOP             		; 0C25, 0000
+	NOP             		; 0C26, 0000
+	NOP             		; 0C27, 0000
+	NOP             		; 0C28, 0000
+	NOP             		; 0C29, 0000
+	NOP             		; 0C2A, 0000
+	NOP             		; 0C2B, 0000
+	NOP             		; 0C2C, 0000
+	NOP             		; 0C2D, 0000
+	NOP             		; 0C2E, 0000
+	NOP             		; 0C2F, 0000
+	NOP             		; 0C30, 0000
+	NOP             		; 0C31, 0000
+	NOP             		; 0C32, 0000
+	NOP             		; 0C33, 0000
+	NOP             		; 0C34, 0000
+	RET             		; 0C35, 0040
+	MOVLW   $7a     		; 0C36, 197a
+	MOVWF   $5      		; 0C37, 0085
+	MOVLW   $1c     		; 0C38, 191c
+	BSF     $3,$5   		; 0C39, 3683
+	MOVWF   $8      		; 0C3A, 0088
+	MOVLW   $13     		; 0C3B, 1913
+	MOVWF   $7      		; 0C3C, 0087
+	MOVLW   $81     		; 0C3D, 1981
+	MOVWF   $6      		; 0C3E, 0086
+	MOVLW   $31     		; 0C3F, 1931
+	MOVWF   $5      		; 0C40, 0085
+	MOVLW   $7f     		; 0C41, 197f
+	BCF     $3,$5   		; 0C42, 3283
+	MOVWF   $6      		; 0C43, 0086
+	MOVLW   $13     		; 0C44, 1913
+	BSF     $3,$5   		; 0C45, 3683
+	MOVWF   $f      		; 0C46, 008f
+	MOVLW   $31     		; 0C47, 1931
+	MOVWF   $e      		; 0C48, 008e
+	MOVLW   $13     		; 0C49, 1913
+	MOVWF   $d      		; 0C4A, 008d
+	MOVLW   $11     		; 0C4B, 1911
+	MOVWF   $c      		; 0C4C, 008c
+	BCF     $3,$5   		; 0C4D, 3283
+	CLRF    $7      		; 0C4E, 0187
+	BSF     $3,$5   		; 0C4F, 3683
+	MOVWF   $10     		; 0C50, 0090
+	MOVLW   $d8     		; 0C51, 19d8
+	BCF     $3,$5   		; 0C52, 3283
+	BSF     $3,$6   		; 0C53, 3703
+	ANDWF   $5,$1   		; 0C54, 0585
+	MOVLW   $f8     		; 0C55, 19f8
+	BCF     $3,$6   		; 0C56, 3303
+	ANDWF   $18,$1  		; 0C57, 0598
+	MOVLW   $5      		; 0C58, 1905
+	IORWF   $18,$1  		; 0C59, 0498
+	MOVLW   $3f     		; 0C5A, 193f
+	ANDWF   $19,$1  		; 0C5B, 0599
+	RET             		; 0C5C, 0040
+	CALL    $474    		; 0C5D, 2474
+	BSF     $a,$3   		; 0C5E, 358a
+	CALL    $464    		; 0C5F, 2464
+	BSF     $a,$3   		; 0C60, 358a
+	CALL    $436    		; 0C61, 2436
+	BSF     $a,$3   		; 0C62, 358a
+	GOTO    $485    		; 0C63, 2c85
+	BCF     $3,$5   		; 0C64, 3283
+	BCF     $3,$6   		; 0C65, 3303
+	BSF     $11,$6  		; 0C66, 3711
+	BCF     $b,$4   		; 0C67, 320b
+	BCF     $c,$4   		; 0C68, 320c
+	BCF     $11,$4  		; 0C69, 3211
+	MOVLW   $f0     		; 0C6A, 19f0
+	ANDWF   $11,$1  		; 0C6B, 0591
+	MOVLW   $3      		; 0C6C, 1903
+	IORWF   $11,$1  		; 0C6D, 0491
+	MOVLW   $ce     		; 0C6E, 19ce
+	MOVWF   $1      		; 0C6F, 0081
+	MOVWF   $10     		; 0C70, 0090
+	BSF     $b,$4   		; 0C71, 360b
+	BCF     $11,$6  		; 0C72, 3311
+	RET             		; 0C73, 0040
+	BCF     $3,$5   		; 0C74, 3283
+	BCF     $3,$6   		; 0C75, 3303
+	MOVFW   $f      		; 0C76, 080f
+	ANDLW   $fc     		; 0C77, 1bfc
+	IORLW   $3      		; 0C78, 1a03
+	MOVWF   $f      		; 0C79, 008f
+	CALL    $425    		; 0C7A, 2425
+	BSF     $a,$3   		; 0C7B, 358a
+	BCF     $3,$5   		; 0C7C, 3283
+	BCF     $3,$6   		; 0C7D, 3303
+	BCF     $f,$3   		; 0C7E, 318f
+	CALL    $425    		; 0C7F, 2425
+	BSF     $a,$3   		; 0C80, 358a
+	BCF     $3,$5   		; 0C81, 3283
+	BCF     $3,$6   		; 0C82, 3303
+	BSF     $f,$2   		; 0C83, 350f
+	GOTO    $425    		; 0C84, 2c25
+	BCF     $d,$0   		; 0C85, 300d
+	BCF     $e,$0   		; 0C86, 300e
+	BSF     $16,$6  		; 0C87, 3716
+	BSF     $16,$5  		; 0C88, 3696
+	BSF     $16,$4  		; 0C89, 3616
+	MOVLW   $f3     		; 0C8A, 19f3
+	BSF     $3,$5   		; 0C8B, 3683
+	ANDWF   $1,$1   		; 0C8C, 0581
+	MOVLW   $c      		; 0C8D, 190c
+	IORWF   $1,$1   		; 0C8E, 0481
+	CLRWDT          		; 0C8F, 1e04
+	BCF     $b,$3   		; 0C90, 318b
+	BCF     $3,$5   		; 0C91, 3283
+	MOVLW   $fc     		; 0C92, 19fc
+	BCF     $3,$6   		; 0C93, 3303
+	BCF     $c,$3   		; 0C94, 318c
+	BSF     $3,$5   		; 0C95, 3683
+	ANDWF   $1,$1   		; 0C96, 0581
+	MOVLW   $3      		; 0C97, 1903
+	IORWF   $1,$1   		; 0C98, 0481
+	RET             		; 0C99, 0040
+	MOVFW   $74     		; 0C9A, 0874
+	XORLW   $0      		; 0C9B, 1d00
+	BTFSC   $3,$2   		; 0C9C, 3903
+	GOTO    $4A2    		; 0C9D, 2ca2
+	XORLW   $1      		; 0C9E, 1d01
+	BTFSC   $3,$2   		; 0C9F, 3903
+	GOTO    $4AE    		; 0CA0, 2cae
+	GOTO    $5A5    		; 0CA1, 2da5
+	MOVLW   $0      		; 0CA2, 1900
+	BCF     $a,$3   		; 0CA3, 318a
+	CALL    $60D    		; 0CA4, 260d
+	INCF    $74,$1  		; 0CA5, 0af4
+	CLRF    $70     		; 0CA6, 01f0
+	CLRF    $71     		; 0CA7, 01f1
+	CLRF    $72     		; 0CA8, 01f2
+	CLRF    $73     		; 0CA9, 01f3
+	BSF     $3,$5   		; 0CAA, 3683
+	CLRF    $2a     		; 0CAB, 01aa
+	CLRF    $2b     		; 0CAC, 01ab
+	RET             		; 0CAD, 0040
+	INCF    $70,$1  		; 0CAE, 0af0
+	BTFSC   $3,$2   		; 0CAF, 3903
+	INCF    $71,$1  		; 0CB0, 0af1
+	INCF    $72,$1  		; 0CB1, 0af2
+	BTFSC   $3,$2   		; 0CB2, 3903
+	INCF    $73,$1  		; 0CB3, 0af3
+	BTFSC   $41,$3  		; 0CB4, 39c1
+	GOTO    $4BA    		; 0CB5, 2cba
+	BSF     $3,$5   		; 0CB6, 3683
+	INCF    $2a,$1  		; 0CB7, 0aaa
+	BTFSC   $3,$2   		; 0CB8, 3903
+	INCF    $2b,$1  		; 0CB9, 0aab
+	MOVLW   $0      		; 0CBA, 1900
+	SUBWF   $71,$0  		; 0CBB, 0271
+	MOVLW   $32     		; 0CBC, 1932
+	BTFSC   $3,$2   		; 0CBD, 3903
+	SUBWF   $70,$0  		; 0CBE, 0270
+	BTFSC   $3,$0   		; 0CBF, 3803
+	GOTO    $4C5    		; 0CC0, 2cc5
+	BCF     $3,$5   		; 0CC1, 3283
+	BCF     $21,$1  		; 0CC2, 30a1
+	BSF     $21,$0  		; 0CC3, 3421
+	GOTO    $52A    		; 0CC4, 2d2a
+	MOVLW   $0      		; 0CC5, 1900
+	SUBWF   $71,$0  		; 0CC6, 0271
+	MOVLW   $64     		; 0CC7, 1964
+	BTFSC   $3,$2   		; 0CC8, 3903
+	SUBWF   $70,$0  		; 0CC9, 0270
+	BTFSC   $3,$0   		; 0CCA, 3803
+	GOTO    $4D0    		; 0CCB, 2cd0
+	BCF     $3,$5   		; 0CCC, 3283
+	BCF     $21,$0  		; 0CCD, 3021
+	BSF     $22,$4  		; 0CCE, 3622
+	GOTO    $52A    		; 0CCF, 2d2a
+	MOVLW   $0      		; 0CD0, 1900
+	SUBWF   $71,$0  		; 0CD1, 0271
+	MOVLW   $96     		; 0CD2, 1996
+	BTFSC   $3,$2   		; 0CD3, 3903
+	SUBWF   $70,$0  		; 0CD4, 0270
+	BTFSC   $3,$0   		; 0CD5, 3803
+	GOTO    $4DB    		; 0CD6, 2cdb
+	BCF     $3,$5   		; 0CD7, 3283
+	BCF     $22,$4  		; 0CD8, 3222
+	BSF     $22,$3  		; 0CD9, 35a2
+	GOTO    $52A    		; 0CDA, 2d2a
+	MOVLW   $0      		; 0CDB, 1900
+	SUBWF   $71,$0  		; 0CDC, 0271
+	MOVLW   $c8     		; 0CDD, 19c8
+	BTFSC   $3,$2   		; 0CDE, 3903
+	SUBWF   $70,$0  		; 0CDF, 0270
+	BTFSC   $3,$0   		; 0CE0, 3803
+	GOTO    $4E6    		; 0CE1, 2ce6
+	BCF     $3,$5   		; 0CE2, 3283
+	BCF     $22,$3  		; 0CE3, 31a2
+	BSF     $22,$2  		; 0CE4, 3522
+	GOTO    $52A    		; 0CE5, 2d2a
+	MOVLW   $0      		; 0CE6, 1900
+	SUBWF   $71,$0  		; 0CE7, 0271
+	MOVLW   $fa     		; 0CE8, 19fa
+	BTFSC   $3,$2   		; 0CE9, 3903
+	SUBWF   $70,$0  		; 0CEA, 0270
+	BTFSC   $3,$0   		; 0CEB, 3803
+	GOTO    $4F1    		; 0CEC, 2cf1
+	BCF     $3,$5   		; 0CED, 3283
+	BCF     $22,$2  		; 0CEE, 3122
+	BSF     $22,$1  		; 0CEF, 34a2
+	GOTO    $52A    		; 0CF0, 2d2a
+	MOVLW   $1      		; 0CF1, 1901
+	SUBWF   $71,$0  		; 0CF2, 0271
+	MOVLW   $2c     		; 0CF3, 192c
+	BTFSC   $3,$2   		; 0CF4, 3903
+	SUBWF   $70,$0  		; 0CF5, 0270
+	BTFSC   $3,$0   		; 0CF6, 3803
+	GOTO    $4FC    		; 0CF7, 2cfc
+	BCF     $3,$5   		; 0CF8, 3283
+	BCF     $22,$1  		; 0CF9, 30a2
+	BSF     $22,$0  		; 0CFA, 3422
+	GOTO    $52A    		; 0CFB, 2d2a
+	MOVLW   $1      		; 0CFC, 1901
+	SUBWF   $71,$0  		; 0CFD, 0271
+	MOVLW   $5e     		; 0CFE, 195e
+	BTFSC   $3,$2   		; 0CFF, 3903
+	SUBWF   $70,$0  		; 0D00, 0270
+	BTFSC   $3,$0   		; 0D01, 3803
+	GOTO    $507    		; 0D02, 2d07
+	BCF     $3,$5   		; 0D03, 3283
+	BCF     $22,$0  		; 0D04, 3022
+	BSF     $21,$4  		; 0D05, 3621
+	GOTO    $52A    		; 0D06, 2d2a
+	MOVLW   $1      		; 0D07, 1901
+	SUBWF   $71,$0  		; 0D08, 0271
+	MOVLW   $90     		; 0D09, 1990
+	BTFSC   $3,$2   		; 0D0A, 3903
+	SUBWF   $70,$0  		; 0D0B, 0270
+	BTFSC   $3,$0   		; 0D0C, 3803
+	GOTO    $512    		; 0D0D, 2d12
+	BCF     $3,$5   		; 0D0E, 3283
+	BCF     $21,$4  		; 0D0F, 3221
+	BSF     $21,$3  		; 0D10, 35a1
+	GOTO    $52A    		; 0D11, 2d2a
+	MOVLW   $1      		; 0D12, 1901
+	SUBWF   $71,$0  		; 0D13, 0271
+	MOVLW   $c2     		; 0D14, 19c2
+	BTFSC   $3,$2   		; 0D15, 3903
+	SUBWF   $70,$0  		; 0D16, 0270
+	BTFSC   $3,$0   		; 0D17, 3803
+	GOTO    $51D    		; 0D18, 2d1d
+	BCF     $3,$5   		; 0D19, 3283
+	BCF     $21,$3  		; 0D1A, 31a1
+	BSF     $21,$2  		; 0D1B, 3521
+	GOTO    $52A    		; 0D1C, 2d2a
+	MOVLW   $1      		; 0D1D, 1901
+	SUBWF   $71,$0  		; 0D1E, 0271
+	MOVLW   $f4     		; 0D1F, 19f4
+	BTFSC   $3,$2   		; 0D20, 3903
+	SUBWF   $70,$0  		; 0D21, 0270
+	BTFSC   $3,$0   		; 0D22, 3803
+	GOTO    $528    		; 0D23, 2d28
+	BCF     $3,$5   		; 0D24, 3283
+	BCF     $21,$2  		; 0D25, 3121
+	BSF     $21,$1  		; 0D26, 34a1
+	GOTO    $52A    		; 0D27, 2d2a
+	CLRF    $70     		; 0D28, 01f0
+	CLRF    $71     		; 0D29, 01f1
+	MOVLW   $0      		; 0D2A, 1900
+	SUBWF   $73,$0  		; 0D2B, 0273
+	MOVLW   $3e     		; 0D2C, 193e
+	BTFSC   $3,$2   		; 0D2D, 3903
+	SUBWF   $72,$0  		; 0D2E, 0272
+	BTFSC   $3,$0   		; 0D2F, 3803
+	GOTO    $535    		; 0D30, 2d35
+	BCF     $3,$5   		; 0D31, 3283
+	BCF     $24,$2  		; 0D32, 3124
+	BSF     $23,$0  		; 0D33, 3423
+	GOTO    $584    		; 0D34, 2d84
+	MOVLW   $0      		; 0D35, 1900
+	SUBWF   $73,$0  		; 0D36, 0273
+	MOVLW   $7c     		; 0D37, 197c
+	BTFSC   $3,$2   		; 0D38, 3903
+	SUBWF   $72,$0  		; 0D39, 0272
+	BTFSC   $3,$0   		; 0D3A, 3803
+	GOTO    $540    		; 0D3B, 2d40
+	BCF     $3,$5   		; 0D3C, 3283
+	BCF     $23,$0  		; 0D3D, 3023
+	BSF     $23,$1  		; 0D3E, 34a3
+	GOTO    $584    		; 0D3F, 2d84
+	MOVLW   $0      		; 0D40, 1900
+	SUBWF   $73,$0  		; 0D41, 0273
+	MOVLW   $ba     		; 0D42, 19ba
+	BTFSC   $3,$2   		; 0D43, 3903
+	SUBWF   $72,$0  		; 0D44, 0272
+	BTFSC   $3,$0   		; 0D45, 3803
+	GOTO    $54B    		; 0D46, 2d4b
+	BCF     $3,$5   		; 0D47, 3283
+	BCF     $23,$1  		; 0D48, 30a3
+	BSF     $23,$2  		; 0D49, 3523
+	GOTO    $584    		; 0D4A, 2d84
+	MOVLW   $0      		; 0D4B, 1900
+	SUBWF   $73,$0  		; 0D4C, 0273
+	MOVLW   $f8     		; 0D4D, 19f8
+	BTFSC   $3,$2   		; 0D4E, 3903
+	SUBWF   $72,$0  		; 0D4F, 0272
+	BTFSC   $3,$0   		; 0D50, 3803
+	GOTO    $556    		; 0D51, 2d56
+	BCF     $3,$5   		; 0D52, 3283
+	BCF     $23,$2  		; 0D53, 3123
+	BSF     $23,$3  		; 0D54, 35a3
+	GOTO    $584    		; 0D55, 2d84
+	MOVLW   $1      		; 0D56, 1901
+	SUBWF   $73,$0  		; 0D57, 0273
+	MOVLW   $36     		; 0D58, 1936
+	BTFSC   $3,$2   		; 0D59, 3903
+	SUBWF   $72,$0  		; 0D5A, 0272
+	BTFSC   $3,$0   		; 0D5B, 3803
+	GOTO    $561    		; 0D5C, 2d61
+	BCF     $3,$5   		; 0D5D, 3283
+	BCF     $23,$3  		; 0D5E, 31a3
+	BSF     $23,$4  		; 0D5F, 3623
+	GOTO    $584    		; 0D60, 2d84
+	MOVLW   $1      		; 0D61, 1901
+	SUBWF   $73,$0  		; 0D62, 0273
+	MOVLW   $74     		; 0D63, 1974
+	BTFSC   $3,$2   		; 0D64, 3903
+	SUBWF   $72,$0  		; 0D65, 0272
+	BTFSC   $3,$0   		; 0D66, 3803
+	GOTO    $56C    		; 0D67, 2d6c
+	BCF     $3,$5   		; 0D68, 3283
+	BCF     $23,$4  		; 0D69, 3223
+	BSF     $24,$0  		; 0D6A, 3424
+	GOTO    $584    		; 0D6B, 2d84
+	MOVLW   $1      		; 0D6C, 1901
+	SUBWF   $73,$0  		; 0D6D, 0273
+	MOVLW   $b2     		; 0D6E, 19b2
+	BTFSC   $3,$2   		; 0D6F, 3903
+	SUBWF   $72,$0  		; 0D70, 0272
+	BTFSC   $3,$0   		; 0D71, 3803
+	GOTO    $577    		; 0D72, 2d77
+	BCF     $3,$5   		; 0D73, 3283
+	BCF     $24,$0  		; 0D74, 3024
+	BSF     $24,$1  		; 0D75, 34a4
+	GOTO    $584    		; 0D76, 2d84
+	MOVLW   $1      		; 0D77, 1901
+	SUBWF   $73,$0  		; 0D78, 0273
+	MOVLW   $f0     		; 0D79, 19f0
+	BTFSC   $3,$2   		; 0D7A, 3903
+	SUBWF   $72,$0  		; 0D7B, 0272
+	BTFSC   $3,$0   		; 0D7C, 3803
+	GOTO    $582    		; 0D7D, 2d82
+	BCF     $3,$5   		; 0D7E, 3283
+	BCF     $24,$1  		; 0D7F, 30a4
+	BSF     $24,$2  		; 0D80, 3524
+	GOTO    $584    		; 0D81, 2d84
+	CLRF    $72     		; 0D82, 01f2
+	CLRF    $73     		; 0D83, 01f3
+	BCF     $3,$5   		; 0D84, 3283
+	TSTF    $4a     		; 0D85, 08ca
+	BTFSS   $3,$2   		; 0D86, 3d03
+	GOTO    $590    		; 0D87, 2d90
+	BSF     $20,$0  		; 0D88, 3420
+	BSF     $20,$1  		; 0D89, 34a0
+	BSF     $20,$2  		; 0D8A, 3520
+	BCF     $20,$3  		; 0D8B, 31a0
+	BCF     $20,$4  		; 0D8C, 3220
+	BCF     $24,$4  		; 0D8D, 3224
+	BCF     $42,$6  		; 0D8E, 3342
+	GOTO    $597    		; 0D8F, 2d97
+	BSF     $20,$3  		; 0D90, 35a0
+	BSF     $20,$4  		; 0D91, 3620
+	BSF     $24,$4  		; 0D92, 3624
+	BCF     $20,$0  		; 0D93, 3020
+	BCF     $20,$1  		; 0D94, 30a0
+	BCF     $20,$2  		; 0D95, 3120
+	BSF     $42,$6  		; 0D96, 3742
+	MOVLW   $1      		; 0D97, 1901
+	BSF     $3,$5   		; 0D98, 3683
+	SUBWF   $2b,$0  		; 0D99, 022b
+	MOVLW   $2c     		; 0D9A, 192c
+	BTFSC   $3,$2   		; 0D9B, 3903
+	SUBWF   $2a,$0  		; 0D9C, 022a
+	BTFSS   $3,$0   		; 0D9D, 3c03
+	RET             		; 0D9E, 0040
+	BCF     $3,$5   		; 0D9F, 3283
+	MOVLW   $4      		; 0DA0, 1904
+	CLRF    $57     		; 0DA1, 01d7
+	CLRF    $58     		; 0DA2, 01d8
+	BCF     $a,$3   		; 0DA3, 318a
+	GOTO    $53D    		; 0DA4, 2d3d
+	RET             		; 0DA5, 0040
+	BTFSS   $c,$4   		; 0DA6, 3e0c
+	GOTO    $5E0    		; 0DA7, 2de0
+	BCF     $c,$4   		; 0DA8, 320c
+	CALL    $65E    		; 0DA9, 265e
+	BSF     $a,$3   		; 0DAA, 358a
+	CALL    $5EC    		; 0DAB, 25ec
+	BSF     $a,$3   		; 0DAC, 358a
+	MOVFW   $4d     		; 0DAD, 084d
+	XORLW   $ff     		; 0DAE, 1dff
+	BTFSS   $3,$2   		; 0DAF, 3d03
+	INCF    $4d,$1  		; 0DB0, 0acd
+	MOVFW   $4d     		; 0DB1, 084d
+	XORLW   $14     		; 0DB2, 1d14
+	BTFSS   $3,$2   		; 0DB3, 3d03
+	GOTO    $5E0    		; 0DB4, 2de0
+	CLRF    $4d     		; 0DB5, 01cd
+	BSF     $44,$5  		; 0DB6, 36c4
+	MOVFW   $4e     		; 0DB7, 084e
+	XORLW   $ff     		; 0DB8, 1dff
+	BTFSS   $3,$2   		; 0DB9, 3d03
+	INCF    $4e,$1  		; 0DBA, 0ace
+	MOVFW   $4e     		; 0DBB, 084e
+	XORLW   $2      		; 0DBC, 1d02
+	BTFSS   $3,$2   		; 0DBD, 3d03
+	GOTO    $5C1    		; 0DBE, 2dc1
+	CLRF    $4e     		; 0DBF, 01ce
+	BSF     $44,$6  		; 0DC0, 3744
+	MOVFW   $4c     		; 0DC1, 084c
+	XORLW   $ff     		; 0DC2, 1dff
+	BTFSS   $3,$2   		; 0DC3, 3d03
+	INCF    $4c,$1  		; 0DC4, 0acc
+	MOVFW   $4c     		; 0DC5, 084c
+	XORLW   $a      		; 0DC6, 1d0a
+	BTFSS   $3,$2   		; 0DC7, 3d03
+	GOTO    $5E0    		; 0DC8, 2de0
+	CLRF    $4c     		; 0DC9, 01cc
+	BSF     $44,$7  		; 0DCA, 37c4
+	MOVFW   $2e     		; 0DCB, 082e
+	IORWF   $2d,$0  		; 0DCC, 042d
+	BTFSC   $3,$2   		; 0DCD, 3903
+	GOTO    $5D5    		; 0DCE, 2dd5
+	MOVLW   $1      		; 0DCF, 1901
+	SUBWF   $2d,$1  		; 0DD0, 02ad
+	MOVLW   $0      		; 0DD1, 1900
+	BTFSS   $3,$0   		; 0DD2, 3c03
+	DECF    $2e,$1  		; 0DD3, 03ae
+	SUBWF   $2e,$1  		; 0DD4, 02ae
+	BSF     $3,$5   		; 0DD5, 3683
+	MOVFW   $37     		; 0DD6, 0837
+	IORWF   $36,$0  		; 0DD7, 0436
+	BTFSC   $3,$2   		; 0DD8, 3903
+	GOTO    $5E0    		; 0DD9, 2de0
+	MOVLW   $1      		; 0DDA, 1901
+	SUBWF   $36,$1  		; 0DDB, 02b6
+	MOVLW   $0      		; 0DDC, 1900
+	BTFSS   $3,$0   		; 0DDD, 3c03
+	DECF    $37,$1  		; 0DDE, 03b7
+	SUBWF   $37,$1  		; 0DDF, 02b7
+	MOVFW   $79     		; 0DE0, 0879
+	BCF     $3,$5   		; 0DE1, 3283
+	MOVWF   $7f     		; 0DE2, 00ff
+	MOVFW   $78     		; 0DE3, 0878
+	MOVWF   $a      		; 0DE4, 008a
+	MOVFW   $77     		; 0DE5, 0877
+	MOVWF   $4      		; 0DE6, 0084
+	SWAPF   $76,$0  		; 0DE7, 0e76
+	MOVWF   $3      		; 0DE8, 0083
+	SWAPF   $7e,$1  		; 0DE9, 0efe
+	SWAPF   $7e,$0  		; 0DEA, 0e7e
+	RETI            		; 0DEB, 0060
+	BCF     $3,$5   		; 0DEC, 3283
+	BTFSS   $41,$1  		; 0DED, 3cc1
+	GOTO    $5F1    		; 0DEE, 2df1
+	CLRF    $47     		; 0DEF, 01c7
+	RET             		; 0DF0, 0040
+	TSTF    $3f     		; 0DF1, 08bf
+	BTFSC   $3,$2   		; 0DF2, 3903
+	RET             		; 0DF3, 0040
+	BTFSS   $41,$2  		; 0DF4, 3d41
+	GOTO    $656    		; 0DF5, 2e56
+	BTFSC   $41,$4  		; 0DF6, 3a41
+	GOTO    $602    		; 0DF7, 2e02
+	BSF     $41,$4  		; 0DF8, 3641
+	CLRF    $3e     		; 0DF9, 01be
+	BSF     $3,$5   		; 0DFA, 3683
+	MOVFW   $20     		; 0DFB, 0820
+	BCF     $3,$5   		; 0DFC, 3283
+	MOVWF   $2b     		; 0DFD, 00ab
+	BSF     $3,$5   		; 0DFE, 3683
+	MOVFW   $22     		; 0DFF, 0822
+	BCF     $3,$5   		; 0E00, 3283
+	MOVWF   $2c     		; 0E01, 00ac
+	MOVLW   $80     		; 0E02, 1980
+	INCF    $48,$1  		; 0E03, 0ac8
+	SUBWF   $48,$0  		; 0E04, 0248
+	BTFSS   $3,$0   		; 0E05, 3c03
+	GOTO    $623    		; 0E06, 2e23
+	CLRF    $48     		; 0E07, 01c8
+	BSF     $43,$0  		; 0E08, 3443
+	CLRF    $3e     		; 0E09, 01be
+	BCF     $3,$0   		; 0E0A, 3003
+	RRF     $45,$0  		; 0E0B, 0c45
+	BSF     $3,$5   		; 0E0C, 3683
+	MOVWF   $20     		; 0E0D, 00a0
+	MOVLW   $1      		; 0E0E, 1901
+	BCF     $3,$5   		; 0E0F, 3283
+	ANDWF   $45,$0  		; 0E10, 0545
+	MOVWF   $75     		; 0E11, 00f5
+	BSF     $3,$5   		; 0E12, 3683
+	MOVFW   $20     		; 0E13, 0820
+	ADDWF   $75,$0  		; 0E14, 0775
+	MOVWF   $21     		; 0E15, 00a1
+	BCF     $3,$5   		; 0E16, 3283
+	BCF     $3,$0   		; 0E17, 3003
+	RRF     $46,$0  		; 0E18, 0c46
+	BSF     $3,$5   		; 0E19, 3683
+	MOVWF   $22     		; 0E1A, 00a2
+	MOVLW   $1      		; 0E1B, 1901
+	BCF     $3,$5   		; 0E1C, 3283
+	ANDWF   $46,$0  		; 0E1D, 0546
+	MOVWF   $75     		; 0E1E, 00f5
+	BSF     $3,$5   		; 0E1F, 3683
+	MOVFW   $22     		; 0E20, 0822
+	ADDWF   $75,$0  		; 0E21, 0775
+	MOVWF   $23     		; 0E22, 00a3
+	MOVLW   $28     		; 0E23, 1928
+	BCF     $3,$5   		; 0E24, 3283
+	INCF    $47,$1  		; 0E25, 0ac7
+	SUBWF   $47,$0  		; 0E26, 0247
+	BTFSS   $3,$0   		; 0E27, 3c03
+	GOTO    $646    		; 0E28, 2e46
+	CLRF    $47     		; 0E29, 01c7
+	DECFSZ  $3e,$0  		; 0E2A, 0b3e
+	GOTO    $633    		; 0E2B, 2e33
+	BSF     $3,$5   		; 0E2C, 3683
+	MOVFW   $20     		; 0E2D, 0820
+	BCF     $3,$5   		; 0E2E, 3283
+	MOVWF   $2b     		; 0E2F, 00ab
+	BSF     $3,$5   		; 0E30, 3683
+	MOVFW   $22     		; 0E31, 0822
+	GOTO    $63B    		; 0E32, 2e3b
+	CLRF    $3e     		; 0E33, 01be
+	INCF    $3e,$1  		; 0E34, 0abe
+	BSF     $3,$5   		; 0E35, 3683
+	MOVFW   $21     		; 0E36, 0821
+	BCF     $3,$5   		; 0E37, 3283
+	MOVWF   $2b     		; 0E38, 00ab
+	BSF     $3,$5   		; 0E39, 3683
+	MOVFW   $23     		; 0E3A, 0823
+	BCF     $3,$5   		; 0E3B, 3283
+	MOVWF   $2c     		; 0E3C, 00ac
+	BTFSS   $43,$5  		; 0E3D, 3ec3
+	GOTO    $641    		; 0E3E, 2e41
+	BCF     $6,$4   		; 0E3F, 3206
+	BSF     $41,$5  		; 0E40, 36c1
+	BTFSS   $42,$4  		; 0E41, 3e42
+	RET             		; 0E42, 0040
+	BCF     $6,$1   		; 0E43, 3086
+	BSF     $41,$6  		; 0E44, 3741
+	RET             		; 0E45, 0040
+	MOVFW   $47     		; 0E46, 0847
+	BTFSC   $3,$2   		; 0E47, 3903
+	RET             		; 0E48, 0040
+	MOVFW   $2b     		; 0E49, 082b
+	SUBWF   $47,$0  		; 0E4A, 0247
+	BTFSS   $3,$0   		; 0E4B, 3c03
+	GOTO    $64F    		; 0E4C, 2e4f
+	BSF     $6,$4   		; 0E4D, 3606
+	BCF     $41,$5  		; 0E4E, 32c1
+	MOVFW   $2c     		; 0E4F, 082c
+	SUBWF   $47,$0  		; 0E50, 0247
+	BTFSS   $3,$0   		; 0E51, 3c03
+	RET             		; 0E52, 0040
+	BSF     $6,$1   		; 0E53, 3486
+	BCF     $41,$6  		; 0E54, 3341
+	RET             		; 0E55, 0040
+	CLRF    $47     		; 0E56, 01c7
+	CLRF    $48     		; 0E57, 01c8
+	BCF     $41,$5  		; 0E58, 32c1
+	BCF     $41,$6  		; 0E59, 3341
+	BCF     $41,$4  		; 0E5A, 3241
+	BSF     $6,$4   		; 0E5B, 3606
+	BSF     $6,$1   		; 0E5C, 3486
+	RET             		; 0E5D, 0040
+	MOVLW   $2      		; 0E5E, 1902
+	INCF    $39,$1  		; 0E5F, 0ab9
+	SUBWF   $39,$0  		; 0E60, 0239
+	BTFSS   $3,$0   		; 0E61, 3c03
+	RET             		; 0E62, 0040
+	CLRF    $39     		; 0E63, 01b9
+	BTFSC   $41,$1  		; 0E64, 38c1
+	RET             		; 0E65, 0040
+	CALL    $7D6    		; 0E66, 27d6
+	BSF     $a,$3   		; 0E67, 358a
+	BCF     $3,$5   		; 0E68, 3283
+	INCF    $3a,$1  		; 0E69, 0aba
+	GOTO    $7BB    		; 0E6A, 2fbb
+	BTFSS   $20,$0  		; 0E6B, 3c20
+	GOTO    $673    		; 0E6C, 2e73
+	BSF     $5,$0   		; 0E6D, 3405
+	BSF     $3,$5   		; 0E6E, 3683
+	MOVFW   $5      		; 0E6F, 0805
+	ANDLW   $f0     		; 0E70, 1bf0
+	IORLW   $6      		; 0E71, 1a06
+	MOVWF   $5      		; 0E72, 0085
+	BCF     $3,$5   		; 0E73, 3283
+	BTFSS   $20,$1  		; 0E74, 3ca0
+	GOTO    $67C    		; 0E75, 2e7c
+	BSF     $7,$1   		; 0E76, 3487
+	BSF     $3,$5   		; 0E77, 3683
+	MOVFW   $10     		; 0E78, 0810
+	ANDLW   $f      		; 0E79, 1b0f
+	IORLW   $60     		; 0E7A, 1a60
+	MOVWF   $10     		; 0E7B, 0090
+	BCF     $3,$5   		; 0E7C, 3283
+	BTFSS   $20,$2  		; 0E7D, 3d20
+	GOTO    $685    		; 0E7E, 2e85
+	BSF     $7,$0   		; 0E7F, 3407
+	BSF     $3,$5   		; 0E80, 3683
+	MOVFW   $10     		; 0E81, 0810
+	ANDLW   $f0     		; 0E82, 1bf0
+	IORLW   $6      		; 0E83, 1a06
+	MOVWF   $10     		; 0E84, 0090
+	BCF     $3,$5   		; 0E85, 3283
+	BTFSS   $20,$3  		; 0E86, 3da0
+	GOTO    $68E    		; 0E87, 2e8e
+	BSF     $6,$7   		; 0E88, 3786
+	BSF     $3,$5   		; 0E89, 3683
+	MOVFW   $f      		; 0E8A, 080f
+	ANDLW   $f      		; 0E8B, 1b0f
+	IORLW   $60     		; 0E8C, 1a60
+	MOVWF   $f      		; 0E8D, 008f
+	BCF     $3,$5   		; 0E8E, 3283
+	BTFSS   $20,$4  		; 0E8F, 3e20
+	GOTO    $697    		; 0E90, 2e97
+	BSF     $5,$2   		; 0E91, 3505
+	BSF     $3,$5   		; 0E92, 3683
+	MOVFW   $6      		; 0E93, 0806
+	ANDLW   $f0     		; 0E94, 1bf0
+	IORLW   $6      		; 0E95, 1a06
+	MOVWF   $6      		; 0E96, 0086
+	BCF     $3,$5   		; 0E97, 3283
+	BCF     $5,$7   		; 0E98, 3385
+	BSF     $3,$5   		; 0E99, 3683
+	MOVFW   $8      		; 0E9A, 0808
+	ANDLW   $f      		; 0E9B, 1b0f
+	IORLW   $60     		; 0E9C, 1a60
+	MOVWF   $8      		; 0E9D, 0088
+	RET             		; 0E9E, 0040
+	BTFSS   $21,$0  		; 0E9F, 3c21
+	GOTO    $6A7    		; 0EA0, 2ea7
+	BSF     $5,$7   		; 0EA1, 3785
+	BSF     $3,$5   		; 0EA2, 3683
+	MOVFW   $8      		; 0EA3, 0808
+	ANDLW   $f      		; 0EA4, 1b0f
+	IORLW   $60     		; 0EA5, 1a60
+	MOVWF   $8      		; 0EA6, 0088
+	BCF     $3,$5   		; 0EA7, 3283
+	BTFSS   $21,$1  		; 0EA8, 3ca1
+	GOTO    $6B0    		; 0EA9, 2eb0
+	BSF     $7,$1   		; 0EAA, 3487
+	BSF     $3,$5   		; 0EAB, 3683
+	MOVFW   $10     		; 0EAC, 0810
+	ANDLW   $f      		; 0EAD, 1b0f
+	IORLW   $60     		; 0EAE, 1a60
+	MOVWF   $10     		; 0EAF, 0090
+	BCF     $3,$5   		; 0EB0, 3283
+	BTFSS   $21,$2  		; 0EB1, 3d21
+	GOTO    $6B9    		; 0EB2, 2eb9
+	BSF     $7,$0   		; 0EB3, 3407
+	BSF     $3,$5   		; 0EB4, 3683
+	MOVFW   $10     		; 0EB5, 0810
+	ANDLW   $f0     		; 0EB6, 1bf0
+	IORLW   $6      		; 0EB7, 1a06
+	MOVWF   $10     		; 0EB8, 0090
+	BCF     $3,$5   		; 0EB9, 3283
+	BTFSS   $21,$3  		; 0EBA, 3da1
+	GOTO    $6C2    		; 0EBB, 2ec2
+	BSF     $6,$7   		; 0EBC, 3786
+	BSF     $3,$5   		; 0EBD, 3683
+	MOVFW   $f      		; 0EBE, 080f
+	ANDLW   $f      		; 0EBF, 1b0f
+	IORLW   $60     		; 0EC0, 1a60
+	MOVWF   $f      		; 0EC1, 008f
+	BCF     $3,$5   		; 0EC2, 3283
+	BTFSS   $21,$4  		; 0EC3, 3e21
+	GOTO    $6CB    		; 0EC4, 2ecb
+	BSF     $5,$2   		; 0EC5, 3505
+	BSF     $3,$5   		; 0EC6, 3683
+	MOVFW   $6      		; 0EC7, 0806
+	ANDLW   $f0     		; 0EC8, 1bf0
+	IORLW   $6      		; 0EC9, 1a06
+	MOVWF   $6      		; 0ECA, 0086
+	BCF     $3,$5   		; 0ECB, 3283
+	BCF     $5,$0   		; 0ECC, 3005
+	BSF     $3,$5   		; 0ECD, 3683
+	MOVFW   $5      		; 0ECE, 0805
+	ANDLW   $f0     		; 0ECF, 1bf0
+	IORLW   $6      		; 0ED0, 1a06
+	MOVWF   $5      		; 0ED1, 0085
+	RET             		; 0ED2, 0040
+	BTFSS   $22,$0  		; 0ED3, 3c22
+	GOTO    $6DB    		; 0ED4, 2edb
+	BSF     $5,$7   		; 0ED5, 3785
+	BSF     $3,$5   		; 0ED6, 3683
+	MOVFW   $8      		; 0ED7, 0808
+	ANDLW   $f      		; 0ED8, 1b0f
+	IORLW   $60     		; 0ED9, 1a60
+	MOVWF   $8      		; 0EDA, 0088
+	BCF     $3,$5   		; 0EDB, 3283
+	BTFSS   $22,$1  		; 0EDC, 3ca2
+	GOTO    $6E4    		; 0EDD, 2ee4
+	BSF     $5,$0   		; 0EDE, 3405
+	BSF     $3,$5   		; 0EDF, 3683
+	MOVFW   $5      		; 0EE0, 0805
+	ANDLW   $f0     		; 0EE1, 1bf0
+	IORLW   $6      		; 0EE2, 1a06
+	MOVWF   $5      		; 0EE3, 0085
+	BCF     $3,$5   		; 0EE4, 3283
+	BTFSS   $22,$2  		; 0EE5, 3d22
+	GOTO    $6ED    		; 0EE6, 2eed
+	BSF     $7,$0   		; 0EE7, 3407
+	BSF     $3,$5   		; 0EE8, 3683
+	MOVFW   $10     		; 0EE9, 0810
+	ANDLW   $f0     		; 0EEA, 1bf0
+	IORLW   $6      		; 0EEB, 1a06
+	MOVWF   $10     		; 0EEC, 0090
+	BCF     $3,$5   		; 0EED, 3283
+	BTFSS   $22,$3  		; 0EEE, 3da2
+	GOTO    $6F6    		; 0EEF, 2ef6
+	BSF     $6,$7   		; 0EF0, 3786
+	BSF     $3,$5   		; 0EF1, 3683
+	MOVFW   $f      		; 0EF2, 080f
+	ANDLW   $f      		; 0EF3, 1b0f
+	IORLW   $60     		; 0EF4, 1a60
+	MOVWF   $f      		; 0EF5, 008f
+	BCF     $3,$5   		; 0EF6, 3283
+	BTFSS   $22,$4  		; 0EF7, 3e22
+	GOTO    $6FF    		; 0EF8, 2eff
+	BSF     $5,$2   		; 0EF9, 3505
+	BSF     $3,$5   		; 0EFA, 3683
+	MOVFW   $6      		; 0EFB, 0806
+	ANDLW   $f0     		; 0EFC, 1bf0
+	IORLW   $6      		; 0EFD, 1a06
+	MOVWF   $6      		; 0EFE, 0086
+	BCF     $3,$5   		; 0EFF, 3283
+	BCF     $7,$1   		; 0F00, 3087
+	BSF     $3,$5   		; 0F01, 3683
+	MOVFW   $10     		; 0F02, 0810
+	ANDLW   $f      		; 0F03, 1b0f
+	IORLW   $60     		; 0F04, 1a60
+	MOVWF   $10     		; 0F05, 0090
+	RET             		; 0F06, 0040
+	BTFSS   $23,$0  		; 0F07, 3c23
+	GOTO    $70F    		; 0F08, 2f0f
+	BSF     $5,$7   		; 0F09, 3785
+	BSF     $3,$5   		; 0F0A, 3683
+	MOVFW   $8      		; 0F0B, 0808
+	ANDLW   $f      		; 0F0C, 1b0f
+	IORLW   $60     		; 0F0D, 1a60
+	MOVWF   $8      		; 0F0E, 0088
+	BCF     $3,$5   		; 0F0F, 3283
+	BTFSS   $23,$2  		; 0F10, 3d23
+	GOTO    $718    		; 0F11, 2f18
+	BSF     $7,$1   		; 0F12, 3487
+	BSF     $3,$5   		; 0F13, 3683
+	MOVFW   $10     		; 0F14, 0810
+	ANDLW   $f      		; 0F15, 1b0f
+	IORLW   $60     		; 0F16, 1a60
+	MOVWF   $10     		; 0F17, 0090
+	BCF     $3,$5   		; 0F18, 3283
+	BTFSS   $23,$4  		; 0F19, 3e23
+	GOTO    $721    		; 0F1A, 2f21
+	BSF     $5,$2   		; 0F1B, 3505
+	BSF     $3,$5   		; 0F1C, 3683
+	MOVFW   $6      		; 0F1D, 0806
+	ANDLW   $f0     		; 0F1E, 1bf0
+	IORLW   $6      		; 0F1F, 1a06
+	MOVWF   $6      		; 0F20, 0086
+	BCF     $3,$5   		; 0F21, 3283
+	BCF     $7,$0   		; 0F22, 3007
+	BSF     $3,$5   		; 0F23, 3683
+	MOVFW   $10     		; 0F24, 0810
+	ANDLW   $f0     		; 0F25, 1bf0
+	IORLW   $6      		; 0F26, 1a06
+	MOVWF   $10     		; 0F27, 0090
+	RET             		; 0F28, 0040
+	BTFSS   $24,$1  		; 0F29, 3ca4
+	GOTO    $731    		; 0F2A, 2f31
+	BSF     $5,$0   		; 0F2B, 3405
+	BSF     $3,$5   		; 0F2C, 3683
+	MOVFW   $5      		; 0F2D, 0805
+	ANDLW   $f0     		; 0F2E, 1bf0
+	IORLW   $6      		; 0F2F, 1a06
+	MOVWF   $5      		; 0F30, 0085
+	BCF     $3,$5   		; 0F31, 3283
+	BTFSS   $24,$3  		; 0F32, 3da4
+	GOTO    $73A    		; 0F33, 2f3a
+	BSF     $7,$0   		; 0F34, 3407
+	BSF     $3,$5   		; 0F35, 3683
+	MOVFW   $10     		; 0F36, 0810
+	ANDLW   $f0     		; 0F37, 1bf0
+	IORLW   $6      		; 0F38, 1a06
+	MOVWF   $10     		; 0F39, 0090
+	BCF     $3,$5   		; 0F3A, 3283
+	BTFSS   $24,$4  		; 0F3B, 3e24
+	GOTO    $743    		; 0F3C, 2f43
+	BSF     $5,$2   		; 0F3D, 3505
+	BSF     $3,$5   		; 0F3E, 3683
+	MOVFW   $6      		; 0F3F, 0806
+	ANDLW   $f0     		; 0F40, 1bf0
+	IORLW   $6      		; 0F41, 1a06
+	MOVWF   $6      		; 0F42, 0086
+	BCF     $3,$5   		; 0F43, 3283
+	BCF     $6,$7   		; 0F44, 3386
+	BSF     $3,$5   		; 0F45, 3683
+	MOVFW   $f      		; 0F46, 080f
+	ANDLW   $f      		; 0F47, 1b0f
+	IORLW   $60     		; 0F48, 1a60
+	MOVWF   $f      		; 0F49, 008f
+	RET             		; 0F4A, 0040
+	BTFSS   $25,$0  		; 0F4B, 3c25
+	GOTO    $753    		; 0F4C, 2f53
+	BSF     $5,$7   		; 0F4D, 3785
+	BSF     $3,$5   		; 0F4E, 3683
+	MOVFW   $8      		; 0F4F, 0808
+	ANDLW   $f      		; 0F50, 1b0f
+	IORLW   $60     		; 0F51, 1a60
+	MOVWF   $8      		; 0F52, 0088
+	BCF     $3,$5   		; 0F53, 3283
+	BTFSS   $25,$1  		; 0F54, 3ca5
+	GOTO    $75C    		; 0F55, 2f5c
+	BSF     $5,$0   		; 0F56, 3405
+	BSF     $3,$5   		; 0F57, 3683
+	MOVFW   $5      		; 0F58, 0805
+	ANDLW   $f0     		; 0F59, 1bf0
+	IORLW   $6      		; 0F5A, 1a06
+	MOVWF   $5      		; 0F5B, 0085
+	BCF     $3,$5   		; 0F5C, 3283
+	BTFSS   $25,$2  		; 0F5D, 3d25
+	GOTO    $765    		; 0F5E, 2f65
+	BSF     $7,$1   		; 0F5F, 3487
+	BSF     $3,$5   		; 0F60, 3683
+	MOVFW   $10     		; 0F61, 0810
+	ANDLW   $f      		; 0F62, 1b0f
+	IORLW   $60     		; 0F63, 1a60
+	MOVWF   $10     		; 0F64, 0090
+	BCF     $3,$5   		; 0F65, 3283
+	BTFSS   $25,$3  		; 0F66, 3da5
+	GOTO    $76E    		; 0F67, 2f6e
+	BSF     $7,$0   		; 0F68, 3407
+	BSF     $3,$5   		; 0F69, 3683
+	MOVFW   $10     		; 0F6A, 0810
+	ANDLW   $f0     		; 0F6B, 1bf0
+	IORLW   $6      		; 0F6C, 1a06
+	MOVWF   $10     		; 0F6D, 0090
+	BCF     $3,$5   		; 0F6E, 3283
+	BTFSS   $25,$4  		; 0F6F, 3e25
+	GOTO    $777    		; 0F70, 2f77
+	BSF     $6,$7   		; 0F71, 3786
+	BSF     $3,$5   		; 0F72, 3683
+	MOVFW   $f      		; 0F73, 080f
+	ANDLW   $f      		; 0F74, 1b0f
+	IORLW   $60     		; 0F75, 1a60
+	MOVWF   $f      		; 0F76, 008f
+	BCF     $3,$5   		; 0F77, 3283
+	BCF     $5,$2   		; 0F78, 3105
+	BSF     $3,$5   		; 0F79, 3683
+	MOVFW   $6      		; 0F7A, 0806
+	ANDLW   $f0     		; 0F7B, 1bf0
+	IORLW   $6      		; 0F7C, 1a06
+	MOVWF   $6      		; 0F7D, 0086
+	RET             		; 0F7E, 0040
+	BTFSS   $42,$6  		; 0F7F, 3f42
+	GOTO    $785    		; 0F80, 2f85
+	MOVLW   $65     		; 0F81, 1965
+	INCF    $40,$1  		; 0F82, 0ac0
+	SUBWF   $40,$0  		; 0F83, 0240
+	BTFSC   $3,$0   		; 0F84, 3803
+	CLRF    $40     		; 0F85, 01c0
+	MOVFW   $6c     		; 0F86, 086c
+	SUBWF   $40,$0  		; 0F87, 0240
+	BTFSC   $3,$0   		; 0F88, 3803
+	RET             		; 0F89, 0040
+	BTFSS   $23,$1  		; 0F8A, 3ca3
+	GOTO    $792    		; 0F8B, 2f92
+	BSF     $5,$0   		; 0F8C, 3405
+	BSF     $3,$5   		; 0F8D, 3683
+	MOVFW   $5      		; 0F8E, 0805
+	ANDLW   $f0     		; 0F8F, 1bf0
+	IORLW   $6      		; 0F90, 1a06
+	MOVWF   $5      		; 0F91, 0085
+	BCF     $3,$5   		; 0F92, 3283
+	BTFSS   $23,$3  		; 0F93, 3da3
+	GOTO    $721    		; 0F94, 2f21
+	BSF     $6,$7   		; 0F95, 3786
+	BSF     $3,$5   		; 0F96, 3683
+	MOVFW   $f      		; 0F97, 080f
+	ANDLW   $f      		; 0F98, 1b0f
+	IORLW   $60     		; 0F99, 1a60
+	MOVWF   $f      		; 0F9A, 008f
+	GOTO    $721    		; 0F9B, 2f21
+	MOVFW   $6c     		; 0F9C, 086c
+	SUBWF   $40,$0  		; 0F9D, 0240
+	BTFSC   $3,$0   		; 0F9E, 3803
+	GOTO    $7B8    		; 0F9F, 2fb8
+	BTFSS   $24,$0  		; 0FA0, 3c24
+	GOTO    $7A8    		; 0FA1, 2fa8
+	BSF     $5,$7   		; 0FA2, 3785
+	BSF     $3,$5   		; 0FA3, 3683
+	MOVFW   $8      		; 0FA4, 0808
+	ANDLW   $f      		; 0FA5, 1b0f
+	IORLW   $60     		; 0FA6, 1a60
+	MOVWF   $8      		; 0FA7, 0088
+	BCF     $3,$5   		; 0FA8, 3283
+	BTFSS   $24,$2  		; 0FA9, 3d24
+	GOTO    $7B1    		; 0FAA, 2fb1
+	BSF     $7,$1   		; 0FAB, 3487
+	BSF     $3,$5   		; 0FAC, 3683
+	MOVFW   $10     		; 0FAD, 0810
+	ANDLW   $f      		; 0FAE, 1b0f
+	IORLW   $60     		; 0FAF, 1a60
+	MOVWF   $10     		; 0FB0, 0090
+	BCF     $3,$5   		; 0FB1, 3283
+	BCF     $6,$7   		; 0FB2, 3386
+	BSF     $3,$5   		; 0FB3, 3683
+	MOVFW   $f      		; 0FB4, 080f
+	ANDLW   $f      		; 0FB5, 1b0f
+	IORLW   $60     		; 0FB6, 1a60
+	MOVWF   $f      		; 0FB7, 008f
+	BCF     $3,$5   		; 0FB8, 3283
+	CLRF    $3a     		; 0FB9, 01ba
+	RET             		; 0FBA, 0040
+	MOVFW   $3a     		; 0FBB, 083a
+	XORLW   $1      		; 0FBC, 1d01
+	BTFSC   $3,$2   		; 0FBD, 3903
+	GOTO    $66B    		; 0FBE, 2e6b
+	XORLW   $3      		; 0FBF, 1d03
+	BTFSC   $3,$2   		; 0FC0, 3903
+	GOTO    $69F    		; 0FC1, 2e9f
+	XORLW   $1      		; 0FC2, 1d01
+	BTFSC   $3,$2   		; 0FC3, 3903
+	GOTO    $6D3    		; 0FC4, 2ed3
+	XORLW   $7      		; 0FC5, 1d07
+	BTFSC   $3,$2   		; 0FC6, 3903
+	GOTO    $707    		; 0FC7, 2f07
+	XORLW   $1      		; 0FC8, 1d01
+	BTFSC   $3,$2   		; 0FC9, 3903
+	GOTO    $729    		; 0FCA, 2f29
+	XORLW   $3      		; 0FCB, 1d03
+	BTFSC   $3,$2   		; 0FCC, 3903
+	GOTO    $74B    		; 0FCD, 2f4b
+	XORLW   $1      		; 0FCE, 1d01
+	BTFSC   $3,$2   		; 0FCF, 3903
+	GOTO    $77F    		; 0FD0, 2f7f
+	XORLW   $f      		; 0FD1, 1d0f
+	BTFSC   $3,$2   		; 0FD2, 3903
+	GOTO    $79C    		; 0FD3, 2f9c
+	GOTO    $7B8    		; 0FD4, 2fb8
+	RET             		; 0FD5, 0040
+	BSF     $5,$7   		; 0FD6, 3785
+	BSF     $3,$5   		; 0FD7, 3683
+	MOVFW   $8      		; 0FD8, 0808
+	ANDLW   $f      		; 0FD9, 1b0f
+	IORLW   $10     		; 0FDA, 1a10
+	MOVWF   $8      		; 0FDB, 0088
+	BCF     $3,$5   		; 0FDC, 3283
+	BSF     $5,$0   		; 0FDD, 3405
+	BSF     $3,$5   		; 0FDE, 3683
+	MOVFW   $5      		; 0FDF, 0805
+	ANDLW   $f0     		; 0FE0, 1bf0
+	IORLW   $1      		; 0FE1, 1a01
+	MOVWF   $5      		; 0FE2, 0085
+	BCF     $3,$5   		; 0FE3, 3283
+	BSF     $7,$1   		; 0FE4, 3487
+	BSF     $3,$5   		; 0FE5, 3683
+	MOVFW   $10     		; 0FE6, 0810
+	ANDLW   $f      		; 0FE7, 1b0f
+	IORLW   $10     		; 0FE8, 1a10
+	MOVWF   $10     		; 0FE9, 0090
+	BCF     $3,$5   		; 0FEA, 3283
+	BSF     $7,$0   		; 0FEB, 3407
+	BSF     $3,$5   		; 0FEC, 3683
+	MOVFW   $10     		; 0FED, 0810
+	ANDLW   $f0     		; 0FEE, 1bf0
+	IORLW   $1      		; 0FEF, 1a01
+	MOVWF   $10     		; 0FF0, 0090
+	BCF     $3,$5   		; 0FF1, 3283
+	BSF     $6,$7   		; 0FF2, 3786
+	BSF     $3,$5   		; 0FF3, 3683
+	MOVFW   $f      		; 0FF4, 080f
+	ANDLW   $f      		; 0FF5, 1b0f
+	IORLW   $10     		; 0FF6, 1a10
+	MOVWF   $f      		; 0FF7, 008f
+	BCF     $3,$5   		; 0FF8, 3283
+	BSF     $5,$2   		; 0FF9, 3505
+	BSF     $3,$5   		; 0FFA, 3683
+	MOVFW   $6      		; 0FFB, 0806
+	ANDLW   $f0     		; 0FFC, 1bf0
+	IORLW   $1      		; 0FFD, 1a01
+	MOVWF   $6      		; 0FFE, 0086
+	RET             		; 0FFF, 0040

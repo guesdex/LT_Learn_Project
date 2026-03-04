@@ -44,6 +44,8 @@ uint8_t direct = 1;
  */
 void LED_Breath(void)
 {
+    if(ui_index == UI_MAIN || ui_index == UI_DEVICE_ON || ui_index == UI_DEVICE_OFF) return;
+    
     breathcnt++;
     if(breathcnt > 100)
     {
@@ -75,10 +77,10 @@ void LED_Breath(void)
 void LED_Drv(void)
 {
     static uint8_t led_drv_step = 0;
-    static uint8_t cnt;
+    // static uint8_t cnt;
 
-    if(++cnt<2) return;             // 降低LED执行频率
-    cnt = 0;
+    // if(++cnt<2) return;             // 降低LED执行频率
+    // cnt = 0;
 
     if(F_HEAT_CHK_R) return;        // 检测期间禁用LED
 

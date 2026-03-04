@@ -1,7 +1,7 @@
 
-# 1 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c"
+# 1 "E:\LT\Learn_project\TM56F8152\VS_325_V00\main.c"
 
-# 16 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\tenx_TM56F8152S.H"
+# 16 "E:\LT\Learn_project\TM56F8152\VS_325_V00\tenx_TM56F8152S.h"
 volatile unsigned char INDF @ 0x000;
 
 
@@ -1876,78 +1876,132 @@ unsigned svl4 :1;
 
 volatile unsigned char infoen @ 0x191;
 
-# 13 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\TM56F8152S_bsp.h"
-typedef unsigned long ulong;
-typedef unsigned int uint;
-typedef unsigned char uchar;
-typedef bit bool;
+# 190 "E:\LT\Learn_project\TM56F8152\VS_325_V00\sys_init.h"
+void Delay_16nop(void);
+void DelayXms(unsigned char x);
+void bsp_clock_init(void);
+void bsp_gpio_init(void);
+void bsp_timer0_init(void);
+void bsp_lvd_iwdg_init(void);
 
+void sys_init(void);
 
-
-void bsp_clock_init();
-void bsp_delay_ms(unsigned int ms);
-void bsp_delay_100us(unsigned int cnt);
-
-# 5 "D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c"
-const unsigned int szTemp @0x0FFE=0;
-
-# 20
-unsigned char t100us_cnt = 0;
-unsigned char t4ms_cnt = 0;
-
-# 29
-void interrupt isr_rec (void)
+# 138 "E:\LT\Learn_project\TM56F8152\VS_325_V00\led_drv.h"
+typedef union
 {
-if(TM0IE && TM0IF)
+unsigned char data1;
+struct
 {
-INTIF = 0b11101111;
-t100us_cnt++;
-if (t100us_cnt >= 39)
+unsigned char bit0 : 1;
+unsigned char bit1 : 1;
+unsigned char bit2 : 1;
+unsigned char bit3 : 1;
+unsigned char bit4 : 1;
+unsigned char bit5 : 1;
+unsigned char bit6 : 1;
+unsigned char bit7 : 1;
+}Data_bit;
+}Data_t;
+
+
+
+extern Data_t LED_Data[8];
+extern unsigned char breathcnt;
+extern unsigned char dutycnt;
+extern unsigned char direct;
+
+
+
+void LED_PIN_ALL_Input(void);
+void LED_Drv(void);
+void LED_All_Set(unsigned char disbuff);
+
+# 26 "E:\LT\Learn_project\TM56F8152\VS_325_V00\function.h"
+extern unsigned char time_cnt_1ms;
+extern unsigned char time_cnt_2ms;
+extern unsigned char time_cnt_10ms;
+extern unsigned int time_test_cnt;
+
+
+
+void my_main(void);
+
+# 68 "E:\LT\Learn_project\TM56F8152\VS_325_V00\prj.h"
+typedef union{
+unsigned char all8bit;
+struct{
+unsigned char _bit0: 1;
+unsigned char _bit1: 1;
+unsigned char _bit2: 1;
+unsigned char _bit3: 1;
+unsigned char _bit4: 1;
+unsigned char _bit5: 1;
+unsigned char _bit6: 1;
+unsigned char _bit7: 1;
+}_bit;
+}_mainFlag;
+
+
+typedef struct
 {
-t100us_cnt = 0;
-t4ms_cnt++;
-if (t4ms_cnt >= 249)
+unsigned char LoadOld;
+unsigned char LoadNew;
+unsigned char LoadCnt;
+}RunLoad_TypeDef;
+
+
+extern _mainFlag flag_Time1;
+extern _mainFlag flag_1;
+extern _mainFlag flag_2;
+extern _mainFlag flag_3;
+
+# 4 "E:\LT\Learn_project\TM56F8152\VS_325_V00\main.c"
+void main()
 {
-t4ms_cnt = 0;
-PAD1 = ~PAD1;
+asm("CLRWDT");
+INTIE = 0x00;
+INTIE1 = 0x00;
+
+sys_init();
+
+my_main();
+}
+
+# 23
+void interrupt timer0_int(void)
+{
+if(TM0IF)
+{
+TM0IF = 0;
+
+LED_Drv();
+
+
+if(time_cnt_1ms < 0xff) time_cnt_1ms++;
+
+if(time_cnt_1ms == 20)
+{
+time_cnt_1ms = 0;
+flag_Time1._bit._bit5 = 1;
+
+if(time_cnt_2ms < 0xff) time_cnt_2ms++;
+if(time_cnt_2ms == 2)
+{
+time_cnt_2ms = 0;
+flag_Time1._bit._bit6 = 1;
+}
+
+if(time_cnt_10ms < 0xff) time_cnt_10ms++;
+if(time_cnt_10ms == 10)
+{
+time_cnt_10ms = 0;
+flag_Time1._bit._bit7 = 1;
+
+
+
 
 }
 }
-}
-}
-
-# 59
-void timer0_init()
-{
-tm0ctl = (tm0ctl&~(0x0f))|3<<(0);
-TM0RLD = TM0 = 156;
-tm0ctl = (tm0ctl&~(0x40))|0<<(6);
-INTIE = (INTIE&~(0x10))| 1<<(4);
-}
-
-# 72
-void gpio_light_init()
-{
-
-# 79
-PAMOD10 = PAMOD10 & 0x0F | 0x10;PAD1 = 0;
-
-
-}
-
-
-
-
-void main(void)
-{
-t4ms_cnt = 0;
-bsp_clock_init();
-gpio_light_init();
-timer0_init();
-while(1)
-{
-do{ asm("nop");asm("nop");asm("nop");asm("nop");asm("nop"); asm("nop");asm("nop");asm("nop");asm("nop");asm("nop"); }while(0);
-
 }
 }
 

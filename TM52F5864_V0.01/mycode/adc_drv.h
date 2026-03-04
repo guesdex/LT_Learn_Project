@@ -16,7 +16,7 @@
 sbit ADC1 = P2^0;
 sbit ADC2 = P1^5;
 
-#define AD_CH_1V18 0x1C         // BG参考电压通道,目前1.18V
+#define ADC_CH_BG 0x1C         // BG参考电压通道,目前1.18V
 #define ADC1_CH_P2_1  0x13      // ADC1通道
 #define ADC2_CH_P1_5  0x14      // ADC2通道
 

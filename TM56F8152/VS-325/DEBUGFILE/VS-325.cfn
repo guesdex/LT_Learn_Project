@@ -1,0 +1,216 @@
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\function.h
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\pwm_heat.h
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\main.c
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\adc_drv.h
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\prj.h
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\display.c
+ui_index (null) 1 @79:FPLANE
+ui_step BYTE 1 @116:FPLANE
+ui_step_cnt UINT 2 @112:FPLANE
+ui_step_cnt2 UINT 2 @114:FPLANE
+ui_step_cnt3 UINT 2 @170:FPLANE
+ui_time_cnt UINT 2 @45:FPLANE
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\function.c
+flag_1 (null) 1 41 0 {
+	}
+flag_2 (null) 1 42 0 {
+	}
+flag_3 (null) 1 43 0 {
+	}
+flag_Time1 (null) 1 44 0 {
+	}
+BAT_Level BYTE 1 @60:FPLANE
+FlagSmoke UINT 2 @168:FPLANE
+HeatStep (null) 1 @63:FPLANE
+out_mode BYTE 1 @74:FPLANE
+sleeptime UINT 2 @182:FPLANE
+time_cnt_10ms BYTE 1 @76:FPLANE
+time_cnt_1ms BYTE 1 @77:FPLANE
+time_cnt_2ms BYTE 1 @78:FPLANE
+work_mode BYTE 1 @80:FPLANE
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\key.h
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\key.c
+last_switch BYTE 1 @73:FPLANE
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\led_drv.c
+LED_Data [7] 7 20 0 {
+	}
+breathcnt BYTE 1 @64:FPLANE
+dutycnt BYTE 1 @108:FPLANE
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\pwm_heat.c
+Buff_mV_1 UINT 2 @164:FPLANE
+Buff_mV_2 UINT 2 @166:FPLANE
+F2msAorB BYTE 1 @62:FPLANE
+TARGET_TAB_ long[2] 8 @174:FPLANE
+cur_heat_on_time BYTE[2] 2 @43:FPLANE
+heat_on_time BYTE[4] 4 @160:FPLANE
+heat_pwm1_duty BYTE 1 @69:FPLANE
+heat_pwm2_duty BYTE 1 @70:FPLANE
+heat_pwm_cnt BYTE 1 @71:FPLANE
+heat_pwm_cnt_period BYTE 1 @72:FPLANE
+smoke_test_flag BYTE 1 @75:FPLANE
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\sys_init.h
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\adc_drv.c
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\bat_management.c
+BAT_LEV_TAB const UINT[10] 20 805
+bat_volt UINT 2 @39:FPLANE
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\charge.c
+Dis_Charge_Step BYTE 1 @61:FPLANE
+charge_ad UINT 2 @41:FPLANE
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\sleep.c
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS-325\sys_init.c
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\function.h
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\pwm_heat.h
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\main.c
+@main 97B 987 {
+}
+@timer0_int DA6 DEC {
+}
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\adc_drv.h
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\prj.h
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\display.c
+@Dis_Bat_Level 7AC 7CC {
+BAT_Level BYTE 1 57
+}
+@Dis_ChargerIn 9F6 A8F {
+}
+@Dis_Device_Off 6A9 718 {
+i BYTE 1 59
+}
+@Dis_Device_On 63A 6A9 {
+i BYTE 1 59
+}
+@Dis_PowerUp 718 71A {
+}
+@Dis_Smoke C9A DA6 {
+}
+@Dis_Smoke_Stop 61D 63A {
+i BYTE 1 57
+}
+@Dis_Smoke_TimeOut 547 60D {
+i BYTE 1 59
+}
+@Dis_Switch_On 71A 750 {
+}
+@UI_Index_Set 53D 547 {
+index_mode (null) 1 59
+worktime UINT 2 57
+}
+@lcd_mcg 490 53D {
+}
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\function.c
+@Ram_Init 785 7AB {
+}
+@my_main 366 BDA {
+}
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\key.h
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\key.c
+@key_drv B33 B72 {
+key_code BYTE 1 5A
+}
+@key_scan BC4 BDA {
+cnt BYTE 1 53
+}
+@key_set B72 BC4 {
+key_m BYTE 1 54
+key_return BYTE 1 57
+key_temp BYTE 1 58
+key_time BYTE 1 55
+}
+@switch_drv 3B3 416 {
+ScanCnt BYTE 1 56
+key_temp BYTE 1 68
+}
+@switch_read 750 785 {
+key_ad UINT 2 66
+key_temp BYTE 1 65
+}
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\led_drv.c
+@LED_All_Set 60D 61D {
+disbuff BYTE 1 57
+i BYTE 1 58
+}
+@LED_Drv E5E FD6 {
+cnt BYTE 1 39
+led_drv_step BYTE 1 3A
+}
+@LED_PIN_ALL_Input FD6 1000 {
+}
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\pwm_heat.c
+@Goto_Short_Set 304 316 {
+}
+@Heat_Function 7AB 7AC {
+}
+@Heat_PWM_Drv DEC E5E {
+}
+@Load_AD_Function 239 29D {
+adbuff1 UINT 2 6A
+adbuff2 UINT 2 68
+}
+@PWM_ALL_Off 316 31E {
+}
+@Puff_Function 416 490 {
+timecnt BYTE 1 3B
+}
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\sys_init.h
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\adc_drv.c
+@ADC_Sample 29D 304 {
+ADC_CHx BYTE 1 5B
+Filter BYTE 1 57
+Value UINT 2 63
+Value_Max UINT 2 61
+Value_Min UINT 2 5F
+Value_Sum UINT 2 5C
+i_max BYTE 1 5E
+}
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\bat_management.c
+@cal_bat_lev 13 145 {
+bat_chk_deb BYTE 1 51
+bat_chk_volt long 4 1A0
+bat_timecnt UINT 2 2F
+i BYTE 1 1A4
+max_adc_bat UINT 2 31
+min_adc_bat UINT 2 33
+sum_adc_bat UINT 2 AC
+temp UINT 2 1A5
+}
+@cal_out_bat_volt 228 239 {
+adc_bg UINT 2 64
+}
+@get_cur_bat_lev 145 1D7 {
+cur_bat_volt UINT 2 5E
+i BYTE 1 6A
+temp BYTE 1 65
+temp1 UINT 2 66
+test_reg UINT 2 68
+test_reg1 BYTE 1 64
+}
+@get_init_bat_lev 9AE 9F6 {
+bat_volt UINT 2 1A2
+i BYTE 1 1A4
+temp UINT 2 1A0
+}
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\charge.c
+@charge_in_detect B14 B33 {
+cnt BYTE 1 52
+}
+@charge_mng A8F B14 {
+full_dis_cnt UINT 2 35
+fullcnt UINT 2 37
+i BYTE 1 65
+}
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\sleep.c
+@Sleep_Function BDA C25 {
+}
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS-325\sys_init.c
+@Delay_16nop C25 C36 {
+}
+@bsp_clock_init C74 C85 {
+}
+@bsp_gpio_init C36 C5D {
+}
+@bsp_lvd_iwdg_init C85 C9A {
+}
+@bsp_timer0_init C64 C74 {
+}
+@sys_init C5D C64 {
+}

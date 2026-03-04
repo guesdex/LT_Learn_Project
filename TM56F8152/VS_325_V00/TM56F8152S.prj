@@ -6,9 +6,9 @@
 		<ProjectType>prj</ProjectType>
 		<FileList>
 			<CFiles>
-				<File>adc_drv.c</File><File>bat_management.c</File><File>charge.c</File><File>display.c</File><File>funtion.c</File><File>key.c</File><File>led_drv.c</File><File>main.c</File><File>pwm_heat.c</File><File>sleep.c</File><File>sys_init.c</File></CFiles>
+				<File>adc_drv.c</File><File>bat_management.c</File><File>charge.c</File><File>display.c</File><File>function.c</File><File>key.c</File><File>led_drv.c</File><File>main.c</File><File>pwm_heat.c</File><File>sleep.c</File><File>sys_init.c</File></CFiles>
 			<HeaderFiles>
-				<File>adc_drv.h</File><File>bat_management.h</File><File>charge.h</File><File>display.h</File><File>funtion.h</File><File>key.h</File><File>led_drv.h</File><File>prj.h</File><File>pwm_heat.h</File><File>sleep.h</File><File>tenx_TM56F8152S.h</File></HeaderFiles>
+				<File>adc_drv.h</File><File>bat_management.h</File><File>charge.h</File><File>display.h</File><File>function.h</File><File>key.h</File><File>led_drv.h</File><File>prj.h</File><File>pwm_heat.h</File><File>sleep.h</File><File>tenx_TM56F8152S.h</File></HeaderFiles>
 			<AsmFiles>
 			</AsmFiles>
 			<IncludeFiles>
@@ -28,7 +28,7 @@
 			<LibPath>
 				<Path>D:\TICE99_100IDE\TICE99_100IDEVersion_V2.1.1Build38</Path><Path>D:\TICE99_100IDE\TICE99_100IDEVersion_V2.1.1Build39</Path><Path>E:\LT\Soft\TICE99_100IDE</Path></LibPath>
 			<PiccPath>
-			</PiccPath>
+				<Path>E:\LT\Soft\HI-TECH Software\PICC\9.83\bin\picc.exe</Path></PiccPath>
 			<PiccIncPath>
 				<Path>D:\TICE99_100IDE\TICE99_100IDEVersion_V2.1.1Build38</Path><Path>D:\TICE99_100IDE\TICE99_100IDEVersion_V2.1.1Build39</Path><Path>E:\LT\Soft\TICE99_100IDE</Path></PiccIncPath>
 		</FilePath>
@@ -50,7 +50,7 @@
 			<DebugWithoutEEPROM>1</DebugWithoutEEPROM>
 		</Option>
 		<OpenedFile>
-			<File>funtion.c</File><File>funtion.h</File><File>led_drv.c</File><File>main.c</File><File>prj.h</File><File>tenx_TM56F8152S.h</File></OpenedFile>
+			<File>function.c</File><File>function.h</File><File>led_drv.c</File><File>led_drv.h</File><File>main.c</File><File>prj.h</File><File>sys_init.c</File><File>tenx_TM56F8152S.h</File></OpenedFile>
 		<Breakpoint>
 		</Breakpoint>
 		<EQUWatchList>

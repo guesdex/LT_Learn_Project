@@ -1,22 +1,24 @@
+E:\LT\Learn_project\TM56F8152\VS_325_V00\led_drv.c(36):(col=): Warning (1090): variable "_direct" is not used
+E:\LT\Learn_project\TM56F8152\VS_325_V00\led_drv.c(5):(col=): Warning (1090): variable "_num_table" is not used
+E:\LT\Learn_project\TM56F8152\VS_325_V00\function.c(8):(col=): Warning (1090): variable "_time_test_cnt" is not used
+E:\LT\Learn_project\TM56F8152\VS_325_V00\led_drv.c(34):(col=): Warning (1090): variable "_breathcnt" is not used
+E:\LT\Learn_project\TM56F8152\VS_325_V00\led_drv.c(35):(col=): Warning (1090): variable "_dutycnt" is not used
+E:\LT\Learn_project\TM56F8152\VS_325_V00\function.c(13):(col=): Warning (1090): variable "_flag_2" is not used
+E:\LT\Learn_project\TM56F8152\VS_325_V00\function.c(14):(col=): Warning (1090): variable "_flag_3" is not used
 
 Memory Summary:
-    Program space        used    99h (   153) of  1000h words   (  3.7%)
-    Data space           used     9h (     9) of   150h bytes   (  2.7%)
+    Program space        used   224h (   548) of  1000h words   ( 13.4%)
+    Data space           used    16h (    22) of   150h bytes   (  6.5%)
     EEPROM space         used     0h (     0) of   100h bytes   (  0.0%)
     Configuration bits   used     0h (     0) of     2h words   (  0.0%)
     ID Location space    used     0h (     0) of     4h bytes   (  0.0%)
 
 Compilation stage times:
-Preprocessor               0.11
-Parser                     0.12
-Code generator             1.27
-Assembler                  0.15
-Linker                     0.11
-Output file conversion     0.14
-Cross reference            0.05
-TOTAL                      1.95 secs
-
-Running this compiler in PRO mode, with Omniscient Code Generation enabled,
-produces code which is typically 40% smaller than in Lite mode.
-See http://microchip.htsoft.com/portal/pic_pro for more information.
-
+Preprocessor               0.75
+Parser                     0.83
+Code generator             2.38
+Assembler                  0.27
+Linker                     0.18
+Output file conversion     0.21
+Cross reference            0.08
+TOTAL                      4.71 secs

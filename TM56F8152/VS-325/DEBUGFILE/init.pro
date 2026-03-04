@@ -1,0 +1,10 @@
+extern ??? Delay_16nop(void);
+extern ??? SystemClockInit(void);
+extern ??? Init_BOD_WDT(void);
+extern ??? InitGpio(void);
+extern ??? MCU_INIT_TIMER(void);
+extern ??? ADC_Init(void);
+extern ??? ClearAllRAM(void);
+extern ??? DelayXms(unsigned char);
+extern ??? PWMx_Init(enum , unsigned int);
+extern ??? PWMx_Update(enum , unsigned int);

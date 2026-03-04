@@ -21,27 +21,14 @@ Target DLL:      E:\LT\Soft\Keil_v5\C51\TM52\TM52Dll.dll V1.23.03.22
 Dialog DLL:      TP51.DLL V2.58
  
 <h2>Project:</h2>
-E:\LT\Learn_project\TM52F5864_V0.01\Project\main.uvproj
+E:\LT\LT_Project\TM52F5864_V0.01\Project\main.uvproj
 Project File Date:  01/31/2026
 
 <h2>Output:</h2>
 Build target 'Project'
-compiling sys_delay.c...
-compiling adc_drv.c...
-compiling led_drv.c...
-..\mycode\led_drv.c(218): warning C280: 'data1': unreferenced local variable
-..\mycode\led_drv.c(222): warning C294: unreachable code
-compiling sys_init.c...
-compiling main.c...
-compiling function.c...
-..\mycode\function.c(184): warning C182: pointer to different objects
-compiling display.c...
 compiling key.c...
-..\mycode\key.c(126): warning C294: unreachable code
-compiling bat_management.c...
-compiling charge.c...
+..\mycode\key.c(38): warning C294: unreachable code
 compiling pwm_heat.c...
-compiling sleep.c...
 linking...
 *** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
     SEGMENT: ?PR?_BSP_DELAY_MS?SYS_DELAY
@@ -52,6 +39,10 @@ linking...
 *** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
     SEGMENT: ?PR?BSP_TIMER1_INIT?SYS_INIT
 *** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?DIS_POWERUP?DISPLAY
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?GET_INIT_BAT_LEV?BAT_MANAGEMENT
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
     SEGMENT: ?PR?DATA_BACKUP_SHORT?PWM_HEAT
 *** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
     SEGMENT: ?PR?CHANGEFRC?BOMB
@@ -59,12 +50,12 @@ linking...
     SEGMENT: ?PR?_BOMB_PARAM_WRITE?BOMB
 *** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
     SEGMENT: ?PR?_BOMB_PARAM_READ?BOMB
-Program Size: data=25.3 xdata=183 code=12951
+Program Size: data=25.3 xdata=175 code=13494
 creating hex file from ".\Objects\main"...
 User command #1: .\_Make_main\run.bat
-E:\LT\Learn_project\TM52F5864_V0.01\Project>".\_Make_main\CallDll.exe"
-".\Objects\main" - 0 Error(s), 12 Warning(s).
-Build Time Elapsed:  00:00:05
+E:\LT\LT_Project\TM52F5864_V0.01\Project>".\_Make_main\CallDll.exe"
+".\Objects\main" - 0 Error(s), 11 Warning(s).
+Build Time Elapsed:  00:00:03
 </pre>
 </body>
 </html>

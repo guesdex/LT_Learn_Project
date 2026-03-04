@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   CHARGE                                                                02/03/2026 10:40:16 PAGE 1   
+C51 COMPILER V9.54   CHARGE                                                                03/03/2026 17:25:41 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE CHARGE
@@ -24,7 +24,7 @@ line level    source
   13           * @note   充电头检测函数，用于检测充电头是否插入
   14           * @warning  None
   15           */
-  16          void Charge_In_Detect(void)
+  16          void charge_in_detect(void)
   17          {
   18   1          static uint8_t cnt;
   19   1          if(USB_CON == 1)
@@ -49,123 +49,117 @@ line level    source
              -�充电是否完成
   38           * @warning  None
   39           */
-  40          void Charge_Funtion(void)
+  40          void charge_mng(void)
   41          {
   42   1          uint8_t i;
   43   1          static uint16_t fullcnt = 0;            // 充电检测完成计数
   44   1          static uint16_t full_dis_cnt = 0;       // 充电显示完成计数，递减，到0时，充电完成
   45   1      
-  46   1          Charge_In_Detect();
+  46   1          charge_in_detect();
   47   1      
-  48   1          if(ui_index == UI_POWER_UP) return;      // 上电时执行显示动画期间，不执行充电功能
-  49   1      
-  50   1        /* 充电头插入与拔出后显示操作 */
-  51   1          if(F_CHARGE_IN)
-  52   1          {
-C51 COMPILER V9.54   CHARGE                                                                02/03/2026 10:40:16 PAGE 2   
+  48   1        /* 充电头插入与拔出后显示操作 */
+  49   1          if(F_CHARGE_IN)
+  50   1          {
+  51   2              if(F_CHARGE_IN_ACT == 0)        // 刚插入后操作
+  52   2              {
+C51 COMPILER V9.54   CHARGE                                                                03/03/2026 17:25:41 PAGE 2   
 
-  53   2              if(F_CHARGE_IN_ACT == 0)        // 刚插入后操作
-  54   2              {
-  55   3                  F_CHARGE_IN_ACT = 1;
-  56   3      
-  57   3                  if(ui_index == UI_POWER_UP) return;      // 上电时执行显示动画期间，不显示充�
-             -�
-  58   3      
-  59   3                  UI_Index_Set(UI_CHARGER_IN,WorkTime_10mS_Cnt_SET_S(3));      // 上电时执行显示动画后
+  53   3                  F_CHARGE_IN_ACT = 1;
+  54   3      
+  55   3                  UI_Index_Set(UI_CHARGER_IN,WorkTime_10mS_Cnt_SET_S(3));      // 上电时执行显示动画后
              -，执行充电动画
-  60   3                  F_BAT_UPDATE_OFF = 1;
-  61   3                  Dis_Charge_Step = 0;
-  62   3                  fullcnt = 0;
-  63   3              }
-  64   2          }
-  65   1          else
-  66   1          {
-  67   2              if(F_CHARGE_IN_ACT == 1)        // 充电头刚拔出后操作
-  68   2              {
-  69   3                  F_CHARGE_IN_ACT = 0;
-  70   3            F_CHARGE_BREATH = 0;
-  71   3                  if(F_DEVICE_ON_OFF == DEVICE_ON)
+  56   3                  F_BAT_UPDATE_OFF = 1;
+  57   3                  Dis_Charge_Step = 0;
+  58   3                  fullcnt = 0;
+  59   3              }
+  60   2          }
+  61   1          else
+  62   1          {
+  63   2              if(F_CHARGE_IN_ACT == 1)        // 充电头刚拔出后操作
+  64   2              {
+  65   3                  F_CHARGE_IN_ACT = 0;
+  66   3            F_CHARGE_BREATH = 0;
+  67   3                  if(F_DEVICE_ON_OFF == DEVICE_ON)
+  68   3            {
+  69   4              UI_Index_Set(UI_CHARGER_OUT, WorkTime_10mS_Cnt_SET_S(1));
+  70   4            }
+  71   3                  else
   72   3            {
-  73   4              UI_Index_Set(UI_MAIN, WorkTime_10mS_Cnt_SET_S(1));
+  73   4              UI_Index_Set(UI_OFF,WorkTime_10mS_Cnt_SET_S(0));
   74   4            }
-  75   3                  else
-  76   3            {
-  77   4              UI_Index_Set(UI_OFF,WorkTime_10mS_Cnt_SET_S(0));
-  78   4            }
-  79   3                  Dis_Charge_Step = 0;
-  80   3              }
-  81   2              fullcnt = 0;
-  82   2          }
-  83   1      
-  84   1        /* 充电头插入后，检测充电是否完成 */
-  85   1        if(F_CHARGE_IN_ACT)
-  86   1        {
-  87   2          i=0;
-  88   2      
-  89   2          if((CHARGE_STATUS==1)&&(Bat_Voltage_mV_Static>Voltage_V_To_mV(4.150)))       // 检测到充电完成且
-             -电池电压大于4.130V
-  90   2          {
-  91   3            i=1;
-  92   3          }
-  93   2          
-  94   2          if(i)
-  95   2          {
-  96   3            if(fullcnt<6000)fullcnt++;//if(fullcnt<50)fullcnt++;            // 持续检测60s
-  97   3            else
-  98   3            {
-  99   4              if(F_CHARGE_FULL==0)
- 100   4              {
- 101   5                F_CHARGE_FULL=1;                    // 充电完成
- 102   5              }
- 103   4            }
- 104   3          }
- 105   2          else
- 106   2          {
- 107   3            if(fullcnt>100)
- 108   3              fullcnt-=100;
- 109   3            else
- 110   3              fullcnt=0;
- 111   3            //F_CHARGE_FULL=0;
-C51 COMPILER V9.54   CHARGE                                                                02/03/2026 10:40:16 PAGE 3   
+  75   3                  Dis_Charge_Step = 0;
+  76   3              }
+  77   2              fullcnt = 0;
+  78   2          }
+  79   1      
+  80   1        /* 充电头插入后，检测充电是否完成 */
+  81   1        if(F_CHARGE_IN_ACT)
+  82   1        {
+  83   2          i=0;
+  84   2      
+  85   2          if(bat_volt>=Voltage_V_To_mV(4.140))       // 检测到充电完成且电池电压大于4.140V
+  86   2          {
+  87   3            i=1;
+  88   3          }
+  89   2          
+  90   2          if(i)
+  91   2          {
+  92   3            if(fullcnt<6000)fullcnt++;//if(fullcnt<50)fullcnt++;            // 持续检测60s
+  93   3            else
+  94   3            {
+  95   4              if(F_CHARGE_FULL==0)
+  96   4              {
+  97   5                F_CHARGE_FULL=1;                    // 充电完成
+  98   5              }
+  99   4            }
+ 100   3          }
+ 101   2          else
+ 102   2          {
+ 103   3            if(fullcnt>100)
+ 104   3              fullcnt-=100;
+ 105   3            else
+ 106   3              fullcnt=0;
+ 107   3            //F_CHARGE_FULL=0;
+ 108   3          }
+ 109   2        }
+ 110   1      
+ 111   1        if(F_CHARGE_IN_ACT)
+ 112   1        {
+ 113   2          if(Dis_Charge_Step==0)
+C51 COMPILER V9.54   CHARGE                                                                03/03/2026 17:25:41 PAGE 3   
 
- 112   3          }
- 113   2        }
- 114   1      
- 115   1        if(F_CHARGE_IN_ACT)
- 116   1        {
- 117   2          if(Dis_Charge_Step==0)
- 118   2          {
- 119   3            Dis_Charge_Step++;
- 120   3            F_CHARGE_FULL=0;
- 121   3            fullcnt=0;
- 122   3            full_dis_cnt=FULL_MAX_T;
- 123   3            if(BAT_Level==BAT_Level_MAX)                // 再检测电量是否充满
- 124   3            {
- 125   4              full_dis_cnt=FULL_DIS_T;//10300;        // 10.3s
- 126   4              Dis_Charge_Step=2;//3;
- 127   4            }
- 128   3          }
- 129   2          else if(Dis_Charge_Step==1)                 // 上一步没检测到就一直检测
- 130   2          {
- 131   3            if(BAT_Level==BAT_Level_MAX)
- 132   3            {
- 133   4              full_dis_cnt=FULL_DIS_T;//10300;
- 134   4              Dis_Charge_Step=2;//3;
- 135   4            }
- 136   3          }
- 137   2          else if(Dis_Charge_Step==2)
- 138   2          {
- 139   3            if(full_dis_cnt)full_dis_cnt--;         // 10.3s倒计时
- 140   3            if(full_dis_cnt==0)
- 141   3            {
- 142   4              Dis_Charge_Step=3;                  // 充电完成
- 143   4            }
- 144   3          }
- 145   2        }
- 146   1      }
- 147          
- 148          
-C51 COMPILER V9.54   CHARGE                                                                02/03/2026 10:40:16 PAGE 4   
+ 114   2          {
+ 115   3            Dis_Charge_Step++;
+ 116   3            F_CHARGE_FULL=0;
+ 117   3            fullcnt=0;
+ 118   3            full_dis_cnt=FULL_MAX_T;
+ 119   3            if(BAT_Level==BAT_Level_MAX)                // 再检测电量是否充满
+ 120   3            {
+ 121   4              full_dis_cnt=FULL_DIS_T;//10300;        // 3.3s
+ 122   4              Dis_Charge_Step=2;//3;
+ 123   4            }
+ 124   3          }
+ 125   2          else if(Dis_Charge_Step==1)                 // 上一步没检测到就一直检测
+ 126   2          {
+ 127   3            if(BAT_Level==BAT_Level_MAX)
+ 128   3            {
+ 129   4              full_dis_cnt=FULL_DIS_T;//10300;
+ 130   4              Dis_Charge_Step=2;//3;
+ 131   4            }
+ 132   3          }
+ 133   2          else if(Dis_Charge_Step==2)
+ 134   2          {
+ 135   3            if(full_dis_cnt)full_dis_cnt--;         // 3.3s倒计时
+ 136   3            if(full_dis_cnt==0)
+ 137   3            {
+ 138   4              Dis_Charge_Step=3;                  // 充电完成
+ 139   4            }
+ 140   3          }
+ 141   2        }
+ 142   1      }
+ 143          
+ 144          
+C51 COMPILER V9.54   CHARGE                                                                03/03/2026 17:25:41 PAGE 4   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
@@ -177,27 +171,28 @@ P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
 P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
 P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
 P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
+charge_in_detect . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+  cnt. . . . . . . . . . . . . . . . .  STATIC   XDATA  U_CHAR   0000H  1
 _mainFlag. . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
   all8bit. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   _bit . . . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
 _UI_Index_Set. . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
 UI_SHORT . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-UI_CHARGER_FULL. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-UI_POWER_UP. . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-Charge_Funtion . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+charge_mng . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   i. . . . . . . . . . . . . . . . . .  * REG *  DATA   U_CHAR   0007H  1
   fullcnt. . . . . . . . . . . . . . .  STATIC   XDATA  U_INT    0001H  2
   full_dis_cnt . . . . . . . . . . . .  STATIC   XDATA  U_INT    0003H  2
+UI_CHARGER_FULL. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+UI_POWER_UP. . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_PWM. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
 AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
-Charge_In_Detect . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
-  cnt. . . . . . . . . . . . . . . . .  STATIC   XDATA  U_CHAR   0000H  1
 UI_MAIN. . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_SMOKE_STOP. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_LOW_BAT . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
   gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
@@ -212,7 +207,6 @@ __packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
   bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
   bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
   check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
-HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 USB_CON. . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00B3H  1
 flag_2 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
 flag_3 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
@@ -224,34 +218,32 @@ UI_OPEN_LOAD . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
 TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
 CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
-Bat_Voltage_mV_Static. . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
 Dis_Charge_Step. . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0005H  1
 RunLoad_TypeDef. . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  3
   LoadOld. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
-C51 COMPILER V9.54   CHARGE                                                                02/03/2026 10:40:16 PAGE 5   
+  LoadNew. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
+C51 COMPILER V9.54   CHARGE                                                                03/03/2026 17:25:41 PAGE 5   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
 
 
-  LoadNew. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
   LoadCnt. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0002H  1
 Data_t . . . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
   data1. . . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   Data_bit . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
 HEAT_STEP_OPEN . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_CHARGER_OUT . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-ui_index . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
 UI_OFF . . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R1 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R2 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R3 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+bat_volt . . . . . . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
 T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
 UI_Index_Def . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
 UI_SMOKE_TIME_OUT. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_DEVICE_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-CHARGE_STATUS. . . . . . . . . . . . .  ABSBIT   -----  BIT      00B5H  1
 UI_CHARGER_IN. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_LOW_BAT_ALARM . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 Heater_STEP. . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
@@ -260,7 +252,7 @@ HEAT_STEP_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =    384    ----
+   CODE SIZE        =    361    ----
    CONSTANT SIZE    =   ----    ----
    XDATA SIZE       =      6    ----
    PDATA SIZE       =   ----    ----

@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   ADC_DRV                                                               02/03/2026 10:40:15 PAGE 1   
+C51 COMPILER V9.54   ADC_DRV                                                               03/03/2026 17:25:40 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE ADC_DRV
@@ -52,7 +52,7 @@ line level    source
   41   1        return  Value;
   42   1      }
   43          
-C51 COMPILER V9.54   ADC_DRV                                                               02/03/2026 10:40:15 PAGE 2   
+C51 COMPILER V9.54   ADC_DRV                                                               03/03/2026 17:25:40 PAGE 2   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
@@ -86,6 +86,7 @@ UI_MAIN. . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_SMOKE_STOP. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_LOW_BAT . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
   gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
@@ -100,7 +101,6 @@ __packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
   bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
   bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
   check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
-HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_DEVICE_ON . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
@@ -115,7 +115,7 @@ RunLoad_TypeDef. . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  3
 Data_t . . . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
   data1. . . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   Data_bit . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
-C51 COMPILER V9.54   ADC_DRV                                                               02/03/2026 10:40:15 PAGE 3   
+C51 COMPILER V9.54   ADC_DRV                                                               03/03/2026 17:25:40 PAGE 3   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====

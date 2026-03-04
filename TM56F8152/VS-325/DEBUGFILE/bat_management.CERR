@@ -1,0 +1,5 @@
+*** cc57 Beta V0.5.10 *** - (C) Copyright 2010.11-2021.12 tenx technology inc.
+
+E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h(26): Internal compiler error:
+### Invalid type in CF flags: 000F, type = F, n=1234
+Line:  volatile bit IRP @ ((unsigned)&STATUS*8)+7;  

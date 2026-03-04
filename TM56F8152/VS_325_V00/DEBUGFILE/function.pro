@@ -1,0 +1,3 @@
+extern ??? ClearAllRAM(void);
+extern ??? my_main(void);
+extern ??? test(void);

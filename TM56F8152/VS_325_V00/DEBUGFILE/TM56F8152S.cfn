@@ -1,17 +1,84 @@
-*GLOBAL_FILE:D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c
-szTemp const UINT 2 FFE
-t100us_cnt BYTE 1 @117:FPLANE
-t4ms_cnt BYTE 1 @118:FPLANE
-*GLOBAL_FILE:D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\TM56F8152S_bsp.c
-*AUTO_FILE:D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\main.c
-@gpio_light_init 8A 94 {
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS_325_V00\tenx_TM56F8152S.h
+ADCTL BYTE 1 @24:FPLANE
+ADCTL2 BYTE 1 @25:FPLANE
+CLKCTL BYTE 1 @15:FPLANE
+INTIE BYTE 1 @11:FPLANE
+INTIE1 BYTE 1 @13:FPLANE
+LVCTL BYTE 1 @22:FPLANE
+LVDIE bit 1 @13.0:FPLANE
+LVDIF bit 1 @14.0:FPLANE
+OPTION BYTE 1 @129:FPLANE
+PAD BYTE 1 @5:FPLANE
+PAD0 bit 1 @5.0:FPLANE
+PAD2 bit 1 @5.2:FPLANE
+PAD7 bit 1 @5.7:FPLANE
+PAMOD10 BYTE 1 @133:FPLANE
+PAMOD32 BYTE 1 @134:FPLANE
+PAMOD54 BYTE 1 @135:FPLANE
+PAMOD76 BYTE 1 @136:FPLANE
+PBD BYTE 1 @6:FPLANE
+PBD7 bit 1 @6.7:FPLANE
+PBMOD10 BYTE 1 @140:FPLANE
+PBMOD32 BYTE 1 @141:FPLANE
+PBMOD54 BYTE 1 @142:FPLANE
+PBMOD76 BYTE 1 @143:FPLANE
+PDD BYTE 1 @7:FPLANE
+PDD0 bit 1 @7.0:FPLANE
+PDD1 bit 1 @7.1:FPLANE
+PDMOD10 BYTE 1 @144:FPLANE
+PDMOD54 BYTE 1 @156:FPLANE
+PINMOD BYTE 1 @261:FPLANE
+TM0 BYTE 1 @1:FPLANE
+TM0CTL BYTE 1 @17:FPLANE
+TM0IE bit 1 @11.4:FPLANE
+TM0IF bit 1 @12.4:FPLANE
+TM0RLD BYTE 1 @16:FPLANE
+WKTIE bit 1 @11.3:FPLANE
+WKTIF bit 1 @12.3:FPLANE
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS_325_V00\function.h
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS_325_V00\main.c
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS_325_V00\function.c
+flag_1 (null) 1 72 0 {
+	}
+flag_Time1 (null) 1 73 0 {
+	}
+test_cnt BYTE 1 @116:FPLANE
+time_cnt_10ms BYTE 1 @117:FPLANE
+time_cnt_1ms BYTE 1 @118:FPLANE
+time_cnt_2ms BYTE 1 @119:FPLANE
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS_325_V00\led_drv.c
+LED_Data [8] 8 20 0 {
+	}
+*GLOBAL_FILE:E:\LT\Learn_project\TM56F8152\VS_325_V00\sys_init.c
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS_325_V00\tenx_TM56F8152S.h
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS_325_V00\function.h
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS_325_V00\main.c
+@main 21A 226 {
 }
-@isr_rec 13 43 {
+@timer0_int 13 42 {
 }
-@main 43 5E {
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS_325_V00\function.c
+@my_main 1F1 185 {
 }
-@timer0_init 79 8A {
+@test 1FB 207 {
 }
-*AUTO_FILE:D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\TM56F8152S_bsp.c
-@bsp_clock_init 5E 79 {
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS_325_V00\led_drv.c
+@LED_Drv 42 130 {
+cnt BYTE 1 70
+led_drv_step BYTE 1 71
+}
+@LED_PIN_ALL_Input 130 15A {
+}
+*AUTO_FILE:E:\LT\Learn_project\TM56F8152\VS_325_V00\sys_init.c
+@Delay_16nop 1A4 1B5 {
+}
+@bsp_clock_init 195 1A4 {
+}
+@bsp_gpio_init 1CA 1F1 {
+}
+@bsp_lvd_iwdg_init 1B5 1CA {
+}
+@bsp_timer0_init 185 195 {
+}
+@sys_init 17E 185 {
 }

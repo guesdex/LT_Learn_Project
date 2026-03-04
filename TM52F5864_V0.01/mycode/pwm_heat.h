@@ -26,41 +26,27 @@ sbit PWM_POWER2 = P1^2;
 
 #define OUT_MODE_POWER 0
 #define OUT_MODE_NOR   1
-#define Heat_PWM_Duty_MAX 128
+#define Heat_PWM_Duty_MAX 80
 
-#define NORMAL_VOLT  (3391UL)
-#define POWER_VOLT   (3316UL)
+#define NORMAL_VOLT  (3391UL+100UL)
+#define POWER_VOLT   (3316UL+100UL)
 #define NORMAL_POWER  (uint32_t)(NORMAL_VOLT * NORMAL_VOLT * Heat_PWM_Duty_MAX)
 #define POWER_POWER   (uint32_t)(POWER_VOLT * POWER_VOLT * Heat_PWM_Duty_MAX)
 
 #define VoltageOffset 40
-#define LOAD_OPEN_DETECT_IO 0
-#define LOAD_SHORT_DETECT_IO 0
+#define LOAD_OPEN_DETECT_IO 1
+#define LOAD_SHORT_DETECT_IO 1
 //3.6V->0.36R:3843;0.6R:3950;0.26R:3738;0R:501
 #define LOW_OR_SHORT_AD_CHECK_R 3865//3850//3930//3950//3960//4096//
+#define LOW_OR_OPEN_AD_CHECK_R 4080
 
 /***************************** 3. 类型定义（typedef/枚举/结构体）**********************/
 
 
 
-typedef enum
-{
-	HEAT_STEP_OFF = 0,
-	HEAT_STEP_CHK_R,
-	HEAT_STEP_CHK_R_ON,
-	HEAT_STEP_CHK_R1,
-	HEAT_STEP_CHK_R2,
-	HEAT_STEP_CHK_R3,
-	HEAT_STEP_PWM,
-	HEAT_STEP_OPEN,
-	HEAT_STEP_SHORT,
-} Heater_STEP;
-
 /***************************** 4. 外部变量声明 ****************************************/
-extern xdata volatile uint8_t out_mode;
 extern uint8_t last_mode;
-extern Heater_STEP HeatStep;
-extern uint16_t Smoke_Time;
+extern uint16_t smoke_time;
 extern uint8_t pwmstep;
 
 
@@ -74,6 +60,8 @@ void PWM_ALL_Off(void);
 void Load_AD_Function(void);
 void Data_Download_Short(void);
 void Goto_Short_Set(void);
+void lowbat_check(void);
+
 
 #endif
 

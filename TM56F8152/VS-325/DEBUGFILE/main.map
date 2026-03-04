@@ -1,0 +1,1074 @@
+HI-TECH Software C Compiler 
+
+Linker command line:
+
+--edf=E:\LT\Soft\HI-TECH Software\PICC\9.83\dat\en_msgs.txt -cs \
+  -h+DEBUGFILE\main.sym -z -Q16F883 -ol.obj \
+  -ME:\LT\Learn_project\TM56F8152\VS-325\DEBUGFILE\main.map -E1 \
+  -ACONST=00h-0FFhx16 -ACODE=00h-07FFhx2 -ASTRCODE=00h-0FFFh \
+  -AENTRY=00h-0FFhx16 -ASTRING=00h-0FFhx16 -ABANK0=020h-06Fh \
+  -ABANK1=0A0h-0EFh -ABANK2=0120h-016Fh -ABANK3=01A0h-01EFh \
+  -ARAM=020h-06Fh,0A0h-0EFh,0120h-016Fh,01A0h-01EFh \
+  -AABS1=020h-07Fh,0A0h-0EFh,0120h-016Fh,01A0h-01EFh -ACOMMON=070h-07Fh \
+  -ASFR0=00h-01Fh -ASFR1=080h-09Fh -ASFR2=0100h-011Fh -ASFR3=0180h-019Fh \
+  -preset_vec=00h,intentry=04h,init,end_init -ppowerup=CODE -pfunctab=CODE \
+  -ACONFIG=01000h-01001h -pconfig=CONFIG -DCONFIG=2 -AIDLOC=01002h-01005h \
+  -pidloc=IDLOC -DIDLOC=2 -AEEDATA=00h-07Fh/02100h -peeprom_data=EEDATA \
+  -DEEDATA=2 -DCODE=2 -DSTRCODE=2 -DSTRING=2 -DCONST=2 -DENTRY=2 -k \
+  DEBUGFILE\startup.obj DEBUGFILE\main.obj 
+
+Object code version is 3.10
+
+Machine type is 16F883
+
+
+
+                Name                               Link     Load   Length Selector   Space Scale
+DEBUGFILE\startup.obj
+                end_init                             11       11        2        8       0
+                reset_vec                             0        0        2        0       0
+DEBUGFILE\main.obj
+                intentry                              4        4        D        8       0
+                text1432                            DA6      DA6      25A     1B4C       0
+                text1409                            C9A      C9A      10C     1934       0
+                text1407                            9F6      9F6       99     13EC       0
+                text1400                            9AE      9AE       48     135C       0
+                text1399                             13       13      7E4        8       0
+                text1398                            A8F      A8F       A4     151E       0
+                text1396                            B33      B33       A7     1666       0
+                text1391                            BDA      BDA       C0     17B4       0
+                maintext                            97B      97B        C     12F6       0
+                cstackBANK0                          57       57       15       20       1
+                cstackCOMMON                         75       75        5       70       1
+                cstackBANK3                         1A0      1A0        7      1A0       1
+                clrtext                             7F7      7F7        8        8       0
+                dataBANK1                            AE       AE        8       A0       1
+                bssBANK1                             A0       A0        E       A0       1
+                dataBANK0                            6C       6C        1       20       1
+                bssBANK0                             20       20       37       20       1
+                bssCOMMON                            70       70        5       70       1
+                cinit                               987      987       27     130E       0
+                nvBANK1                              B6       B6        2       A0       1
+                strings                             800      800       1A     1000       0
+
+TOTAL           Name                               Link     Load   Length     Space
+        CLASS   CONST          
+
+        CLASS   CODE           
+                end_init                             11       11        2         0
+                intentry                              4        4        D         0
+                reset_vec                             0        0        2         0
+                text1432                            DA6      DA6      25A         0
+                text1409                            C9A      C9A      10C         0
+                text1407                            9F6      9F6       99         0
+                text1400                            9AE      9AE       48         0
+                text1399                             13       13      7E4         0
+                text1398                            A8F      A8F       A4         0
+                text1396                            B33      B33       A7         0
+                text1391                            BDA      BDA       C0         0
+                maintext                            97B      97B        C         0
+                clrtext                             7F7      7F7        8         0
+                cinit                               987      987       27         0
+
+        CLASS   STRCODE        
+
+        CLASS   ENTRY          
+
+        CLASS   STRING         
+                strings                             800      800       1A         0
+
+        CLASS   BANK0          
+                cstackBANK0                          57       57       15         1
+                dataBANK0                            6C       6C        1         1
+                bssBANK0                             20       20       37         1
+
+        CLASS   BANK1          
+                dataBANK1                            AE       AE        8         1
+                bssBANK1                             A0       A0        E         1
+                nvBANK1                              B6       B6        2         1
+
+        CLASS   BANK2          
+
+        CLASS   BANK3          
+                cstackBANK3                         1A0      1A0        7         1
+
+        CLASS   RAM            
+
+        CLASS   ABS1           
+                abs_s1                               7E       7E        2         1
+
+        CLASS   COMMON         
+                cstackCOMMON                         75       75        5         1
+                bssCOMMON                            70       70        5         1
+
+        CLASS   SFR0           
+
+        CLASS   SFR1           
+
+        CLASS   SFR2           
+
+        CLASS   SFR3           
+
+        CLASS   CONFIG         
+
+        CLASS   IDLOC          
+
+        CLASS   EEDATA         
+
+
+
+SEGMENTS        Name                           Load    Length   Top    Selector   Space  Class     Delta
+
+                reset_vec                      000000  000002  000002         0       0  CODE        2
+                intentry                       000004  0007FB  0007FF         8       0  CODE        2
+                bssBANK0                       000020  00004D  00006D        20       1  BANK0       1
+                bssCOMMON                      000070  00000A  00007A        70       1  COMMON      1
+                bssBANK1                       0000A0  000018  0000B8        A0       1  BANK1       1
+                cstackBANK3                    0001A0  000007  0001A7       1A0       1  BANK3       1
+                strings                        000800  00001A  00081A      1000       0  STRING      2
+                maintext                       00097B  00000C  000987      12F6       0  CODE        2
+                cinit                          000987  000027  0009AE      130E       0  CODE        2
+                text1400                       0009AE  000048  0009F6      135C       0  CODE        2
+                text1407                       0009F6  000099  000A8F      13EC       0  CODE        2
+                text1398                       000A8F  0000A4  000B33      151E       0  CODE        2
+                text1396                       000B33  0000A7  000BDA      1666       0  CODE        2
+                text1391                       000BDA  0000C0  000C9A      17B4       0  CODE        2
+                text1409                       000C9A  00010C  000DA6      1934       0  CODE        2
+                text1432                       000DA6  00025A  001000      1B4C       0  CODE        2
+
+
+UNUSED ADDRESS RANGES
+
+        Name                Unused          Largest block    Delta
+        BANK0            006D-006F              3           1
+        BANK1            00B8-00EF             38           1
+        BANK2            0120-016F             50           1
+        BANK3            01A7-01EF             49           1
+        CODE             0002-0003              2           2
+                         07FF-07FF              1
+                         081A-097A            161
+        COMMON           007A-007D              4           1
+        CONFIG           1000-1001              2           2
+        CONST            0002-0003              2           2
+                         07FF-07FF              1
+                         081A-097A             E6
+        EEDATA           2100-217F             80           2
+        ENTRY            0002-0003              2           2
+                         07FF-07FF              1
+                         081A-097A             E6
+        IDLOC            1002-1005              4           2
+        RAM              006D-006F              3           1
+                         00B8-00EF             38
+                         0120-016F             50
+                         01A7-01EF             49
+        SFR0             0000-001F             20           1
+        SFR1             0080-009F             20           1
+        SFR2             0100-011F             20           1
+        SFR3             0180-019F             20           1
+        STRCODE          0002-0003              2           2
+                         07FF-07FF              1
+                         081A-097A            161
+        STRING           0002-0003              2           2
+                         07FF-07FF              1
+                         081A-097A             E6
+
+                                  Symbol Table
+
+??_ADC_Sample                cstackBANK0  0059
+??_Delay_16nop               cstackBANK0  0057
+??_Dis_Bat_Level             cstackBANK0  0057
+??_Dis_ChargerIn             cstackBANK0  0059
+??_Dis_Device_Off            cstackBANK0  0059
+??_Dis_Device_On             cstackBANK0  0059
+??_Dis_PowerUp               cstackBANK0  0059
+??_Dis_Smoke                 cstackBANK0  005A
+??_Dis_Smoke_Stop            cstackBANK0  0057
+??_Dis_Smoke_TimeOut         cstackBANK0  0059
+??_Dis_Switch_On             cstackBANK0  0059
+??_Goto_Short_Set            cstackBANK0  005A
+??_Heat_Function             cstackBANK0  005B
+??_Heat_PWM_Drv              cstackCOMMON 0075
+??_LED_All_Set               cstackBANK0  0057
+??_LED_Drv                   cstackCOMMON 0075
+??_LED_PIN_ALL_Input         cstackCOMMON 0075
+??_Load_AD_Function          cstackBANK0  0065
+??_PWM_ALL_Off               cstackBANK0  0057
+??_Puff_Function             cstackBANK0  005A
+??_Ram_Init                  cstackBANK0  0068
+??_Sleep_Function            cstackBANK0  0059
+??_UI_Index_Set              cstackBANK0  0059
+??___bmul                    cstackBANK0  0058
+??___lldiv                   cstackBANK0  005F
+??___lwdiv                   cstackBANK0  005B
+??___wmul                    cstackBANK0  005B
+??_bsp_clock_init            cstackBANK0  0057
+??_bsp_gpio_init             cstackBANK0  0057
+??_bsp_lvd_iwdg_init         cstackBANK0  0057
+??_bsp_timer0_init           cstackBANK0  0057
+??_cal_bat_lev               cstackBANK0  006B
+??_cal_out_bat_volt          cstackBANK0  0066
+??_charge_in_detect          cstackBANK0  0065
+??_charge_mng                cstackBANK0  0065
+??_get_cur_bat_lev           cstackBANK0  0060
+??_get_init_bat_lev          cstackBANK0  006B
+??_key_drv                   cstackBANK0  005A
+??_key_scan                  cstackBANK0  0057
+??_key_set                   cstackBANK0  0057
+??_lcd_mcg                   cstackBANK0  006B
+??_main                      cstackBANK0  006C
+??_my_main                   cstackBANK0  006C
+??_switch_drv                cstackBANK0  0068
+??_switch_read               cstackBANK0  0065
+??_sys_init                  cstackBANK0  0057
+??_timer0_int                cstackCOMMON 0076
+?_ADC_Sample                 cstackBANK0  0057
+?_Delay_16nop                cstackCOMMON 0075
+?_Dis_Bat_Level              cstackCOMMON 0075
+?_Dis_ChargerIn              cstackCOMMON 0075
+?_Dis_Device_Off             cstackCOMMON 0075
+?_Dis_Device_On              cstackCOMMON 0075
+?_Dis_PowerUp                cstackCOMMON 0075
+?_Dis_Smoke                  cstackCOMMON 0075
+?_Dis_Smoke_Stop             cstackCOMMON 0075
+?_Dis_Smoke_TimeOut          cstackCOMMON 0075
+?_Dis_Switch_On              cstackCOMMON 0075
+?_Goto_Short_Set             cstackCOMMON 0075
+?_Heat_Function              cstackCOMMON 0075
+?_Heat_PWM_Drv               cstackCOMMON 0075
+?_LED_All_Set                cstackCOMMON 0075
+?_LED_Drv                    cstackCOMMON 0075
+?_LED_PIN_ALL_Input          cstackCOMMON 0075
+?_Load_AD_Function           cstackCOMMON 0075
+?_PWM_ALL_Off                cstackCOMMON 0075
+?_Puff_Function              cstackCOMMON 0075
+?_Ram_Init                   cstackCOMMON 0075
+?_Sleep_Function             cstackCOMMON 0075
+?_UI_Index_Set               cstackBANK0  0057
+?___bmul                     cstackBANK0  0057
+?___lldiv                    cstackBANK0  0057
+?___lwdiv                    cstackBANK0  0057
+?___wmul                     cstackBANK0  0057
+?_bsp_clock_init             cstackCOMMON 0075
+?_bsp_gpio_init              cstackCOMMON 0075
+?_bsp_lvd_iwdg_init          cstackCOMMON 0075
+?_bsp_timer0_init            cstackCOMMON 0075
+?_cal_bat_lev                cstackCOMMON 0075
+?_cal_out_bat_volt           cstackBANK0  0064
+?_charge_in_detect           cstackCOMMON 0075
+?_charge_mng                 cstackCOMMON 0075
+?_get_cur_bat_lev            cstackBANK0  005E
+?_get_init_bat_lev           cstackCOMMON 0075
+?_key_drv                    cstackCOMMON 0075
+?_key_scan                   cstackCOMMON 0075
+?_key_set                    cstackCOMMON 0075
+?_lcd_mcg                    cstackCOMMON 0075
+?_main                       cstackCOMMON 0075
+?_my_main                    cstackCOMMON 0075
+?_switch_drv                 cstackCOMMON 0075
+?_switch_read                cstackCOMMON 0075
+?_sys_init                   cstackCOMMON 0075
+?_timer0_int                 cstackCOMMON 0075
+ADC_Sample@ADC_CHx           cstackBANK0  005B
+ADC_Sample@Filter            cstackBANK0  0057
+ADC_Sample@Value             cstackBANK0  0063
+ADC_Sample@Value_Max         cstackBANK0  0061
+ADC_Sample@Value_Min         cstackBANK0  005F
+ADC_Sample@Value_Sum         cstackBANK0  005C
+ADC_Sample@i_max             cstackBANK0  005E
+Dis_Bat_Level@BAT_Level      cstackBANK0  0057
+Dis_Device_Off@i             cstackBANK0  0059
+Dis_Device_On@i              cstackBANK0  0059
+Dis_Smoke_Stop@i             cstackBANK0  0057
+Dis_Smoke_TimeOut@i          cstackBANK0  0059
+LED_All_Set@disbuff          cstackBANK0  0057
+LED_All_Set@i                cstackBANK0  0058
+LED_Drv@cnt                  bssBANK0     0039
+LED_Drv@led_drv_step         bssBANK0     003A
+Load_AD_Function@adbuff1     cstackBANK0  006A
+Load_AD_Function@adbuff2     cstackBANK0  0068
+Puff_Function@timecnt        bssBANK0     003B
+UI_Index_Set@index_mode      cstackBANK0  0059
+UI_Index_Set@worktime        cstackBANK0  0057
+_ADCDH                       (abs)        0017
+_ADCTL                       (abs)        0018
+_ADCTL2                      (abs)        0019
+_ADC_Sample                  text1399     029D
+_ADST                        (abs)        00C3
+_BAT_LEV_TAB                 strings      0806
+_BAT_Level                   bssBANK0     003C
+_Buff_mV_1                   bssBANK1     00A4
+_Buff_mV_2                   bssBANK1     00A6
+_CLKCTL                      (abs)        000F
+_Delay_16nop                 text1391     0C25
+_Dis_Bat_Level               text1399     07AC
+_Dis_Charge_Step             bssBANK0     003D
+_Dis_ChargerIn               text1407     09F6
+_Dis_Device_Off              text1399     06A9
+_Dis_Device_On               text1399     063A
+_Dis_PowerUp                 text1399     0718
+_Dis_Smoke                   text1409     0C9A
+_Dis_Smoke_Stop              text1399     061D
+_Dis_Smoke_TimeOut           text1399     0547
+_Dis_Switch_On               text1399     071A
+_F2msAorB                    bssBANK0     003E
+_FlagSmoke                   bssBANK1     00A8
+_Goto_Short_Set              text1399     0304
+_HeatStep                    bssBANK0     003F
+_Heat_Function               text1399     07AB
+_Heat_PWM_Drv                text1432     0DEC
+_INTIE                       (abs)        000B
+_INTIE1                      (abs)        000D
+_LED_All_Set                 text1399     060D
+_LED_Data                    bssBANK0     0020
+_LED_Drv                     text1432     0E5E
+_LED_PIN_ALL_Input           text1432     0FD6
+_LVCTL                       (abs)        0016
+_LVDIE                       (abs)        0068
+_LVDIF                       (abs)        0070
+_Load_AD_Function            text1399     0239
+_OPTION                      (abs)        0081
+_PAD                         (abs)        0005
+_PAD0                        (abs)        0028
+_PAD2                        (abs)        002A
+_PAD3                        (abs)        002B
+_PAD6                        (abs)        002E
+_PAD7                        (abs)        002F
+_PAMOD10                     (abs)        0085
+_PAMOD32                     (abs)        0086
+_PAMOD54                     (abs)        0087
+_PAMOD76                     (abs)        0088
+_PBD                         (abs)        0006
+_PBD1                        (abs)        0031
+_PBD4                        (abs)        0034
+_PBD5                        (abs)        0035
+_PBD6                        (abs)        0036
+_PBD7                        (abs)        0037
+_PBMOD10                     (abs)        008C
+_PBMOD32                     (abs)        008D
+_PBMOD54                     (abs)        008E
+_PBMOD76                     (abs)        008F
+_PDD                         (abs)        0007
+_PDD0                        (abs)        0038
+_PDD1                        (abs)        0039
+_PDMOD10                     (abs)        0090
+_PINMOD                      (abs)        0105
+_PWM_ALL_Off                 text1399     0316
+_Puff_Function               text1399     0416
+_Ram_Init                    text1399     0785
+_Sleep_Function              text1391     0BDA
+_T2CTL                       (abs)        0015
+_TARGET_TAB_                 dataBANK1    00AE
+_TM0                         (abs)        0001
+_TM0CTL                      (abs)        0011
+_TM0IE                       (abs)        005C
+_TM0IF                       (abs)        0064
+_TM0RLD                      (abs)        0010
+_TM1CTL                      (abs)        0014
+_UI_Index_Set                text1399     053D
+_WKTIE                       (abs)        005B
+_WKTIF                       (abs)        0063
+__Habs1                      abs1         0000
+__Hbank0                     bank0        0000
+__Hbank1                     bank1        0000
+__Hbank2                     bank2        0000
+__Hbank3                     bank3        0000
+__HbssBANK0                  bssBANK0     0000
+__HbssBANK1                  bssBANK1     0000
+__HbssCOMMON                 bssCOMMON    0000
+__Hcinit                     cinit        0000
+__Hclrtext                   clrtext      0000
+__Hcode                      code         0000
+__Hcommon                    common       0000
+__Hconfig                    config       0000
+__HcstackBANK0               cstackBANK0  0000
+__HcstackBANK3               cstackBANK3  0000
+__HcstackCOMMON              cstackCOMMON 0000
+__HdataBANK0                 dataBANK0    0000
+__HdataBANK1                 dataBANK1    0000
+__Heeprom_data               eeprom_data  0000
+__Hend_init                  end_init     0013
+__Hfunctab                   functab      0000
+__HidataBANK0                idataBANK0   0000
+__HidataBANK1                idataBANK1   0000
+__Hidloc                     idloc        0000
+__Hinit                      init         0011
+__Hintentry                  intentry     0011
+__Hmaintext                  maintext     0000
+__HnvBANK1                   nvBANK1      0000
+__Hpa_nodes                  pa_nodes     0000
+__Hpowerup                   powerup      0000
+__Hram                       ram          0000
+__Hreset_vec                 reset_vec    0002
+__Hsfr0                      sfr0         0000
+__Hsfr1                      sfr1         0000
+__Hsfr2                      sfr2         0000
+__Hsfr3                      sfr3         0000
+__Hstrings                   strings      0000
+__Htext                      text         0000
+__Labs1                      abs1         0000
+__Lbank0                     bank0        0000
+__Lbank1                     bank1        0000
+__Lbank2                     bank2        0000
+__Lbank3                     bank3        0000
+__LbssBANK0                  bssBANK0     0000
+__LbssBANK1                  bssBANK1     0000
+__LbssCOMMON                 bssCOMMON    0000
+__Lcinit                     cinit        0000
+__Lclrtext                   clrtext      0000
+__Lcode                      code         0000
+__Lcommon                    common       0000
+__Lconfig                    config       0000
+__LcstackBANK0               cstackBANK0  0000
+__LcstackBANK3               cstackBANK3  0000
+__LcstackCOMMON              cstackCOMMON 0000
+__LdataBANK0                 dataBANK0    0000
+__LdataBANK1                 dataBANK1    0000
+__Leeprom_data               eeprom_data  0000
+__Lend_init                  end_init     0011
+__Lfunctab                   functab      0000
+__LidataBANK0                idataBANK0   0000
+__LidataBANK1                idataBANK1   0000
+__Lidloc                     idloc        0000
+__Linit                      init         0011
+__Lintentry                  intentry     0004
+__Lmaintext                  maintext     0000
+__LnvBANK1                   nvBANK1      0000
+__Lpa_nodes                  pa_nodes     0000
+__Lpowerup                   powerup      0000
+__Lram                       ram          0000
+__Lreset_vec                 reset_vec    0000
+__Lsfr0                      sfr0         0000
+__Lsfr1                      sfr1         0000
+__Lsfr2                      sfr2         0000
+__Lsfr3                      sfr3         0000
+__Lstrings                   strings      0000
+__Ltext                      text         0000
+__S0                         (abs)        1000
+__S1                         (abs)        01A7
+__S2                         (abs)        0000
+___bmul                      text1399     021A
+___bmul@multiplicand         cstackBANK0  0057
+___bmul@multiplier           cstackBANK0  0059
+___bmul@product              cstackBANK0  0058
+___lldiv                     text1399     031E
+___lldiv@counter             cstackBANK0  0063
+___lldiv@dividend            cstackBANK0  005B
+___lldiv@divisor             cstackBANK0  0057
+___lldiv@quotient            cstackBANK0  005F
+___lwdiv                     text1399     01F0
+___lwdiv@counter             cstackBANK0  005B
+___lwdiv@dividend            cstackBANK0  0059
+___lwdiv@divisor             cstackBANK0  0057
+___lwdiv@quotient            cstackBANK0  005C
+___wmul                      text1399     01D7
+___wmul@multiplicand         cstackBANK0  0059
+___wmul@multiplier           cstackBANK0  0057
+___wmul@product              cstackBANK0  005B
+__end_of_ADC_Sample          text1399     0304
+__end_of_Delay_16nop         text1391     0C36
+__end_of_Dis_Bat_Level       text1399     07CC
+__end_of_Dis_ChargerIn       text1407     0A8F
+__end_of_Dis_Device_Off      text1399     0718
+__end_of_Dis_Device_On       text1399     06A9
+__end_of_Dis_PowerUp         text1399     071A
+__end_of_Dis_Smoke           text1409     0DA6
+__end_of_Dis_Smoke_Stop      text1399     063A
+__end_of_Dis_Smoke_TimeOut   text1399     060D
+__end_of_Dis_Switch_On       text1399     0750
+__end_of_Goto_Short_Set      text1399     0316
+__end_of_Heat_Function       text1399     07AC
+__end_of_Heat_PWM_Drv        text1432     0E5E
+__end_of_LED_All_Set         text1399     061D
+__end_of_LED_Drv             text1432     0FD6
+__end_of_LED_PIN_ALL_Input   text1432     1000
+__end_of_Load_AD_Function    text1399     029D
+__end_of_PWM_ALL_Off         text1399     031E
+__end_of_Puff_Function       text1399     0490
+__end_of_Ram_Init            text1399     07AB
+__end_of_Sleep_Function      text1391     0C25
+__end_of_UI_Index_Set        text1399     0547
+__end_of___bmul              text1399     0228
+__end_of___lldiv             text1399     0366
+__end_of___lwdiv             text1399     021A
+__end_of___wmul              text1399     01F0
+__end_of_bsp_clock_init      text1391     0C85
+__end_of_bsp_gpio_init       text1391     0C5D
+__end_of_bsp_lvd_iwdg_init   text1391     0C9A
+__end_of_bsp_timer0_init     text1391     0C74
+__end_of_cal_bat_lev         text1399     0145
+__end_of_cal_out_bat_volt    text1399     0239
+__end_of_charge_in_detect    text1398     0B33
+__end_of_charge_mng          text1398     0B14
+__end_of_get_cur_bat_lev     text1399     01D7
+__end_of_get_init_bat_lev    text1400     09F6
+__end_of_key_drv             text1396     0B72
+__end_of_key_scan            text1396     0BDA
+__end_of_key_set             text1396     0BC4
+__end_of_lcd_mcg             text1399     053D
+__end_of_main                maintext     0987
+__end_of_my_main             text1391     0BDA
+__end_of_switch_drv          text1399     0416
+__end_of_switch_read         text1399     0785
+__end_of_sys_init            text1391     0C64
+__end_of_timer0_int          text1432     0DEC
+__pbssBANK0                  bssBANK0     0020
+__pbssBANK1                  bssBANK1     00A0
+__pbssCOMMON                 bssCOMMON    0070
+__pcstackBANK0               cstackBANK0  0057
+__pcstackBANK3               cstackBANK3  01A0
+__pcstackCOMMON              cstackCOMMON 0075
+__pdataBANK0                 dataBANK0    006C
+__pdataBANK1                 dataBANK1    00AE
+__pidataBANK0                idataBANK0   0000
+__pidataBANK1                idataBANK1   0000
+__pintentry                  intentry     0004
+__pmaintext                  maintext     097B
+__pnvBANK1                   nvBANK1      00B6
+__pstrings                   strings      0800
+__ptext1390                  text1399     0366
+__ptext1391                  text1391     0BDA
+__ptext1392                  text1399     0490
+__ptext1393                  text1399     0239
+__ptext1394                  text1399     07AB
+__ptext1395                  text1399     03B3
+__ptext1396                  text1396     0B33
+__ptext1397                  text1399     0785
+__ptext1398                  text1398     0A8F
+__ptext1399                  text1399     0013
+__ptext1400                  text1400     09AE
+__ptext1401                  text1391     0C5D
+__ptext1402                  text1391     0C74
+__ptext1403                  text1399     0416
+__ptext1404                  text1396     0B72
+__ptext1405                  text1399     0750
+__ptext1406                  text1399     0304
+__ptext1407                  text1407     09F6
+__ptext1408                  text1399     0547
+__ptext1409                  text1409     0C9A
+__ptext1410                  text1399     071A
+__ptext1411                  text1399     0718
+__ptext1412                  text1399     06A9
+__ptext1413                  text1399     063A
+__ptext1414                  text1398     0B14
+__ptext1415                  text1399     0145
+__ptext1416                  text1399     0228
+__ptext1417                  text1399     031E
+__ptext1418                  text1399     01F0
+__ptext1419                  text1399     01D7
+__ptext1420                  text1399     021A
+__ptext1421                  text1391     0C64
+__ptext1422                  text1391     0C85
+__ptext1423                  text1391     0C25
+__ptext1424                  text1391     0C36
+__ptext1425                  text1396     0BC4
+__ptext1426                  text1399     0316
+__ptext1427                  text1399     061D
+__ptext1428                  text1399     060D
+__ptext1429                  text1399     07AC
+__ptext1430                  text1399     053D
+__ptext1431                  text1399     029D
+__ptext1432                  text1432     0DA6
+__ptext1433                  text1432     0E5E
+__ptext1434                  text1432     0FD6
+__ptext1435                  text1432     0DEC
+__ptext1436                  text1436     0000
+__size_of_ADC_Sample         (abs)        0000
+__size_of_Delay_16nop        (abs)        0000
+__size_of_Dis_Bat_Level      (abs)        0000
+__size_of_Dis_ChargerIn      (abs)        0000
+__size_of_Dis_Device_Off     (abs)        0000
+__size_of_Dis_Device_On      (abs)        0000
+__size_of_Dis_PowerUp        (abs)        0000
+__size_of_Dis_Smoke          (abs)        0000
+__size_of_Dis_Smoke_Stop     (abs)        0000
+__size_of_Dis_Smoke_TimeOut  (abs)        0000
+__size_of_Dis_Switch_On      (abs)        0000
+__size_of_Goto_Short_Set     (abs)        0000
+__size_of_Heat_Function      (abs)        0000
+__size_of_Heat_PWM_Drv       (abs)        0000
+__size_of_LED_All_Set        (abs)        0000
+__size_of_LED_Drv            (abs)        0000
+__size_of_LED_PIN_ALL_Input  (abs)        0000
+__size_of_Load_AD_Function   (abs)        0000
+__size_of_PWM_ALL_Off        (abs)        0000
+__size_of_Puff_Function      (abs)        0000
+__size_of_Ram_Init           (abs)        0000
+__size_of_Sleep_Function     (abs)        0000
+__size_of_UI_Index_Set       (abs)        0000
+__size_of___bmul             (abs)        0000
+__size_of___lldiv            (abs)        0000
+__size_of___lwdiv            (abs)        0000
+__size_of___wmul             (abs)        0000
+__size_of_bsp_clock_init     (abs)        0000
+__size_of_bsp_gpio_init      (abs)        0000
+__size_of_bsp_lvd_iwdg_init  (abs)        0000
+__size_of_bsp_timer0_init    (abs)        0000
+__size_of_cal_bat_lev        (abs)        0000
+__size_of_cal_out_bat_volt   (abs)        0000
+__size_of_charge_in_detect   (abs)        0000
+__size_of_charge_mng         (abs)        0000
+__size_of_get_cur_bat_lev    (abs)        0000
+__size_of_get_init_bat_lev   (abs)        0000
+__size_of_key_drv            (abs)        0000
+__size_of_key_scan           (abs)        0000
+__size_of_key_set            (abs)        0000
+__size_of_lcd_mcg            (abs)        0000
+__size_of_main               (abs)        0000
+__size_of_my_main            (abs)        0000
+__size_of_switch_drv         (abs)        0000
+__size_of_switch_read        (abs)        0000
+__size_of_sys_init           (abs)        0000
+__size_of_timer0_int         (abs)        0000
+_bat_volt                    bssBANK0     0027
+_breathcnt                   bssBANK0     0040
+_bsp_clock_init              text1391     0C74
+_bsp_gpio_init               text1391     0C36
+_bsp_lvd_iwdg_init           text1391     0C85
+_bsp_timer0_init             text1391     0C64
+_cal_bat_lev                 text1399     0013
+_cal_out_bat_volt            text1399     0228
+_charge_ad                   bssBANK0     0029
+_charge_in_detect            text1398     0B14
+_charge_mng                  text1398     0A8F
+_cur_heat_on_time            bssBANK0     002B
+_dutycnt                     dataBANK0    006C
+_exit                        init         0011
+_flag_1                      bssBANK0     0041
+_flag_2                      bssBANK0     0042
+_flag_3                      bssBANK0     0043
+_flag_Time1                  bssBANK0     0044
+_get_cur_bat_lev             text1399     0145
+_get_init_bat_lev            text1400     09AE
+_heat_on_time                bssBANK1     00A0
+_heat_pwm1_duty              bssBANK0     0045
+_heat_pwm2_duty              bssBANK0     0046
+_heat_pwm_cnt                bssBANK0     0047
+_heat_pwm_cnt_period         bssBANK0     0048
+_key_drv                     text1396     0B33
+_key_scan                    text1396     0BC4
+_key_set                     text1396     0B72
+_last_switch                 bssBANK0     0049
+_lcd_mcg                     text1399     0490
+_main                        maintext     097B
+_my_main                     text1399     0366
+_out_mode                    bssBANK0     004A
+_sleeptime                   nvBANK1      00B6
+_smoke_test_flag             bssBANK0     004B
+_switch_drv                  text1399     03B3
+_switch_read                 text1399     0750
+_sys_init                    text1391     0C5D
+_time_cnt_10ms               bssBANK0     004C
+_time_cnt_1ms                bssBANK0     004D
+_time_cnt_2ms                bssBANK0     004E
+_timer0_int                  text1432     0DA6
+_ui_index                    bssBANK0     004F
+_ui_step                     bssCOMMON    0074
+_ui_step_cnt                 bssCOMMON    0070
+_ui_step_cnt2                bssCOMMON    0072
+_ui_step_cnt3                bssBANK1     00AA
+_ui_time_cnt                 bssBANK0     002D
+_work_mode                   bssBANK0     0050
+btemp                        (abs)        007E
+cal_bat_lev@bat_chk_deb      bssBANK0     0051
+cal_bat_lev@bat_chk_volt     cstackBANK3  01A0
+cal_bat_lev@bat_timecnt      bssBANK0     002F
+cal_bat_lev@i                cstackBANK3  01A4
+cal_bat_lev@max_adc_bat      bssBANK0     0031
+cal_bat_lev@min_adc_bat      bssBANK0     0033
+cal_bat_lev@sum_adc_bat      bssBANK1     00AC
+cal_bat_lev@temp             cstackBANK3  01A5
+cal_out_bat_volt@adc_bg      cstackBANK0  0064
+charge_in_detect@cnt         bssBANK0     0052
+charge_mng@full_dis_cnt      bssBANK0     0035
+charge_mng@fullcnt           bssBANK0     0037
+charge_mng@i                 cstackBANK0  0065
+clear_ram                    clrtext      07F7
+end_of_initialization        cinit        09AB
+get_cur_bat_lev@cur_bat_volt cstackBANK0  005E
+get_cur_bat_lev@i            cstackBANK0  006A
+get_cur_bat_lev@temp         cstackBANK0  0065
+get_cur_bat_lev@temp1        cstackBANK0  0066
+get_cur_bat_lev@test_reg     cstackBANK0  0068
+get_cur_bat_lev@test_reg1    cstackBANK0  0064
+get_init_bat_lev@bat_volt    cstackBANK3  01A2
+get_init_bat_lev@i           cstackBANK3  01A4
+get_init_bat_lev@temp        cstackBANK3  01A0
+i1l13388                                      
+i1l21631                                      
+i1l21635                                      
+i1l21637                                      
+i1l21639                                      
+i1l21647                                      
+i1l21649                                      
+i1l21657                                      
+i1l21667                                      
+i1l21669                                      
+i1l21679                                      
+i1l21685                                      
+i1l21691                                      
+i1l21695                                      
+i1l21701                                      
+i1l21707                                      
+i1l21713                                      
+i1l21719                                      
+i1l21725                                      
+i1l21731                                      
+i1l21737                                      
+i1l21743                                      
+i1l21749                                      
+i1l21755                                      
+i1l21761                                      
+i1l21767                                      
+i1l21773                                      
+i1l21779                                      
+i1l21785                                      
+i1l21791                                      
+i1l21797                                      
+i1l21803                                      
+i1l21809                                      
+i1l21815                                      
+i1l21821                                      
+i1l21827                                      
+i1l21833                                      
+i1l21839                                      
+i1l21845                                      
+i1l21851                                      
+i1l21863                                      
+i1l21869                                      
+i1l21879                                      
+i1l21885                                      
+i1l21897                                      
+i1l21911                                      
+i1l21913                                      
+i1l21915                                      
+i1l21921                                      
+i1l21923                                      
+i1l21925                                      
+i1l21927                                      
+i1l21929                                      
+i1l21935                                      
+i1l21937                                      
+i1l21939                                      
+i1l21949                                      
+i1l21959                                      
+i1l21961                                      
+i1l21963                                      
+i1l21965                                      
+i1l21967                                      
+i1l22093                                      
+i1l22095                                      
+i1l22097                                      
+i1l22099                                      
+i1l22101                                      
+i1l22103                                      
+i1l22105                                      
+interrupt_function           intentry     0004
+intlevel0                    functab      0000
+intlevel1                    functab      0000
+intlevel2                    functab      0000
+intlevel3                    functab      0000
+intlevel4                    functab      0000
+intlevel5                    functab      0000
+key_drv@key_code             cstackBANK0  005A
+key_scan@cnt                 bssBANK0     0053
+key_set@key_m                bssBANK0     0054
+key_set@key_return           cstackBANK0  0057
+key_set@key_temp             cstackBANK0  0058
+key_set@key_time             bssBANK0     0055
+l11735                                        
+l11761                                        
+l13448                                        
+l15111                                        
+l15150                                        
+l15153                                        
+l1619                                         
+l18371                                        
+l18381                                        
+l18384                                        
+l18390                                        
+l18393                                        
+l18396                                        
+l19328                                        
+l19334                                        
+l19344                                        
+l19510                                        
+l23449                                        
+l23451                                        
+l23453                                        
+l23455                                        
+l23457                                        
+l23459                                        
+l23461                                        
+l23467                                        
+l23469                                        
+l23475                                        
+l23477                                        
+l23483                                        
+l23485                                        
+l23491                                        
+l23493                                        
+l23495                                        
+l23497                                        
+l23499                                        
+l23511                                        
+l23519                                        
+l23521                                        
+l23523                                        
+l23527                                        
+l23531                                        
+l23545                                        
+l23547                                        
+l23549                                        
+l23551                                        
+l23561                                        
+l23565                                        
+l23573                                        
+l23575                                        
+l23577                                        
+l23579                                        
+l23581                                        
+l23583                                        
+l23585                                        
+l23591                                        
+l23593                                        
+l23595                                        
+l23597                                        
+l23599                                        
+l23601                                        
+l23603                                        
+l23605                                        
+l23607                                        
+l23609                                        
+l23611                                        
+l23619                                        
+l23621                                        
+l23627                                        
+l23635                                        
+l23637                                        
+l23643                                        
+l23645                                        
+l23655                                        
+l23659                                        
+l23663                                        
+l23669                                        
+l23671                                        
+l23681                                        
+l23685                                        
+l23689                                        
+l23695                                        
+l23699                                        
+l23715                                        
+l23723                                        
+l23725                                        
+l23727                                        
+l23731                                        
+l23733                                        
+l23735                                        
+l23737                                        
+l23739                                        
+l23745                                        
+l23747                                        
+l23755                                        
+l23757                                        
+l23761                                        
+l23763                                        
+l23767                                        
+l23803                                        
+l23807                                        
+l23809                                        
+l23813                                        
+l23849                                        
+l23851                                        
+l23855                                        
+l23857                                        
+l23863                                        
+l23869                                        
+l23873                                        
+l23875                                        
+l23877                                        
+l23879                                        
+l23883                                        
+l23975                                        
+l23979                                        
+l23981                                        
+l23985                                        
+l24061                                        
+l24063                                        
+l24065                                        
+l24071                                        
+l24143                                        
+l24145                                        
+l24147                                        
+l24149                                        
+l24151                                        
+l24153                                        
+l24155                                        
+l24157                                        
+l24175                                        
+l24177                                        
+l24181                                        
+l24183                                        
+l24189                                        
+l24201                                        
+l24213                                        
+l24225                                        
+l24259                                        
+l24265                                        
+l24269                                        
+l24271                                        
+l24273                                        
+l24275                                        
+l24277                                        
+l24279                                        
+l24281                                        
+l24283                                        
+l24291                                        
+l24295                                        
+l24299                                        
+l24305                                        
+l24307                                        
+l24309                                        
+l24311                                        
+l24313                                        
+l24315                                        
+l24317                                        
+l24319                                        
+l24321                                        
+l24323                                        
+l24325                                        
+l24327                                        
+l24329                                        
+l24331                                        
+l24333                                        
+l24335                                        
+l24349                                        
+l24355                                        
+l24357                                        
+l24363                                        
+l24365                                        
+l24369                                        
+l24371                                        
+l24373                                        
+l24375                                        
+l24377                                        
+l24381                                        
+l24383                                        
+l24393                                        
+l24411                                        
+l24419                                        
+l24429                                        
+l24437                                        
+l24439                                        
+l24441                                        
+l24449                                        
+l24473                                        
+l24479                                        
+l24497                                        
+l24499                                        
+l24501                                        
+l24503                                        
+l24509                                        
+l24523                                        
+l24525                                        
+l24527                                        
+l24529                                        
+l24531                                        
+l24533                                        
+l24537                                        
+l24541                                        
+l24543                                        
+l24545                                        
+l24547                                        
+l24549                                        
+l24551                                        
+l24569                                        
+l24575                                        
+l24589                                        
+l24591                                        
+l24595                                        
+l24601                                        
+l24617                                        
+l24619                                        
+l24639                                        
+l24647                                        
+l24655                                        
+l24659                                        
+l24661                                        
+l24669                                        
+l24673                                        
+l24683                                        
+l24693                                        
+l24703                                        
+l24705                                        
+l24709                                        
+l24723                                        
+l24727                                        
+l24733                                        
+l24735                                        
+l24741                                        
+l24751                                        
+l24763                                        
+l24773                                        
+l24787                                        
+l24791                                        
+l24793                                        
+l24795                                        
+l24797                                        
+l24799                                        
+l24803                                        
+l24805                                        
+l24807                                        
+l24809                                        
+l24811                                        
+l24813                                        
+l24815                                        
+l24817                                        
+l24819                                        
+l24821                                        
+l24823                                        
+l24825                                        
+l24827                                        
+l24829                                        
+l24831                                        
+l24833                                        
+l24835                                        
+l24837                                        
+l24839                                        
+l24841                                        
+l24843                                        
+l24845                                        
+l24847                                        
+l24849                                        
+l24851                                        
+l24853                                        
+l24857                                        
+l24861                                        
+l24863                                        
+l24865                                        
+l24867                                        
+l24869                                        
+l24873                                        
+l24875                                        
+l24895                                        
+l24897                                        
+l24899                                        
+l24901                                        
+l3236                                         
+l4841                                         
+l4851                                         
+l4858                                         
+l8202                                         
+l8224                                         
+l8227                                         
+l8295                                         
+l8335                                         
+l8377                                         
+reset_vec                    reset_vec    0000
+saved_w                      (abs)        007E
+start                        init         0011
+start_initialization         cinit        0987
+switch_drv@ScanCnt           bssBANK0     0056
+switch_drv@key_temp          cstackBANK0  0068
+switch_read@key_ad           cstackBANK0  0066
+switch_read@key_temp         cstackBANK0  0065
+wtemp0                       (abs)        007E

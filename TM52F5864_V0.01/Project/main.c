@@ -4,40 +4,40 @@
 
 void main()
 {
-	WDT_IS_STOP;	// ©╢це╧╥╧ь╠у
-	All_Interrupt_Disable();	//	х╚╬жжп╤о╧ь╠у
+	WDT_IS_STOP;	// Г°▀И≈╗Г▀≈Е┘ЁИ≈╜
+	All_Interrupt_Disable();	//	Е┘╗Е╠─Д╦╜Ф√╜Е┘ЁИ≈╜
 	
-	//ио╣Г╠ьпКохЁУй╪╩╞LVR
+	//Д╦┼Г■╣Е©┘И║╩Е┘┬Е┬²Е╖▀Е▄√LVR
 	LVR_DISABLE;	// LVR Power Down LVR Disable
-	LVRSEL_2380mV;	// LVR 2.24V		//16Mнх╤╗ткппё╛1.8Vртио
+	LVRSEL_2380mV;	// LVR 2.24V		//16MГ╗ЁЕ╝ Х©░Х║▄О╪▄1.8VД╩╔Д╦┼
 	LVR_ENABLE;		// LVR Power Down LVR Enable
 
 	sys_init();
 
-	//жп╤осеох╪╤╪╟й╧дэ
+	//Д╦╜Ф√╜Д╪≤Е┘┬Г╨╖Е▐┼Д╫©Х┐╫
 	IPH 	&= IPH_Mask;
 	IP 		&= IPH_Mask;
 	IP1H 	 = 0x00;
-	IP1 	 = 0x00;	//д╛хосеох╪╤0	
+	IP1 	 = 0x00;	//И╩≤Х╝╓Д╪≤Е┘┬Г╨╖0	
 //	IP1H	|= PPWMH;
-//	IP1 	|= PPWM;	//PWM0~1жп╤осеох╪╤	
+//	IP1 	|= PPWM;	//PWM0~1Д╦╜Ф√╜Д╪≤Е┘┬Г╨╖	
 //	IP1H	|= PSPI2CH;
-//	IP1 	|= PSPI2C;	// SPI/I2Cжп╤осеох╪╤
+//	IP1 	|= PSPI2C;	// SPI/I2CД╦╜Ф√╜Д╪≤Е┘┬Г╨╖
 	IP1H	|= PLVDH;
-//	IP1 	|= PLVD;	//г╥я╧LVDжп╤осеох╪╤
-	IPH		|= IPH_PX1H;	//INT1жу╤ксеох╪╤
+//	IP1 	|= PLVD;	//Ф╛═Е▌▀LVDД╦╜Ф√╜Д╪≤Е┘┬Г╨╖
+	IPH		|= IPH_PX1H;	//INT1Г╩┬Г╚╞Д╪≤Е┘┬Г╨╖
 //	IPH 	|= IPH_PSH;		
-//	PS  	 = Set;		//╢╝пп©зUARTжп╤осеох╪╤	
+//	PS  	 = Set;		//Д╦╡Х║▄Е▐ёUARTД╦╜Ф√╜Д╪≤Е┘┬Г╨╖	
 	// IPH 	|= IPH_PT1H;
-	// PT1 	 = 1;		//╤╗й╠1жп╤осеох╪╤
+	// PT1 	 = 1;		//Е╝ Ф≈╤1Д╦╜Ф√╜Д╪≤Е┘┬Г╨╖
 //	IPH 	|= IPH_PT0H;
-//	PT0 	 = Set;		//╤╗й╠0жп╤осеох╪╤
+//	PT0 	 = Set;		//Е╝ Ф≈╤0Д╦╜Ф√╜Д╪≤Е┘┬Г╨╖
 	IPH 	|= IPH_PT2H;
-	PT2 	 = 1;		//╤╗й╠2жп╤осеох╪╤	
+	PT2 	 = 1;		//Е╝ Ф≈╤2Д╦╜Ф√╜Д╪≤Е┘┬Г╨╖	
 //	IP1H	|= PT3H;
-//	IP1 	|= PT3;	//╤╗й╠3жп╤осеох╪╤	
+//	IP1 	|= PT3;	//Е╝ Ф≈╤3Д╦╜Ф√╜Д╪≤Е┘┬Г╨╖	
 	// IP1H        |= PPCH;
-    // IP1         |= PPC;        //мБ╡©жп╤осеох╪╤
+    // IP1         |= PPC;        //Е╓√И┐╗Д╦╜Ф√╜Д╪≤Е┘┬Г╨╖
 
 	my_main();
 }
@@ -51,7 +51,7 @@ void Prg_CMP_Prog(void) interrupt 13	//CMP
 	Com_timer = (TH0<<8)&0xFF00;
 	Com_timer |= TL0;
 	//TL0 = ((65536-2123)%256)+10;
-	TL0 = ((65536-2123)%256);	//Ф╜╓Е?└Д╦█Х║?
+	TL0 = ((65536-2123)%256);	//Е╖²Ц┌┘?Е▀╙Г╛┴Г░⌡?
 	TH0 = ((65536-2123)/256);
 	Com_timer -=(65536-2123);
 	TR0 = 1;	//TM0 RUN
@@ -63,7 +63,7 @@ void Prg_CMP_Prog(void) interrupt 13	//CMP
 }
 
 /**
- * @brief ╤╗й╠фВ0жп╤о╥ЧнЯ╨╞йЩ
+ * @brief Е╝ Ф≈╤Е≥╗0Д╦╜Ф√╜Ф°█Е┼║Е┤╫Ф∙╟
  * @param None
  * @retval None
  * @note
@@ -71,14 +71,14 @@ void Prg_CMP_Prog(void) interrupt 13	//CMP
  */
 // void timer0_int() interrupt 1
 // {
-// 	//╡╩пХр╙гЕ╠Йж╬н╩ё╛mcu╫ЬхКжп╤ой╠вт╤╞гЕЁЩ
+// 	//Д╦█И°─Х╕│Ф╦┘Ф═┤Е©≈Д╫█О╪▄mcuХ©⌡Е┘╔Д╦╜Ф√╜Ф≈╤Х┤╙Е┼╗Ф╦┘И≥╓
 //     TH0 = (TIME_RELOAD_50US) / 256;                                       
 //     TL0 = (TIME_RELOAD_50US) % 256;
 // }
 
 
 /**
- * @brief ╤╗й╠фВ1жп╤о╥ЧнЯ╨╞йЩ
+ * @brief Е╝ Ф≈╤Е≥╗1Д╦╜Ф√╜Ф°█Е┼║Е┤╫Ф∙╟
  * @param None
  * @retval None
  * @note
@@ -86,7 +86,7 @@ void Prg_CMP_Prog(void) interrupt 13	//CMP
  */
 void timer1_int() interrupt 3
 {
-    //╡╩пХр╙гЕ╠Йж╬н╩ё╛mcu╫ЬхКжп╤ой╠вт╤╞гЕЁЩ
+    //Д╦█И°─Х╕│Ф╦┘Ф═┤Е©≈Д╫█О╪▄mcuХ©⌡Е┘╔Д╦╜Ф√╜Ф≈╤Х┤╙Е┼╗Ф╦┘И≥╓
     TH1 = (TIME_RELOAD_50US) / 256;            
     TL1 = (TIME_RELOAD_50US) % 256;
 }
@@ -94,7 +94,7 @@ void timer1_int() interrupt 3
 
 
 /**
- * @brief ╤╗й╠фВ2жп╤о╥ЧнЯ╨╞йЩ
+ * @brief Е╝ Ф≈╤Е≥╗2Д╦╜Ф√╜Ф°█Е┼║Е┤╫Ф∙╟
  * @param None
  * @retval None
  * @note
@@ -129,9 +129,11 @@ void timer2_int() interrupt 5
 				time_cnt_10ms = 0;
 				F_TIME_10MS = 1;
 
-				if(ui_time_cnt) ui_time_cnt--;
-				if(F_PUFF_ON) Smoke_Time++;
-				if(HeatStep == HEAT_STEP_PWM) pwmstep++;
+				if(res_time) res_time--;		// Е╪─Ф°╨Ф≈╤И≈╢И─▓Е┤▐
+				if(ui_time_cnt) ui_time_cnt--;		// Ф≤╬Г╓╨Ф≈╤И≈╢И─▓Е┤▐
+				if(sleeptime) sleeptime--;			// Г²║Г°═Ф≈╤И≈╢И─▓Е┤▐
+				if(F_PUFF_ON) smoke_time++;			// Е░╦Г┐÷Ф≈╤И≈╢И─▓Е╒·
+				if(HeatStep == HEAT_STEP_PWM) pwmstep++;	// Е┼═Г┐╜PWMФ≈╤И≈╢И─▓Е╒·
 			}
 		}
     }
@@ -139,7 +141,7 @@ void timer2_int() interrupt 5
 
 
 /**
- * @brief ╤╗й╠фВ3жп╤о╥ЧнЯ╨╞йЩ
+ * @brief Е╝ Ф≈╤Е≥╗3Д╦╜Ф√╜Ф°█Е┼║Е┤╫Ф∙╟
  * @param None
  * @retval None
  * @note

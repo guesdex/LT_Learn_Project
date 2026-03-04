@@ -2,7 +2,6 @@
 
 
 
-uint16_t sleeptime=0;
 uint16_t sleep_time_10min=0;
 
 /**
@@ -22,16 +21,6 @@ void Sleep_Function(void)
 {
     uint16_t i;
     uint16_t temp1,temp2;
-
-    /* 检查是否需要进入低功耗模式 */
-    if(ui_time_cnt > 0 || (F_CHARGE_IN && Dis_Charge_Step != 3))
-    {
-        sleeptime = SleepDelayCnt_MAX;
-        return;
-    }
-    if(sleeptime)sleeptime--;
-    if(sleeptime)return;
-
 
     if(last_mode != out_mode)
     {
@@ -90,61 +79,70 @@ void Sleep_Function(void)
 	INTFLG &= ~PCIF;	// clear interrupt flag
 	INTE1  |= PCIE; 	// 使能Port0/1/2/3引脚变化中断
 
-    F_FLAG_WDG = 1;
-    INTFLG &= ~PCIF;	// clear interrupt flag
-    INTE1   |= PCIE;	// 设置 Port0/1/2/3 Pin Change Interrupt Enable
-    INTFLG &= ~TF3;		// clear interrupt flag
-    INTE1  |= TM3IE;	// timer3 interrupt enable
-    CLRTM3  = 0;		// timer3 running
-    STPSCK_OFF;	        //  设置 STPFCK=1 停止慢时钟，STOP模式; 设置 STPFCK=0 使能慢时钟，IDLE模式;	
-	Delay_16nop();	
-
-    while(F_FLAG_WDG)       // 如果只是定时器3中断唤醒，那么F_FLAG_WDG会被一直赋值为1, while循环不跳出，这里需要等待外部中断唤醒
+    if(MIC == 1)    // 休眠前检测咪头，有则不进入低功耗模式
     {
-        F_FLAG_WDG = 0;
 
-        i=0;
+    }
+    else
+    {
+        F_FLAG_WDG = 1;
+        INTFLG &= ~PCIF;	// clear interrupt flag
+        INTE1   |= PCIE;	// 设置 Port0/1/2/3 Pin Change Interrupt Enable
+        INTFLG &= ~TF3;		// clear interrupt flag
+        INTE1  |= TM3IE;	// timer3 interrupt enable
+        CLRTM3  = 0;		// timer3 running
+        STPSCK_OFF;	        //  设置 STPFCK=1 停止慢时钟，STOP模式; 设置 STPFCK=0 使能慢时钟，IDLE模式;	
+        Delay_16nop();	
 
-		// 防止刚好进入这个睡眠函数后，充电器插入，导致没有充电的反应，这里增加一个查看充电口状态是否与睡眠前不一致
-        if(F_CHARGE_IN)
+        while(F_FLAG_WDG)       // 如果只是定时器3中断唤醒，那么F_FLAG_WDG会被一直赋值为1, while循环不跳出，这里需要等待外部中断唤醒
         {
-			if(USB_CON == 0)
-			{ 
-				i=1;
-			}
-		}
-		else
-		{
-			if(USB_CON == 1)
-			{ 
-				i=1;
-			}
-		}
+            F_FLAG_WDG = 0;
 
-        if(i)
-        {
+            i=0;
 
-        }
-        else
-        {
-            /* 进入停止模式 */
-            PowerDown();
-            STPSCK_OFF;
+            // 防止刚好进入这个睡眠函数后，充电器插入，导致没有充电的反应，这里增加一个查看充电口状态是否与睡眠前不一致
+            if(F_CHARGE_IN)
+            {
+                if(USB_CON == 0)
+                { 
+                    i=1;
+                }
+            }
+            else
+            {
+                if(USB_CON == 1)
+                { 
+                    i=1;
+                }
+            }
 
-            Delay_16nop();
+            if(i)
+            {
 
-            if(F_DEVICE_LOCK == 0)          // timer3定时器大约1s唤醒一次，记录待机时间
-			{
-				sleep_time_10min++;
-				if(sleep_time_10min >= 600)
-				{
-					sleep_time_10min = 0;
-					F_DEVICE_LOCK = 1;
-					// ALL_LED_SET(0xff);
-				}
-			}
+            }
+            else
+            {
+                /* 进入停止模式 */
+                PowerDown();
+                STPSCK_OFF;
+
+                Delay_16nop();
+
+                if(F_DEVICE_ON_OFF == DEVICE_ON)          // timer3定时器大约1s唤醒一次，记录待机时间
+                {
+                    sleep_time_10min++;
+                    if(sleep_time_10min >= 600)
+                    {
+                        sleep_time_10min = 0;
+                        F_DEVICE_ON_OFF = DEVICE_OFF;
+                        LED_All_Set(0xff);      // LED全亮唤醒，实际上不会亮，只是唤醒作用
+                    }
+                }
+            }
         }
     }
+
+
     /* 唤醒后配置系统时钟 */
     sys_init();
 
@@ -155,6 +153,8 @@ void Sleep_Function(void)
 	/////////////////////////
 	F_HEAT_ON=0;
     sleep_time_10min = 0;
+    work_mode = MODE_NORMAL;
+    UI_Index_Set(UI_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
 	HeatStep=HEAT_STEP_OFF;
 	PWM_ALL_Off();
 }

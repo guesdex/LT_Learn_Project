@@ -15,8 +15,18 @@ _mainFlag flag_3;
 
 RunLoad_TypeDef RunLoad;
 
-xdata uint16_t FlagSmoke;
+xdata volatile uint16_t FlagSmoke;
+xdata volatile uint8_t BAT_Level;			// 电池电量 0 - 100
+xdata volatile uint8_t out_mode;
 
+Heater_STEP HeatStep;
+uint8_t work_mode = 0;
+uint16_t sleeptime = 0;
+uint16_t res_time;		// 开机时间
+
+
+void ClearXRAM(void);
+void Ram_Init(void);
 void ScanLoadUpDown(void);
 
 #define  GPIO_LOAD                  P2_0
@@ -24,7 +34,83 @@ void ScanLoadUpDown(void);
 #define  LOAD_DOWN                  GPIO_LOAD == 0
 
 
-void  ClearXRAM(void)
+
+void my_main(void)
+{
+    Ram_Init();
+    EA = 1;                                // 总中断允许
+	while (1)
+	{
+		switch(work_mode)
+		{
+			case MODE_POWERON:
+			{
+				if(res_time)
+				{
+					LED_All_Set(0Xff);
+					if(F_TIME_10MS)
+					{
+						F_TIME_10MS = 0;
+						if(res_time < 200) cal_bat_lev();
+						else if(res_time < 300) ScanLoadUpDown();
+					}
+				}
+				else
+				{					
+					LED_All_Set(0X00);
+					ui_index = UI_OFF;        // 显示清零
+					if(USB_CON==1 || MIC==1)
+					{
+						work_mode = MODE_NORMAL;
+						ui_time_cnt = 50;
+					}
+					else
+					{
+						work_mode = MODE_SLEEP;
+					}
+				}
+			}
+			break;
+			case MODE_NORMAL:
+			{
+				if(F_TIME_10MS)
+				{
+					F_TIME_10MS = 0;
+					charge_mng();		// 充电管理
+					key_drv();			// 按键处理
+					cal_bat_lev();		// 电池电压检测
+					lowbat_check();		// 检测工作中电池是否过低
+					lcd_mcg();			// led管理切换
+					ScanLoadUpDown();	// 烟弹插拔检测
+				}
+				Heat_Function();	// 加热管理
+				Load_AD_Function();	// 输出期间负载电压检测
+
+				/* 检查是否需要进入低功耗模式 */
+				if(ui_time_cnt > 0 || (F_CHARGE_IN && Dis_Charge_Step != 3))
+				{
+					sleeptime = SleepDelayCnt_MAX;
+				}
+				if(sleeptime == 0) work_mode = MODE_SLEEP;
+			
+			}
+			break;
+			case MODE_SLEEP:
+			{
+				Sleep_Function();
+			}
+			break;
+		}
+		if(F_TIME_1MS)
+		{
+			CLR_WDT;    	// clear watchdog if watchdog enable
+			F_TIME_1MS = 0;
+		}
+	}
+}
+
+
+void ClearXRAM(void)
 {
 	unsigned int  xdata * data l_p_ucXdata;
 	unsigned int  idata i;
@@ -58,8 +144,8 @@ void Ram_Init(void)
 	if(FlagSmoke==Reset_Value_Short)
 	{
 		FlagSmoke=Reset_Value_Normal;
-
 		Goto_Short_Set();
+		work_mode = MODE_NORMAL;
 	}
 	else
 	{
@@ -67,50 +153,18 @@ void Ram_Init(void)
 
 		out_mode = OUT_MODE_POWER;
 		last_mode = OUT_MODE_POWER;
+		work_mode = MODE_POWERON;
+		res_time = 300;
 		
 		F_DEVICE_ON_OFF=DEVICE_ON;
 		
 		F_DISCREET_IN=0;
 		
 		F_BAT_UPDATE_OFF=1;
-
-		UI_Index_Set(UI_POWER_UP,WorkTime_10mS_Cnt_SET_S(3));
+		UI_Index_Set(UI_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
 	}
 }
 
-
-
-void my_main(void)
-{
-    Ram_Init();
-    EA = 1;                                // 总中断允许
-	while (1)
-	{
-
-		if(F_TIME_1MS)
-        {
-			F_TIME_1MS = 0;
-            CLRWDT = 1;                      //设置以清除看门狗定时器
-        }
-        if(F_TIME_10MS)
-        {
-			F_TIME_10MS = 0;
-			AD_1V18_Function();
-			Charge_Funtion();
-
-			lcd_mcg();
-			key_drv();
-			Sleep_Function();
-	
-			BAT_Level_Detect();
-
-            ScanLoadUpDown();
-			// test();
-        }
-		Heat_Function();
-		Load_AD_Function();
-	}
-}
 
 
 void m_memset(void * p1, uint8_t c, uint16_t n)
@@ -137,10 +191,7 @@ void ScanLoadUpDown(void)
 	uint8_t read_ret = 0;
 	uint16_t temp1,temp2;
 
-    if(F_DEVICE_ON_OFF == DEVICE_OFF) return;   // 设备关闭期间不检测
 	if(HeatStep == HEAT_STEP_PWM) return;   // 吸烟输出下不检测
-    if(ui_index == UI_POWER_UP) return;   // 上电状态期间不检测
-    if(ui_index == UI_DEVICE_ON || ui_index == UI_DEVICE_OFF) return;   // 设备开关状态期间不检测
 
 	PIN_ADC1_SET_WAKEUP();
 
@@ -188,7 +239,7 @@ void ScanLoadUpDown(void)
 						out_mode = param_read.gear_mode;
                         UI_Index_Set(UI_MAIN, WorkTime_10mS_Cnt_SET_S(3));
                         // Dig_Number(RunLoad.LoadNew);
-						F_DEVICE_LOCK = Reset_Value_Normal;
+						F_DEVICE_ON_OFF = DEVICE_ON;
 					}
 					else
 					{
@@ -202,7 +253,7 @@ void ScanLoadUpDown(void)
 				{
 					F_LOAD_TOUCH = 0;
 					m_memset(&param_read, 0, sizeof(param_read));  // 全部元素清0
-					UI_Index_Set(UI_MAIN, WorkTime_10mS_Cnt_SET_S(1));
+					UI_Index_Set(UI_OPEN_LOAD, WorkTime_10mS_Cnt_SET_S(1));
 				}
 			}
 		}
@@ -211,24 +262,4 @@ void ScanLoadUpDown(void)
 
 
 
-// uint8_t data1,data2;
-// extern uint16_t temp;
-// void test(void)
-// {
-// 	test_cnt++;
-// 	if(test_cnt > 100)
-// 	{
-// 		test_cnt = 0;
-// 		data1 = temp / 256;
-// 		data2 = temp % 256;
-// 		my_uart_send_data(0x55);
-// 		my_uart_send_data(data1);
-// 		my_uart_send_data(data2);
-// 		// my_uart_send_data(step);
-// 		// my_uart_send_data(0x11);
-// 		// my_uart_send_data(0x89);
-// 		// my_uart_send_data(0x76);
-// 		// LED_POINT(_G,_2) = 1;
-// 	}
-// }
 

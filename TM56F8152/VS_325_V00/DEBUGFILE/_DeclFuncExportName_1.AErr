@@ -1,11 +1,11 @@
 *** ca89 V1.8.17 *** - (C) Copyright 2006-2019 tenx technology inc.
-D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\_DeclFuncExportName_1.s(16): Error #43: Symbol `stkptr' is already defined
-D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\_DeclFuncExportName_1.s(18): Error #43: Symbol `__STKPTRSAVESIZE__' is already defined
-D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\_DeclFuncExportName_1.s(20): Error #43: Symbol `_fpruntimestack' is already defined
-D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\_DeclFuncExportName_1.s(22): Error #43: Symbol `RSR' is already defined
-D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\_DeclFuncExportName_1.s(23): Error #43: Symbol `__OPXSTKPTRSIZE__' is already defined
-D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\_DeclFuncExportName_1.s(24): Error #43: Symbol `__BANK1_OFFSET_VALUE__' is already defined
-D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\_DeclFuncExportName_1.s(26): Error #43: Symbol `__FPLANE_ADDRESS_MAX__' is already defined
-D:\tianxiang\code\RD752\资料\TM56F8152S_SDK_V_0_0_1\00_simple\01_timer0_8bit_demo\DEBUGFILE\_DeclFuncExportName_1.s(27): Error #43: Symbol `__RPLANE_ADDRESS_MAX__' is already defined
+E:\LT\Learn_project\TM56F8152\VS_325_V00\DEBUGFILE\_DeclFuncExportName_1.s(16): Error #43: Symbol `stkptr' is already defined
+E:\LT\Learn_project\TM56F8152\VS_325_V00\DEBUGFILE\_DeclFuncExportName_1.s(18): Error #43: Symbol `__STKPTRSAVESIZE__' is already defined
+E:\LT\Learn_project\TM56F8152\VS_325_V00\DEBUGFILE\_DeclFuncExportName_1.s(20): Error #43: Symbol `_fpruntimestack' is already defined
+E:\LT\Learn_project\TM56F8152\VS_325_V00\DEBUGFILE\_DeclFuncExportName_1.s(22): Error #43: Symbol `RSR' is already defined
+E:\LT\Learn_project\TM56F8152\VS_325_V00\DEBUGFILE\_DeclFuncExportName_1.s(23): Error #43: Symbol `__OPXSTKPTRSIZE__' is already defined
+E:\LT\Learn_project\TM56F8152\VS_325_V00\DEBUGFILE\_DeclFuncExportName_1.s(24): Error #43: Symbol `__BANK1_OFFSET_VALUE__' is already defined
+E:\LT\Learn_project\TM56F8152\VS_325_V00\DEBUGFILE\_DeclFuncExportName_1.s(26): Error #43: Symbol `__FPLANE_ADDRESS_MAX__' is already defined
+E:\LT\Learn_project\TM56F8152\VS_325_V00\DEBUGFILE\_DeclFuncExportName_1.s(27): Error #43: Symbol `__RPLANE_ADDRESS_MAX__' is already defined
 
 8 Error(s), 0 Warning(s).

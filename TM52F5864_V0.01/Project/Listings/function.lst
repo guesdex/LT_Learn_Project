@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   FUNCTION                                                              02/03/2026 10:40:15 PAGE 1   
+C51 COMPILER V9.54   FUNCTION                                                              03/03/2026 17:48:37 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE FUNCTION
@@ -26,232 +26,264 @@ line level    source
   15          
   16          RunLoad_TypeDef RunLoad;
   17          
-  18          xdata uint16_t FlagSmoke;
-  19          
-  20          void ScanLoadUpDown(void);
+  18          xdata volatile uint16_t FlagSmoke;
+  19          xdata volatile uint8_t BAT_Level;     // 电池电量 0 - 100
+  20          xdata volatile uint8_t out_mode;
   21          
-  22          #define  GPIO_LOAD                  P2_0
-  23          #define  LOAD_UP                    GPIO_LOAD == 1
-  24          #define  LOAD_DOWN                  GPIO_LOAD == 0
-  25          
+  22          Heater_STEP HeatStep;
+  23          uint8_t work_mode = 0;
+  24          uint16_t sleeptime = 0;
+  25          uint16_t res_time;    // 开机时间
   26          
-  27          void  ClearXRAM(void)
-  28          {
-  29   1        unsigned int  xdata * data l_p_ucXdata;
-  30   1        unsigned int  idata i;
-  31   1        
-  32   1        l_p_ucXdata = 0xFD00;
-  33   1        for(i = 0;i < 768;i++)
-  34   1        {
-  35   2          *(l_p_ucXdata++) = 0x00;  
-  36   2        }
-  37   1      }
-  38          
-  39          /**
-  40           * @brief 初始化RAM
-  41           * @param None
-  42           * @retval None
-  43           * @note   系统初始化设置，包括从短路中恢复数据
-  44           * @warning 
-  45           */
-  46          void Ram_Init(void)
-  47          {
-  48   1          flag_1.all8bit = 0;
-  49   1          flag_2.all8bit = 0;
-  50   1          flag_3.all8bit = 0;
-  51   1      
-  52   1        sleeptime=SleepDelayCnt_MAX;
-  53   1        PWM_ALL_Off();
-C51 COMPILER V9.54   FUNCTION                                                              02/03/2026 10:40:15 PAGE 2   
+  27          
+  28          void ClearXRAM(void);
+  29          void Ram_Init(void);
+  30          void ScanLoadUpDown(void);
+  31          
+  32          #define  GPIO_LOAD                  P2_0
+  33          #define  LOAD_UP                    GPIO_LOAD == 1
+  34          #define  LOAD_DOWN                  GPIO_LOAD == 0
+  35          
+  36          
+  37          
+  38          void my_main(void)
+  39          {
+  40   1          Ram_Init();
+  41   1          EA = 1;                                // 总中断允许
+  42   1        while (1)
+  43   1        {
+  44   2          switch(work_mode)
+  45   2          {
+  46   3            case MODE_POWERON:
+  47   3            {
+  48   4              if(res_time)
+  49   4              {
+  50   5                LED_All_Set(0Xff);
+  51   5                if(F_TIME_10MS)
+  52   5                {
+  53   6                  F_TIME_10MS = 0;
+C51 COMPILER V9.54   FUNCTION                                                              03/03/2026 17:48:37 PAGE 2   
 
-  54   1        F_HEAT_ON=0;
-  55   1        HeatStep=HEAT_STEP_OFF;
-  56   1      
-  57   1          /* 短路 */
-  58   1        if(FlagSmoke==Reset_Value_Short)
-  59   1        {
-  60   2          FlagSmoke=Reset_Value_Normal;
-  61   2      
-  62   2          Goto_Short_Set();
-  63   2        }
-  64   1        else
-  65   1        {
-  66   2              ClearXRAM();
-  67   2      
-  68   2          out_mode = OUT_MODE_POWER;
-  69   2          last_mode = OUT_MODE_POWER;
-  70   2          
-  71   2          F_DEVICE_ON_OFF=DEVICE_ON;
-  72   2          
-  73   2          F_DISCREET_IN=0;
-  74   2          
-  75   2          F_BAT_UPDATE_OFF=1;
-  76   2      
-  77   2          UI_Index_Set(UI_POWER_UP,WorkTime_10mS_Cnt_SET_S(3));
-  78   2        }
-  79   1      }
-  80          
-  81          
-  82          
-  83          void my_main(void)
-  84          {
-  85   1          Ram_Init();
-  86   1          EA = 1;                                // 总中断允许
-  87   1        while (1)
-  88   1        {
-  89   2      
-  90   2          if(F_TIME_1MS)
-  91   2              {
-  92   3            F_TIME_1MS = 0;
-  93   3                  CLRWDT = 1;                      //设置以清除看门狗定时器
-  94   3              }
-  95   2              if(F_TIME_10MS)
-  96   2              {
-  97   3            F_TIME_10MS = 0;
-  98   3            AD_1V18_Function();
-  99   3            Charge_Funtion();
- 100   3      
- 101   3            lcd_mcg();
- 102   3            key_drv();
- 103   3            Sleep_Function();
- 104   3        
- 105   3            BAT_Level_Detect();
- 106   3      
- 107   3                  ScanLoadUpDown();
- 108   3            // test();
- 109   3              }
- 110   2          Heat_Function();
- 111   2          Load_AD_Function();
- 112   2        }
- 113   1      }
- 114          
- 115          
-C51 COMPILER V9.54   FUNCTION                                                              02/03/2026 10:40:15 PAGE 3   
+  54   6                  if(res_time < 200) cal_bat_lev();
+  55   6                  else if(res_time < 300) ScanLoadUpDown();
+  56   6                }
+  57   5              }
+  58   4              else
+  59   4              {         
+  60   5                LED_All_Set(0X00);
+  61   5                ui_index = UI_OFF;        // 显示清零
+  62   5                if(USB_CON==1 || MIC==1)
+  63   5                {
+  64   6                  work_mode = MODE_NORMAL;
+  65   6                  ui_time_cnt = 50;
+  66   6                }
+  67   5                else
+  68   5                {
+  69   6                  work_mode = MODE_SLEEP;
+  70   6                }
+  71   5              }
+  72   4            }
+  73   3            break;
+  74   3            case MODE_NORMAL:
+  75   3            {
+  76   4              if(F_TIME_10MS)
+  77   4              {
+  78   5                F_TIME_10MS = 0;
+  79   5                charge_mng();   // 充电管理
+  80   5                key_drv();      // 按键处理
+  81   5                cal_bat_lev();    // 电池电压检测
+  82   5                lowbat_check();   // 检测工作中电池是否过低
+  83   5                lcd_mcg();      // led管理切换
+  84   5                ScanLoadUpDown(); // 烟弹插拔检测
+  85   5              }
+  86   4              Heat_Function();  // 加热管理
+  87   4              Load_AD_Function(); // 输出期间负载电压检测
+  88   4      
+  89   4              /* 检查是否需要进入低功耗模式 */
+  90   4              if(ui_time_cnt > 0 || (F_CHARGE_IN && Dis_Charge_Step != 3))
+  91   4              {
+  92   5                sleeptime = SleepDelayCnt_MAX;
+  93   5              }
+  94   4              if(sleeptime == 0) work_mode = MODE_SLEEP;
+  95   4            
+  96   4            }
+  97   3            break;
+  98   3            case MODE_SLEEP:
+  99   3            {
+ 100   4              Sleep_Function();
+ 101   4            }
+ 102   3            break;
+ 103   3          }
+ 104   2          if(F_TIME_1MS)
+ 105   2          {
+ 106   3            CLR_WDT;      // clear watchdog if watchdog enable
+ 107   3            F_TIME_1MS = 0;
+ 108   3          }
+ 109   2        }
+ 110   1      }
+ 111          
+ 112          
+ 113          void ClearXRAM(void)
+ 114          {
+ 115   1        unsigned int  xdata * data l_p_ucXdata;
+C51 COMPILER V9.54   FUNCTION                                                              03/03/2026 17:48:37 PAGE 3   
 
- 116          void m_memset(void * p1, uint8_t c, uint16_t n)
- 117          {
- 118   1        xdata char *p;
- 119   1        p = p1;
- 120   1        if(n == 0 || p1 == NULL)
- 121   1          {
- 122   2              return;
- 123   2          }
- 124   1        while(n--)
- 125   1          *p++ = c;
- 126   1      }
- 127          
- 128          /**
- 129           * @brief  扫描加密烟弹状态函数
- 130           * @param  无
- 131           * @retval 无
- 132           * @note   扫描负载上、下状态，判断是否接入或移除负载
- 133           * @warning 无
- 134           */
- 135          void ScanLoadUpDown(void)     
- 136          {
- 137   1        uint8_t read_ret = 0;
- 138   1        uint16_t temp1,temp2;
- 139   1      
- 140   1          if(F_DEVICE_ON_OFF == DEVICE_OFF) return;   // 设备关闭期间不检测
- 141   1        if(HeatStep == HEAT_STEP_PWM) return;   // 吸烟输出下不检测
- 142   1          if(ui_index == UI_POWER_UP) return;   // 上电状态期间不检测
- 143   1          if(ui_index == UI_DEVICE_ON || ui_index == UI_DEVICE_OFF) return;   // 设备开关状态期间不检�
-             -��
- 144   1      
- 145   1        PIN_ADC1_SET_WAKEUP();
- 146   1      
- 147   1        RunLoad.LoadNew = 0;
- 148   1        if(LOAD_DOWN) 
- 149   1        {
- 150   2          RunLoad.LoadNew |= 0x01;
- 151   2        }
- 152   1      
- 153   1        if(RunLoad.LoadNew != RunLoad.LoadOld)
- 154   1        {
- 155   2          RunLoad.LoadCnt++;
- 156   2          if(RunLoad.LoadCnt >= 10)
- 157   2          {
- 158   3            RunLoad.LoadCnt = 0;
- 159   3            RunLoad.LoadOld = RunLoad.LoadNew;
- 160   3            if(RunLoad.LoadNew == 0x01 )  //接入负载
- 161   3            {
- 162   4              if(F_LOAD_TOUCH == 0)
- 163   4              {
- 164   5                PIN_ADC1_SET_ADC();   //adc口配置
- 165   5                Delay_16nop();
- 166   5                FlagSmoke = Reset_Value_Short;        //LVR复位标志位
- 167   5                PWM1_HEAT_ON();
- 168   5                          PWM2_HEAT_ON();
- 169   5                temp1 = ADC_Sample(ADC1_CH_P2_1,0);
- 170   5                temp2 = ADC_Sample(ADC2_CH_P1_5,0);         
- 171   5                PWM1_HEAT_OFF();
- 172   5                PWM2_HEAT_OFF();
- 173   5                if(temp1 < LOW_OR_SHORT_AD_CHECK_R || temp2 < LOW_OR_SHORT_AD_CHECK_R)  //短路检测
- 174   5                {
- 175   6                  Goto_Short_Set();
- 176   6                  return;
-C51 COMPILER V9.54   FUNCTION                                                              02/03/2026 10:40:15 PAGE 4   
+ 116   1        unsigned int  idata i;
+ 117   1        
+ 118   1        l_p_ucXdata = 0xFD00;
+ 119   1        for(i = 0;i < 768;i++)
+ 120   1        {
+ 121   2          *(l_p_ucXdata++) = 0x00;  
+ 122   2        }
+ 123   1      }
+ 124          
+ 125          /**
+ 126           * @brief 初始化RAM
+ 127           * @param None
+ 128           * @retval None
+ 129           * @note   系统初始化设置，包括从短路中恢复数据
+ 130           * @warning 
+ 131           */
+ 132          void Ram_Init(void)
+ 133          {
+ 134   1          flag_1.all8bit = 0;
+ 135   1          flag_2.all8bit = 0;
+ 136   1          flag_3.all8bit = 0;
+ 137   1      
+ 138   1        sleeptime=SleepDelayCnt_MAX;
+ 139   1        PWM_ALL_Off();
+ 140   1        F_HEAT_ON=0;
+ 141   1        HeatStep=HEAT_STEP_OFF;
+ 142   1      
+ 143   1          /* 短路 */
+ 144   1        if(FlagSmoke==Reset_Value_Short)
+ 145   1        {
+ 146   2          FlagSmoke=Reset_Value_Normal;
+ 147   2          Goto_Short_Set();
+ 148   2          work_mode = MODE_NORMAL;
+ 149   2        }
+ 150   1        else
+ 151   1        {
+ 152   2              ClearXRAM();
+ 153   2      
+ 154   2          out_mode = OUT_MODE_POWER;
+ 155   2          last_mode = OUT_MODE_POWER;
+ 156   2          work_mode = MODE_POWERON;
+ 157   2          res_time = 300;
+ 158   2          
+ 159   2          F_DEVICE_ON_OFF=DEVICE_ON;
+ 160   2          
+ 161   2          F_DISCREET_IN=0;
+ 162   2          
+ 163   2          F_BAT_UPDATE_OFF=1;
+ 164   2          UI_Index_Set(UI_OFF,WorkTime_10mS_Cnt_SET_S(0));        // 显示清零
+ 165   2        }
+ 166   1      }
+ 167          
+ 168          
+ 169          
+ 170          void m_memset(void * p1, uint8_t c, uint16_t n)
+ 171          {
+ 172   1        xdata char *p;
+ 173   1        p = p1;
+ 174   1        if(n == 0 || p1 == NULL)
+ 175   1          {
+ 176   2              return;
+ 177   2          }
+C51 COMPILER V9.54   FUNCTION                                                              03/03/2026 17:48:37 PAGE 4   
 
- 177   6                }
- 178   5                FlagSmoke = 0;
- 179   5                
- 180   5                // ChangeFRC();
- 181   5                Prg_IO_Init_Prog();
- 182   5                Prg_TM0_Init_Prog();
- 183   5                Prg_CMPinit_Prog();
- 184   5                read_ret = BM1A02_EEPROM_Read_WithRetry(0x30, &param_read,sizeof(param_read),3);
-*** WARNING C182 IN LINE 184 OF ..\mycode\function.c: pointer to different objects
- 185   5                if(read_ret == SUCCESS)
- 186   5                {
- 187   6                  F_LOAD_TOUCH = 1;
- 188   6                  out_mode = param_read.gear_mode;
- 189   6                              UI_Index_Set(UI_MAIN, WorkTime_10mS_Cnt_SET_S(3));
- 190   6                              // Dig_Number(RunLoad.LoadNew);
- 191   6                  F_DEVICE_LOCK = Reset_Value_Normal;
- 192   6                }
- 193   5                else
- 194   5                {
- 195   6                  m_memset(&param_read, 0, sizeof(param_read));  // 全部元素清0
- 196   6                }
- 197   5              }            
- 198   4            }
- 199   3            else if(RunLoad.LoadNew == 0)   //移走负载
- 200   3            {
- 201   4              if(F_LOAD_TOUCH)
- 202   4              {
- 203   5                F_LOAD_TOUCH = 0;
- 204   5                m_memset(&param_read, 0, sizeof(param_read));  // 全部元素清0
- 205   5                UI_Index_Set(UI_MAIN, WorkTime_10mS_Cnt_SET_S(1));
- 206   5              }
- 207   4            }
- 208   3          }
- 209   2        }
- 210   1      }
- 211          
- 212          
- 213          
- 214          // uint8_t data1,data2;
- 215          // extern uint16_t temp;
- 216          // void test(void)
- 217          // {
- 218          //  test_cnt++;
- 219          //  if(test_cnt > 100)
- 220          //  {
- 221          //    test_cnt = 0;
- 222          //    data1 = temp / 256;
- 223          //    data2 = temp % 256;
- 224          //    my_uart_send_data(0x55);
- 225          //    my_uart_send_data(data1);
- 226          //    my_uart_send_data(data2);
- 227          //    // my_uart_send_data(step);
- 228          //    // my_uart_send_data(0x11);
- 229          //    // my_uart_send_data(0x89);
- 230          //    // my_uart_send_data(0x76);
- 231          //    // LED_POINT(_G,_2) = 1;
- 232          //  }
- 233          // }
- 234          
-C51 COMPILER V9.54   FUNCTION                                                              02/03/2026 10:40:15 PAGE 5   
+ 178   1        while(n--)
+ 179   1          *p++ = c;
+ 180   1      }
+ 181          
+ 182          /**
+ 183           * @brief  扫描加密烟弹状态函数
+ 184           * @param  无
+ 185           * @retval 无
+ 186           * @note   扫描负载上、下状态，判断是否接入或移除负载
+ 187           * @warning 无
+ 188           */
+ 189          void ScanLoadUpDown(void)     
+ 190          {
+ 191   1        uint8_t read_ret = 0;
+ 192   1        uint16_t temp1,temp2;
+ 193   1      
+ 194   1        if(HeatStep == HEAT_STEP_PWM) return;   // 吸烟输出下不检测
+ 195   1      
+ 196   1        PIN_ADC1_SET_WAKEUP();
+ 197   1      
+ 198   1        RunLoad.LoadNew = 0;
+ 199   1        if(LOAD_DOWN) 
+ 200   1        {
+ 201   2          RunLoad.LoadNew |= 0x01;
+ 202   2        }
+ 203   1      
+ 204   1        if(RunLoad.LoadNew != RunLoad.LoadOld)
+ 205   1        {
+ 206   2          RunLoad.LoadCnt++;
+ 207   2          if(RunLoad.LoadCnt >= 10)
+ 208   2          {
+ 209   3            RunLoad.LoadCnt = 0;
+ 210   3            RunLoad.LoadOld = RunLoad.LoadNew;
+ 211   3            if(RunLoad.LoadNew == 0x01 )  //接入负载
+ 212   3            {
+ 213   4              if(F_LOAD_TOUCH == 0)
+ 214   4              {
+ 215   5                PIN_ADC1_SET_ADC();   //adc口配置
+ 216   5                Delay_16nop();
+ 217   5                FlagSmoke = Reset_Value_Short;        //LVR复位标志位
+ 218   5                PWM1_HEAT_ON();
+ 219   5                          PWM2_HEAT_ON();
+ 220   5                temp1 = ADC_Sample(ADC1_CH_P2_1,0);
+ 221   5                temp2 = ADC_Sample(ADC2_CH_P1_5,0);         
+ 222   5                PWM1_HEAT_OFF();
+ 223   5                PWM2_HEAT_OFF();
+ 224   5                if(temp1 < LOW_OR_SHORT_AD_CHECK_R || temp2 < LOW_OR_SHORT_AD_CHECK_R)  //短路检测
+ 225   5                {
+ 226   6                  Goto_Short_Set();
+ 227   6                  return;
+ 228   6                }
+ 229   5                FlagSmoke = 0;
+ 230   5                
+ 231   5                // ChangeFRC();
+ 232   5                Prg_IO_Init_Prog();
+ 233   5                Prg_TM0_Init_Prog();
+ 234   5                Prg_CMPinit_Prog();
+ 235   5                read_ret = BM1A02_EEPROM_Read_WithRetry(0x30, &param_read,sizeof(param_read),3);
+*** WARNING C182 IN LINE 235 OF ..\mycode\function.c: pointer to different objects
+ 236   5                if(read_ret == SUCCESS)
+ 237   5                {
+ 238   6                  F_LOAD_TOUCH = 1;
+C51 COMPILER V9.54   FUNCTION                                                              03/03/2026 17:48:37 PAGE 5   
+
+ 239   6                  out_mode = param_read.gear_mode;
+ 240   6                              UI_Index_Set(UI_MAIN, WorkTime_10mS_Cnt_SET_S(3));
+ 241   6                              // Dig_Number(RunLoad.LoadNew);
+ 242   6                  F_DEVICE_ON_OFF = DEVICE_ON;
+ 243   6                }
+ 244   5                else
+ 245   5                {
+ 246   6                  m_memset(&param_read, 0, sizeof(param_read));  // 全部元素清0
+ 247   6                }
+ 248   5              }            
+ 249   4            }
+ 250   3            else if(RunLoad.LoadNew == 0)   //移走负载
+ 251   3            {
+ 252   4              if(F_LOAD_TOUCH)
+ 253   4              {
+ 254   5                F_LOAD_TOUCH = 0;
+ 255   5                m_memset(&param_read, 0, sizeof(param_read));  // 全部元素清0
+ 256   5                UI_Index_Set(UI_OPEN_LOAD, WorkTime_10mS_Cnt_SET_S(1));
+ 257   5              }
+ 258   4            }
+ 259   3          }
+ 260   2        }
+ 261   1      }
+ 262          
+ 263          
+ 264          
+ 265          
+C51 COMPILER V9.54   FUNCTION                                                              03/03/2026 17:48:37 PAGE 6   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
@@ -263,7 +295,6 @@ UI_SMOKE . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
 P1 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0090H  1
 P2 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A0H  1
-AD_1V18_Function . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 P3 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B0H  1
 _mainFlag. . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
   all8bit. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
@@ -275,6 +306,7 @@ Delay_16nop. . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
 _ADC_Sample. . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 UI_SHORT . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+charge_mng . . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 P2_0 . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00A0H  1
 param_read . . . . . . . . . . . . . .  EXTERN   XDATA  STRUCT   -----  10
 UI_CHARGER_FULL. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
@@ -282,15 +314,15 @@ Load_AD_Function . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 UI_POWER_UP. . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 Prg_IO_Init_Prog . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 PWM_POWER1 . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00B4H  1
-Charge_Funtion . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 HEAT_STEP_PWM. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 PWM_POWER2 . . . . . . . . . . . . . .  ABSBIT   -----  BIT      0092H  1
 Ram_Init . . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+ui_time_cnt. . . . . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
 IP . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00B8H  1
 Goto_Short_Set . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 Prg_CMPinit_Prog . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 AUX1 . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00F8H  1
-HeatStep . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+HeatStep . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0002H  1
 ClearXRAM. . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   l_p_ucXdata. . . . . . . . . . . . .  AUTO     DATA   PTR      0000H  2
   i. . . . . . . . . . . . . . . . . .  AUTO     IDATA  U_INT    0000H  2
@@ -299,6 +331,7 @@ Sleep_Function . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 UI_SMOKE_STOP. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_LOW_BAT . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
   gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
@@ -313,34 +346,37 @@ __packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
   bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
   bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
   check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
-HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-C51 COMPILER V9.54   FUNCTION                                                              02/03/2026 10:40:15 PAGE 6   
+C51 COMPILER V9.54   FUNCTION                                                              03/03/2026 17:48:37 PAGE 7   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
 
 
 PWM_ALL_Off. . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
-flag_1 . . . . . . . . . . . . . . . .  PUBLIC   XDATA  UNION    0002H  1
-flag_2 . . . . . . . . . . . . . . . .  PUBLIC   XDATA  UNION    0003H  1
-flag_3 . . . . . . . . . . . . . . . .  PUBLIC   XDATA  UNION    0004H  1
+USB_CON. . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00B3H  1
+flag_1 . . . . . . . . . . . . . . . .  PUBLIC   XDATA  UNION    0003H  1
+flag_2 . . . . . . . . . . . . . . . .  PUBLIC   XDATA  UNION    0004H  1
+flag_3 . . . . . . . . . . . . . . . .  PUBLIC   XDATA  UNION    0005H  1
 UI_DEVICE_ON . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 Heat_Function. . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
 DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+BAT_Level. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0006H  1
 HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_OPEN_LOAD . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
 TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
-RunLoad. . . . . . . . . . . . . . . .  PUBLIC   XDATA  STRUCT   0005H  3
+RunLoad. . . . . . . . . . . . . . . .  PUBLIC   XDATA  STRUCT   0007H  3
 CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
 last_mode. . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
-flag_Time1 . . . . . . . . . . . . . .  PUBLIC   XDATA  UNION    0008H  1
+flag_Time1 . . . . . . . . . . . . . .  PUBLIC   XDATA  UNION    000AH  1
 P2MOD10. . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   009EH  1
-time_cnt_1ms . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0009H  1
-time_cnt_2ms . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   000AH  1
+time_cnt_1ms . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   000BH  1
+time_cnt_2ms . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   000CH  1
+work_mode. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   000DH  1
 lcd_mcg. . . . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
-sleeptime. . . . . . . . . . . . . . .  EXTERN   XDATA  U_INT    -----  2
 Prg_TM0_Init_Prog. . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+sleeptime. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    000EH  2
+Dis_Charge_Step. . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
 RunLoad_TypeDef. . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  3
   LoadOld. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   LoadNew. . . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
@@ -351,6 +387,7 @@ Data_t . . . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
 CLRWDT . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00FFH  1
 HEAT_STEP_OPEN . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_CHARGER_OUT . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+MIC. . . . . . . . . . . . . . . . . .  ABSBIT   -----  BIT      00B2H  1
 ui_index . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
 UI_OFF . . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 _m_memset. . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
@@ -359,9 +396,11 @@ _m_memset. . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   n. . . . . . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0004H  2
   p. . . . . . . . . . . . . . . . . .  AUTO     XDATA  PTR      0006H  3
 HEAT_STEP_CHK_R1 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+res_time . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    0010H  2
 HEAT_STEP_CHK_R2 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R3 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-out_mode . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
+_LED_All_Set . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+out_mode . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0012H  1
 T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
 UI_Index_Def . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
 UI_SMOKE_TIME_OUT. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
@@ -370,29 +409,30 @@ ScanLoadUpDown . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   temp1. . . . . . . . . . . . . . . .  AUTO     XDATA  U_INT    0001H  2
   temp2. . . . . . . . . . . . . . . .  * REG *  DATA   U_INT    0006H  2
 UI_DEVICE_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-my_main. . . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
-DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-BAT_Level_Detect . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
-UI_CHARGER_IN. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-key_drv. . . . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
-UI_LOW_BAT_ALARM . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-Heater_STEP. . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
-C51 COMPILER V9.54   FUNCTION                                                              02/03/2026 10:40:15 PAGE 7   
+C51 COMPILER V9.54   FUNCTION                                                              03/03/2026 17:48:37 PAGE 8   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
 
 
+my_main. . . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
+lowbat_check . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+DEVICE_OFF . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+cal_bat_lev. . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+UI_CHARGER_IN. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+key_drv. . . . . . . . . . . . . . . .  EXTERN   CODE   PROC     -----  -----
+UI_LOW_BAT_ALARM . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+Heater_STEP. . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
 PSW. . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D0H  1
-time_test_cnt. . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    000BH  2
-time_cnt_10ms. . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   000DH  1
+time_test_cnt. . . . . . . . . . . . .  PUBLIC   XDATA  U_INT    0013H  2
+time_cnt_10ms. . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0015H  1
 HEAT_STEP_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =    640    ----
+   CODE SIZE        =    808    ----
    CONSTANT SIZE    =   ----    ----
-   XDATA SIZE       =     14      12
+   XDATA SIZE       =     22      12
    PDATA SIZE       =   ----    ----
    DATA SIZE        =   ----       2
    IDATA SIZE       =   ----       2

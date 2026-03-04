@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   LED_DRV                                                               02/03/2026 10:40:15 PAGE 1   
+C51 COMPILER V9.54   LED_DRV                                                               03/03/2026 17:25:40 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE LED_DRV
@@ -56,240 +56,242 @@ line level    source
   44           */
   45          void LED_Breath(void)
   46          {
-  47   1          breathcnt++;
-  48   1          if(breathcnt > 100)
-  49   1          {
-  50   2              breathcnt = 0;
-  51   2              if(direct == 1)
-  52   2              {
-C51 COMPILER V9.54   LED_DRV                                                               02/03/2026 10:40:15 PAGE 2   
+  47   1          if(ui_index == UI_MAIN || ui_index == UI_DEVICE_ON || ui_index == UI_DEVICE_OFF) return;
+  48   1          
+  49   1          breathcnt++;
+  50   1          if(breathcnt > 100)
+  51   1          {
+  52   2              breathcnt = 0;
+C51 COMPILER V9.54   LED_DRV                                                               03/03/2026 17:25:40 PAGE 2   
 
-  53   3                  dutycnt++;
-  54   3              }
-  55   2              else
-  56   2              {
-  57   3                  dutycnt--;
-  58   3              }
-  59   2          }
-  60   1          if(breathcnt < dutycnt) F5 = 1;
-  61   1          else F5 = 0;
-  62   1      
-  63   1          if(dutycnt >= 100) direct = 0;
-  64   1          else if(dutycnt <= 0) direct = 1;
-  65   1      }
-  66          
-  67          
-  68          /**
-  69           * @brief  LED驱动函数
-  70           * @param  None
-  71           * @retval None
-  72           * @note   在定时器中断中调用，50us调用一次
-  73           * @warning 
-  74           */
-  75          void LED_Drv(void)
-  76          {
-  77   1          static uint8_t led_drv_step = 0;
-  78   1          static uint8_t cnt;
-  79   1      
-  80   1          if(++cnt<2) return;             // 降低LED执行频率
-  81   1          cnt = 0;
-  82   1      
-  83   1          if(F_HEAT_CHK_R) return;        // 检测期间禁用LED
+  53   2              if(direct == 1)
+  54   2              {
+  55   3                  dutycnt++;
+  56   3              }
+  57   2              else
+  58   2              {
+  59   3                  dutycnt--;
+  60   3              }
+  61   2          }
+  62   1          if(breathcnt < dutycnt) F5 = 1;
+  63   1          else F5 = 0;
+  64   1      
+  65   1          if(dutycnt >= 100) direct = 0;
+  66   1          else if(dutycnt <= 0) direct = 1;
+  67   1      }
+  68          
+  69          
+  70          /**
+  71           * @brief  LED驱动函数
+  72           * @param  None
+  73           * @retval None
+  74           * @note   在定时器中断中调用，50us调用一次
+  75           * @warning 
+  76           */
+  77          void LED_Drv(void)
+  78          {
+  79   1          static uint8_t led_drv_step = 0;
+  80   1          // static uint8_t cnt;
+  81   1      
+  82   1          // if(++cnt<2) return;             // 降低LED执行频率
+  83   1          // cnt = 0;
   84   1      
-  85   1          /* 占空比设置 */
-  86   1          if(F_CHARGE_BREATH) LED_Breath();
-  87   1      
-  88   1          LED_PIN_ALL_Input();            // 先将所有LED引脚设置为开漏高阻抗
+  85   1          if(F_HEAT_CHK_R) return;        // 检测期间禁用LED
+  86   1      
+  87   1          /* 占空比设置 */
+  88   1          if(F_CHARGE_BREATH) LED_Breath();
   89   1      
-  90   1          led_drv_step++;
+  90   1          LED_PIN_ALL_Input();            // 先将所有LED引脚设置为开漏高阻抗
   91   1      
-  92   1          switch (led_drv_step)
-  93   1          {
-  94   2              case 1:
-  95   2              {
-  96   3                  if(A1){LED_2_PIN_H();LED_2_SET_OUT();}
-  97   3                  if(B1){LED_3_PIN_H();LED_3_SET_OUT();}
-  98   3                  if(C1){LED_4_PIN_H();LED_4_SET_OUT();}
-  99   3                  if(D1){LED_5_PIN_H();LED_5_SET_OUT();}
- 100   3                  if(E1){LED_6_PIN_H();LED_6_SET_OUT();}
- 101   3                  if(F1){LED_7_PIN_H();LED_7_SET_OUT();}
- 102   3      
- 103   3                  LED_1_PIN_L();LED_1_SET_HC();
- 104   3              }
- 105   2              break;
- 106   2              case 2:
- 107   2              {
- 108   3                  if(G1){LED_1_PIN_H();LED_1_SET_OUT();}
- 109   3                  if(A2){LED_3_PIN_H();LED_3_SET_OUT();}
- 110   3                  if(B2){LED_4_PIN_H();LED_4_SET_OUT();}
- 111   3                  if(C2){LED_5_PIN_H();LED_5_SET_OUT();}
- 112   3                  if(D2){LED_6_PIN_H();LED_6_SET_OUT();}
- 113   3                  if(E2){LED_7_PIN_H();LED_7_SET_OUT();}
- 114   3      
-C51 COMPILER V9.54   LED_DRV                                                               02/03/2026 10:40:15 PAGE 3   
+  92   1          led_drv_step++;
+  93   1      
+  94   1          switch (led_drv_step)
+  95   1          {
+  96   2              case 1:
+  97   2              {
+  98   3                  if(A1){LED_2_PIN_H();LED_2_SET_OUT();}
+  99   3                  if(B1){LED_3_PIN_H();LED_3_SET_OUT();}
+ 100   3                  if(C1){LED_4_PIN_H();LED_4_SET_OUT();}
+ 101   3                  if(D1){LED_5_PIN_H();LED_5_SET_OUT();}
+ 102   3                  if(E1){LED_6_PIN_H();LED_6_SET_OUT();}
+ 103   3                  if(F1){LED_7_PIN_H();LED_7_SET_OUT();}
+ 104   3      
+ 105   3                  LED_1_PIN_L();LED_1_SET_HC();
+ 106   3              }
+ 107   2              break;
+ 108   2              case 2:
+ 109   2              {
+ 110   3                  if(G1){LED_1_PIN_H();LED_1_SET_OUT();}
+ 111   3                  if(A2){LED_3_PIN_H();LED_3_SET_OUT();}
+ 112   3                  if(B2){LED_4_PIN_H();LED_4_SET_OUT();}
+ 113   3                  if(C2){LED_5_PIN_H();LED_5_SET_OUT();}
+ 114   3                  if(D2){LED_6_PIN_H();LED_6_SET_OUT();}
+C51 COMPILER V9.54   LED_DRV                                                               03/03/2026 17:25:40 PAGE 3   
 
- 115   3                  LED_2_PIN_L();LED_2_SET_HC();
- 116   3              }
- 117   2              break;
- 118   2              case 3:
- 119   2              {
- 120   3                  if(F2){LED_1_PIN_H();LED_1_SET_OUT();}
- 121   3                  if(G2){LED_2_PIN_H();LED_2_SET_OUT();}
- 122   3                  if(A3){LED_4_PIN_H();LED_4_SET_OUT();}
- 123   3                  if(B3){LED_5_PIN_H();LED_5_SET_OUT();}
- 124   3                  if(C3){LED_6_PIN_H();LED_6_SET_OUT();}
- 125   3                  if(D3){LED_7_PIN_H();LED_7_SET_OUT();}
- 126   3      
- 127   3                  LED_3_PIN_L();LED_3_SET_HC();
- 128   3              }
- 129   2              break;
- 130   2              case 4:
- 131   2              {
- 132   3                  if(E3){LED_1_PIN_H();LED_1_SET_OUT();}
- 133   3                  if(F3){LED_2_PIN_H();LED_2_SET_OUT();}
- 134   3                  if(G3){LED_3_PIN_H();LED_3_SET_OUT();}
- 135   3                  if(A4){LED_5_PIN_H();LED_5_SET_OUT();}
- 136   3                  if(B4){LED_6_PIN_H();LED_6_SET_OUT();}
- 137   3                  if(C4){LED_7_PIN_H();LED_7_SET_OUT();}
- 138   3      
- 139   3                  LED_4_PIN_L();LED_4_SET_HC();
- 140   3              }
- 141   2              break;
- 142   2              case 5:
- 143   2              {
- 144   3                  if(D4){LED_1_PIN_H();LED_1_SET_OUT();}
- 145   3                  if(E4){LED_2_PIN_H();LED_2_SET_OUT();}
- 146   3                  if(F4){LED_3_PIN_H();LED_3_SET_OUT();}
- 147   3                  if(G4){LED_4_PIN_H();LED_4_SET_OUT();}
- 148   3                  if(A5){LED_6_PIN_H();LED_6_SET_OUT();}
- 149   3                  if(B5){LED_7_PIN_H();LED_7_SET_OUT();}
- 150   3      
- 151   3                  LED_5_PIN_L();LED_5_SET_HC();
- 152   3              }
- 153   2              break;
- 154   2              case 6:
- 155   2              {
- 156   3                  if(C5){LED_1_PIN_H();LED_1_SET_OUT();}
- 157   3                  if(D5){LED_2_PIN_H();LED_2_SET_OUT();}
- 158   3                  if(E5){LED_3_PIN_H();LED_3_SET_OUT();}
- 159   3                  if(G5){LED_5_PIN_H();LED_5_SET_OUT();}
- 160   3                  if(A6){LED_7_PIN_H();LED_7_SET_OUT();}
- 161   3      
- 162   3                  LED_6_PIN_L();LED_6_SET_HC();
- 163   3              }
- 164   2              break;
- 165   2              case 7:
- 166   2              {
- 167   3                  if(B6){LED_1_PIN_H();LED_1_SET_OUT();}
- 168   3      
- 169   3                  LED_7_PIN_L();LED_7_SET_HC();
- 170   3              }
- 171   2              break;
- 172   2              case 8:
- 173   2              {
- 174   3                  if(F5){LED_4_PIN_H();LED_4_SET_OUT();}
- 175   3      
- 176   3                  LED_6_PIN_L();LED_6_SET_HC();
-C51 COMPILER V9.54   LED_DRV                                                               02/03/2026 10:40:15 PAGE 4   
+ 115   3                  if(E2){LED_7_PIN_H();LED_7_SET_OUT();}
+ 116   3      
+ 117   3                  LED_2_PIN_L();LED_2_SET_HC();
+ 118   3              }
+ 119   2              break;
+ 120   2              case 3:
+ 121   2              {
+ 122   3                  if(F2){LED_1_PIN_H();LED_1_SET_OUT();}
+ 123   3                  if(G2){LED_2_PIN_H();LED_2_SET_OUT();}
+ 124   3                  if(A3){LED_4_PIN_H();LED_4_SET_OUT();}
+ 125   3                  if(B3){LED_5_PIN_H();LED_5_SET_OUT();}
+ 126   3                  if(C3){LED_6_PIN_H();LED_6_SET_OUT();}
+ 127   3                  if(D3){LED_7_PIN_H();LED_7_SET_OUT();}
+ 128   3      
+ 129   3                  LED_3_PIN_L();LED_3_SET_HC();
+ 130   3              }
+ 131   2              break;
+ 132   2              case 4:
+ 133   2              {
+ 134   3                  if(E3){LED_1_PIN_H();LED_1_SET_OUT();}
+ 135   3                  if(F3){LED_2_PIN_H();LED_2_SET_OUT();}
+ 136   3                  if(G3){LED_3_PIN_H();LED_3_SET_OUT();}
+ 137   3                  if(A4){LED_5_PIN_H();LED_5_SET_OUT();}
+ 138   3                  if(B4){LED_6_PIN_H();LED_6_SET_OUT();}
+ 139   3                  if(C4){LED_7_PIN_H();LED_7_SET_OUT();}
+ 140   3      
+ 141   3                  LED_4_PIN_L();LED_4_SET_HC();
+ 142   3              }
+ 143   2              break;
+ 144   2              case 5:
+ 145   2              {
+ 146   3                  if(D4){LED_1_PIN_H();LED_1_SET_OUT();}
+ 147   3                  if(E4){LED_2_PIN_H();LED_2_SET_OUT();}
+ 148   3                  if(F4){LED_3_PIN_H();LED_3_SET_OUT();}
+ 149   3                  if(G4){LED_4_PIN_H();LED_4_SET_OUT();}
+ 150   3                  if(A5){LED_6_PIN_H();LED_6_SET_OUT();}
+ 151   3                  if(B5){LED_7_PIN_H();LED_7_SET_OUT();}
+ 152   3      
+ 153   3                  LED_5_PIN_L();LED_5_SET_HC();
+ 154   3              }
+ 155   2              break;
+ 156   2              case 6:
+ 157   2              {
+ 158   3                  if(C5){LED_1_PIN_H();LED_1_SET_OUT();}
+ 159   3                  if(D5){LED_2_PIN_H();LED_2_SET_OUT();}
+ 160   3                  if(E5){LED_3_PIN_H();LED_3_SET_OUT();}
+ 161   3                  if(G5){LED_5_PIN_H();LED_5_SET_OUT();}
+ 162   3                  if(A6){LED_7_PIN_H();LED_7_SET_OUT();}
+ 163   3      
+ 164   3                  LED_6_PIN_L();LED_6_SET_HC();
+ 165   3              }
+ 166   2              break;
+ 167   2              case 7:
+ 168   2              {
+ 169   3                  if(B6){LED_1_PIN_H();LED_1_SET_OUT();}
+ 170   3      
+ 171   3                  LED_7_PIN_L();LED_7_SET_HC();
+ 172   3              }
+ 173   2              break;
+ 174   2              case 8:
+ 175   2              {
+ 176   3                  if(F5){LED_4_PIN_H();LED_4_SET_OUT();}
+C51 COMPILER V9.54   LED_DRV                                                               03/03/2026 17:25:40 PAGE 4   
 
- 177   3                  led_drv_step=0;//注意最后一段之后置0
- 178   3              }
- 179   2              break;
- 180   2              default:
- 181   2                  led_drv_step = 0;
- 182   2              break;
- 183   2          }
- 184   1      }
- 185          
- 186          
+ 177   3      
+ 178   3                  LED_6_PIN_L();LED_6_SET_HC();
+ 179   3                  led_drv_step=0;//注意最后一段之后置0
+ 180   3              }
+ 181   2              break;
+ 182   2              default:
+ 183   2                  led_drv_step = 0;
+ 184   2              break;
+ 185   2          }
+ 186   1      }
  187          
- 188          void LED_All_Set(uint8_t disbuff)
- 189          {
- 190   1          uint8_t i;
- 191   1          for(i=0;i<8;i++)
- 192   1          {
- 193   2              LED_Data[i].data1 = disbuff;
- 194   2          }
- 195   1      }
- 196          
- 197          
- 198          void Dig_GeWei(uint8_t data1)
- 199          {
- 200   1          uint8_t i;
- 201   1          i = data1;
- 202   1          i = num_table[i];
- 203   1          
- 204   1          LED_Data[_2].data1 = i;
- 205   1      }
- 206          
- 207          
- 208          void Dig_ShiWei(uint8_t data1)
- 209          {
- 210   1          uint8_t i;
- 211   1          i = data1;
- 212   1          i = num_table[i];
- 213   1         
- 214   1          LED_Data[_1].data1 = i;
- 215   1      }
- 216          
- 217          
- 218          void Dig_BaiWei(uint8_t data1)
- 219          {
- 220   1          if(0)               // 百位根据电量是否满判断显示
- 221   1          {
- 222   2              LED_POINT(_A,_6) = 1;
- 223   2              LED_POINT(_B,_6) = 1;  
- 224   2          }
- 225   1          else
- 226   1          {
- 227   2              LED_POINT(_A,_6) = 0;
- 228   2              LED_POINT(_B,_6) = 0;
- 229   2          }
- 230   1      }
-*** WARNING C280 IN LINE 218 OF ..\mycode\led_drv.c: 'data1': unreferenced local variable
- 231          
- 232          
- 233          void Dig_Number(uint8_t data1)
- 234          {
- 235   1          uint8_t i;
- 236   1          i = data1;
- 237   1          if(i >= 100)
-C51 COMPILER V9.54   LED_DRV                                                               02/03/2026 10:40:15 PAGE 5   
+ 188          
+ 189          
+ 190          void LED_All_Set(uint8_t disbuff)
+ 191          {
+ 192   1          uint8_t i;
+ 193   1          for(i=0;i<8;i++)
+ 194   1          {
+ 195   2              LED_Data[i].data1 = disbuff;
+ 196   2          }
+ 197   1      }
+ 198          
+ 199          
+ 200          void Dig_GeWei(uint8_t data1)
+ 201          {
+ 202   1          uint8_t i;
+ 203   1          i = data1;
+ 204   1          i = num_table[i];
+ 205   1          
+ 206   1          LED_Data[_2].data1 = i;
+ 207   1      }
+ 208          
+ 209          
+ 210          void Dig_ShiWei(uint8_t data1)
+ 211          {
+ 212   1          uint8_t i;
+ 213   1          i = data1;
+ 214   1          i = num_table[i];
+ 215   1         
+ 216   1          LED_Data[_1].data1 = i;
+ 217   1      }
+ 218          
+ 219          
+ 220          void Dig_BaiWei(uint8_t data1)
+ 221          {
+ 222   1          if(0)               // 百位根据电量是否满判断显示
+ 223   1          {
+ 224   2              LED_POINT(_A,_6) = 1;
+ 225   2              LED_POINT(_B,_6) = 1;  
+ 226   2          }
+ 227   1          else
+ 228   1          {
+ 229   2              LED_POINT(_A,_6) = 0;
+ 230   2              LED_POINT(_B,_6) = 0;
+ 231   2          }
+ 232   1      }
+*** WARNING C280 IN LINE 220 OF ..\mycode\led_drv.c: 'data1': unreferenced local variable
+ 233          
+ 234          
+ 235          void Dig_Number(uint8_t data1)
+ 236          {
+ 237   1          uint8_t i;
+C51 COMPILER V9.54   LED_DRV                                                               03/03/2026 17:25:40 PAGE 5   
 
- 238   1          {
- 239   2              LED_POINT(_A,_6) = 1;
- 240   2              LED_POINT(_B,_6) = 1;
- 241   2              Dig_ShiWei(0);
- 242   2              Dig_GeWei(0);  
- 243   2          }
- 244   1          else
- 245   1          {
- 246   2              LED_POINT(_A,_6) = 0;
- 247   2              LED_POINT(_B,_6) = 0;
- 248   2              Dig_ShiWei(i/10);
- 249   2              Dig_GeWei(i%10);  
- 250   2          }
- 251   1      }
- 252          
- 253          
+ 238   1          i = data1;
+ 239   1          if(i >= 100)
+ 240   1          {
+ 241   2              LED_POINT(_A,_6) = 1;
+ 242   2              LED_POINT(_B,_6) = 1;
+ 243   2              Dig_ShiWei(0);
+ 244   2              Dig_GeWei(0);  
+ 245   2          }
+ 246   1          else
+ 247   1          {
+ 248   2              LED_POINT(_A,_6) = 0;
+ 249   2              LED_POINT(_B,_6) = 0;
+ 250   2              Dig_ShiWei(i/10);
+ 251   2              Dig_GeWei(i%10);  
+ 252   2          }
+ 253   1      }
  254          
- 255          void Dig_All(uint8_t x)
- 256          {
- 257   1          LED_POINT(_A,_1)=x;LED_POINT(_B,_1)=x;LED_POINT(_C,_1)=x;LED_POINT(_D,_1)=x;LED_POINT(_E,_1)=x;LED_POI
+ 255          
+ 256          
+ 257          void Dig_All(uint8_t x)
+ 258          {
+ 259   1          LED_POINT(_A,_1)=x;LED_POINT(_B,_1)=x;LED_POINT(_C,_1)=x;LED_POINT(_D,_1)=x;LED_POINT(_E,_1)=x;LED_POI
              -NT(_F,_1)=x;LED_POINT(_G,_1)=x;
- 258   1          LED_POINT(_A,_2)=x;LED_POINT(_B,_2)=x;LED_POINT(_C,_2)=x;LED_POINT(_D,_2)=x;LED_POINT(_E,_2)=x;LED_POI
+ 260   1          LED_POINT(_A,_2)=x;LED_POINT(_B,_2)=x;LED_POINT(_C,_2)=x;LED_POINT(_D,_2)=x;LED_POINT(_E,_2)=x;LED_POI
              -NT(_F,_2)=x;LED_POINT(_G,_2)=x;
- 259   1          LED_POINT(_A,_6)=x;LED_POINT(_B,_6)=x;
- 260   1      }
- 261          
-*** WARNING C294 IN LINE 222 OF ..\mycode\led_drv.c: unreachable code
-C51 COMPILER V9.54   LED_DRV                                                               02/03/2026 10:40:15 PAGE 6   
+ 261   1          LED_POINT(_A,_6)=x;LED_POINT(_B,_6)=x;
+ 262   1      }
+ 263          
+*** WARNING C294 IN LINE 224 OF ..\mycode\led_drv.c: unreachable code
+C51 COMPILER V9.54   LED_DRV                                                               03/03/2026 17:25:40 PAGE 6   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
 
 
-direct . . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0002H  1
+direct . . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0001H  1
 Device_OnOff_Def . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
 UI_SMOKE . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 P0 . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0080H  1
@@ -310,7 +312,7 @@ IE . . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00A8H  1
 LED_Breath . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
 _Dig_All . . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   x. . . . . . . . . . . . . . . . . .  * REG *  DATA   U_CHAR   0005H  1
-dutycnt. . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0003H  1
+dutycnt. . . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   0002H  1
 UI_SHORT . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_CHARGER_FULL. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_POWER_UP. . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
@@ -323,6 +325,7 @@ HEAT_STEP_CHK_R_ON . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_LOW_BAT . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 _Dig_BaiWei. . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   data1. . . . . . . . . . . . . . . .  AUTO     XDATA  U_CHAR   0000H  1
+HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 Bomb_Param_t . . . . . . . . . . . . .  TYPEDEF  -----  STRUCT   -----  10
   gear_mode. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0000H  1
   bomb_type. . . . . . . . . . . . . .  MEMBER   -----  U_CHAR   0001H  1
@@ -337,16 +340,15 @@ __packed . . . . . . . . . . . . . . .  * TAG *  -----  STRUCT   -----  10
   bomb_normal_output . . . . . . . . .  MEMBER   -----  U_INT    0004H  2
   bomb_boost_output. . . . . . . . . .  MEMBER   -----  U_INT    0006H  2
   check_sum. . . . . . . . . . . . . .  MEMBER   -----  U_INT    0008H  2
-HEAT_STEP_CHK_R. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 flag_1 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
 flag_2 . . . . . . . . . . . . . . . .  EXTERN   XDATA  UNION    -----  1
 UI_DEVICE_ON . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 DEVICE_ON. . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
-LED_Data . . . . . . . . . . . . . . .  PUBLIC   XDATA  ARRAY    0004H  8
+LED_Data . . . . . . . . . . . . . . .  PUBLIC   XDATA  ARRAY    0003H  8
 HEAT_STEP_SHORT. . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_OPEN_LOAD . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 SCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0098H  1
-C51 COMPILER V9.54   LED_DRV                                                               02/03/2026 10:40:15 PAGE 7   
+C51 COMPILER V9.54   LED_DRV                                                               03/03/2026 17:25:40 PAGE 7   
 
 NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 ====                                    =====   ======  ====    ======  ====
@@ -355,7 +357,7 @@ NAME                                    CLASS   MSPACE  TYPE    OFFSET  SIZE
 TCON . . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   0088H  1
 CLKCON . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00D8H  1
 num_table. . . . . . . . . . . . . . .  PUBLIC   CODE   ARRAY    0000H  18
-breathcnt. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   000CH  1
+breathcnt. . . . . . . . . . . . . . .  PUBLIC   XDATA  U_CHAR   000BH  1
 _Dig_ShiWei. . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   data1. . . . . . . . . . . . . . . .  * REG *  DATA   U_CHAR   0007H  1
   i. . . . . . . . . . . . . . . . . .  * REG *  DATA   U_CHAR   0007H  1
@@ -376,6 +378,7 @@ Data_t . . . . . . . . . . . . . . . .  TYPEDEF  -----  UNION    -----  1
   Data_bit . . . . . . . . . . . . . .  MEMBER   -----  STRUCT   0000H  1
 HEAT_STEP_OPEN . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 UI_CHARGER_OUT . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
+ui_index . . . . . . . . . . . . . . .  EXTERN   XDATA  U_CHAR   -----  1
 UI_OFF . . . . . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R1 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 HEAT_STEP_CHK_R2 . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
@@ -388,7 +391,6 @@ _Dig_Number. . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   i. . . . . . . . . . . . . . . . . .  * REG *  DATA   U_CHAR   0006H  1
 LED_Drv. . . . . . . . . . . . . . . .  PUBLIC   CODE   PROC     0000H  -----
   led_drv_step . . . . . . . . . . . .  STATIC   XDATA  U_CHAR   0000H  1
-  cnt. . . . . . . . . . . . . . . . .  STATIC   XDATA  U_CHAR   0001H  1
 T2CON. . . . . . . . . . . . . . . . .  SFR      DATA   U_CHAR   00C8H  1
 UI_Index_Def . . . . . . . . . . . . .  TYPEDEF  -----  U_CHAR   -----  1
 UI_SMOKE_TIME_OUT. . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
@@ -404,14 +406,14 @@ HEAT_STEP_OFF. . . . . . . . . . . . .  E_CONST  -----  U_CHAR   -----  1
 MODULE INFORMATION:   STATIC OVERLAYABLE
    CODE SIZE        =   1235    ----
    CONSTANT SIZE    =     18    ----
-   XDATA SIZE       =     13       1
+   XDATA SIZE       =     12       1
    PDATA SIZE       =   ----    ----
    DATA SIZE        =   ----    ----
    IDATA SIZE       =   ----    ----
    BIT SIZE         =   ----    ----
 END OF MODULE INFORMATION.
 
-C51 COMPILER V9.54   LED_DRV                                                               02/03/2026 10:40:15 PAGE 8   
+C51 COMPILER V9.54   LED_DRV                                                               03/03/2026 17:25:40 PAGE 8   
 
 
 C51 COMPILATION COMPLETE.  2 WARNING(S),  0 ERROR(S)

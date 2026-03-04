@@ -1,0 +1,7 @@
+extern ??? ALL_LED_SET(unsigned char);
+extern ??? led_mng(void);
+extern ??? led_drv(void);
+extern ??? Bat_ON(void);
+extern ??? Bat_OFF(void);
+extern ??? Mode_ON(void);
+extern ??? Mode_OFF(void);

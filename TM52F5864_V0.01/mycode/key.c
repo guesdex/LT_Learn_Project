@@ -1,94 +1,6 @@
 #include "prj.h"
 
 
-// uint8_t Presscnt=0;			// 按键按下次数
-// uint8_t Presstime=0;		// 按键记忆时间
-// uint8_t cnt=0;
-
-// // uint32_t Short_Reset_Flag __attribute__ ((at(0x200005D0)));
-// extern uint8_t smoke_test_flag;
-
-// void key_drv(void)
-// {	
-// 	if(ui_index == UI_DEVICE_ON || ui_index == UI_DEVICE_OFF) return;
-// 	if(ui_index == UI_SMOKE) return;
-
-// 	if(Presstime)
-// 	{
-// 		Presstime--;
-// 		if(Presstime == 0)
-// 		{
-// 			if((ui_index==UI_DEVICE_ON)&&(ui_step<2))return;//如果还在显示开机则按键不处理
-// 			if(ui_index==UI_POWER_UP)return;//上电显示过程中不能进入
-
-// 			if(F_KEY1_ACT == 0)
-// 			{
-// 				if(Presscnt == 1)
-// 				{
-// 					if(F_DEVICE_ON_OFF==DEVICE_ON)
-// 					{
-// 						if(ui_index == UI_MAIN)
-// 						{
-// 							out_mode++;
-// 							if(out_mode>=2)out_mode = OUT_MODE_POWER;
-// 							UI_Index_Set(UI_MAIN,WorkTime_10mS_Cnt_SET_S(3));
-// 						}
-// 						else
-// 						{
-// 							UI_Index_Set(UI_DEVICE_ON,WorkTime_10mS_Cnt_SET_S(1));
-// 						}
-// 					}
-// 				}
-// 				else if(Presscnt == 2)
-// 				{
-// 					if(F_DEVICE_ON_OFF==DEVICE_ON)
-// 					{
-// 						smoke_test_flag = !smoke_test_flag;
-// 					}
-// 				}
-// 				else if(Presscnt == 5)
-// 				{
-// 					F_DEVICE_ON_OFF ^= 1;
-// 					if(F_DEVICE_ON_OFF)
-// 					UI_Index_Set(UI_DEVICE_ON,WorkTime_10mS_Cnt_SET_S(1));
-// 					else
-// 					UI_Index_Set(UI_DEVICE_OFF,WorkTime_10mS_Cnt_SET_S(1));
-// 				}
-// 			}
-
-// 		}
-
-// 	}
-// 	else Presscnt = 0;
-
-
-// 	/* 按键检测 */
-// 	if(KEY == 0)
-// 	{
-// 		if(cnt<3)cnt++;
-// 		else
-// 		{
-// 			if(F_KEY1_ACT == 0)
-// 			{
-// 				F_KEY1_ACT = 1;
-// 				Presscnt++;
-// 				Presstime = Time_10mS_Cnt_SET_S(0.4);
-// 			}
-// 		}
-// 	}
-// 	else
-// 	{
-// 		if(cnt)cnt--;
-// 		else
-// 		{
-// 			if(F_KEY1_ACT == 1)
-// 			{
-// 				F_KEY1_ACT = 0;
-// 			}
-// 		}
-// 	}
-// }
-
 uint8_t cnt=0;
 extern uint8_t smoke_test_flag;
 
@@ -236,9 +148,8 @@ void key_drv(void)
 {
 	uint8_t key_code = key_set();
 
-	if((ui_index == UI_DEVICE_ON)&&(ui_step<2) || (ui_index == UI_DEVICE_OFF)&&(ui_step<2))return; // 如果还在显示开机则按键不处理
-	if(ui_index == UI_POWER_UP)return; // 上电显示过程中不能进入
-	if(ui_index == UI_SMOKE) return; // 吸烟状态下不处理按键
+	if((ui_index == UI_DEVICE_ON)&&(ui_step<2) || (ui_index == UI_DEVICE_OFF)&&(ui_step<2)) return; // 如果还在显示开机则按键不处理
+	// if(ui_index == UI_SMOKE) return; // 吸烟状态下不处理按键
 
 	if(key_code == F_key)
 	{
@@ -262,12 +173,12 @@ void key_drv(void)
 			}
 		}	
 	}
-	else if(key_code == D_key)
-	{
-		if(F_DEVICE_ON_OFF==DEVICE_ON)
-		{
-			smoke_test_flag = !smoke_test_flag;
-		}	
-	}
+	// else if(key_code == D_key)
+	// {
+	// 	if(F_DEVICE_ON_OFF==DEVICE_ON)
+	// 	{
+	// 		smoke_test_flag = !smoke_test_flag;
+	// 	}	
+	// }
 }
 

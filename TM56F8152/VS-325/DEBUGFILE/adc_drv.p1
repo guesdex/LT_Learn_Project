@@ -1,0 +1,4105 @@
+Version 3.2 HI-TECH Software Intermediate Code
+"15 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INDF `Vuc  1 e@0 ]
+"18 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0 `Vuc  1 e@1 ]
+"21 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCL `Vuc  1 e@2 ]
+"24 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _STATUS `Vuc  1 e@3 ]
+"26 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _IRP `Vb  1 e@31 ]
+"27 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _RP1 `Vb  1 e@30 ]
+"28 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _RP0 `Vb  1 e@29 ]
+"29 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TO `Vb  1 e@28 ]
+"30 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PD `Vb  1 e@27 ]
+"31 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _Z `Vb  1 e@26 ]
+"32 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _DC `Vb  1 e@25 ]
+"33 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _C `Vb  1 e@24 ]
+[s S2 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :2 `uc 1 :1 `uc 1 ]
+[n S2 . C DC Z PD TO RP IRP ]
+[s S3 :5 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S3 . . RP0 RP1 ]
+[u S1 `S2 1 `S3 1 ]
+[n S1 . . . ]
+"51 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _STATUSbits `VS1  1 e@3 ]
+"53 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _FSR `Vuc  1 e@4 ]
+"56 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAD `Vuc  1 e@5 ]
+"58 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAD7 `Vb  1 e@47 ]
+"59 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAD6 `Vb  1 e@46 ]
+"60 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAD5 `Vb  1 e@45 ]
+"61 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAD4 `Vb  1 e@44 ]
+"62 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAD3 `Vb  1 e@43 ]
+"63 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAD2 `Vb  1 e@42 ]
+"64 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAD1 `Vb  1 e@41 ]
+"65 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAD0 `Vb  1 e@40 ]
+"67 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA7 `Vb  1 e@47 ]
+"68 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA6 `Vb  1 e@46 ]
+"69 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA5 `Vb  1 e@45 ]
+"70 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA4 `Vb  1 e@44 ]
+"71 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA3 `Vb  1 e@43 ]
+"72 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA2 `Vb  1 e@42 ]
+"73 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA1 `Vb  1 e@41 ]
+"74 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA0 `Vb  1 e@40 ]
+"76 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBD `Vuc  1 e@6 ]
+"78 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBD7 `Vb  1 e@55 ]
+"79 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBD6 `Vb  1 e@54 ]
+"80 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBD5 `Vb  1 e@53 ]
+"81 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBD4 `Vb  1 e@52 ]
+"82 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBD3 `Vb  1 e@51 ]
+"83 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBD2 `Vb  1 e@50 ]
+"84 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBD1 `Vb  1 e@49 ]
+"85 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBD0 `Vb  1 e@48 ]
+"87 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB7 `Vb  1 e@55 ]
+"88 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB6 `Vb  1 e@54 ]
+"89 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB5 `Vb  1 e@53 ]
+"90 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB4 `Vb  1 e@52 ]
+"91 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB3 `Vb  1 e@51 ]
+"92 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB2 `Vb  1 e@50 ]
+"93 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB1 `Vb  1 e@49 ]
+"94 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB0 `Vb  1 e@48 ]
+"96 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PDD `Vuc  1 e@7 ]
+"98 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PDD1 `Vb  1 e@57 ]
+"99 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PDD0 `Vb  1 e@56 ]
+"101 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PD1 `Vb  1 e@57 ]
+"102 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PD0 `Vb  1 e@56 ]
+"104 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCLATH `Vuc  1 e@10 ]
+"106 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _GPR3 `Vb  1 e@87 ]
+"107 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _GPR2 `Vb  1 e@86 ]
+"108 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _GPR1 `Vb  1 e@85 ]
+"109 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _GPR0 `Vb  1 e@84 ]
+"110 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCLATH3 `Vb  1 e@83 ]
+"111 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCLATH2 `Vb  1 e@82 ]
+"112 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCLATH1 `Vb  1 e@81 ]
+"113 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCLATH0 `Vb  1 e@80 ]
+[s S5 :4 `uc 1 :4 `uc 1 ]
+[n S5 . PCLATH GPR ]
+[s S6 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S6 . PCLATH0 PCLATH1 PCLATH2 PCLATH3 GPR0 GPR1 GPR2 GPR3 ]
+[u S4 `S5 1 `S6 1 ]
+[n S4 . . . ]
+"131 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCLATHbits `VS4  1 e@10 ]
+"133 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INTIE `Vuc  1 e@11 ]
+"135 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCIE `Vb  1 e@95 ]
+"136 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _T2IE `Vb  1 e@94 ]
+"137 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM1IE `Vb  1 e@93 ]
+"138 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0IE `Vb  1 e@92 ]
+"139 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _WKTIE `Vb  1 e@91 ]
+"140 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INT2IE `Vb  1 e@90 ]
+"141 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INT1IE `Vb  1 e@89 ]
+"142 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INT0IE `Vb  1 e@88 ]
+[s S8 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S8 . INT0IE INT1IE INT2IE WKTIE TM0IE TM1IE T2IE ADCIE ]
+[u S7 `S8 1 ]
+[n S7 . . ]
+"156 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INTIEbits `VS7  1 e@11 ]
+"158 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INTIF `Vuc  1 e@12 ]
+"160 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCIF `Vb  1 e@103 ]
+"161 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _T2IF `Vb  1 e@102 ]
+"162 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM1IF `Vb  1 e@101 ]
+"163 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0IF `Vb  1 e@100 ]
+"164 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _WKTIF `Vb  1 e@99 ]
+"165 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INT2IF `Vb  1 e@98 ]
+"166 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INT1IF `Vb  1 e@97 ]
+"167 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INT0IF `Vb  1 e@96 ]
+[s S10 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S10 . INT0IF INT1IF INT2IF WKTIF TM0IF TM1IF T2IF ADCIF ]
+[u S9 `S10 1 ]
+[n S9 . . ]
+"181 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INTIFbits `VS9  1 e@12 ]
+"183 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INTIE1 `Vuc  1 e@13 ]
+"185 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPIE `Vb  1 e@108 ]
+"186 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKIE `Vb  1 e@106 ]
+"187 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWMIE `Vb  1 e@105 ]
+"188 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVDIE `Vb  1 e@104 ]
+[s S12 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :3 `uc 1 ]
+[n S12 . LVDIE PWMIE TKIE . CMPIE . ]
+[u S11 `S12 1 ]
+[n S11 . . ]
+"200 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INTIE1bits `VS11  1 e@13 ]
+"202 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INTIF1 `Vuc  1 e@14 ]
+"204 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPIF `Vb  1 e@116 ]
+"205 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKIF `Vb  1 e@114 ]
+"206 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWMIF `Vb  1 e@113 ]
+"207 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVDIF `Vb  1 e@112 ]
+[s S14 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :3 `uc 1 ]
+[n S14 . LVDIF PWMIF TKIF . CMPIF . ]
+[u S13 `S14 1 ]
+[n S13 . . ]
+"219 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INTIF1bits `VS13  1 e@14 ]
+"221 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CLKCTL `Vuc  1 e@15 ]
+"223 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SCKTYPE `Vb  1 e@127 ]
+"224 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _FCKTYPE `Vb  1 e@126 ]
+"225 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SLOWSTP `Vb  1 e@124 ]
+"226 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _FASTSTP `Vb  1 e@123 ]
+"227 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CPUCKS `Vb  1 e@122 ]
+"228 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CPUPSC1 `Vb  1 e@121 ]
+"229 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CPUPSC0 `Vb  1 e@120 ]
+[s S16 :2 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S16 . CPUPSC CPUCKS FASTSTP SLOWSTP . FCKTYPE SCKTYPE ]
+[s S17 :1 `uc 1 :1 `uc 1 ]
+[n S17 . CPUPSC0 CPUPSC1 ]
+[u S15 `S16 1 `S17 1 ]
+[n S15 . . . ]
+"246 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CLKCTLbits `VS15  1 e@15 ]
+"248 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0RLD `Vuc  1 e@16 ]
+"251 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0CTL `Vuc  1 e@17 ]
+"253 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0STP `Vb  1 e@142 ]
+"254 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0EDG `Vb  1 e@141 ]
+"255 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0CKS `Vb  1 e@140 ]
+"256 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0PSC3 `Vb  1 e@139 ]
+"257 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0PSC2 `Vb  1 e@138 ]
+"258 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0PSC1 `Vb  1 e@137 ]
+"259 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0PSC0 `Vb  1 e@136 ]
+[s S19 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S19 . TM0PSC TM0CKS TM0EDG TM0STP . ]
+[s S20 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S20 . TM0PSC0 TM0PSC1 TM0PSC2 TM0PSC3 ]
+[u S18 `S19 1 `S20 1 ]
+[n S18 . . . ]
+"276 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM0CTLbits `VS18  1 e@17 ]
+"278 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM1 `Vuc  1 e@18 ]
+"281 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM1RLD `Vuc  1 e@19 ]
+"284 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM1CTL `Vuc  1 e@20 ]
+"286 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM1STP `Vb  1 e@166 ]
+"287 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM1PSC3 `Vb  1 e@163 ]
+"288 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM1PSC2 `Vb  1 e@162 ]
+"289 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM1PSC1 `Vb  1 e@161 ]
+"290 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM1PSC0 `Vb  1 e@160 ]
+[s S22 :4 `uc 1 :2 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S22 . TM1PSC . TM1STP . ]
+[s S23 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S23 . TM1PSC0 TM1PSC1 TM1PSC2 TM1PSC3 ]
+[u S21 `S22 1 `S23 1 ]
+[n S21 . . . ]
+"306 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TM1CTLbits `VS21  1 e@20 ]
+"308 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _T2CTL `Vuc  1 e@21 ]
+"310 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _T2CLR `Vb  1 e@172 ]
+"311 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _T2CKS1 `Vb  1 e@171 ]
+"312 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _T2CKS0 `Vb  1 e@170 ]
+"313 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _T2PSC1 `Vb  1 e@169 ]
+"314 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _T2PSC0 `Vb  1 e@168 ]
+[s S25 :2 `uc 1 :2 `uc 1 :1 `uc 1 :3 `uc 1 ]
+[n S25 . T2PSC T2CKS T2CLR . ]
+[s S26 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S26 . T2PSC0 T2PSC1 T2CKS0 T2CKS1 ]
+[u S24 `S25 1 `S26 1 ]
+[n S24 . . . ]
+"330 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _T2CTLbits `VS24  1 e@21 ]
+"332 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVCTL `Vuc  1 e@22 ]
+"334 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVDF `Vb  1 e@183 ]
+"335 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVDHYS `Vb  1 e@182 ]
+"336 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVRSAV `Vb  1 e@181 ]
+"337 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVDSAV `Vb  1 e@180 ]
+"338 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVDS3 `Vb  1 e@179 ]
+"339 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVDS2 `Vb  1 e@178 ]
+"340 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVDS1 `Vb  1 e@177 ]
+"341 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVDS0 `Vb  1 e@176 ]
+[s S28 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S28 . LVDS LVDSAV LVRSAV LVDHYS LVDF ]
+[s S29 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S29 . LVDS0 LVDS1 LVDS2 LVDS3 ]
+[u S27 `S28 1 `S29 1 ]
+[n S27 . . . ]
+"358 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVCTLbits `VS27  1 e@22 ]
+"360 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCDH `Vuc  1 e@23 ]
+"363 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCTL `Vuc  1 e@24 ]
+"365 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCDL3 `Vb  1 e@199 ]
+"366 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCDL2 `Vb  1 e@198 ]
+"367 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCDL1 `Vb  1 e@197 ]
+"368 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCDL0 `Vb  1 e@196 ]
+"369 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADST `Vb  1 e@195 ]
+"370 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCKS2 `Vb  1 e@194 ]
+"371 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCKS1 `Vb  1 e@193 ]
+"372 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCKS0 `Vb  1 e@192 ]
+[s S31 :3 `uc 1 :1 `uc 1 :4 `uc 1 ]
+[n S31 . ADCKS ADST ADCDL ]
+[s S32 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S32 . ADCKS0 ADCKS1 ADCKS2 . ADCDL0 ADCDL1 ADCDL2 ADCDL3 ]
+[u S30 `S31 1 `S32 1 ]
+[n S30 . . . ]
+"391 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCTLbits `VS30  1 e@24 ]
+"393 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCTL2 `Vuc  1 e@25 ]
+"395 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADVREFS1 `Vb  1 e@207 ]
+"396 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADVREFS0 `Vb  1 e@206 ]
+"397 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCHS4 `Vb  1 e@204 ]
+"398 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCHS3 `Vb  1 e@203 ]
+"399 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCHS2 `Vb  1 e@202 ]
+"400 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCHS1 `Vb  1 e@201 ]
+"401 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCHS0 `Vb  1 e@200 ]
+[s S34 :5 `uc 1 :1 `uc 1 :2 `uc 1 ]
+[n S34 . ADCHS . ADVREFS ]
+[s S35 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S35 . ADCHS0 ADCHS1 ADCHS2 ADCHS3 ADCHS4 . ADVREFS0 ADVREFS1 ]
+[u S33 `S34 1 `S35 1 ]
+[n S33 . . . ]
+"420 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ADCTL2bits `VS33  1 e@25 ]
+"422 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKDL `Vuc  1 e@26 ]
+"425 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKDH `Vuc  1 e@27 ]
+"427 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKDH3 `Vb  1 e@219 ]
+"428 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKDH2 `Vb  1 e@218 ]
+"429 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKDH1 `Vb  1 e@217 ]
+"430 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKDH0 `Vb  1 e@216 ]
+[s S37 :4 `uc 1 :4 `uc 1 ]
+[n S37 . TKDH . ]
+[s S38 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S38 . TKDH0 TKDH1 TKDH2 TKDH3 ]
+[u S36 `S37 1 `S38 1 ]
+[n S36 . . . ]
+"444 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKDHbits `VS36  1 e@27 ]
+"446 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKCTL `Vuc  1 e@30 ]
+"448 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKFJMP `Vb  1 e@247 ]
+"449 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _JMPVAL2 `Vb  1 e@246 ]
+"450 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _JMPVAL1 `Vb  1 e@245 ]
+"451 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _JMPVAL0 `Vb  1 e@244 ]
+"452 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CTKREFC2 `Vb  1 e@242 ]
+"453 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CTKREFC1 `Vb  1 e@241 ]
+"454 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CTKREFC0 `Vb  1 e@240 ]
+[s S40 :3 `uc 1 :1 `uc 1 :3 `uc 1 :1 `uc 1 ]
+[n S40 . CTKREFC . JMPVAL TKFJMP ]
+[s S41 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S41 . CTKREFC0 CTKREFC1 CTKREFC2 . JMPVAL0 JMPVAL1 JMPVAL2 ]
+[u S39 `S40 1 `S41 1 ]
+[n S39 . . . ]
+"473 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKCTLbits `VS39  1 e@30 ]
+"475 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKCTL2 `Vuc  1 e@31 ]
+"477 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CTKPD `Vb  1 e@255 ]
+"478 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKSOC `Vb  1 e@254 ]
+"479 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKEOC `Vb  1 e@253 ]
+"480 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKCHS3 `Vb  1 e@251 ]
+"481 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKCHS2 `Vb  1 e@250 ]
+"482 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKCHS1 `Vb  1 e@249 ]
+"483 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKCHS0 `Vb  1 e@248 ]
+[s S43 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S43 . TKCHS . TKEOC TKSOC CTKPD ]
+[s S44 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S44 . TKCHS0 TKCHS1 TKCHS2 TKCHS3 ]
+[u S42 `S43 1 `S44 1 ]
+[n S42 . . . ]
+"500 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TKCTL2bits `VS42  1 e@31 ]
+"502 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _OPTION `Vuc  1 e@129 ]
+"504 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _HWAUTO `Vb  1 e@1039 ]
+"505 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INT0EDG `Vb  1 e@1038 ]
+"506 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INT1EDG `Vb  1 e@1037 ]
+"507 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _WDTPSC1 `Vb  1 e@1035 ]
+"508 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _WDTPSC0 `Vb  1 e@1034 ]
+"509 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _WKTPSC1 `Vb  1 e@1033 ]
+"510 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _WKTPSC0 `Vb  1 e@1032 ]
+[s S46 :2 `uc 1 :2 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S46 . WKTPSC WDTPSC . INT1EDG INT0EDG HWAUTO ]
+[s S47 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S47 . WKTPSC0 WKTPSC1 WDTPSC0 WDTPSC1 ]
+[u S45 `S46 1 `S47 1 ]
+[n S45 . . . ]
+"528 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _OPTIONbits `VS45  1 e@129 ]
+"530 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAMOD10 `Vuc  1 e@133 ]
+"532 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA1MOD3 `Vb  1 e@1071 ]
+"533 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA1MOD2 `Vb  1 e@1070 ]
+"534 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA1MOD1 `Vb  1 e@1069 ]
+"535 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA1MOD0 `Vb  1 e@1068 ]
+"536 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA0MOD3 `Vb  1 e@1067 ]
+"537 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA0MOD2 `Vb  1 e@1066 ]
+"538 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA0MOD1 `Vb  1 e@1065 ]
+"539 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA0MOD0 `Vb  1 e@1064 ]
+[s S49 :4 `uc 1 :4 `uc 1 ]
+[n S49 . PA0MOD PA1MOD ]
+[s S50 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S50 . PA0MOD0 PA0MOD1 PA0MOD2 PA0MOD3 PA1MOD0 PA1MOD1 PA1MOD2 PA1MOD3 ]
+[u S48 `S49 1 `S50 1 ]
+[n S48 . . . ]
+"557 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAMOD10bits `VS48  1 e@133 ]
+"559 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAMOD32 `Vuc  1 e@134 ]
+"561 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA3MOD3 `Vb  1 e@1079 ]
+"562 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA3MOD2 `Vb  1 e@1078 ]
+"563 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA3MOD1 `Vb  1 e@1077 ]
+"564 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA3MOD0 `Vb  1 e@1076 ]
+"565 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA2MOD3 `Vb  1 e@1075 ]
+"566 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA2MOD2 `Vb  1 e@1074 ]
+"567 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA2MOD1 `Vb  1 e@1073 ]
+"568 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA2MOD0 `Vb  1 e@1072 ]
+[s S52 :4 `uc 1 :4 `uc 1 ]
+[n S52 . PA2MOD PA3MOD ]
+[s S53 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S53 . PA2MOD0 PA2MOD1 PA2MOD2 PA2MOD3 PA3MOD0 PA3MOD1 PA3MOD2 PA3MOD3 ]
+[u S51 `S52 1 `S53 1 ]
+[n S51 . . . ]
+"586 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAMOD32bits `VS51  1 e@134 ]
+"588 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAMOD54 `Vuc  1 e@135 ]
+"590 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA5MOD3 `Vb  1 e@1087 ]
+"591 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA5MOD2 `Vb  1 e@1086 ]
+"592 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA5MOD1 `Vb  1 e@1085 ]
+"593 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA5MOD0 `Vb  1 e@1084 ]
+"594 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA4MOD3 `Vb  1 e@1083 ]
+"595 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA4MOD2 `Vb  1 e@1082 ]
+"596 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA4MOD1 `Vb  1 e@1081 ]
+"597 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA4MOD0 `Vb  1 e@1080 ]
+[s S55 :4 `uc 1 :4 `uc 1 ]
+[n S55 . PA4MOD PA5MOD ]
+[s S56 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S56 . PA4MOD0 PA4MOD1 PA4MOD2 PA4MOD3 PA5MOD0 PA5MOD1 PA5MOD2 PA5MOD3 ]
+[u S54 `S55 1 `S56 1 ]
+[n S54 . . . ]
+"615 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAMOD54bits `VS54  1 e@135 ]
+"617 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAMOD76 `Vuc  1 e@136 ]
+"619 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA7MOD3 `Vb  1 e@1095 ]
+"620 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA7MOD2 `Vb  1 e@1094 ]
+"621 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA7MOD1 `Vb  1 e@1093 ]
+"622 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA7MOD0 `Vb  1 e@1092 ]
+"623 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA6MOD3 `Vb  1 e@1091 ]
+"624 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA6MOD2 `Vb  1 e@1090 ]
+"625 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA6MOD1 `Vb  1 e@1089 ]
+"626 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PA6MOD0 `Vb  1 e@1088 ]
+[s S58 :4 `uc 1 :4 `uc 1 ]
+[n S58 . PA6MOD PA7MOD ]
+[s S59 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S59 . PA6MOD0 PA6MOD1 PA6MOD2 PA6MOD3 PA7MOD0 PA7MOD1 PA7MOD2 PA7MOD3 ]
+[u S57 `S58 1 `S59 1 ]
+[n S57 . . . ]
+"644 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PAMOD76bits `VS57  1 e@136 ]
+"646 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWMCTL `Vuc  1 e@137 ]
+"648 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWMEN `Vb  1 e@1103 ]
+"649 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM0OM1 `Vb  1 e@1101 ]
+"650 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM0OM0 `Vb  1 e@1100 ]
+"651 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM0DZ3 `Vb  1 e@1099 ]
+"652 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM0DZ2 `Vb  1 e@1098 ]
+"653 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM0DZ1 `Vb  1 e@1097 ]
+"654 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM0DZ0 `Vb  1 e@1096 ]
+[s S61 :4 `uc 1 :2 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S61 . PWM0DZ PWM0OM . PWMEN ]
+[s S62 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S62 . PWM0DZ0 PWM0DZ1 PWM0DZ2 PWM0DZ3 PWM0OM0 PWM0OM1 ]
+[u S60 `S61 1 `S62 1 ]
+[n S60 . . . ]
+"672 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWMCTLbits `VS60  1 e@137 ]
+"674 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBMOD10 `Vuc  1 e@140 ]
+"676 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB1MOD3 `Vb  1 e@1127 ]
+"677 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB1MOD2 `Vb  1 e@1126 ]
+"678 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB1MOD1 `Vb  1 e@1125 ]
+"679 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB1MOD0 `Vb  1 e@1124 ]
+"680 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB0MOD3 `Vb  1 e@1123 ]
+"681 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB0MOD2 `Vb  1 e@1122 ]
+"682 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB0MOD1 `Vb  1 e@1121 ]
+"683 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB0MOD0 `Vb  1 e@1120 ]
+[s S64 :4 `uc 1 :4 `uc 1 ]
+[n S64 . PB0MOD PB1MOD ]
+[s S65 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S65 . PB0MOD0 PB0MOD1 PB0MOD2 PB0MOD3 PB1MOD0 PB1MOD1 PB1MOD2 PB1MOD3 ]
+[u S63 `S64 1 `S65 1 ]
+[n S63 . . . ]
+"701 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBMOD10bits `VS63  1 e@140 ]
+"703 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBMOD32 `Vuc  1 e@141 ]
+"705 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB3MOD3 `Vb  1 e@1135 ]
+"706 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB3MOD2 `Vb  1 e@1134 ]
+"707 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB3MOD1 `Vb  1 e@1133 ]
+"708 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB3MOD0 `Vb  1 e@1132 ]
+"709 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB2MOD3 `Vb  1 e@1131 ]
+"710 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB2MOD2 `Vb  1 e@1130 ]
+"711 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB2MOD1 `Vb  1 e@1129 ]
+"712 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB2MOD0 `Vb  1 e@1128 ]
+[s S67 :4 `uc 1 :4 `uc 1 ]
+[n S67 . PB2MOD PB3MOD ]
+[s S68 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S68 . PB2MOD0 PB2MOD1 PB2MOD2 PB2MOD3 PB3MOD0 PB3MOD1 PB3MOD2 PB3MOD3 ]
+[u S66 `S67 1 `S68 1 ]
+[n S66 . . . ]
+"730 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBMOD32bits `VS66  1 e@141 ]
+"732 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBMOD54 `Vuc  1 e@142 ]
+"734 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB5MOD3 `Vb  1 e@1143 ]
+"735 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB5MOD2 `Vb  1 e@1142 ]
+"736 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB5MOD1 `Vb  1 e@1141 ]
+"737 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB5MOD0 `Vb  1 e@1140 ]
+"738 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB4MOD3 `Vb  1 e@1139 ]
+"739 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB4MOD2 `Vb  1 e@1138 ]
+"740 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB4MOD1 `Vb  1 e@1137 ]
+"741 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB4MOD0 `Vb  1 e@1136 ]
+[s S70 :4 `uc 1 :4 `uc 1 ]
+[n S70 . PB4MOD PB5MOD ]
+[s S71 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S71 . PB4MOD0 PB4MOD1 PB4MOD2 PB4MOD3 PB5MOD0 PB5MOD1 PB5MOD2 PB5MOD3 ]
+[u S69 `S70 1 `S71 1 ]
+[n S69 . . . ]
+"759 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBMOD54bits `VS69  1 e@142 ]
+"761 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBMOD76 `Vuc  1 e@143 ]
+"763 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB7MOD3 `Vb  1 e@1151 ]
+"764 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB7MOD2 `Vb  1 e@1150 ]
+"765 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB7MOD1 `Vb  1 e@1149 ]
+"766 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB7MOD0 `Vb  1 e@1148 ]
+"767 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB6MOD3 `Vb  1 e@1147 ]
+"768 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB6MOD2 `Vb  1 e@1146 ]
+"769 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB6MOD1 `Vb  1 e@1145 ]
+"770 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PB6MOD0 `Vb  1 e@1144 ]
+[s S73 :4 `uc 1 :4 `uc 1 ]
+[n S73 . PB6MOD PB7MOD ]
+[s S74 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S74 . PB6MOD0 PB6MOD1 PB6MOD2 PB6MOD3 PB7MOD0 PB7MOD1 PB7MOD2 PB7MOD3 ]
+[u S72 `S73 1 `S74 1 ]
+[n S72 . . . ]
+"788 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PBMOD76bits `VS72  1 e@143 ]
+"790 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PDMOD10 `Vuc  1 e@144 ]
+"792 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PD1MOD3 `Vb  1 e@1159 ]
+"793 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PD1MOD2 `Vb  1 e@1158 ]
+"794 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PD1MOD1 `Vb  1 e@1157 ]
+"795 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PD1MOD0 `Vb  1 e@1156 ]
+"796 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PD0MOD3 `Vb  1 e@1155 ]
+"797 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PD0MOD2 `Vb  1 e@1154 ]
+"798 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PD0MOD1 `Vb  1 e@1153 ]
+"799 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PD0MOD0 `Vb  1 e@1152 ]
+[s S76 :4 `uc 1 :4 `uc 1 ]
+[n S76 . PD0MOD PD1MOD ]
+[s S77 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S77 . PD0MOD0 PD0MOD1 PD0MOD2 PD0MOD3 PD1MOD0 PD1MOD1 PD1MOD2 PD1MOD3 ]
+[u S75 `S76 1 `S77 1 ]
+[n S75 . . . ]
+"817 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PDMOD10bits `VS75  1 e@144 ]
+"819 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _OPTION2 `Vuc  1 e@145 ]
+"821 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWMCKS1 `Vb  1 e@1165 ]
+"822 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWMCKS0 `Vb  1 e@1164 ]
+"823 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INT2SEL `Vb  1 e@1162 ]
+"824 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INT1SEL `Vb  1 e@1161 ]
+"825 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _INT0SEL `Vb  1 e@1160 ]
+[s S79 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :2 `uc 1 :2 `uc 1 ]
+[n S79 . INT0SEL INT1SEL INT2SEL . PWMCKS . ]
+[s S80 :3 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S80 . INTx_SEL . PWMCKS0 PWMCKS1 ]
+[u S78 `S79 1 `S80 1 ]
+[n S78 . . . ]
+"843 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _OPTION2bits `VS78  1 e@145 ]
+"845 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWMPRDH `Vuc  1 e@146 ]
+"848 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWMPRDL `Vuc  1 e@147 ]
+"851 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM0DH `Vuc  1 e@148 ]
+"854 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM0DL `Vuc  1 e@149 ]
+"857 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM1DH `Vuc  1 e@150 ]
+"860 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM1DL `Vuc  1 e@151 ]
+"863 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM2DH `Vuc  1 e@152 ]
+"866 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM2DL `Vuc  1 e@153 ]
+"869 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM3DH `Vuc  1 e@154 ]
+"872 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM3DL `Vuc  1 e@155 ]
+"875 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM4DH `Vuc  1 e@156 ]
+"878 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM4DL `Vuc  1 e@157 ]
+"881 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM5DH `Vuc  1 e@158 ]
+"884 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PWM5DL `Vuc  1 e@159 ]
+"886 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PINMOD `Vuc  1 e@261 ]
+"887 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _HSINK `Vb  1 e@2090 ]
+"888 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _OPOE `Vb  1 e@2089 ]
+"889 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _VBGOE `Vb  1 e@2088 ]
+[s S82 :1 `uc 1 :1 `uc 1 :1 `uc 1 :5 `uc 1 ]
+[n S82 . VBGOE OPOE HSINK . ]
+[u S81 `S82 1 ]
+[n S81 . . ]
+"899 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PINMODbits `VS81  1 e@261 ]
+"902 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _OPCTL `Vuc  1 e@264 ]
+"904 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PDOPA `Vb  1 e@2119 ]
+"905 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SOPP1 `Vb  1 e@2118 ]
+"906 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SOPP0 `Vb  1 e@2117 ]
+"907 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SOTV `Vb  1 e@2116 ]
+"908 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SOPG1 `Vb  1 e@2115 ]
+"909 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SOPG0 `Vb  1 e@2114 ]
+"910 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SOPM1 `Vb  1 e@2113 ]
+"911 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SOPM0 `Vb  1 e@2112 ]
+[s S84 :2 `uc 1 :2 `uc 1 :1 `uc 1 :2 `uc 1 :1 `uc 1 ]
+[n S84 . SOPM SOPG SOTV SOPP PDOPA ]
+[s S85 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S85 . SOPM0 SOPM1 SOPG0 SOPG1 . SOPP0 SOPP1 ]
+[u S83 `S84 1 `S85 1 ]
+[n S83 . . . ]
+"931 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _OPCTLbits `VS83  1 e@264 ]
+"933 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVRPD `Vuc  1 e@265 ]
+"935 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PORPDF `Vb  1 e@2121 ]
+"936 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVRPDF `Vb  1 e@2120 ]
+[s S87 :1 `uc 1 :1 `uc 1 :6 `uc 1 ]
+[n S87 . LVRPDF PORPDF . ]
+[u S86 `S87 1 ]
+[n S86 . . ]
+"945 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _LVRPDbits `VS86  1 e@265 ]
+"947 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCH `Vuc  1 e@268 ]
+"949 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCH3 `Vb  1 e@2147 ]
+"950 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCH2 `Vb  1 e@2146 ]
+"951 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCH1 `Vb  1 e@2145 ]
+"952 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCH0 `Vb  1 e@2144 ]
+[s S89 :4 `uc 1 :4 `uc 1 ]
+[n S89 . PCH . ]
+[s S90 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S90 . PCH0 PCH1 PCH2 PCH3 ]
+[u S88 `S89 1 `S90 1 ]
+[n S88 . . . ]
+"966 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PCHbits `VS88  1 e@268 ]
+"968 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _OPTRIM `Vuc  1 e@269 ]
+"971 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _BGTRIM `Vuc  1 e@270 ]
+"974 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _IRCF `Vuc  1 e@271 ]
+"977 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CFG0B `Vuc  1 e@272 ]
+"980 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _DPL `Vuc  1 e@389 ]
+"983 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _DPH `Vuc  1 e@390 ]
+"986 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CRCDL `Vuc  1 e@391 ]
+"989 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CRCDH `Vuc  1 e@392 ]
+"992 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CRCIN `Vuc  1 e@393 ]
+"995 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _TABR `Vuc  1 e@396 ]
+"998 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPCTL `Vuc  1 e@397 ]
+"1000 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _PDCMP `Vb  1 e@3183 ]
+"1001 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPOX `Vb  1 e@3182 ]
+"1002 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPOE `Vb  1 e@3181 ]
+"1003 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPINV `Vb  1 e@3180 ]
+"1004 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPTRIG1 `Vb  1 e@3179 ]
+"1005 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPTRIG0 `Vb  1 e@3178 ]
+"1006 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPDBS1 `Vb  1 e@3177 ]
+"1007 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPDBS0 `Vb  1 e@3176 ]
+[s S92 :2 `uc 1 :2 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S92 . CMPDBS CMPTRIG CMPINV CMPOE CMPOX PDCMP ]
+[s S93 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S93 . CMPDBS0 CMPDBS1 CMPTRIG0 CMPTRIG1 ]
+[s S94 :2 `uc 1 :3 `uc 1 ]
+[n S94 . . INVTRIG ]
+[u S91 `S92 1 `S93 1 `S94 1 ]
+[n S91 . . . . ]
+"1029 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPCTLbits `VS91  1 e@397 ]
+"1031 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPPNS `Vuc  1 e@398 ]
+"1033 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SCMPN `Vb  1 e@3191 ]
+"1034 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SCIN2 `Vb  1 e@3190 ]
+"1035 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SCIN1 `Vb  1 e@3189 ]
+"1036 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SCIN0 `Vb  1 e@3188 ]
+"1037 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _OPOF `Vb  1 e@3187 ]
+"1038 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SCIP2 `Vb  1 e@3186 ]
+"1039 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SCIP1 `Vb  1 e@3185 ]
+"1040 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SCIP0 `Vb  1 e@3184 ]
+[s S96 :3 `uc 1 :1 `uc 1 :3 `uc 1 :1 `uc 1 ]
+[n S96 . SCIP OPOF SCIN SCMPN ]
+[s S97 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S97 . SCIP0 SCIP1 SCIP2 . SCIN0 SCIN1 SCIN2 ]
+[s S98 :4 `uc 1 :4 `uc 1 ]
+[n S98 . CINP CINN ]
+[u S95 `S96 1 `S97 1 `S98 1 ]
+[n S95 . . . . ]
+"1063 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _CMPPNSbits `VS95  1 e@398 ]
+"1065 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _DACTL `Vuc  1 e@399 ]
+"1067 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SVRF `Vb  1 e@3199 ]
+"1068 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SVL6 `Vb  1 e@3198 ]
+"1069 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SVL5 `Vb  1 e@3197 ]
+"1070 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SVL4 `Vb  1 e@3196 ]
+"1071 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SVL3 `Vb  1 e@3195 ]
+"1072 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SVL2 `Vb  1 e@3194 ]
+"1073 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SVL1 `Vb  1 e@3193 ]
+"1074 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _SVL0 `Vb  1 e@3192 ]
+[s S100 :7 `uc 1 :1 `uc 1 ]
+[n S100 . SVL SVRF ]
+[s S101 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S101 . SVL0 SVL1 SVL2 SVL3 SVL4 SVL5 SVL6 ]
+[u S99 `S100 1 `S101 1 ]
+[n S99 . . . ]
+"1091 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _DACTLbits `VS99  1 e@399 ]
+"1093 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPCTL `Vuc  1 e@400 ]
+"1095 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPTO `Vb  1 e@3207 ]
+"1096 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPTE1 `Vb  1 e@3201 ]
+"1097 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPTE0 `Vb  1 e@3200 ]
+[s S103 :2 `uc 1 :5 `uc 1 :1 `uc 1 ]
+[n S103 . EEPTE . EEPTO ]
+[s S104 :1 `uc 1 :1 `uc 1 ]
+[n S104 . EEPTE0 EEPTE1 ]
+[u S102 `S103 1 `S104 1 ]
+[n S102 . . . ]
+"1110 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPCTLbits `VS102  1 e@400 ]
+"1112 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPEN `Vuc  1 e@401 ]
+"1114 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPEN0 `Vb  1 e@3208 ]
+[s S106 :8 `uc 1 ]
+[n S106 . EEPEN ]
+[u S105 `S106 1 ]
+[n S105 . . ]
+"1121 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPENbits `VS105  1 e@401 ]
+"1123 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPDT `Vuc  1 e@402 ]
+"1125 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPDT7 `Vb  1 e@3223 ]
+"1126 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPDT6 `Vb  1 e@3222 ]
+"1127 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPDT5 `Vb  1 e@3221 ]
+"1128 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPDT4 `Vb  1 e@3220 ]
+"1129 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPDT3 `Vb  1 e@3219 ]
+"1130 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPDT2 `Vb  1 e@3218 ]
+"1131 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPDT1 `Vb  1 e@3217 ]
+"1132 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPDT0 `Vb  1 e@3216 ]
+[s S108 :8 `uc 1 ]
+[n S108 . EEPDT ]
+[s S109 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S109 . EEPDT0 EEPDT1 EEPDT2 EEPDT3 EEPDT4 EEPDT5 EEPDT6 EEPDT7 ]
+[u S107 `S108 1 `S109 1 ]
+[n S107 . . . ]
+"1149 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _EEPDTbits `VS107  1 e@402 ]
+"1154 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _indf `Vuc  1 e@0 ]
+"1157 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0 `Vuc  1 e@1 ]
+"1160 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pcl `Vuc  1 e@2 ]
+"1163 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _status `Vuc  1 e@3 ]
+"1165 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _irp `Vb  1 e@31 ]
+"1166 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _rp1 `Vb  1 e@30 ]
+"1167 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _rp0 `Vb  1 e@29 ]
+"1168 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _to `Vb  1 e@28 ]
+"1169 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pd `Vb  1 e@27 ]
+"1170 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _z `Vb  1 e@26 ]
+"1171 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _dc `Vb  1 e@25 ]
+"1172 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _c `Vb  1 e@24 ]
+[s S111 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :2 `uc 1 :1 `uc 1 ]
+[n S111 . c dc z pd to rp irp ]
+[s S112 :5 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S112 . . rp0 rp1 ]
+[u S110 `S111 1 `S112 1 ]
+[n S110 . . . ]
+"1190 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _statusbits `VS110  1 e@3 ]
+"1192 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _fsr `Vuc  1 e@4 ]
+"1195 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pad `Vuc  1 e@5 ]
+"1197 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pad7 `Vb  1 e@47 ]
+"1198 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pad6 `Vb  1 e@46 ]
+"1199 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pad5 `Vb  1 e@45 ]
+"1200 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pad4 `Vb  1 e@44 ]
+"1201 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pad3 `Vb  1 e@43 ]
+"1202 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pad2 `Vb  1 e@42 ]
+"1203 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pad1 `Vb  1 e@41 ]
+"1204 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pad0 `Vb  1 e@40 ]
+"1206 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa7 `Vb  1 e@47 ]
+"1207 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa6 `Vb  1 e@46 ]
+"1208 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa5 `Vb  1 e@45 ]
+"1209 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa4 `Vb  1 e@44 ]
+"1210 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa3 `Vb  1 e@43 ]
+"1211 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa2 `Vb  1 e@42 ]
+"1212 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa1 `Vb  1 e@41 ]
+"1213 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa0 `Vb  1 e@40 ]
+"1215 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbd `Vuc  1 e@6 ]
+"1217 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbd7 `Vb  1 e@55 ]
+"1218 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbd6 `Vb  1 e@54 ]
+"1219 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbd5 `Vb  1 e@53 ]
+"1220 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbd4 `Vb  1 e@52 ]
+"1221 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbd3 `Vb  1 e@51 ]
+"1222 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbd2 `Vb  1 e@50 ]
+"1223 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbd1 `Vb  1 e@49 ]
+"1224 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbd0 `Vb  1 e@48 ]
+"1226 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb7 `Vb  1 e@55 ]
+"1227 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb6 `Vb  1 e@54 ]
+"1228 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb5 `Vb  1 e@53 ]
+"1229 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb4 `Vb  1 e@52 ]
+"1230 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb3 `Vb  1 e@51 ]
+"1231 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb2 `Vb  1 e@50 ]
+"1232 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb1 `Vb  1 e@49 ]
+"1233 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb0 `Vb  1 e@48 ]
+"1235 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pdd `Vuc  1 e@7 ]
+"1237 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pdd1 `Vb  1 e@57 ]
+"1238 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pdd0 `Vb  1 e@56 ]
+"1240 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pd1 `Vb  1 e@57 ]
+"1241 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pd0 `Vb  1 e@56 ]
+"1243 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pclath `Vuc  1 e@10 ]
+"1245 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _gpr3 `Vb  1 e@87 ]
+"1246 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _gpr2 `Vb  1 e@86 ]
+"1247 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _gpr1 `Vb  1 e@85 ]
+"1248 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _gpr0 `Vb  1 e@84 ]
+"1249 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pclath3 `Vb  1 e@83 ]
+"1250 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pclath2 `Vb  1 e@82 ]
+"1251 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pclath1 `Vb  1 e@81 ]
+"1252 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pclath0 `Vb  1 e@80 ]
+[s S114 :4 `uc 1 :4 `uc 1 ]
+[n S114 . pclath gpr ]
+[s S115 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S115 . pclath0 pclath1 pclath2 pclath3 gpr0 gpr1 gpr2 gpr3 ]
+[u S113 `S114 1 `S115 1 ]
+[n S113 . . . ]
+"1270 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pclathbits `VS113  1 e@10 ]
+"1272 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _intie `Vuc  1 e@11 ]
+"1274 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adcie `Vb  1 e@95 ]
+"1275 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _t2ie `Vb  1 e@94 ]
+"1276 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm1ie `Vb  1 e@93 ]
+"1277 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0ie `Vb  1 e@92 ]
+"1278 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _wktie `Vb  1 e@91 ]
+"1279 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _int2ie `Vb  1 e@90 ]
+"1280 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _int1ie `Vb  1 e@89 ]
+"1281 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _int0ie `Vb  1 e@88 ]
+[s S117 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S117 . int0ie int1ie int2ie wktie tm0ie tm1ie t2ie adcie ]
+[u S116 `S117 1 ]
+[n S116 . . ]
+"1295 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _intiebits `VS116  1 e@11 ]
+"1297 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _intif `Vuc  1 e@12 ]
+"1299 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adcif `Vb  1 e@103 ]
+"1300 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _t2if `Vb  1 e@102 ]
+"1301 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm1if `Vb  1 e@101 ]
+"1302 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0if `Vb  1 e@100 ]
+"1303 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _wktif `Vb  1 e@99 ]
+"1304 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _int2if `Vb  1 e@98 ]
+"1305 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _int1if `Vb  1 e@97 ]
+"1306 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _int0if `Vb  1 e@96 ]
+[s S119 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S119 . int0if int1if int2if wktif tm0if tm1if t2if adcif ]
+[u S118 `S119 1 ]
+[n S118 . . ]
+"1320 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _intifbits `VS118  1 e@12 ]
+"1322 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _intie1 `Vuc  1 e@13 ]
+"1324 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmpie `Vb  1 e@108 ]
+"1325 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkie `Vb  1 e@106 ]
+"1326 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwmie `Vb  1 e@105 ]
+"1327 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvdie `Vb  1 e@104 ]
+[s S121 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :3 `uc 1 ]
+[n S121 . lvdie pwmie tkie . cmpie . ]
+[u S120 `S121 1 ]
+[n S120 . . ]
+"1339 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _intie1bits `VS120  1 e@13 ]
+"1341 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _intif1 `Vuc  1 e@14 ]
+"1343 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmpif `Vb  1 e@116 ]
+"1344 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkif `Vb  1 e@114 ]
+"1345 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwmif `Vb  1 e@113 ]
+"1346 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvdif `Vb  1 e@112 ]
+[s S123 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :3 `uc 1 ]
+[n S123 . lvdif pwmif tkif . cmpif . ]
+[u S122 `S123 1 ]
+[n S122 . . ]
+"1358 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _intif1bits `VS122  1 e@14 ]
+"1360 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _clkctl `Vuc  1 e@15 ]
+"1362 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _scktype `Vb  1 e@127 ]
+"1363 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _fcktype `Vb  1 e@126 ]
+"1364 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _slowstp `Vb  1 e@124 ]
+"1365 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _faststp `Vb  1 e@123 ]
+"1366 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cpucks `Vb  1 e@122 ]
+"1367 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cpupsc1 `Vb  1 e@121 ]
+"1368 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cpupsc0 `Vb  1 e@120 ]
+[s S125 :2 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S125 . cpupsc cpucks faststp slowstp . fcktype scktype ]
+[s S126 :1 `uc 1 :1 `uc 1 ]
+[n S126 . cpupsc0 cpupsc1 ]
+[u S124 `S125 1 `S126 1 ]
+[n S124 . . . ]
+"1385 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _clkctlbits `VS124  1 e@15 ]
+"1387 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0rld `Vuc  1 e@16 ]
+"1390 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0ctl `Vuc  1 e@17 ]
+"1392 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0stp `Vb  1 e@142 ]
+"1393 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0edg `Vb  1 e@141 ]
+"1394 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0cks `Vb  1 e@140 ]
+"1395 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0psc3 `Vb  1 e@139 ]
+"1396 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0psc2 `Vb  1 e@138 ]
+"1397 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0psc1 `Vb  1 e@137 ]
+"1398 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0psc0 `Vb  1 e@136 ]
+[s S128 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S128 . tm0psc tm0cks tm0edg tm0stp . ]
+[s S129 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S129 . tm0psc0 tm0psc1 tm0psc2 tm0psc3 ]
+[u S127 `S128 1 `S129 1 ]
+[n S127 . . . ]
+"1415 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm0ctlbits `VS127  1 e@17 ]
+"1417 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm1 `Vuc  1 e@18 ]
+"1420 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm1rld `Vuc  1 e@19 ]
+"1423 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm1ctl `Vuc  1 e@20 ]
+"1425 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm1stp `Vb  1 e@166 ]
+"1426 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm1psc3 `Vb  1 e@163 ]
+"1427 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm1psc2 `Vb  1 e@162 ]
+"1428 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm1psc1 `Vb  1 e@161 ]
+"1429 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm1psc0 `Vb  1 e@160 ]
+[s S131 :4 `uc 1 :2 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S131 . tm1psc . tm1stp . ]
+[s S132 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S132 . tm1psc0 tm1psc1 tm1psc2 tm1psc3 ]
+[u S130 `S131 1 `S132 1 ]
+[n S130 . . . ]
+"1445 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tm1ctlbits `VS130  1 e@20 ]
+"1447 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _t2ctl `Vuc  1 e@21 ]
+"1449 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _t2clr `Vb  1 e@172 ]
+"1450 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _t2cks1 `Vb  1 e@171 ]
+"1451 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _t2cks0 `Vb  1 e@170 ]
+"1452 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _t2psc1 `Vb  1 e@169 ]
+"1453 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _t2psc0 `Vb  1 e@168 ]
+[s S134 :2 `uc 1 :2 `uc 1 :1 `uc 1 :3 `uc 1 ]
+[n S134 . t2psc t2cks t2clr . ]
+[s S135 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S135 . t2psc0 t2psc1 t2cks0 t2cks1 ]
+[u S133 `S134 1 `S135 1 ]
+[n S133 . . . ]
+"1469 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _t2ctlbits `VS133  1 e@21 ]
+"1471 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvctl `Vuc  1 e@22 ]
+"1473 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvdf `Vb  1 e@183 ]
+"1474 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvdhys `Vb  1 e@182 ]
+"1475 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvrsav `Vb  1 e@181 ]
+"1476 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvdsav `Vb  1 e@180 ]
+"1477 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvds3 `Vb  1 e@179 ]
+"1478 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvds2 `Vb  1 e@178 ]
+"1479 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvds1 `Vb  1 e@177 ]
+"1480 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvds0 `Vb  1 e@176 ]
+[s S137 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S137 . lvds lvdsav lvrsav lvdhys lvdf ]
+[s S138 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S138 . lvds0 lvds1 lvds2 lvds3 ]
+[u S136 `S137 1 `S138 1 ]
+[n S136 . . . ]
+"1497 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvctlbits `VS136  1 e@22 ]
+"1499 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adcdh `Vuc  1 e@23 ]
+"1502 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adctl `Vuc  1 e@24 ]
+"1504 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adcdl3 `Vb  1 e@199 ]
+"1505 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adcdl2 `Vb  1 e@198 ]
+"1506 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adcdl1 `Vb  1 e@197 ]
+"1507 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adcdl0 `Vb  1 e@196 ]
+"1508 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adst `Vb  1 e@195 ]
+"1509 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adcks2 `Vb  1 e@194 ]
+"1510 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adcks1 `Vb  1 e@193 ]
+"1511 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adcks0 `Vb  1 e@192 ]
+[s S140 :3 `uc 1 :1 `uc 1 :4 `uc 1 ]
+[n S140 . adcks adst adcdl ]
+[s S141 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S141 . adcks0 adcks1 adcks2 . adcdl0 adcdl1 adcdl2 adcdl3 ]
+[u S139 `S140 1 `S141 1 ]
+[n S139 . . . ]
+"1530 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adctlbits `VS139  1 e@24 ]
+"1532 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adctl2 `Vuc  1 e@25 ]
+"1534 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _advrefs1 `Vb  1 e@207 ]
+"1535 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _advrefs0 `Vb  1 e@206 ]
+"1536 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adchs4 `Vb  1 e@204 ]
+"1537 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adchs3 `Vb  1 e@203 ]
+"1538 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adchs2 `Vb  1 e@202 ]
+"1539 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adchs1 `Vb  1 e@201 ]
+"1540 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adchs0 `Vb  1 e@200 ]
+[s S143 :5 `uc 1 :1 `uc 1 :2 `uc 1 ]
+[n S143 . adchs . advrefs ]
+[s S144 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S144 . adchs0 adchs1 adchs2 adchs3 adchs4 . advrefs0 advrefs1 ]
+[u S142 `S143 1 `S144 1 ]
+[n S142 . . . ]
+"1559 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _adctl2bits `VS142  1 e@25 ]
+"1561 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkdl `Vuc  1 e@26 ]
+"1564 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkdh `Vuc  1 e@27 ]
+"1566 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkdh3 `Vb  1 e@219 ]
+"1567 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkdh2 `Vb  1 e@218 ]
+"1568 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkdh1 `Vb  1 e@217 ]
+"1569 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkdh0 `Vb  1 e@216 ]
+[s S146 :4 `uc 1 :4 `uc 1 ]
+[n S146 . tkdh . ]
+[s S147 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S147 . tkdh0 tkdh1 tkdh2 tkdh3 ]
+[u S145 `S146 1 `S147 1 ]
+[n S145 . . . ]
+"1583 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkdhbits `VS145  1 e@27 ]
+"1585 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkctl `Vuc  1 e@30 ]
+"1587 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkfjmp `Vb  1 e@247 ]
+"1588 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _jmpval2 `Vb  1 e@246 ]
+"1589 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _jmpval1 `Vb  1 e@245 ]
+"1590 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _jmpval0 `Vb  1 e@244 ]
+"1591 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ctkrefc2 `Vb  1 e@242 ]
+"1592 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ctkrefc1 `Vb  1 e@241 ]
+"1593 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ctkrefc0 `Vb  1 e@240 ]
+[s S149 :3 `uc 1 :1 `uc 1 :3 `uc 1 :1 `uc 1 ]
+[n S149 . ctkrefc . jmpval tkfjmp ]
+[s S150 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S150 . ctkrefc0 ctkrefc1 ctkrefc2 . jmpval0 jmpval1 jmpval2 ]
+[u S148 `S149 1 `S150 1 ]
+[n S148 . . . ]
+"1612 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkctlbits `VS148  1 e@30 ]
+"1614 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkctl2 `Vuc  1 e@31 ]
+"1616 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ctkpd `Vb  1 e@255 ]
+"1617 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tksoc `Vb  1 e@254 ]
+"1618 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkeoc `Vb  1 e@253 ]
+"1619 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkchs3 `Vb  1 e@251 ]
+"1620 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkchs2 `Vb  1 e@250 ]
+"1621 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkchs1 `Vb  1 e@249 ]
+"1622 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkchs0 `Vb  1 e@248 ]
+[s S152 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S152 . tkchs . tkeoc tksoc ctkpd ]
+[s S153 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S153 . tkchs0 tkchs1 tkchs2 tkchs3 ]
+[u S151 `S152 1 `S153 1 ]
+[n S151 . . . ]
+"1639 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tkctl2bits `VS151  1 e@31 ]
+"1641 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _option `Vuc  1 e@129 ]
+"1643 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _hwauto `Vb  1 e@1039 ]
+"1644 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _int0edg `Vb  1 e@1038 ]
+"1645 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _int1edg `Vb  1 e@1037 ]
+"1646 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _wdtpsc1 `Vb  1 e@1035 ]
+"1647 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _wdtpsc0 `Vb  1 e@1034 ]
+"1648 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _wktpsc1 `Vb  1 e@1033 ]
+"1649 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _wktpsc0 `Vb  1 e@1032 ]
+[s S155 :2 `uc 1 :2 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S155 . wktpsc wdtpsc . int1edg int0edg hwauto ]
+[s S156 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S156 . wktpsc0 wktpsc1 wdtpsc0 wdtpsc1 ]
+[u S154 `S155 1 `S156 1 ]
+[n S154 . . . ]
+"1667 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _optionbits `VS154  1 e@129 ]
+"1669 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pamod10 `Vuc  1 e@133 ]
+"1671 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa1mod3 `Vb  1 e@1071 ]
+"1672 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa1mod2 `Vb  1 e@1070 ]
+"1673 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa1mod1 `Vb  1 e@1069 ]
+"1674 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa1mod0 `Vb  1 e@1068 ]
+"1675 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa0mod3 `Vb  1 e@1067 ]
+"1676 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa0mod2 `Vb  1 e@1066 ]
+"1677 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa0mod1 `Vb  1 e@1065 ]
+"1678 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa0mod0 `Vb  1 e@1064 ]
+[s S158 :4 `uc 1 :4 `uc 1 ]
+[n S158 . pa0mod pa1mod ]
+[s S159 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S159 . pa0mod0 pa0mod1 pa0mod2 pa0mod3 pa1mod0 pa1mod1 pa1mod2 pa1mod3 ]
+[u S157 `S158 1 `S159 1 ]
+[n S157 . . . ]
+"1696 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pamod10bits `VS157  1 e@133 ]
+"1698 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pamod32 `Vuc  1 e@134 ]
+"1700 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa3mod3 `Vb  1 e@1079 ]
+"1701 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa3mod2 `Vb  1 e@1078 ]
+"1702 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa3mod1 `Vb  1 e@1077 ]
+"1703 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa3mod0 `Vb  1 e@1076 ]
+"1704 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa2mod3 `Vb  1 e@1075 ]
+"1705 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa2mod2 `Vb  1 e@1074 ]
+"1706 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa2mod1 `Vb  1 e@1073 ]
+"1707 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa2mod0 `Vb  1 e@1072 ]
+[s S161 :4 `uc 1 :4 `uc 1 ]
+[n S161 . pa2mod pa3mod ]
+[s S162 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S162 . pa2mod0 pa2mod1 pa2mod2 pa2mod3 pa3mod0 pa3mod1 pa3mod2 pa3mod3 ]
+[u S160 `S161 1 `S162 1 ]
+[n S160 . . . ]
+"1725 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pamod32bits `VS160  1 e@134 ]
+"1727 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pamod54 `Vuc  1 e@135 ]
+"1729 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa5mod3 `Vb  1 e@1087 ]
+"1730 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa5mod2 `Vb  1 e@1086 ]
+"1731 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa5mod1 `Vb  1 e@1085 ]
+"1732 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa5mod0 `Vb  1 e@1084 ]
+"1733 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa4mod3 `Vb  1 e@1083 ]
+"1734 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa4mod2 `Vb  1 e@1082 ]
+"1735 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa4mod1 `Vb  1 e@1081 ]
+"1736 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa4mod0 `Vb  1 e@1080 ]
+[s S164 :4 `uc 1 :4 `uc 1 ]
+[n S164 . pa4mod pa5mod ]
+[s S165 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S165 . pa4mod0 pa4mod1 pa4mod2 pa4mod3 pa5mod0 pa5mod1 pa5mod2 pa5mod3 ]
+[u S163 `S164 1 `S165 1 ]
+[n S163 . . . ]
+"1754 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pamod54bits `VS163  1 e@135 ]
+"1756 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pamod76 `Vuc  1 e@136 ]
+"1758 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa7mod3 `Vb  1 e@1095 ]
+"1759 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa7mod2 `Vb  1 e@1094 ]
+"1760 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa7mod1 `Vb  1 e@1093 ]
+"1761 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa7mod0 `Vb  1 e@1092 ]
+"1762 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa6mod3 `Vb  1 e@1091 ]
+"1763 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa6mod2 `Vb  1 e@1090 ]
+"1764 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa6mod1 `Vb  1 e@1089 ]
+"1765 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pa6mod0 `Vb  1 e@1088 ]
+[s S167 :4 `uc 1 :4 `uc 1 ]
+[n S167 . pa6mod pa7mod ]
+[s S168 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S168 . pa6mod0 pa6mod1 pa6mod2 pa6mod3 pa7mod0 pa7mod1 pa7mod2 pa7mod3 ]
+[u S166 `S167 1 `S168 1 ]
+[n S166 . . . ]
+"1783 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pamod76bits `VS166  1 e@136 ]
+"1785 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwmctl `Vuc  1 e@137 ]
+"1787 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwmen `Vb  1 e@1103 ]
+"1788 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm0om1 `Vb  1 e@1101 ]
+"1789 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm0om0 `Vb  1 e@1100 ]
+"1790 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm0dz3 `Vb  1 e@1099 ]
+"1791 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm0dz2 `Vb  1 e@1098 ]
+"1792 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm0dz1 `Vb  1 e@1097 ]
+"1793 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm0dz0 `Vb  1 e@1096 ]
+[s S170 :4 `uc 1 :2 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S170 . pwm0dz pwm0om . pwmen ]
+[s S171 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S171 . pwm0dz0 pwm0dz1 pwm0dz2 pwm0dz3 pwm0om0 pwm0om1 ]
+[u S169 `S170 1 `S171 1 ]
+[n S169 . . . ]
+"1811 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwmctlbits `VS169  1 e@137 ]
+"1813 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbmod10 `Vuc  1 e@140 ]
+"1815 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb1mod3 `Vb  1 e@1127 ]
+"1816 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb1mod2 `Vb  1 e@1126 ]
+"1817 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb1mod1 `Vb  1 e@1125 ]
+"1818 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb1mod0 `Vb  1 e@1124 ]
+"1819 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb0mod3 `Vb  1 e@1123 ]
+"1820 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb0mod2 `Vb  1 e@1122 ]
+"1821 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb0mod1 `Vb  1 e@1121 ]
+"1822 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb0mod0 `Vb  1 e@1120 ]
+[s S173 :4 `uc 1 :4 `uc 1 ]
+[n S173 . pb0mod pb1mod ]
+[s S174 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S174 . pb0mod0 pb0mod1 pb0mod2 pb0mod3 pb1mod0 pb1mod1 pb1mod2 pb1mod3 ]
+[u S172 `S173 1 `S174 1 ]
+[n S172 . . . ]
+"1840 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbmod10bits `VS172  1 e@140 ]
+"1842 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbmod32 `Vuc  1 e@141 ]
+"1844 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb3mod3 `Vb  1 e@1135 ]
+"1845 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb3mod2 `Vb  1 e@1134 ]
+"1846 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb3mod1 `Vb  1 e@1133 ]
+"1847 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb3mod0 `Vb  1 e@1132 ]
+"1848 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb2mod3 `Vb  1 e@1131 ]
+"1849 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb2mod2 `Vb  1 e@1130 ]
+"1850 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb2mod1 `Vb  1 e@1129 ]
+"1851 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb2mod0 `Vb  1 e@1128 ]
+[s S176 :4 `uc 1 :4 `uc 1 ]
+[n S176 . pb2mod pb3mod ]
+[s S177 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S177 . pb2mod0 pb2mod1 pb2mod2 pb2mod3 pb3mod0 pb3mod1 pb3mod2 pb3mod3 ]
+[u S175 `S176 1 `S177 1 ]
+[n S175 . . . ]
+"1869 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbmod32bits `VS175  1 e@141 ]
+"1871 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbmod54 `Vuc  1 e@142 ]
+"1873 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb5mod3 `Vb  1 e@1143 ]
+"1874 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb5mod2 `Vb  1 e@1142 ]
+"1875 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb5mod1 `Vb  1 e@1141 ]
+"1876 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb5mod0 `Vb  1 e@1140 ]
+"1877 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb4mod3 `Vb  1 e@1139 ]
+"1878 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb4mod2 `Vb  1 e@1138 ]
+"1879 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb4mod1 `Vb  1 e@1137 ]
+"1880 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb4mod0 `Vb  1 e@1136 ]
+[s S179 :4 `uc 1 :4 `uc 1 ]
+[n S179 . pb4mod pb5mod ]
+[s S180 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S180 . pb4mod0 pb4mod1 pb4mod2 pb4mod3 pb5mod0 pb5mod1 pb5mod2 pb5mod3 ]
+[u S178 `S179 1 `S180 1 ]
+[n S178 . . . ]
+"1898 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbmod54bits `VS178  1 e@142 ]
+"1900 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbmod76 `Vuc  1 e@143 ]
+"1902 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb7mod3 `Vb  1 e@1151 ]
+"1903 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb7mod2 `Vb  1 e@1150 ]
+"1904 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb7mod1 `Vb  1 e@1149 ]
+"1905 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb7mod0 `Vb  1 e@1148 ]
+"1906 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb6mod3 `Vb  1 e@1147 ]
+"1907 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb6mod2 `Vb  1 e@1146 ]
+"1908 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb6mod1 `Vb  1 e@1145 ]
+"1909 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pb6mod0 `Vb  1 e@1144 ]
+[s S182 :4 `uc 1 :4 `uc 1 ]
+[n S182 . pb6mod pb7mod ]
+[s S183 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S183 . pb6mod0 pb6mod1 pb6mod2 pb6mod3 pb7mod0 pb7mod1 pb7mod2 pb7mod3 ]
+[u S181 `S182 1 `S183 1 ]
+[n S181 . . . ]
+"1927 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pbmod76bits `VS181  1 e@143 ]
+"1929 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pdmod10 `Vuc  1 e@144 ]
+"1931 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pd1mod3 `Vb  1 e@1159 ]
+"1932 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pd1mod2 `Vb  1 e@1158 ]
+"1933 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pd1mod1 `Vb  1 e@1157 ]
+"1934 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pd1mod0 `Vb  1 e@1156 ]
+"1935 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pd0mod3 `Vb  1 e@1155 ]
+"1936 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pd0mod2 `Vb  1 e@1154 ]
+"1937 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pd0mod1 `Vb  1 e@1153 ]
+"1938 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pd0mod0 `Vb  1 e@1152 ]
+[s S185 :4 `uc 1 :4 `uc 1 ]
+[n S185 . pd0mod pd1mod ]
+[s S186 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S186 . pd0mod0 pd0mod1 pd0mod2 pd0mod3 pd1mod0 pd1mod1 pd1mod2 pd1mod3 ]
+[u S184 `S185 1 `S186 1 ]
+[n S184 . . . ]
+"1956 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pdmod10bits `VS184  1 e@144 ]
+"1958 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _option2 `Vuc  1 e@145 ]
+"1960 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwmcks1 `Vb  1 e@1165 ]
+"1961 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwmcks0 `Vb  1 e@1164 ]
+"1962 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _int2sel `Vb  1 e@1162 ]
+"1963 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _int1sel `Vb  1 e@1161 ]
+"1964 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _int0sel `Vb  1 e@1160 ]
+[s S188 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :2 `uc 1 :2 `uc 1 ]
+[n S188 . int0sel int1sel int2sel . pwmcks . ]
+[s S189 :3 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S189 . intxsel . pwmcks0 pwmcks1 ]
+[u S187 `S188 1 `S189 1 ]
+[n S187 . . . ]
+"1982 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _option2bits `VS187  1 e@145 ]
+"1984 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwmprdh `Vuc  1 e@146 ]
+"1987 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwmprdl `Vuc  1 e@147 ]
+"1990 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm0dh `Vuc  1 e@148 ]
+"1993 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm0dl `Vuc  1 e@149 ]
+"1996 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm1dh `Vuc  1 e@150 ]
+"1999 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm1dl `Vuc  1 e@151 ]
+"2002 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm2dh `Vuc  1 e@152 ]
+"2005 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm2dl `Vuc  1 e@153 ]
+"2008 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm3dh `Vuc  1 e@154 ]
+"2011 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm3dl `Vuc  1 e@155 ]
+"2014 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm4dh `Vuc  1 e@156 ]
+"2017 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm4dl `Vuc  1 e@157 ]
+"2020 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm5dh `Vuc  1 e@158 ]
+"2023 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pwm5dl `Vuc  1 e@159 ]
+"2025 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pinmod `Vuc  1 e@261 ]
+"2026 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _hsink `Vb  1 e@2090 ]
+"2027 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _opoe `Vb  1 e@2089 ]
+"2028 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _vbgoe `Vb  1 e@2088 ]
+[s S191 :1 `uc 1 :1 `uc 1 :1 `uc 1 :5 `uc 1 ]
+[n S191 . vbgoe opoe hsink . ]
+[u S190 `S191 1 ]
+[n S190 . . ]
+"2038 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pinmodbits `VS190  1 e@261 ]
+"2041 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _opctl `Vuc  1 e@264 ]
+"2043 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pdopa `Vb  1 e@2119 ]
+"2044 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _sopp1 `Vb  1 e@2118 ]
+"2045 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _sopp0 `Vb  1 e@2117 ]
+"2046 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _sotv `Vb  1 e@2116 ]
+"2047 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _sopg1 `Vb  1 e@2115 ]
+"2048 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _sopg0 `Vb  1 e@2114 ]
+"2049 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _sopm1 `Vb  1 e@2113 ]
+"2050 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _sopm0 `Vb  1 e@2112 ]
+[s S193 :2 `uc 1 :2 `uc 1 :1 `uc 1 :2 `uc 1 :1 `uc 1 ]
+[n S193 . sopm sopg sotv sopp pdopa ]
+[s S194 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S194 . sopm0 sopm1 sopg0 sopg1 . sopp0 sopp1 ]
+[u S192 `S193 1 `S194 1 ]
+[n S192 . . . ]
+"2070 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _opctlbits `VS192  1 e@264 ]
+"2072 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvrpd `Vuc  1 e@265 ]
+"2074 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _porpdf `Vb  1 e@2121 ]
+"2075 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvrpdf `Vb  1 e@2120 ]
+[s S196 :1 `uc 1 :1 `uc 1 :6 `uc 1 ]
+[n S196 . lvrpdf porpdf . ]
+[u S195 `S196 1 ]
+[n S195 . . ]
+"2084 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _lvrpdbits `VS195  1 e@265 ]
+"2086 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pch `Vuc  1 e@268 ]
+"2088 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pch3 `Vb  1 e@2147 ]
+"2089 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pch2 `Vb  1 e@2146 ]
+"2090 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pch1 `Vb  1 e@2145 ]
+"2091 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pch0 `Vb  1 e@2144 ]
+[s S198 :4 `uc 1 :4 `uc 1 ]
+[n S198 . pch . ]
+[s S199 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S199 . pch0 pch1 pch2 pch3 ]
+[u S197 `S198 1 `S199 1 ]
+[n S197 . . . ]
+"2105 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pchbits `VS197  1 e@268 ]
+"2107 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _optrim `Vuc  1 e@269 ]
+"2110 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _bgtrim `Vuc  1 e@270 ]
+"2113 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _ircf `Vuc  1 e@271 ]
+"2116 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cfg0b `Vuc  1 e@272 ]
+"2119 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _dpl `Vuc  1 e@389 ]
+"2122 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _dph `Vuc  1 e@390 ]
+"2125 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _crcdl `Vuc  1 e@391 ]
+"2128 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _crcdh `Vuc  1 e@392 ]
+"2131 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _crcin `Vuc  1 e@393 ]
+"2134 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _tabr `Vuc  1 e@396 ]
+"2137 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmpctl `Vuc  1 e@397 ]
+"2139 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _pdcmp `Vb  1 e@3183 ]
+"2140 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmpox `Vb  1 e@3182 ]
+"2141 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmpoe `Vb  1 e@3181 ]
+"2142 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmpinv `Vb  1 e@3180 ]
+"2143 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmptrig1 `Vb  1 e@3179 ]
+"2144 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmptrig0 `Vb  1 e@3178 ]
+"2145 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmpdbs1 `Vb  1 e@3177 ]
+"2146 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmpdbs0 `Vb  1 e@3176 ]
+[s S201 :2 `uc 1 :2 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S201 . cmpdbs cmptrig cmpinv cmpoe cmpox pdcmp ]
+[s S202 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S202 . cmpdbs0 cmpdbs1 cmptrig0 cmptrig1 ]
+[u S200 `S201 1 `S202 1 ]
+[n S200 . . . ]
+"2164 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmpctlbits `VS200  1 e@397 ]
+"2166 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmppns `Vuc  1 e@398 ]
+"2168 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _scmpn `Vb  1 e@3191 ]
+"2169 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _scin2 `Vb  1 e@3190 ]
+"2170 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _scin1 `Vb  1 e@3189 ]
+"2171 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _scin0 `Vb  1 e@3188 ]
+"2172 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _opof `Vb  1 e@3187 ]
+"2173 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _scip2 `Vb  1 e@3186 ]
+"2174 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _scip1 `Vb  1 e@3185 ]
+"2175 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _scip0 `Vb  1 e@3184 ]
+[s S204 :3 `uc 1 :1 `uc 1 :3 `uc 1 :1 `uc 1 ]
+[n S204 . scip opof scin scmpn ]
+[s S205 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S205 . scip0 scip1 scip2 . scin0 scin1 scin2 ]
+[s S206 :4 `uc 1 :4 `uc 1 ]
+[n S206 . cinp cinn ]
+[u S203 `S204 1 `S205 1 `S206 1 ]
+[n S203 . . . . ]
+"2198 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _cmppnsbits `VS203  1 e@398 ]
+"2200 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _dactl `Vuc  1 e@399 ]
+"2202 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _svrf `Vb  1 e@3199 ]
+"2203 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _svl6 `Vb  1 e@3198 ]
+"2204 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _svl5 `Vb  1 e@3197 ]
+"2205 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _svl4 `Vb  1 e@3196 ]
+"2206 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _svl3 `Vb  1 e@3195 ]
+"2207 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _svl2 `Vb  1 e@3194 ]
+"2208 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _svl1 `Vb  1 e@3193 ]
+"2209 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _svl0 `Vb  1 e@3192 ]
+[s S208 :7 `uc 1 :1 `uc 1 ]
+[n S208 . svl svrf ]
+[s S209 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S209 . svl0 svl1 svl2 svl3 svl4 svl5 svl6 ]
+[u S207 `S208 1 `S209 1 ]
+[n S207 . . . ]
+"2226 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _dactlbits `VS207  1 e@399 ]
+"2228 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepctl `Vuc  1 e@400 ]
+"2230 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepto `Vb  1 e@3207 ]
+"2231 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepte1 `Vb  1 e@3201 ]
+"2232 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepte0 `Vb  1 e@3200 ]
+[s S211 :2 `uc 1 :5 `uc 1 :1 `uc 1 ]
+[n S211 . eepte . eepto ]
+[s S212 :1 `uc 1 :1 `uc 1 ]
+[n S212 . eepte0 eepte1 ]
+[u S210 `S211 1 `S212 1 ]
+[n S210 . . . ]
+"2245 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepctlbits `VS210  1 e@400 ]
+"2247 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepen `Vuc  1 e@401 ]
+"2249 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepen0 `Vb  1 e@3208 ]
+[s S214 :8 `uc 1 ]
+[n S214 . eepen ]
+[u S213 `S214 1 ]
+[n S213 . . ]
+"2256 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepenbits `VS213  1 e@401 ]
+"2258 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepdt `Vuc  1 e@402 ]
+"2260 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepdt7 `Vb  1 e@3223 ]
+"2261 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepdt6 `Vb  1 e@3222 ]
+"2262 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepdt5 `Vb  1 e@3221 ]
+"2263 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepdt4 `Vb  1 e@3220 ]
+"2264 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepdt3 `Vb  1 e@3219 ]
+"2265 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepdt2 `Vb  1 e@3218 ]
+"2266 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepdt1 `Vb  1 e@3217 ]
+"2267 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepdt0 `Vb  1 e@3216 ]
+[s S216 :8 `uc 1 ]
+[n S216 . eepdt ]
+[s S217 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S217 . eepdt0 eepdt1 eepdt2 eepdt3 eepdt4 eepdt5 eepdt6 eepdt7 ]
+[u S215 `S216 1 `S217 1 ]
+[n S215 . . . ]
+"2284 E:\LT\Learn_project\TM56F8152\VS-325\tenx_TM56f8152.h
+[v _eepdtbits `VS215  1 e@402 ]
+[; ;tenx_TM56f8152.h: 15: volatile unsigned char INDF @ 0x000;
+[; ;tenx_TM56f8152.h: 18: volatile unsigned char TM0 @ 0x001;
+[; ;tenx_TM56f8152.h: 21: volatile unsigned char PCL @ 0x002;
+[; ;tenx_TM56f8152.h: 24: volatile unsigned char STATUS @ 0x003;
+[; ;tenx_TM56f8152.h: 26: volatile bit IRP @ ((unsigned)&STATUS*8)+7;
+[; ;tenx_TM56f8152.h: 27: volatile bit RP1 @ ((unsigned)&STATUS*8)+6;
+[; ;tenx_TM56f8152.h: 28: volatile bit RP0 @ ((unsigned)&STATUS*8)+5;
+[; ;tenx_TM56f8152.h: 29: volatile bit TO @ ((unsigned)&STATUS*8)+4;
+[; ;tenx_TM56f8152.h: 30: volatile bit PD @ ((unsigned)&STATUS*8)+3;
+[; ;tenx_TM56f8152.h: 31: volatile bit Z @ ((unsigned)&STATUS*8)+2;
+[; ;tenx_TM56f8152.h: 32: volatile bit DC @ ((unsigned)&STATUS*8)+1;
+[; ;tenx_TM56f8152.h: 33: volatile bit C @ ((unsigned)&STATUS*8)+0;
+[; ;tenx_TM56f8152.h: 36: volatile union {
+[; ;tenx_TM56f8152.h: 37: struct {
+[; ;tenx_TM56f8152.h: 38: unsigned C :1;
+[; ;tenx_TM56f8152.h: 39: unsigned DC :1;
+[; ;tenx_TM56f8152.h: 40: unsigned Z :1;
+[; ;tenx_TM56f8152.h: 41: unsigned PD :1;
+[; ;tenx_TM56f8152.h: 42: unsigned TO :1;
+[; ;tenx_TM56f8152.h: 43: unsigned RP : 2;
+[; ;tenx_TM56f8152.h: 44: unsigned IRP : 1;
+[; ;tenx_TM56f8152.h: 45: };
+[; ;tenx_TM56f8152.h: 46: struct {
+[; ;tenx_TM56f8152.h: 47: unsigned : 5;
+[; ;tenx_TM56f8152.h: 48: unsigned RP0 : 1;
+[; ;tenx_TM56f8152.h: 49: unsigned RP1 : 1;
+[; ;tenx_TM56f8152.h: 50: };
+[; ;tenx_TM56f8152.h: 51: } STATUSbits @ 0x003;
+[; ;tenx_TM56f8152.h: 53: volatile unsigned char FSR @ 0x004;
+[; ;tenx_TM56f8152.h: 56: volatile unsigned char PAD @ 0x005;
+[; ;tenx_TM56f8152.h: 58: volatile bit PAD7 @ ((unsigned)&PAD*8)+7;
+[; ;tenx_TM56f8152.h: 59: volatile bit PAD6 @ ((unsigned)&PAD*8)+6;
+[; ;tenx_TM56f8152.h: 60: volatile bit PAD5 @ ((unsigned)&PAD*8)+5;
+[; ;tenx_TM56f8152.h: 61: volatile bit PAD4 @ ((unsigned)&PAD*8)+4;
+[; ;tenx_TM56f8152.h: 62: volatile bit PAD3 @ ((unsigned)&PAD*8)+3;
+[; ;tenx_TM56f8152.h: 63: volatile bit PAD2 @ ((unsigned)&PAD*8)+2;
+[; ;tenx_TM56f8152.h: 64: volatile bit PAD1 @ ((unsigned)&PAD*8)+1;
+[; ;tenx_TM56f8152.h: 65: volatile bit PAD0 @ ((unsigned)&PAD*8)+0;
+[; ;tenx_TM56f8152.h: 67: volatile bit PA7 @ ((unsigned)&PAD*8)+7;
+[; ;tenx_TM56f8152.h: 68: volatile bit PA6 @ ((unsigned)&PAD*8)+6;
+[; ;tenx_TM56f8152.h: 69: volatile bit PA5 @ ((unsigned)&PAD*8)+5;
+[; ;tenx_TM56f8152.h: 70: volatile bit PA4 @ ((unsigned)&PAD*8)+4;
+[; ;tenx_TM56f8152.h: 71: volatile bit PA3 @ ((unsigned)&PAD*8)+3;
+[; ;tenx_TM56f8152.h: 72: volatile bit PA2 @ ((unsigned)&PAD*8)+2;
+[; ;tenx_TM56f8152.h: 73: volatile bit PA1 @ ((unsigned)&PAD*8)+1;
+[; ;tenx_TM56f8152.h: 74: volatile bit PA0 @ ((unsigned)&PAD*8)+0;
+[; ;tenx_TM56f8152.h: 76: volatile unsigned char PBD @ 0x006;
+[; ;tenx_TM56f8152.h: 78: volatile bit PBD7 @ ((unsigned)&PBD*8)+7;
+[; ;tenx_TM56f8152.h: 79: volatile bit PBD6 @ ((unsigned)&PBD*8)+6;
+[; ;tenx_TM56f8152.h: 80: volatile bit PBD5 @ ((unsigned)&PBD*8)+5;
+[; ;tenx_TM56f8152.h: 81: volatile bit PBD4 @ ((unsigned)&PBD*8)+4;
+[; ;tenx_TM56f8152.h: 82: volatile bit PBD3 @ ((unsigned)&PBD*8)+3;
+[; ;tenx_TM56f8152.h: 83: volatile bit PBD2 @ ((unsigned)&PBD*8)+2;
+[; ;tenx_TM56f8152.h: 84: volatile bit PBD1 @ ((unsigned)&PBD*8)+1;
+[; ;tenx_TM56f8152.h: 85: volatile bit PBD0 @ ((unsigned)&PBD*8)+0;
+[; ;tenx_TM56f8152.h: 87: volatile bit PB7 @ ((unsigned)&PBD*8)+7;
+[; ;tenx_TM56f8152.h: 88: volatile bit PB6 @ ((unsigned)&PBD*8)+6;
+[; ;tenx_TM56f8152.h: 89: volatile bit PB5 @ ((unsigned)&PBD*8)+5;
+[; ;tenx_TM56f8152.h: 90: volatile bit PB4 @ ((unsigned)&PBD*8)+4;
+[; ;tenx_TM56f8152.h: 91: volatile bit PB3 @ ((unsigned)&PBD*8)+3;
+[; ;tenx_TM56f8152.h: 92: volatile bit PB2 @ ((unsigned)&PBD*8)+2;
+[; ;tenx_TM56f8152.h: 93: volatile bit PB1 @ ((unsigned)&PBD*8)+1;
+[; ;tenx_TM56f8152.h: 94: volatile bit PB0 @ ((unsigned)&PBD*8)+0;
+[; ;tenx_TM56f8152.h: 96: volatile unsigned char PDD @ 0x007;
+[; ;tenx_TM56f8152.h: 98: volatile bit PDD1 @ ((unsigned)&PDD*8)+1;
+[; ;tenx_TM56f8152.h: 99: volatile bit PDD0 @ ((unsigned)&PDD*8)+0;
+[; ;tenx_TM56f8152.h: 101: volatile bit PD1 @ ((unsigned)&PDD*8)+1;
+[; ;tenx_TM56f8152.h: 102: volatile bit PD0 @ ((unsigned)&PDD*8)+0;
+[; ;tenx_TM56f8152.h: 104: volatile unsigned char PCLATH @ 0x00A;
+[; ;tenx_TM56f8152.h: 106: volatile bit GPR3 @ ((unsigned)&PCLATH*8)+7;
+[; ;tenx_TM56f8152.h: 107: volatile bit GPR2 @ ((unsigned)&PCLATH*8)+6;
+[; ;tenx_TM56f8152.h: 108: volatile bit GPR1 @ ((unsigned)&PCLATH*8)+5;
+[; ;tenx_TM56f8152.h: 109: volatile bit GPR0 @ ((unsigned)&PCLATH*8)+4;
+[; ;tenx_TM56f8152.h: 110: volatile bit PCLATH3 @ ((unsigned)&PCLATH*8)+3;
+[; ;tenx_TM56f8152.h: 111: volatile bit PCLATH2 @ ((unsigned)&PCLATH*8)+2;
+[; ;tenx_TM56f8152.h: 112: volatile bit PCLATH1 @ ((unsigned)&PCLATH*8)+1;
+[; ;tenx_TM56f8152.h: 113: volatile bit PCLATH0 @ ((unsigned)&PCLATH*8)+0;
+[; ;tenx_TM56f8152.h: 116: volatile union {
+[; ;tenx_TM56f8152.h: 117: struct {
+[; ;tenx_TM56f8152.h: 118: unsigned PCLATH :4;
+[; ;tenx_TM56f8152.h: 119: unsigned GPR :4;
+[; ;tenx_TM56f8152.h: 120: };
+[; ;tenx_TM56f8152.h: 121: struct {
+[; ;tenx_TM56f8152.h: 122: unsigned PCLATH0 :1;
+[; ;tenx_TM56f8152.h: 123: unsigned PCLATH1 :1;
+[; ;tenx_TM56f8152.h: 124: unsigned PCLATH2 :1;
+[; ;tenx_TM56f8152.h: 125: unsigned PCLATH3 :1;
+[; ;tenx_TM56f8152.h: 126: unsigned GPR0 :1;
+[; ;tenx_TM56f8152.h: 127: unsigned GPR1 :1;
+[; ;tenx_TM56f8152.h: 128: unsigned GPR2 :1;
+[; ;tenx_TM56f8152.h: 129: unsigned GPR3 :1;
+[; ;tenx_TM56f8152.h: 130: };
+[; ;tenx_TM56f8152.h: 131: } PCLATHbits @ 0x00A;
+[; ;tenx_TM56f8152.h: 133: volatile unsigned char INTIE @ 0x00B;
+[; ;tenx_TM56f8152.h: 135: volatile bit ADCIE @ ((unsigned)&INTIE*8)+7;
+[; ;tenx_TM56f8152.h: 136: volatile bit T2IE @ ((unsigned)&INTIE*8)+6;
+[; ;tenx_TM56f8152.h: 137: volatile bit TM1IE @ ((unsigned)&INTIE*8)+5;
+[; ;tenx_TM56f8152.h: 138: volatile bit TM0IE @ ((unsigned)&INTIE*8)+4;
+[; ;tenx_TM56f8152.h: 139: volatile bit WKTIE @ ((unsigned)&INTIE*8)+3;
+[; ;tenx_TM56f8152.h: 140: volatile bit INT2IE @ ((unsigned)&INTIE*8)+2;
+[; ;tenx_TM56f8152.h: 141: volatile bit INT1IE @ ((unsigned)&INTIE*8)+1;
+[; ;tenx_TM56f8152.h: 142: volatile bit INT0IE @ ((unsigned)&INTIE*8)+0;
+[; ;tenx_TM56f8152.h: 145: volatile union {
+[; ;tenx_TM56f8152.h: 146: struct {
+[; ;tenx_TM56f8152.h: 147: unsigned INT0IE :1;
+[; ;tenx_TM56f8152.h: 148: unsigned INT1IE :1;
+[; ;tenx_TM56f8152.h: 149: unsigned INT2IE :1;
+[; ;tenx_TM56f8152.h: 150: unsigned WKTIE :1;
+[; ;tenx_TM56f8152.h: 151: unsigned TM0IE :1;
+[; ;tenx_TM56f8152.h: 152: unsigned TM1IE :1;
+[; ;tenx_TM56f8152.h: 153: unsigned T2IE :1;
+[; ;tenx_TM56f8152.h: 154: unsigned ADCIE :1;
+[; ;tenx_TM56f8152.h: 155: };
+[; ;tenx_TM56f8152.h: 156: } INTIEbits @ 0x00B;
+[; ;tenx_TM56f8152.h: 158: volatile unsigned char INTIF @ 0x00C;
+[; ;tenx_TM56f8152.h: 160: volatile bit ADCIF @ ((unsigned)&INTIF*8)+7;
+[; ;tenx_TM56f8152.h: 161: volatile bit T2IF @ ((unsigned)&INTIF*8)+6;
+[; ;tenx_TM56f8152.h: 162: volatile bit TM1IF @ ((unsigned)&INTIF*8)+5;
+[; ;tenx_TM56f8152.h: 163: volatile bit TM0IF @ ((unsigned)&INTIF*8)+4;
+[; ;tenx_TM56f8152.h: 164: volatile bit WKTIF @ ((unsigned)&INTIF*8)+3;
+[; ;tenx_TM56f8152.h: 165: volatile bit INT2IF @ ((unsigned)&INTIF*8)+2;
+[; ;tenx_TM56f8152.h: 166: volatile bit INT1IF @ ((unsigned)&INTIF*8)+1;
+[; ;tenx_TM56f8152.h: 167: volatile bit INT0IF @ ((unsigned)&INTIF*8)+0;
+[; ;tenx_TM56f8152.h: 170: volatile union {
+[; ;tenx_TM56f8152.h: 171: struct {
+[; ;tenx_TM56f8152.h: 172: unsigned INT0IF :1;
+[; ;tenx_TM56f8152.h: 173: unsigned INT1IF :1;
+[; ;tenx_TM56f8152.h: 174: unsigned INT2IF :1;
+[; ;tenx_TM56f8152.h: 175: unsigned WKTIF :1;
+[; ;tenx_TM56f8152.h: 176: unsigned TM0IF :1;
+[; ;tenx_TM56f8152.h: 177: unsigned TM1IF :1;
+[; ;tenx_TM56f8152.h: 178: unsigned T2IF :1;
+[; ;tenx_TM56f8152.h: 179: unsigned ADCIF :1;
+[; ;tenx_TM56f8152.h: 180: };
+[; ;tenx_TM56f8152.h: 181: } INTIFbits @ 0x00C;
+[; ;tenx_TM56f8152.h: 183: volatile unsigned char INTIE1 @ 0x00D;
+[; ;tenx_TM56f8152.h: 185: volatile bit CMPIE @ ((unsigned)&INTIE1*8)+4;
+[; ;tenx_TM56f8152.h: 186: volatile bit TKIE @ ((unsigned)&INTIE1*8)+2;
+[; ;tenx_TM56f8152.h: 187: volatile bit PWMIE @ ((unsigned)&INTIE1*8)+1;
+[; ;tenx_TM56f8152.h: 188: volatile bit LVDIE @ ((unsigned)&INTIE1*8)+0;
+[; ;tenx_TM56f8152.h: 191: volatile union {
+[; ;tenx_TM56f8152.h: 192: struct {
+[; ;tenx_TM56f8152.h: 193: unsigned LVDIE :1;
+[; ;tenx_TM56f8152.h: 194: unsigned PWMIE :1;
+[; ;tenx_TM56f8152.h: 195: unsigned TKIE :1;
+[; ;tenx_TM56f8152.h: 196: unsigned :1;
+[; ;tenx_TM56f8152.h: 197: unsigned CMPIE :1;
+[; ;tenx_TM56f8152.h: 198: unsigned :3;
+[; ;tenx_TM56f8152.h: 199: };
+[; ;tenx_TM56f8152.h: 200: } INTIE1bits @ 0x00D;
+[; ;tenx_TM56f8152.h: 202: volatile unsigned char INTIF1 @ 0x00E;
+[; ;tenx_TM56f8152.h: 204: volatile bit CMPIF @ ((unsigned)&INTIF1*8)+4;
+[; ;tenx_TM56f8152.h: 205: volatile bit TKIF @ ((unsigned)&INTIF1*8)+2;
+[; ;tenx_TM56f8152.h: 206: volatile bit PWMIF @ ((unsigned)&INTIF1*8)+1;
+[; ;tenx_TM56f8152.h: 207: volatile bit LVDIF @ ((unsigned)&INTIF1*8)+0;
+[; ;tenx_TM56f8152.h: 210: volatile union {
+[; ;tenx_TM56f8152.h: 211: struct {
+[; ;tenx_TM56f8152.h: 212: unsigned LVDIF :1;
+[; ;tenx_TM56f8152.h: 213: unsigned PWMIF :1;
+[; ;tenx_TM56f8152.h: 214: unsigned TKIF :1;
+[; ;tenx_TM56f8152.h: 215: unsigned :1;
+[; ;tenx_TM56f8152.h: 216: unsigned CMPIF :1;
+[; ;tenx_TM56f8152.h: 217: unsigned :3;
+[; ;tenx_TM56f8152.h: 218: };
+[; ;tenx_TM56f8152.h: 219: } INTIF1bits @ 0x00E;
+[; ;tenx_TM56f8152.h: 221: volatile unsigned char CLKCTL @ 0x00F;
+[; ;tenx_TM56f8152.h: 223: volatile bit SCKTYPE @ ((unsigned)&CLKCTL*8)+7;
+[; ;tenx_TM56f8152.h: 224: volatile bit FCKTYPE @ ((unsigned)&CLKCTL*8)+6;
+[; ;tenx_TM56f8152.h: 225: volatile bit SLOWSTP @ ((unsigned)&CLKCTL*8)+4;
+[; ;tenx_TM56f8152.h: 226: volatile bit FASTSTP @ ((unsigned)&CLKCTL*8)+3;
+[; ;tenx_TM56f8152.h: 227: volatile bit CPUCKS @ ((unsigned)&CLKCTL*8)+2;
+[; ;tenx_TM56f8152.h: 228: volatile bit CPUPSC1 @ ((unsigned)&CLKCTL*8)+1;
+[; ;tenx_TM56f8152.h: 229: volatile bit CPUPSC0 @ ((unsigned)&CLKCTL*8)+0;
+[; ;tenx_TM56f8152.h: 232: volatile union {
+[; ;tenx_TM56f8152.h: 233: struct {
+[; ;tenx_TM56f8152.h: 234: unsigned CPUPSC :2;
+[; ;tenx_TM56f8152.h: 235: unsigned CPUCKS :1;
+[; ;tenx_TM56f8152.h: 236: unsigned FASTSTP :1;
+[; ;tenx_TM56f8152.h: 237: unsigned SLOWSTP :1;
+[; ;tenx_TM56f8152.h: 238: unsigned :1;
+[; ;tenx_TM56f8152.h: 239: unsigned FCKTYPE :1;
+[; ;tenx_TM56f8152.h: 240: unsigned SCKTYPE :1;
+[; ;tenx_TM56f8152.h: 241: };
+[; ;tenx_TM56f8152.h: 242: struct {
+[; ;tenx_TM56f8152.h: 243: unsigned CPUPSC0 :1;
+[; ;tenx_TM56f8152.h: 244: unsigned CPUPSC1 :1;
+[; ;tenx_TM56f8152.h: 245: };
+[; ;tenx_TM56f8152.h: 246: } CLKCTLbits @ 0x00F;
+[; ;tenx_TM56f8152.h: 248: volatile unsigned char TM0RLD @ 0x010;
+[; ;tenx_TM56f8152.h: 251: volatile unsigned char TM0CTL @ 0x011;
+[; ;tenx_TM56f8152.h: 253: volatile bit TM0STP @ ((unsigned)&TM0CTL*8)+6;
+[; ;tenx_TM56f8152.h: 254: volatile bit TM0EDG @ ((unsigned)&TM0CTL*8)+5;
+[; ;tenx_TM56f8152.h: 255: volatile bit TM0CKS @ ((unsigned)&TM0CTL*8)+4;
+[; ;tenx_TM56f8152.h: 256: volatile bit TM0PSC3 @ ((unsigned)&TM0CTL*8)+3;
+[; ;tenx_TM56f8152.h: 257: volatile bit TM0PSC2 @ ((unsigned)&TM0CTL*8)+2;
+[; ;tenx_TM56f8152.h: 258: volatile bit TM0PSC1 @ ((unsigned)&TM0CTL*8)+1;
+[; ;tenx_TM56f8152.h: 259: volatile bit TM0PSC0 @ ((unsigned)&TM0CTL*8)+0;
+[; ;tenx_TM56f8152.h: 262: volatile union {
+[; ;tenx_TM56f8152.h: 263: struct {
+[; ;tenx_TM56f8152.h: 264: unsigned TM0PSC :4;
+[; ;tenx_TM56f8152.h: 265: unsigned TM0CKS :1;
+[; ;tenx_TM56f8152.h: 266: unsigned TM0EDG :1;
+[; ;tenx_TM56f8152.h: 267: unsigned TM0STP :1;
+[; ;tenx_TM56f8152.h: 268: unsigned :1;
+[; ;tenx_TM56f8152.h: 269: };
+[; ;tenx_TM56f8152.h: 270: struct {
+[; ;tenx_TM56f8152.h: 271: unsigned TM0PSC0 :1;
+[; ;tenx_TM56f8152.h: 272: unsigned TM0PSC1 :1;
+[; ;tenx_TM56f8152.h: 273: unsigned TM0PSC2 :1;
+[; ;tenx_TM56f8152.h: 274: unsigned TM0PSC3 :1;
+[; ;tenx_TM56f8152.h: 275: };
+[; ;tenx_TM56f8152.h: 276: } TM0CTLbits @ 0x011;
+[; ;tenx_TM56f8152.h: 278: volatile unsigned char TM1 @ 0x012;
+[; ;tenx_TM56f8152.h: 281: volatile unsigned char TM1RLD @ 0x013;
+[; ;tenx_TM56f8152.h: 284: volatile unsigned char TM1CTL @ 0x014;
+[; ;tenx_TM56f8152.h: 286: volatile bit TM1STP @ ((unsigned)&TM1CTL*8)+6;
+[; ;tenx_TM56f8152.h: 287: volatile bit TM1PSC3 @ ((unsigned)&TM1CTL*8)+3;
+[; ;tenx_TM56f8152.h: 288: volatile bit TM1PSC2 @ ((unsigned)&TM1CTL*8)+2;
+[; ;tenx_TM56f8152.h: 289: volatile bit TM1PSC1 @ ((unsigned)&TM1CTL*8)+1;
+[; ;tenx_TM56f8152.h: 290: volatile bit TM1PSC0 @ ((unsigned)&TM1CTL*8)+0;
+[; ;tenx_TM56f8152.h: 293: volatile union {
+[; ;tenx_TM56f8152.h: 294: struct {
+[; ;tenx_TM56f8152.h: 295: unsigned TM1PSC :4;
+[; ;tenx_TM56f8152.h: 296: unsigned :2;
+[; ;tenx_TM56f8152.h: 297: unsigned TM1STP :1;
+[; ;tenx_TM56f8152.h: 298: unsigned :1;
+[; ;tenx_TM56f8152.h: 299: };
+[; ;tenx_TM56f8152.h: 300: struct {
+[; ;tenx_TM56f8152.h: 301: unsigned TM1PSC0 :1;
+[; ;tenx_TM56f8152.h: 302: unsigned TM1PSC1 :1;
+[; ;tenx_TM56f8152.h: 303: unsigned TM1PSC2 :1;
+[; ;tenx_TM56f8152.h: 304: unsigned TM1PSC3 :1;
+[; ;tenx_TM56f8152.h: 305: };
+[; ;tenx_TM56f8152.h: 306: } TM1CTLbits @ 0x014;
+[; ;tenx_TM56f8152.h: 308: volatile unsigned char T2CTL @ 0x015;
+[; ;tenx_TM56f8152.h: 310: volatile bit T2CLR @ ((unsigned)&T2CTL*8)+4;
+[; ;tenx_TM56f8152.h: 311: volatile bit T2CKS1 @ ((unsigned)&T2CTL*8)+3;
+[; ;tenx_TM56f8152.h: 312: volatile bit T2CKS0 @ ((unsigned)&T2CTL*8)+2;
+[; ;tenx_TM56f8152.h: 313: volatile bit T2PSC1 @ ((unsigned)&T2CTL*8)+1;
+[; ;tenx_TM56f8152.h: 314: volatile bit T2PSC0 @ ((unsigned)&T2CTL*8)+0;
+[; ;tenx_TM56f8152.h: 317: volatile union {
+[; ;tenx_TM56f8152.h: 318: struct {
+[; ;tenx_TM56f8152.h: 319: unsigned T2PSC :2;
+[; ;tenx_TM56f8152.h: 320: unsigned T2CKS :2;
+[; ;tenx_TM56f8152.h: 321: unsigned T2CLR :1;
+[; ;tenx_TM56f8152.h: 322: unsigned :3;
+[; ;tenx_TM56f8152.h: 323: };
+[; ;tenx_TM56f8152.h: 324: struct {
+[; ;tenx_TM56f8152.h: 325: unsigned T2PSC0 :1;
+[; ;tenx_TM56f8152.h: 326: unsigned T2PSC1 :1;
+[; ;tenx_TM56f8152.h: 327: unsigned T2CKS0 :1;
+[; ;tenx_TM56f8152.h: 328: unsigned T2CKS1 :1;
+[; ;tenx_TM56f8152.h: 329: };
+[; ;tenx_TM56f8152.h: 330: } T2CTLbits @ 0x015;
+[; ;tenx_TM56f8152.h: 332: volatile unsigned char LVCTL @ 0x016;
+[; ;tenx_TM56f8152.h: 334: volatile bit LVDF @ ((unsigned)&LVCTL*8)+7;
+[; ;tenx_TM56f8152.h: 335: volatile bit LVDHYS @ ((unsigned)&LVCTL*8)+6;
+[; ;tenx_TM56f8152.h: 336: volatile bit LVRSAV @ ((unsigned)&LVCTL*8)+5;
+[; ;tenx_TM56f8152.h: 337: volatile bit LVDSAV @ ((unsigned)&LVCTL*8)+4;
+[; ;tenx_TM56f8152.h: 338: volatile bit LVDS3 @ ((unsigned)&LVCTL*8)+3;
+[; ;tenx_TM56f8152.h: 339: volatile bit LVDS2 @ ((unsigned)&LVCTL*8)+2;
+[; ;tenx_TM56f8152.h: 340: volatile bit LVDS1 @ ((unsigned)&LVCTL*8)+1;
+[; ;tenx_TM56f8152.h: 341: volatile bit LVDS0 @ ((unsigned)&LVCTL*8)+0;
+[; ;tenx_TM56f8152.h: 344: volatile union {
+[; ;tenx_TM56f8152.h: 345: struct {
+[; ;tenx_TM56f8152.h: 346: unsigned LVDS :4;
+[; ;tenx_TM56f8152.h: 347: unsigned LVDSAV :1;
+[; ;tenx_TM56f8152.h: 348: unsigned LVRSAV :1;
+[; ;tenx_TM56f8152.h: 349: unsigned LVDHYS :1;
+[; ;tenx_TM56f8152.h: 350: unsigned LVDF :1;
+[; ;tenx_TM56f8152.h: 351: };
+[; ;tenx_TM56f8152.h: 352: struct {
+[; ;tenx_TM56f8152.h: 353: unsigned LVDS0 :1;
+[; ;tenx_TM56f8152.h: 354: unsigned LVDS1 :1;
+[; ;tenx_TM56f8152.h: 355: unsigned LVDS2 :1;
+[; ;tenx_TM56f8152.h: 356: unsigned LVDS3 :1;
+[; ;tenx_TM56f8152.h: 357: };
+[; ;tenx_TM56f8152.h: 358: } LVCTLbits @ 0x016;
+[; ;tenx_TM56f8152.h: 360: volatile unsigned char ADCDH @ 0x017;
+[; ;tenx_TM56f8152.h: 363: volatile unsigned char ADCTL @ 0x018;
+[; ;tenx_TM56f8152.h: 365: volatile bit ADCDL3 @ ((unsigned)&ADCTL*8)+7;
+[; ;tenx_TM56f8152.h: 366: volatile bit ADCDL2 @ ((unsigned)&ADCTL*8)+6;
+[; ;tenx_TM56f8152.h: 367: volatile bit ADCDL1 @ ((unsigned)&ADCTL*8)+5;
+[; ;tenx_TM56f8152.h: 368: volatile bit ADCDL0 @ ((unsigned)&ADCTL*8)+4;
+[; ;tenx_TM56f8152.h: 369: volatile bit ADST @ ((unsigned)&ADCTL*8)+3;
+[; ;tenx_TM56f8152.h: 370: volatile bit ADCKS2 @ ((unsigned)&ADCTL*8)+2;
+[; ;tenx_TM56f8152.h: 371: volatile bit ADCKS1 @ ((unsigned)&ADCTL*8)+1;
+[; ;tenx_TM56f8152.h: 372: volatile bit ADCKS0 @ ((unsigned)&ADCTL*8)+0;
+[; ;tenx_TM56f8152.h: 375: volatile union {
+[; ;tenx_TM56f8152.h: 376: struct {
+[; ;tenx_TM56f8152.h: 377: unsigned ADCKS :3;
+[; ;tenx_TM56f8152.h: 378: unsigned ADST :1;
+[; ;tenx_TM56f8152.h: 379: unsigned ADCDL :4;
+[; ;tenx_TM56f8152.h: 380: };
+[; ;tenx_TM56f8152.h: 381: struct {
+[; ;tenx_TM56f8152.h: 382: unsigned ADCKS0 :1;
+[; ;tenx_TM56f8152.h: 383: unsigned ADCKS1 :1;
+[; ;tenx_TM56f8152.h: 384: unsigned ADCKS2 :1;
+[; ;tenx_TM56f8152.h: 385: unsigned :1;
+[; ;tenx_TM56f8152.h: 386: unsigned ADCDL0 :1;
+[; ;tenx_TM56f8152.h: 387: unsigned ADCDL1 :1;
+[; ;tenx_TM56f8152.h: 388: unsigned ADCDL2 :1;
+[; ;tenx_TM56f8152.h: 389: unsigned ADCDL3 :1;
+[; ;tenx_TM56f8152.h: 390: };
+[; ;tenx_TM56f8152.h: 391: } ADCTLbits @ 0x018;
+[; ;tenx_TM56f8152.h: 393: volatile unsigned char ADCTL2 @ 0x019;
+[; ;tenx_TM56f8152.h: 395: volatile bit ADVREFS1 @ ((unsigned)&ADCTL2*8)+7;
+[; ;tenx_TM56f8152.h: 396: volatile bit ADVREFS0 @ ((unsigned)&ADCTL2*8)+6;
+[; ;tenx_TM56f8152.h: 397: volatile bit ADCHS4 @ ((unsigned)&ADCTL2*8)+4;
+[; ;tenx_TM56f8152.h: 398: volatile bit ADCHS3 @ ((unsigned)&ADCTL2*8)+3;
+[; ;tenx_TM56f8152.h: 399: volatile bit ADCHS2 @ ((unsigned)&ADCTL2*8)+2;
+[; ;tenx_TM56f8152.h: 400: volatile bit ADCHS1 @ ((unsigned)&ADCTL2*8)+1;
+[; ;tenx_TM56f8152.h: 401: volatile bit ADCHS0 @ ((unsigned)&ADCTL2*8)+0;
+[; ;tenx_TM56f8152.h: 404: volatile union {
+[; ;tenx_TM56f8152.h: 405: struct {
+[; ;tenx_TM56f8152.h: 406: unsigned ADCHS :5;
+[; ;tenx_TM56f8152.h: 407: unsigned :1;
+[; ;tenx_TM56f8152.h: 408: unsigned ADVREFS :2;
+[; ;tenx_TM56f8152.h: 409: };
+[; ;tenx_TM56f8152.h: 410: struct {
+[; ;tenx_TM56f8152.h: 411: unsigned ADCHS0 :1;
+[; ;tenx_TM56f8152.h: 412: unsigned ADCHS1 :1;
+[; ;tenx_TM56f8152.h: 413: unsigned ADCHS2 :1;
+[; ;tenx_TM56f8152.h: 414: unsigned ADCHS3 :1;
+[; ;tenx_TM56f8152.h: 415: unsigned ADCHS4 :1;
+[; ;tenx_TM56f8152.h: 416: unsigned :1;
+[; ;tenx_TM56f8152.h: 417: unsigned ADVREFS0 :1;
+[; ;tenx_TM56f8152.h: 418: unsigned ADVREFS1 :1;
+[; ;tenx_TM56f8152.h: 419: };
+[; ;tenx_TM56f8152.h: 420: } ADCTL2bits @ 0x019;
+[; ;tenx_TM56f8152.h: 422: volatile unsigned char TKDL @ 0x01A;
+[; ;tenx_TM56f8152.h: 425: volatile unsigned char TKDH @ 0x01B;
+[; ;tenx_TM56f8152.h: 427: volatile bit TKDH3 @ ((unsigned)&TKDH*8)+3;
+[; ;tenx_TM56f8152.h: 428: volatile bit TKDH2 @ ((unsigned)&TKDH*8)+2;
+[; ;tenx_TM56f8152.h: 429: volatile bit TKDH1 @ ((unsigned)&TKDH*8)+1;
+[; ;tenx_TM56f8152.h: 430: volatile bit TKDH0 @ ((unsigned)&TKDH*8)+0;
+[; ;tenx_TM56f8152.h: 433: volatile union {
+[; ;tenx_TM56f8152.h: 434: struct {
+[; ;tenx_TM56f8152.h: 435: unsigned TKDH :4;
+[; ;tenx_TM56f8152.h: 436: unsigned :4;
+[; ;tenx_TM56f8152.h: 437: };
+[; ;tenx_TM56f8152.h: 438: struct {
+[; ;tenx_TM56f8152.h: 439: unsigned TKDH0 :1;
+[; ;tenx_TM56f8152.h: 440: unsigned TKDH1 :1;
+[; ;tenx_TM56f8152.h: 441: unsigned TKDH2 :1;
+[; ;tenx_TM56f8152.h: 442: unsigned TKDH3 :1;
+[; ;tenx_TM56f8152.h: 443: };
+[; ;tenx_TM56f8152.h: 444: } TKDHbits @ 0x01B;
+[; ;tenx_TM56f8152.h: 446: volatile unsigned char TKCTL @ 0x01E;
+[; ;tenx_TM56f8152.h: 448: volatile bit TKFJMP @ ((unsigned)&TKCTL*8)+7;
+[; ;tenx_TM56f8152.h: 449: volatile bit JMPVAL2 @ ((unsigned)&TKCTL*8)+6;
+[; ;tenx_TM56f8152.h: 450: volatile bit JMPVAL1 @ ((unsigned)&TKCTL*8)+5;
+[; ;tenx_TM56f8152.h: 451: volatile bit JMPVAL0 @ ((unsigned)&TKCTL*8)+4;
+[; ;tenx_TM56f8152.h: 452: volatile bit CTKREFC2 @ ((unsigned)&TKCTL*8)+2;
+[; ;tenx_TM56f8152.h: 453: volatile bit CTKREFC1 @ ((unsigned)&TKCTL*8)+1;
+[; ;tenx_TM56f8152.h: 454: volatile bit CTKREFC0 @ ((unsigned)&TKCTL*8)+0;
+[; ;tenx_TM56f8152.h: 457: volatile union {
+[; ;tenx_TM56f8152.h: 458: struct {
+[; ;tenx_TM56f8152.h: 459: unsigned CTKREFC :3;
+[; ;tenx_TM56f8152.h: 460: unsigned :1;
+[; ;tenx_TM56f8152.h: 461: unsigned JMPVAL :3;
+[; ;tenx_TM56f8152.h: 462: unsigned TKFJMP :1;
+[; ;tenx_TM56f8152.h: 463: };
+[; ;tenx_TM56f8152.h: 464: struct {
+[; ;tenx_TM56f8152.h: 465: unsigned CTKREFC0 :1;
+[; ;tenx_TM56f8152.h: 466: unsigned CTKREFC1 :1;
+[; ;tenx_TM56f8152.h: 467: unsigned CTKREFC2 :1;
+[; ;tenx_TM56f8152.h: 468: unsigned :1;
+[; ;tenx_TM56f8152.h: 469: unsigned JMPVAL0 :1;
+[; ;tenx_TM56f8152.h: 470: unsigned JMPVAL1 :1;
+[; ;tenx_TM56f8152.h: 471: unsigned JMPVAL2 :1;
+[; ;tenx_TM56f8152.h: 472: };
+[; ;tenx_TM56f8152.h: 473: } TKCTLbits @ 0x01E;
+[; ;tenx_TM56f8152.h: 475: volatile unsigned char TKCTL2 @ 0x01F;
+[; ;tenx_TM56f8152.h: 477: volatile bit CTKPD @ ((unsigned)&TKCTL2*8)+7;
+[; ;tenx_TM56f8152.h: 478: volatile bit TKSOC @ ((unsigned)&TKCTL2*8)+6;
+[; ;tenx_TM56f8152.h: 479: volatile bit TKEOC @ ((unsigned)&TKCTL2*8)+5;
+[; ;tenx_TM56f8152.h: 480: volatile bit TKCHS3 @ ((unsigned)&TKCTL2*8)+3;
+[; ;tenx_TM56f8152.h: 481: volatile bit TKCHS2 @ ((unsigned)&TKCTL2*8)+2;
+[; ;tenx_TM56f8152.h: 482: volatile bit TKCHS1 @ ((unsigned)&TKCTL2*8)+1;
+[; ;tenx_TM56f8152.h: 483: volatile bit TKCHS0 @ ((unsigned)&TKCTL2*8)+0;
+[; ;tenx_TM56f8152.h: 486: volatile union {
+[; ;tenx_TM56f8152.h: 487: struct {
+[; ;tenx_TM56f8152.h: 488: unsigned TKCHS :4;
+[; ;tenx_TM56f8152.h: 489: unsigned :1;
+[; ;tenx_TM56f8152.h: 490: unsigned TKEOC :1;
+[; ;tenx_TM56f8152.h: 491: unsigned TKSOC :1;
+[; ;tenx_TM56f8152.h: 492: unsigned CTKPD :1;
+[; ;tenx_TM56f8152.h: 493: };
+[; ;tenx_TM56f8152.h: 494: struct {
+[; ;tenx_TM56f8152.h: 495: unsigned TKCHS0 :1;
+[; ;tenx_TM56f8152.h: 496: unsigned TKCHS1 :1;
+[; ;tenx_TM56f8152.h: 497: unsigned TKCHS2 :1;
+[; ;tenx_TM56f8152.h: 498: unsigned TKCHS3 :1;
+[; ;tenx_TM56f8152.h: 499: };
+[; ;tenx_TM56f8152.h: 500: } TKCTL2bits @ 0x01F;
+[; ;tenx_TM56f8152.h: 502: volatile unsigned char OPTION @ 0x081;
+[; ;tenx_TM56f8152.h: 504: volatile bit HWAUTO @ ((unsigned)&OPTION*8)+7;
+[; ;tenx_TM56f8152.h: 505: volatile bit INT0EDG @ ((unsigned)&OPTION*8)+6;
+[; ;tenx_TM56f8152.h: 506: volatile bit INT1EDG @ ((unsigned)&OPTION*8)+5;
+[; ;tenx_TM56f8152.h: 507: volatile bit WDTPSC1 @ ((unsigned)&OPTION*8)+3;
+[; ;tenx_TM56f8152.h: 508: volatile bit WDTPSC0 @ ((unsigned)&OPTION*8)+2;
+[; ;tenx_TM56f8152.h: 509: volatile bit WKTPSC1 @ ((unsigned)&OPTION*8)+1;
+[; ;tenx_TM56f8152.h: 510: volatile bit WKTPSC0 @ ((unsigned)&OPTION*8)+0;
+[; ;tenx_TM56f8152.h: 513: volatile union {
+[; ;tenx_TM56f8152.h: 514: struct {
+[; ;tenx_TM56f8152.h: 515: unsigned WKTPSC :2;
+[; ;tenx_TM56f8152.h: 516: unsigned WDTPSC :2;
+[; ;tenx_TM56f8152.h: 517: unsigned :1;
+[; ;tenx_TM56f8152.h: 518: unsigned INT1EDG :1;
+[; ;tenx_TM56f8152.h: 519: unsigned INT0EDG :1;
+[; ;tenx_TM56f8152.h: 520: unsigned HWAUTO :1;
+[; ;tenx_TM56f8152.h: 521: };
+[; ;tenx_TM56f8152.h: 522: struct {
+[; ;tenx_TM56f8152.h: 523: unsigned WKTPSC0 :1;
+[; ;tenx_TM56f8152.h: 524: unsigned WKTPSC1 :1;
+[; ;tenx_TM56f8152.h: 525: unsigned WDTPSC0 :1;
+[; ;tenx_TM56f8152.h: 526: unsigned WDTPSC1 :1;
+[; ;tenx_TM56f8152.h: 527: };
+[; ;tenx_TM56f8152.h: 528: } OPTIONbits @ 0x081;
+[; ;tenx_TM56f8152.h: 530: volatile unsigned char PAMOD10 @ 0x085;
+[; ;tenx_TM56f8152.h: 532: volatile bit PA1MOD3 @ ((unsigned)&PAMOD10*8)+7;
+[; ;tenx_TM56f8152.h: 533: volatile bit PA1MOD2 @ ((unsigned)&PAMOD10*8)+6;
+[; ;tenx_TM56f8152.h: 534: volatile bit PA1MOD1 @ ((unsigned)&PAMOD10*8)+5;
+[; ;tenx_TM56f8152.h: 535: volatile bit PA1MOD0 @ ((unsigned)&PAMOD10*8)+4;
+[; ;tenx_TM56f8152.h: 536: volatile bit PA0MOD3 @ ((unsigned)&PAMOD10*8)+3;
+[; ;tenx_TM56f8152.h: 537: volatile bit PA0MOD2 @ ((unsigned)&PAMOD10*8)+2;
+[; ;tenx_TM56f8152.h: 538: volatile bit PA0MOD1 @ ((unsigned)&PAMOD10*8)+1;
+[; ;tenx_TM56f8152.h: 539: volatile bit PA0MOD0 @ ((unsigned)&PAMOD10*8)+0;
+[; ;tenx_TM56f8152.h: 542: volatile union {
+[; ;tenx_TM56f8152.h: 543: struct {
+[; ;tenx_TM56f8152.h: 544: unsigned PA0MOD :4;
+[; ;tenx_TM56f8152.h: 545: unsigned PA1MOD :4;
+[; ;tenx_TM56f8152.h: 546: };
+[; ;tenx_TM56f8152.h: 547: struct {
+[; ;tenx_TM56f8152.h: 548: unsigned PA0MOD0 :1;
+[; ;tenx_TM56f8152.h: 549: unsigned PA0MOD1 :1;
+[; ;tenx_TM56f8152.h: 550: unsigned PA0MOD2 :1;
+[; ;tenx_TM56f8152.h: 551: unsigned PA0MOD3 :1;
+[; ;tenx_TM56f8152.h: 552: unsigned PA1MOD0 :1;
+[; ;tenx_TM56f8152.h: 553: unsigned PA1MOD1 :1;
+[; ;tenx_TM56f8152.h: 554: unsigned PA1MOD2 :1;
+[; ;tenx_TM56f8152.h: 555: unsigned PA1MOD3 :1;
+[; ;tenx_TM56f8152.h: 556: };
+[; ;tenx_TM56f8152.h: 557: } PAMOD10bits @ 0x085;
+[; ;tenx_TM56f8152.h: 559: volatile unsigned char PAMOD32 @ 0x086;
+[; ;tenx_TM56f8152.h: 561: volatile bit PA3MOD3 @ ((unsigned)&PAMOD32*8)+7;
+[; ;tenx_TM56f8152.h: 562: volatile bit PA3MOD2 @ ((unsigned)&PAMOD32*8)+6;
+[; ;tenx_TM56f8152.h: 563: volatile bit PA3MOD1 @ ((unsigned)&PAMOD32*8)+5;
+[; ;tenx_TM56f8152.h: 564: volatile bit PA3MOD0 @ ((unsigned)&PAMOD32*8)+4;
+[; ;tenx_TM56f8152.h: 565: volatile bit PA2MOD3 @ ((unsigned)&PAMOD32*8)+3;
+[; ;tenx_TM56f8152.h: 566: volatile bit PA2MOD2 @ ((unsigned)&PAMOD32*8)+2;
+[; ;tenx_TM56f8152.h: 567: volatile bit PA2MOD1 @ ((unsigned)&PAMOD32*8)+1;
+[; ;tenx_TM56f8152.h: 568: volatile bit PA2MOD0 @ ((unsigned)&PAMOD32*8)+0;
+[; ;tenx_TM56f8152.h: 571: volatile union {
+[; ;tenx_TM56f8152.h: 572: struct {
+[; ;tenx_TM56f8152.h: 573: unsigned PA2MOD :4;
+[; ;tenx_TM56f8152.h: 574: unsigned PA3MOD :4;
+[; ;tenx_TM56f8152.h: 575: };
+[; ;tenx_TM56f8152.h: 576: struct {
+[; ;tenx_TM56f8152.h: 577: unsigned PA2MOD0 :1;
+[; ;tenx_TM56f8152.h: 578: unsigned PA2MOD1 :1;
+[; ;tenx_TM56f8152.h: 579: unsigned PA2MOD2 :1;
+[; ;tenx_TM56f8152.h: 580: unsigned PA2MOD3 :1;
+[; ;tenx_TM56f8152.h: 581: unsigned PA3MOD0 :1;
+[; ;tenx_TM56f8152.h: 582: unsigned PA3MOD1 :1;
+[; ;tenx_TM56f8152.h: 583: unsigned PA3MOD2 :1;
+[; ;tenx_TM56f8152.h: 584: unsigned PA3MOD3 :1;
+[; ;tenx_TM56f8152.h: 585: };
+[; ;tenx_TM56f8152.h: 586: } PAMOD32bits @ 0x086;
+[; ;tenx_TM56f8152.h: 588: volatile unsigned char PAMOD54 @ 0x087;
+[; ;tenx_TM56f8152.h: 590: volatile bit PA5MOD3 @ ((unsigned)&PAMOD54*8)+7;
+[; ;tenx_TM56f8152.h: 591: volatile bit PA5MOD2 @ ((unsigned)&PAMOD54*8)+6;
+[; ;tenx_TM56f8152.h: 592: volatile bit PA5MOD1 @ ((unsigned)&PAMOD54*8)+5;
+[; ;tenx_TM56f8152.h: 593: volatile bit PA5MOD0 @ ((unsigned)&PAMOD54*8)+4;
+[; ;tenx_TM56f8152.h: 594: volatile bit PA4MOD3 @ ((unsigned)&PAMOD54*8)+3;
+[; ;tenx_TM56f8152.h: 595: volatile bit PA4MOD2 @ ((unsigned)&PAMOD54*8)+2;
+[; ;tenx_TM56f8152.h: 596: volatile bit PA4MOD1 @ ((unsigned)&PAMOD54*8)+1;
+[; ;tenx_TM56f8152.h: 597: volatile bit PA4MOD0 @ ((unsigned)&PAMOD54*8)+0;
+[; ;tenx_TM56f8152.h: 600: volatile union {
+[; ;tenx_TM56f8152.h: 601: struct {
+[; ;tenx_TM56f8152.h: 602: unsigned PA4MOD :4;
+[; ;tenx_TM56f8152.h: 603: unsigned PA5MOD :4;
+[; ;tenx_TM56f8152.h: 604: };
+[; ;tenx_TM56f8152.h: 605: struct {
+[; ;tenx_TM56f8152.h: 606: unsigned PA4MOD0 :1;
+[; ;tenx_TM56f8152.h: 607: unsigned PA4MOD1 :1;
+[; ;tenx_TM56f8152.h: 608: unsigned PA4MOD2 :1;
+[; ;tenx_TM56f8152.h: 609: unsigned PA4MOD3 :1;
+[; ;tenx_TM56f8152.h: 610: unsigned PA5MOD0 :1;
+[; ;tenx_TM56f8152.h: 611: unsigned PA5MOD1 :1;
+[; ;tenx_TM56f8152.h: 612: unsigned PA5MOD2 :1;
+[; ;tenx_TM56f8152.h: 613: unsigned PA5MOD3 :1;
+[; ;tenx_TM56f8152.h: 614: };
+[; ;tenx_TM56f8152.h: 615: } PAMOD54bits @ 0x087;
+[; ;tenx_TM56f8152.h: 617: volatile unsigned char PAMOD76 @ 0x088;
+[; ;tenx_TM56f8152.h: 619: volatile bit PA7MOD3 @ ((unsigned)&PAMOD76*8)+7;
+[; ;tenx_TM56f8152.h: 620: volatile bit PA7MOD2 @ ((unsigned)&PAMOD76*8)+6;
+[; ;tenx_TM56f8152.h: 621: volatile bit PA7MOD1 @ ((unsigned)&PAMOD76*8)+5;
+[; ;tenx_TM56f8152.h: 622: volatile bit PA7MOD0 @ ((unsigned)&PAMOD76*8)+4;
+[; ;tenx_TM56f8152.h: 623: volatile bit PA6MOD3 @ ((unsigned)&PAMOD76*8)+3;
+[; ;tenx_TM56f8152.h: 624: volatile bit PA6MOD2 @ ((unsigned)&PAMOD76*8)+2;
+[; ;tenx_TM56f8152.h: 625: volatile bit PA6MOD1 @ ((unsigned)&PAMOD76*8)+1;
+[; ;tenx_TM56f8152.h: 626: volatile bit PA6MOD0 @ ((unsigned)&PAMOD76*8)+0;
+[; ;tenx_TM56f8152.h: 629: volatile union {
+[; ;tenx_TM56f8152.h: 630: struct {
+[; ;tenx_TM56f8152.h: 631: unsigned PA6MOD :4;
+[; ;tenx_TM56f8152.h: 632: unsigned PA7MOD :4;
+[; ;tenx_TM56f8152.h: 633: };
+[; ;tenx_TM56f8152.h: 634: struct {
+[; ;tenx_TM56f8152.h: 635: unsigned PA6MOD0 :1;
+[; ;tenx_TM56f8152.h: 636: unsigned PA6MOD1 :1;
+[; ;tenx_TM56f8152.h: 637: unsigned PA6MOD2 :1;
+[; ;tenx_TM56f8152.h: 638: unsigned PA6MOD3 :1;
+[; ;tenx_TM56f8152.h: 639: unsigned PA7MOD0 :1;
+[; ;tenx_TM56f8152.h: 640: unsigned PA7MOD1 :1;
+[; ;tenx_TM56f8152.h: 641: unsigned PA7MOD2 :1;
+[; ;tenx_TM56f8152.h: 642: unsigned PA7MOD3 :1;
+[; ;tenx_TM56f8152.h: 643: };
+[; ;tenx_TM56f8152.h: 644: } PAMOD76bits @ 0x088;
+[; ;tenx_TM56f8152.h: 646: volatile unsigned char PWMCTL @ 0x089;
+[; ;tenx_TM56f8152.h: 648: volatile bit PWMEN @ ((unsigned)&PWMCTL*8)+7;
+[; ;tenx_TM56f8152.h: 649: volatile bit PWM0OM1 @ ((unsigned)&PWMCTL*8)+5;
+[; ;tenx_TM56f8152.h: 650: volatile bit PWM0OM0 @ ((unsigned)&PWMCTL*8)+4;
+[; ;tenx_TM56f8152.h: 651: volatile bit PWM0DZ3 @ ((unsigned)&PWMCTL*8)+3;
+[; ;tenx_TM56f8152.h: 652: volatile bit PWM0DZ2 @ ((unsigned)&PWMCTL*8)+2;
+[; ;tenx_TM56f8152.h: 653: volatile bit PWM0DZ1 @ ((unsigned)&PWMCTL*8)+1;
+[; ;tenx_TM56f8152.h: 654: volatile bit PWM0DZ0 @ ((unsigned)&PWMCTL*8)+0;
+[; ;tenx_TM56f8152.h: 657: volatile union {
+[; ;tenx_TM56f8152.h: 658: struct {
+[; ;tenx_TM56f8152.h: 659: unsigned PWM0DZ :4;
+[; ;tenx_TM56f8152.h: 660: unsigned PWM0OM :2;
+[; ;tenx_TM56f8152.h: 661: unsigned :1;
+[; ;tenx_TM56f8152.h: 662: unsigned PWMEN :1;
+[; ;tenx_TM56f8152.h: 663: };
+[; ;tenx_TM56f8152.h: 664: struct {
+[; ;tenx_TM56f8152.h: 665: unsigned PWM0DZ0 :1;
+[; ;tenx_TM56f8152.h: 666: unsigned PWM0DZ1 :1;
+[; ;tenx_TM56f8152.h: 667: unsigned PWM0DZ2 :1;
+[; ;tenx_TM56f8152.h: 668: unsigned PWM0DZ3 :1;
+[; ;tenx_TM56f8152.h: 669: unsigned PWM0OM0 :1;
+[; ;tenx_TM56f8152.h: 670: unsigned PWM0OM1 :1;
+[; ;tenx_TM56f8152.h: 671: };
+[; ;tenx_TM56f8152.h: 672: } PWMCTLbits @ 0x089;
+[; ;tenx_TM56f8152.h: 674: volatile unsigned char PBMOD10 @ 0x08C;
+[; ;tenx_TM56f8152.h: 676: volatile bit PB1MOD3 @ ((unsigned)&PBMOD10*8)+7;
+[; ;tenx_TM56f8152.h: 677: volatile bit PB1MOD2 @ ((unsigned)&PBMOD10*8)+6;
+[; ;tenx_TM56f8152.h: 678: volatile bit PB1MOD1 @ ((unsigned)&PBMOD10*8)+5;
+[; ;tenx_TM56f8152.h: 679: volatile bit PB1MOD0 @ ((unsigned)&PBMOD10*8)+4;
+[; ;tenx_TM56f8152.h: 680: volatile bit PB0MOD3 @ ((unsigned)&PBMOD10*8)+3;
+[; ;tenx_TM56f8152.h: 681: volatile bit PB0MOD2 @ ((unsigned)&PBMOD10*8)+2;
+[; ;tenx_TM56f8152.h: 682: volatile bit PB0MOD1 @ ((unsigned)&PBMOD10*8)+1;
+[; ;tenx_TM56f8152.h: 683: volatile bit PB0MOD0 @ ((unsigned)&PBMOD10*8)+0;
+[; ;tenx_TM56f8152.h: 686: volatile union {
+[; ;tenx_TM56f8152.h: 687: struct {
+[; ;tenx_TM56f8152.h: 688: unsigned PB0MOD :4;
+[; ;tenx_TM56f8152.h: 689: unsigned PB1MOD :4;
+[; ;tenx_TM56f8152.h: 690: };
+[; ;tenx_TM56f8152.h: 691: struct {
+[; ;tenx_TM56f8152.h: 692: unsigned PB0MOD0 :1;
+[; ;tenx_TM56f8152.h: 693: unsigned PB0MOD1 :1;
+[; ;tenx_TM56f8152.h: 694: unsigned PB0MOD2 :1;
+[; ;tenx_TM56f8152.h: 695: unsigned PB0MOD3 :1;
+[; ;tenx_TM56f8152.h: 696: unsigned PB1MOD0 :1;
+[; ;tenx_TM56f8152.h: 697: unsigned PB1MOD1 :1;
+[; ;tenx_TM56f8152.h: 698: unsigned PB1MOD2 :1;
+[; ;tenx_TM56f8152.h: 699: unsigned PB1MOD3 :1;
+[; ;tenx_TM56f8152.h: 700: };
+[; ;tenx_TM56f8152.h: 701: } PBMOD10bits @ 0x08C;
+[; ;tenx_TM56f8152.h: 703: volatile unsigned char PBMOD32 @ 0x08D;
+[; ;tenx_TM56f8152.h: 705: volatile bit PB3MOD3 @ ((unsigned)&PBMOD32*8)+7;
+[; ;tenx_TM56f8152.h: 706: volatile bit PB3MOD2 @ ((unsigned)&PBMOD32*8)+6;
+[; ;tenx_TM56f8152.h: 707: volatile bit PB3MOD1 @ ((unsigned)&PBMOD32*8)+5;
+[; ;tenx_TM56f8152.h: 708: volatile bit PB3MOD0 @ ((unsigned)&PBMOD32*8)+4;
+[; ;tenx_TM56f8152.h: 709: volatile bit PB2MOD3 @ ((unsigned)&PBMOD32*8)+3;
+[; ;tenx_TM56f8152.h: 710: volatile bit PB2MOD2 @ ((unsigned)&PBMOD32*8)+2;
+[; ;tenx_TM56f8152.h: 711: volatile bit PB2MOD1 @ ((unsigned)&PBMOD32*8)+1;
+[; ;tenx_TM56f8152.h: 712: volatile bit PB2MOD0 @ ((unsigned)&PBMOD32*8)+0;
+[; ;tenx_TM56f8152.h: 715: volatile union {
+[; ;tenx_TM56f8152.h: 716: struct {
+[; ;tenx_TM56f8152.h: 717: unsigned PB2MOD :4;
+[; ;tenx_TM56f8152.h: 718: unsigned PB3MOD :4;
+[; ;tenx_TM56f8152.h: 719: };
+[; ;tenx_TM56f8152.h: 720: struct {
+[; ;tenx_TM56f8152.h: 721: unsigned PB2MOD0 :1;
+[; ;tenx_TM56f8152.h: 722: unsigned PB2MOD1 :1;
+[; ;tenx_TM56f8152.h: 723: unsigned PB2MOD2 :1;
+[; ;tenx_TM56f8152.h: 724: unsigned PB2MOD3 :1;
+[; ;tenx_TM56f8152.h: 725: unsigned PB3MOD0 :1;
+[; ;tenx_TM56f8152.h: 726: unsigned PB3MOD1 :1;
+[; ;tenx_TM56f8152.h: 727: unsigned PB3MOD2 :1;
+[; ;tenx_TM56f8152.h: 728: unsigned PB3MOD3 :1;
+[; ;tenx_TM56f8152.h: 729: };
+[; ;tenx_TM56f8152.h: 730: } PBMOD32bits @ 0x08D;
+[; ;tenx_TM56f8152.h: 732: volatile unsigned char PBMOD54 @ 0x08E;
+[; ;tenx_TM56f8152.h: 734: volatile bit PB5MOD3 @ ((unsigned)&PBMOD54*8)+7;
+[; ;tenx_TM56f8152.h: 735: volatile bit PB5MOD2 @ ((unsigned)&PBMOD54*8)+6;
+[; ;tenx_TM56f8152.h: 736: volatile bit PB5MOD1 @ ((unsigned)&PBMOD54*8)+5;
+[; ;tenx_TM56f8152.h: 737: volatile bit PB5MOD0 @ ((unsigned)&PBMOD54*8)+4;
+[; ;tenx_TM56f8152.h: 738: volatile bit PB4MOD3 @ ((unsigned)&PBMOD54*8)+3;
+[; ;tenx_TM56f8152.h: 739: volatile bit PB4MOD2 @ ((unsigned)&PBMOD54*8)+2;
+[; ;tenx_TM56f8152.h: 740: volatile bit PB4MOD1 @ ((unsigned)&PBMOD54*8)+1;
+[; ;tenx_TM56f8152.h: 741: volatile bit PB4MOD0 @ ((unsigned)&PBMOD54*8)+0;
+[; ;tenx_TM56f8152.h: 744: volatile union {
+[; ;tenx_TM56f8152.h: 745: struct {
+[; ;tenx_TM56f8152.h: 746: unsigned PB4MOD :4;
+[; ;tenx_TM56f8152.h: 747: unsigned PB5MOD :4;
+[; ;tenx_TM56f8152.h: 748: };
+[; ;tenx_TM56f8152.h: 749: struct {
+[; ;tenx_TM56f8152.h: 750: unsigned PB4MOD0 :1;
+[; ;tenx_TM56f8152.h: 751: unsigned PB4MOD1 :1;
+[; ;tenx_TM56f8152.h: 752: unsigned PB4MOD2 :1;
+[; ;tenx_TM56f8152.h: 753: unsigned PB4MOD3 :1;
+[; ;tenx_TM56f8152.h: 754: unsigned PB5MOD0 :1;
+[; ;tenx_TM56f8152.h: 755: unsigned PB5MOD1 :1;
+[; ;tenx_TM56f8152.h: 756: unsigned PB5MOD2 :1;
+[; ;tenx_TM56f8152.h: 757: unsigned PB5MOD3 :1;
+[; ;tenx_TM56f8152.h: 758: };
+[; ;tenx_TM56f8152.h: 759: } PBMOD54bits @ 0x08E;
+[; ;tenx_TM56f8152.h: 761: volatile unsigned char PBMOD76 @ 0x08F;
+[; ;tenx_TM56f8152.h: 763: volatile bit PB7MOD3 @ ((unsigned)&PBMOD76*8)+7;
+[; ;tenx_TM56f8152.h: 764: volatile bit PB7MOD2 @ ((unsigned)&PBMOD76*8)+6;
+[; ;tenx_TM56f8152.h: 765: volatile bit PB7MOD1 @ ((unsigned)&PBMOD76*8)+5;
+[; ;tenx_TM56f8152.h: 766: volatile bit PB7MOD0 @ ((unsigned)&PBMOD76*8)+4;
+[; ;tenx_TM56f8152.h: 767: volatile bit PB6MOD3 @ ((unsigned)&PBMOD76*8)+3;
+[; ;tenx_TM56f8152.h: 768: volatile bit PB6MOD2 @ ((unsigned)&PBMOD76*8)+2;
+[; ;tenx_TM56f8152.h: 769: volatile bit PB6MOD1 @ ((unsigned)&PBMOD76*8)+1;
+[; ;tenx_TM56f8152.h: 770: volatile bit PB6MOD0 @ ((unsigned)&PBMOD76*8)+0;
+[; ;tenx_TM56f8152.h: 773: volatile union {
+[; ;tenx_TM56f8152.h: 774: struct {
+[; ;tenx_TM56f8152.h: 775: unsigned PB6MOD :4;
+[; ;tenx_TM56f8152.h: 776: unsigned PB7MOD :4;
+[; ;tenx_TM56f8152.h: 777: };
+[; ;tenx_TM56f8152.h: 778: struct {
+[; ;tenx_TM56f8152.h: 779: unsigned PB6MOD0 :1;
+[; ;tenx_TM56f8152.h: 780: unsigned PB6MOD1 :1;
+[; ;tenx_TM56f8152.h: 781: unsigned PB6MOD2 :1;
+[; ;tenx_TM56f8152.h: 782: unsigned PB6MOD3 :1;
+[; ;tenx_TM56f8152.h: 783: unsigned PB7MOD0 :1;
+[; ;tenx_TM56f8152.h: 784: unsigned PB7MOD1 :1;
+[; ;tenx_TM56f8152.h: 785: unsigned PB7MOD2 :1;
+[; ;tenx_TM56f8152.h: 786: unsigned PB7MOD3 :1;
+[; ;tenx_TM56f8152.h: 787: };
+[; ;tenx_TM56f8152.h: 788: } PBMOD76bits @ 0x08F;
+[; ;tenx_TM56f8152.h: 790: volatile unsigned char PDMOD10 @ 0x090;
+[; ;tenx_TM56f8152.h: 792: volatile bit PD1MOD3 @ ((unsigned)&PDMOD10*8)+7;
+[; ;tenx_TM56f8152.h: 793: volatile bit PD1MOD2 @ ((unsigned)&PDMOD10*8)+6;
+[; ;tenx_TM56f8152.h: 794: volatile bit PD1MOD1 @ ((unsigned)&PDMOD10*8)+5;
+[; ;tenx_TM56f8152.h: 795: volatile bit PD1MOD0 @ ((unsigned)&PDMOD10*8)+4;
+[; ;tenx_TM56f8152.h: 796: volatile bit PD0MOD3 @ ((unsigned)&PDMOD10*8)+3;
+[; ;tenx_TM56f8152.h: 797: volatile bit PD0MOD2 @ ((unsigned)&PDMOD10*8)+2;
+[; ;tenx_TM56f8152.h: 798: volatile bit PD0MOD1 @ ((unsigned)&PDMOD10*8)+1;
+[; ;tenx_TM56f8152.h: 799: volatile bit PD0MOD0 @ ((unsigned)&PDMOD10*8)+0;
+[; ;tenx_TM56f8152.h: 802: volatile union {
+[; ;tenx_TM56f8152.h: 803: struct {
+[; ;tenx_TM56f8152.h: 804: unsigned PD0MOD :4;
+[; ;tenx_TM56f8152.h: 805: unsigned PD1MOD :4;
+[; ;tenx_TM56f8152.h: 806: };
+[; ;tenx_TM56f8152.h: 807: struct {
+[; ;tenx_TM56f8152.h: 808: unsigned PD0MOD0 :1;
+[; ;tenx_TM56f8152.h: 809: unsigned PD0MOD1 :1;
+[; ;tenx_TM56f8152.h: 810: unsigned PD0MOD2 :1;
+[; ;tenx_TM56f8152.h: 811: unsigned PD0MOD3 :1;
+[; ;tenx_TM56f8152.h: 812: unsigned PD1MOD0 :1;
+[; ;tenx_TM56f8152.h: 813: unsigned PD1MOD1 :1;
+[; ;tenx_TM56f8152.h: 814: unsigned PD1MOD2 :1;
+[; ;tenx_TM56f8152.h: 815: unsigned PD1MOD3 :1;
+[; ;tenx_TM56f8152.h: 816: };
+[; ;tenx_TM56f8152.h: 817: } PDMOD10bits @ 0x090;
+[; ;tenx_TM56f8152.h: 819: volatile unsigned char OPTION2 @ 0x091;
+[; ;tenx_TM56f8152.h: 821: volatile bit PWMCKS1 @ ((unsigned)&OPTION2*8)+5;
+[; ;tenx_TM56f8152.h: 822: volatile bit PWMCKS0 @ ((unsigned)&OPTION2*8)+4;
+[; ;tenx_TM56f8152.h: 823: volatile bit INT2SEL @ ((unsigned)&OPTION2*8)+2;
+[; ;tenx_TM56f8152.h: 824: volatile bit INT1SEL @ ((unsigned)&OPTION2*8)+1;
+[; ;tenx_TM56f8152.h: 825: volatile bit INT0SEL @ ((unsigned)&OPTION2*8)+0;
+[; ;tenx_TM56f8152.h: 828: volatile union {
+[; ;tenx_TM56f8152.h: 829: struct {
+[; ;tenx_TM56f8152.h: 830: unsigned INT0SEL :1;
+[; ;tenx_TM56f8152.h: 831: unsigned INT1SEL :1;
+[; ;tenx_TM56f8152.h: 832: unsigned INT2SEL :1;
+[; ;tenx_TM56f8152.h: 833: unsigned :1;
+[; ;tenx_TM56f8152.h: 834: unsigned PWMCKS :2;
+[; ;tenx_TM56f8152.h: 835: unsigned :2;
+[; ;tenx_TM56f8152.h: 836: };
+[; ;tenx_TM56f8152.h: 837: struct {
+[; ;tenx_TM56f8152.h: 838: unsigned INTx_SEL :3;
+[; ;tenx_TM56f8152.h: 839: unsigned :1;
+[; ;tenx_TM56f8152.h: 840: unsigned PWMCKS0 :1;
+[; ;tenx_TM56f8152.h: 841: unsigned PWMCKS1 :1;
+[; ;tenx_TM56f8152.h: 842: };
+[; ;tenx_TM56f8152.h: 843: } OPTION2bits @ 0x091;
+[; ;tenx_TM56f8152.h: 845: volatile unsigned char PWMPRDH @ 0x092;
+[; ;tenx_TM56f8152.h: 848: volatile unsigned char PWMPRDL @ 0x093;
+[; ;tenx_TM56f8152.h: 851: volatile unsigned char PWM0DH @ 0x094;
+[; ;tenx_TM56f8152.h: 854: volatile unsigned char PWM0DL @ 0x095;
+[; ;tenx_TM56f8152.h: 857: volatile unsigned char PWM1DH @ 0x096;
+[; ;tenx_TM56f8152.h: 860: volatile unsigned char PWM1DL @ 0x097;
+[; ;tenx_TM56f8152.h: 863: volatile unsigned char PWM2DH @ 0x098;
+[; ;tenx_TM56f8152.h: 866: volatile unsigned char PWM2DL @ 0x099;
+[; ;tenx_TM56f8152.h: 869: volatile unsigned char PWM3DH @ 0x09A;
+[; ;tenx_TM56f8152.h: 872: volatile unsigned char PWM3DL @ 0x09B;
+[; ;tenx_TM56f8152.h: 875: volatile unsigned char PWM4DH @ 0x09C;
+[; ;tenx_TM56f8152.h: 878: volatile unsigned char PWM4DL @ 0x09D;
+[; ;tenx_TM56f8152.h: 881: volatile unsigned char PWM5DH @ 0x09E;
+[; ;tenx_TM56f8152.h: 884: volatile unsigned char PWM5DL @ 0x09F;
+[; ;tenx_TM56f8152.h: 886: volatile unsigned char PINMOD @ 0x105;
+[; ;tenx_TM56f8152.h: 887: volatile bit HSINK @ ((unsigned)&PINMOD*8)+2;
+[; ;tenx_TM56f8152.h: 888: volatile bit OPOE @ ((unsigned)&PINMOD*8)+1;
+[; ;tenx_TM56f8152.h: 889: volatile bit VBGOE @ ((unsigned)&PINMOD*8)+0;
+[; ;tenx_TM56f8152.h: 892: volatile union {
+[; ;tenx_TM56f8152.h: 893: struct {
+[; ;tenx_TM56f8152.h: 894: unsigned VBGOE :1;
+[; ;tenx_TM56f8152.h: 895: unsigned OPOE :1;
+[; ;tenx_TM56f8152.h: 896: unsigned HSINK :1;
+[; ;tenx_TM56f8152.h: 897: unsigned :5;
+[; ;tenx_TM56f8152.h: 898: };
+[; ;tenx_TM56f8152.h: 899: } PINMODbits @ 0x105;
+[; ;tenx_TM56f8152.h: 902: volatile unsigned char OPCTL @ 0x108;
+[; ;tenx_TM56f8152.h: 904: volatile bit PDOPA @ ((unsigned)&OPCTL*8)+7;
+[; ;tenx_TM56f8152.h: 905: volatile bit SOPP1 @ ((unsigned)&OPCTL*8)+6;
+[; ;tenx_TM56f8152.h: 906: volatile bit SOPP0 @ ((unsigned)&OPCTL*8)+5;
+[; ;tenx_TM56f8152.h: 907: volatile bit SOTV @ ((unsigned)&OPCTL*8)+4;
+[; ;tenx_TM56f8152.h: 908: volatile bit SOPG1 @ ((unsigned)&OPCTL*8)+3;
+[; ;tenx_TM56f8152.h: 909: volatile bit SOPG0 @ ((unsigned)&OPCTL*8)+2;
+[; ;tenx_TM56f8152.h: 910: volatile bit SOPM1 @ ((unsigned)&OPCTL*8)+1;
+[; ;tenx_TM56f8152.h: 911: volatile bit SOPM0 @ ((unsigned)&OPCTL*8)+0;
+[; ;tenx_TM56f8152.h: 914: volatile union {
+[; ;tenx_TM56f8152.h: 915: struct {
+[; ;tenx_TM56f8152.h: 916: unsigned SOPM :2;
+[; ;tenx_TM56f8152.h: 917: unsigned SOPG :2;
+[; ;tenx_TM56f8152.h: 918: unsigned SOTV :1;
+[; ;tenx_TM56f8152.h: 919: unsigned SOPP :2;
+[; ;tenx_TM56f8152.h: 920: unsigned PDOPA :1;
+[; ;tenx_TM56f8152.h: 921: };
+[; ;tenx_TM56f8152.h: 922: struct {
+[; ;tenx_TM56f8152.h: 923: unsigned SOPM0 :1;
+[; ;tenx_TM56f8152.h: 924: unsigned SOPM1 :1;
+[; ;tenx_TM56f8152.h: 925: unsigned SOPG0 :1;
+[; ;tenx_TM56f8152.h: 926: unsigned SOPG1 :1;
+[; ;tenx_TM56f8152.h: 927: unsigned :1;
+[; ;tenx_TM56f8152.h: 928: unsigned SOPP0 :1;
+[; ;tenx_TM56f8152.h: 929: unsigned SOPP1 :1;
+[; ;tenx_TM56f8152.h: 930: };
+[; ;tenx_TM56f8152.h: 931: } OPCTLbits @ 0x108;
+[; ;tenx_TM56f8152.h: 933: volatile unsigned char LVRPD @ 0x109;
+[; ;tenx_TM56f8152.h: 935: volatile bit PORPDF @ ((unsigned)&LVRPD*8)+1;
+[; ;tenx_TM56f8152.h: 936: volatile bit LVRPDF @ ((unsigned)&LVRPD*8)+0;
+[; ;tenx_TM56f8152.h: 939: volatile union {
+[; ;tenx_TM56f8152.h: 940: struct {
+[; ;tenx_TM56f8152.h: 941: unsigned LVRPDF :1;
+[; ;tenx_TM56f8152.h: 942: unsigned PORPDF :1;
+[; ;tenx_TM56f8152.h: 943: unsigned :6;
+[; ;tenx_TM56f8152.h: 944: };
+[; ;tenx_TM56f8152.h: 945: } LVRPDbits @ 0x109;
+[; ;tenx_TM56f8152.h: 947: volatile unsigned char PCH @ 0x10C;
+[; ;tenx_TM56f8152.h: 949: volatile bit PCH3 @ ((unsigned)&PCH*8)+3;
+[; ;tenx_TM56f8152.h: 950: volatile bit PCH2 @ ((unsigned)&PCH*8)+2;
+[; ;tenx_TM56f8152.h: 951: volatile bit PCH1 @ ((unsigned)&PCH*8)+1;
+[; ;tenx_TM56f8152.h: 952: volatile bit PCH0 @ ((unsigned)&PCH*8)+0;
+[; ;tenx_TM56f8152.h: 955: volatile union {
+[; ;tenx_TM56f8152.h: 956: struct {
+[; ;tenx_TM56f8152.h: 957: unsigned PCH :4;
+[; ;tenx_TM56f8152.h: 958: unsigned :4;
+[; ;tenx_TM56f8152.h: 959: };
+[; ;tenx_TM56f8152.h: 960: struct {
+[; ;tenx_TM56f8152.h: 961: unsigned PCH0 :1;
+[; ;tenx_TM56f8152.h: 962: unsigned PCH1 :1;
+[; ;tenx_TM56f8152.h: 963: unsigned PCH2 :1;
+[; ;tenx_TM56f8152.h: 964: unsigned PCH3 :1;
+[; ;tenx_TM56f8152.h: 965: };
+[; ;tenx_TM56f8152.h: 966: } PCHbits @ 0x10C;
+[; ;tenx_TM56f8152.h: 968: volatile unsigned char OPTRIM @ 0x10D;
+[; ;tenx_TM56f8152.h: 971: volatile unsigned char BGTRIM @ 0x10E;
+[; ;tenx_TM56f8152.h: 974: volatile unsigned char IRCF @ 0x10F;
+[; ;tenx_TM56f8152.h: 977: volatile unsigned char CFG0B @ 0x110;
+[; ;tenx_TM56f8152.h: 980: volatile unsigned char DPL @ 0x185;
+[; ;tenx_TM56f8152.h: 983: volatile unsigned char DPH @ 0x186;
+[; ;tenx_TM56f8152.h: 986: volatile unsigned char CRCDL @ 0x187;
+[; ;tenx_TM56f8152.h: 989: volatile unsigned char CRCDH @ 0x188;
+[; ;tenx_TM56f8152.h: 992: volatile unsigned char CRCIN @ 0x189;
+[; ;tenx_TM56f8152.h: 995: volatile unsigned char TABR @ 0x18C;
+[; ;tenx_TM56f8152.h: 998: volatile unsigned char CMPCTL @ 0x18D;
+[; ;tenx_TM56f8152.h: 1000: volatile bit PDCMP @ ((unsigned)&CMPCTL*8)+7;
+[; ;tenx_TM56f8152.h: 1001: volatile bit CMPOX @ ((unsigned)&CMPCTL*8)+6;
+[; ;tenx_TM56f8152.h: 1002: volatile bit CMPOE @ ((unsigned)&CMPCTL*8)+5;
+[; ;tenx_TM56f8152.h: 1003: volatile bit CMPINV @ ((unsigned)&CMPCTL*8)+4;
+[; ;tenx_TM56f8152.h: 1004: volatile bit CMPTRIG1 @ ((unsigned)&CMPCTL*8)+3;
+[; ;tenx_TM56f8152.h: 1005: volatile bit CMPTRIG0 @ ((unsigned)&CMPCTL*8)+2;
+[; ;tenx_TM56f8152.h: 1006: volatile bit CMPDBS1 @ ((unsigned)&CMPCTL*8)+1;
+[; ;tenx_TM56f8152.h: 1007: volatile bit CMPDBS0 @ ((unsigned)&CMPCTL*8)+0;
+[; ;tenx_TM56f8152.h: 1010: volatile union {
+[; ;tenx_TM56f8152.h: 1011: struct {
+[; ;tenx_TM56f8152.h: 1012: unsigned CMPDBS :2;
+[; ;tenx_TM56f8152.h: 1013: unsigned CMPTRIG :2;
+[; ;tenx_TM56f8152.h: 1014: unsigned CMPINV :1;
+[; ;tenx_TM56f8152.h: 1015: unsigned CMPOE :1;
+[; ;tenx_TM56f8152.h: 1016: unsigned CMPOX :1;
+[; ;tenx_TM56f8152.h: 1017: unsigned PDCMP :1;
+[; ;tenx_TM56f8152.h: 1018: };
+[; ;tenx_TM56f8152.h: 1019: struct {
+[; ;tenx_TM56f8152.h: 1020: unsigned CMPDBS0 :1;
+[; ;tenx_TM56f8152.h: 1021: unsigned CMPDBS1 :1;
+[; ;tenx_TM56f8152.h: 1022: unsigned CMPTRIG0 :1;
+[; ;tenx_TM56f8152.h: 1023: unsigned CMPTRIG1 :1;
+[; ;tenx_TM56f8152.h: 1024: };
+[; ;tenx_TM56f8152.h: 1025: struct {
+[; ;tenx_TM56f8152.h: 1026: unsigned :2;
+[; ;tenx_TM56f8152.h: 1027: unsigned INVTRIG :3;
+[; ;tenx_TM56f8152.h: 1028: };
+[; ;tenx_TM56f8152.h: 1029: } CMPCTLbits @ 0x18D;
+[; ;tenx_TM56f8152.h: 1031: volatile unsigned char CMPPNS @ 0x18E;
+[; ;tenx_TM56f8152.h: 1033: volatile bit SCMPN @ ((unsigned)&CMPPNS*8)+7;
+[; ;tenx_TM56f8152.h: 1034: volatile bit SCIN2 @ ((unsigned)&CMPPNS*8)+6;
+[; ;tenx_TM56f8152.h: 1035: volatile bit SCIN1 @ ((unsigned)&CMPPNS*8)+5;
+[; ;tenx_TM56f8152.h: 1036: volatile bit SCIN0 @ ((unsigned)&CMPPNS*8)+4;
+[; ;tenx_TM56f8152.h: 1037: volatile bit OPOF @ ((unsigned)&CMPPNS*8)+3;
+[; ;tenx_TM56f8152.h: 1038: volatile bit SCIP2 @ ((unsigned)&CMPPNS*8)+2;
+[; ;tenx_TM56f8152.h: 1039: volatile bit SCIP1 @ ((unsigned)&CMPPNS*8)+1;
+[; ;tenx_TM56f8152.h: 1040: volatile bit SCIP0 @ ((unsigned)&CMPPNS*8)+0;
+[; ;tenx_TM56f8152.h: 1043: volatile union {
+[; ;tenx_TM56f8152.h: 1044: struct {
+[; ;tenx_TM56f8152.h: 1045: unsigned SCIP :3;
+[; ;tenx_TM56f8152.h: 1046: unsigned OPOF :1;
+[; ;tenx_TM56f8152.h: 1047: unsigned SCIN :3;
+[; ;tenx_TM56f8152.h: 1048: unsigned SCMPN :1;
+[; ;tenx_TM56f8152.h: 1049: };
+[; ;tenx_TM56f8152.h: 1050: struct {
+[; ;tenx_TM56f8152.h: 1051: unsigned SCIP0 :1;
+[; ;tenx_TM56f8152.h: 1052: unsigned SCIP1 :1;
+[; ;tenx_TM56f8152.h: 1053: unsigned SCIP2 :1;
+[; ;tenx_TM56f8152.h: 1054: unsigned :1;
+[; ;tenx_TM56f8152.h: 1055: unsigned SCIN0 :1;
+[; ;tenx_TM56f8152.h: 1056: unsigned SCIN1 :1;
+[; ;tenx_TM56f8152.h: 1057: unsigned SCIN2 :1;
+[; ;tenx_TM56f8152.h: 1058: };
+[; ;tenx_TM56f8152.h: 1059: struct {
+[; ;tenx_TM56f8152.h: 1060: unsigned CINP :4;
+[; ;tenx_TM56f8152.h: 1061: unsigned CINN :4;
+[; ;tenx_TM56f8152.h: 1062: };
+[; ;tenx_TM56f8152.h: 1063: } CMPPNSbits @ 0x18E;
+[; ;tenx_TM56f8152.h: 1065: volatile unsigned char DACTL @ 0x18F;
+[; ;tenx_TM56f8152.h: 1067: volatile bit SVRF @ ((unsigned)&DACTL*8)+7;
+[; ;tenx_TM56f8152.h: 1068: volatile bit SVL6 @ ((unsigned)&DACTL*8)+6;
+[; ;tenx_TM56f8152.h: 1069: volatile bit SVL5 @ ((unsigned)&DACTL*8)+5;
+[; ;tenx_TM56f8152.h: 1070: volatile bit SVL4 @ ((unsigned)&DACTL*8)+4;
+[; ;tenx_TM56f8152.h: 1071: volatile bit SVL3 @ ((unsigned)&DACTL*8)+3;
+[; ;tenx_TM56f8152.h: 1072: volatile bit SVL2 @ ((unsigned)&DACTL*8)+2;
+[; ;tenx_TM56f8152.h: 1073: volatile bit SVL1 @ ((unsigned)&DACTL*8)+1;
+[; ;tenx_TM56f8152.h: 1074: volatile bit SVL0 @ ((unsigned)&DACTL*8)+0;
+[; ;tenx_TM56f8152.h: 1077: volatile union {
+[; ;tenx_TM56f8152.h: 1078: struct {
+[; ;tenx_TM56f8152.h: 1079: unsigned SVL :7;
+[; ;tenx_TM56f8152.h: 1080: unsigned SVRF :1;
+[; ;tenx_TM56f8152.h: 1081: };
+[; ;tenx_TM56f8152.h: 1082: struct {
+[; ;tenx_TM56f8152.h: 1083: unsigned SVL0 :1;
+[; ;tenx_TM56f8152.h: 1084: unsigned SVL1 :1;
+[; ;tenx_TM56f8152.h: 1085: unsigned SVL2 :1;
+[; ;tenx_TM56f8152.h: 1086: unsigned SVL3 :1;
+[; ;tenx_TM56f8152.h: 1087: unsigned SVL4 :1;
+[; ;tenx_TM56f8152.h: 1088: unsigned SVL5 :1;
+[; ;tenx_TM56f8152.h: 1089: unsigned SVL6 :1;
+[; ;tenx_TM56f8152.h: 1090: };
+[; ;tenx_TM56f8152.h: 1091: } DACTLbits @ 0x18F;
+[; ;tenx_TM56f8152.h: 1093: volatile unsigned char EEPCTL @ 0x190;
+[; ;tenx_TM56f8152.h: 1095: volatile bit EEPTO @ ((unsigned)&EEPCTL*8)+7;
+[; ;tenx_TM56f8152.h: 1096: volatile bit EEPTE1 @ ((unsigned)&EEPCTL*8)+1;
+[; ;tenx_TM56f8152.h: 1097: volatile bit EEPTE0 @ ((unsigned)&EEPCTL*8)+0;
+[; ;tenx_TM56f8152.h: 1100: volatile union {
+[; ;tenx_TM56f8152.h: 1101: struct {
+[; ;tenx_TM56f8152.h: 1102: unsigned EEPTE :2;
+[; ;tenx_TM56f8152.h: 1103: unsigned :5;
+[; ;tenx_TM56f8152.h: 1104: unsigned EEPTO :1;
+[; ;tenx_TM56f8152.h: 1105: };
+[; ;tenx_TM56f8152.h: 1106: struct {
+[; ;tenx_TM56f8152.h: 1107: unsigned EEPTE0 :1;
+[; ;tenx_TM56f8152.h: 1108: unsigned EEPTE1 :1;
+[; ;tenx_TM56f8152.h: 1109: };
+[; ;tenx_TM56f8152.h: 1110: } EEPCTLbits @ 0x190;
+[; ;tenx_TM56f8152.h: 1112: volatile unsigned char EEPEN @ 0x191;
+[; ;tenx_TM56f8152.h: 1114: volatile bit EEPEN0 @ ((unsigned)&EEPEN*8)+0;
+[; ;tenx_TM56f8152.h: 1117: volatile union {
+[; ;tenx_TM56f8152.h: 1118: struct {
+[; ;tenx_TM56f8152.h: 1119: unsigned EEPEN :8;
+[; ;tenx_TM56f8152.h: 1120: };
+[; ;tenx_TM56f8152.h: 1121: } EEPENbits @ 0x191;
+[; ;tenx_TM56f8152.h: 1123: volatile unsigned char EEPDT @ 0x192;
+[; ;tenx_TM56f8152.h: 1125: volatile bit EEPDT7 @ ((unsigned)&EEPDT*8)+7;
+[; ;tenx_TM56f8152.h: 1126: volatile bit EEPDT6 @ ((unsigned)&EEPDT*8)+6;
+[; ;tenx_TM56f8152.h: 1127: volatile bit EEPDT5 @ ((unsigned)&EEPDT*8)+5;
+[; ;tenx_TM56f8152.h: 1128: volatile bit EEPDT4 @ ((unsigned)&EEPDT*8)+4;
+[; ;tenx_TM56f8152.h: 1129: volatile bit EEPDT3 @ ((unsigned)&EEPDT*8)+3;
+[; ;tenx_TM56f8152.h: 1130: volatile bit EEPDT2 @ ((unsigned)&EEPDT*8)+2;
+[; ;tenx_TM56f8152.h: 1131: volatile bit EEPDT1 @ ((unsigned)&EEPDT*8)+1;
+[; ;tenx_TM56f8152.h: 1132: volatile bit EEPDT0 @ ((unsigned)&EEPDT*8)+0;
+[; ;tenx_TM56f8152.h: 1135: volatile union {
+[; ;tenx_TM56f8152.h: 1136: struct {
+[; ;tenx_TM56f8152.h: 1137: unsigned EEPDT :8;
+[; ;tenx_TM56f8152.h: 1138: };
+[; ;tenx_TM56f8152.h: 1139: struct {
+[; ;tenx_TM56f8152.h: 1140: unsigned EEPDT0 :1;
+[; ;tenx_TM56f8152.h: 1141: unsigned EEPDT1 :1;
+[; ;tenx_TM56f8152.h: 1142: unsigned EEPDT2 :1;
+[; ;tenx_TM56f8152.h: 1143: unsigned EEPDT3 :1;
+[; ;tenx_TM56f8152.h: 1144: unsigned EEPDT4 :1;
+[; ;tenx_TM56f8152.h: 1145: unsigned EEPDT5 :1;
+[; ;tenx_TM56f8152.h: 1146: unsigned EEPDT6 :1;
+[; ;tenx_TM56f8152.h: 1147: unsigned EEPDT7 :1;
+[; ;tenx_TM56f8152.h: 1148: };
+[; ;tenx_TM56f8152.h: 1149: } EEPDTbits @ 0x192;
+[; ;tenx_TM56f8152.h: 1154: volatile unsigned char indf @ 0x000;
+[; ;tenx_TM56f8152.h: 1157: volatile unsigned char tm0 @ 0x001;
+[; ;tenx_TM56f8152.h: 1160: volatile unsigned char pcl @ 0x002;
+[; ;tenx_TM56f8152.h: 1163: volatile unsigned char status @ 0x003;
+[; ;tenx_TM56f8152.h: 1165: volatile bit irp @ ((unsigned)&status*8)+7;
+[; ;tenx_TM56f8152.h: 1166: volatile bit rp1 @ ((unsigned)&status*8)+6;
+[; ;tenx_TM56f8152.h: 1167: volatile bit rp0 @ ((unsigned)&status*8)+5;
+[; ;tenx_TM56f8152.h: 1168: volatile bit to @ ((unsigned)&status*8)+4;
+[; ;tenx_TM56f8152.h: 1169: volatile bit pd @ ((unsigned)&status*8)+3;
+[; ;tenx_TM56f8152.h: 1170: volatile bit z @ ((unsigned)&status*8)+2;
+[; ;tenx_TM56f8152.h: 1171: volatile bit dc @ ((unsigned)&status*8)+1;
+[; ;tenx_TM56f8152.h: 1172: volatile bit c @ ((unsigned)&status*8)+0;
+[; ;tenx_TM56f8152.h: 1175: volatile union {
+[; ;tenx_TM56f8152.h: 1176: struct {
+[; ;tenx_TM56f8152.h: 1177: unsigned c :1;
+[; ;tenx_TM56f8152.h: 1178: unsigned dc :1;
+[; ;tenx_TM56f8152.h: 1179: unsigned z :1;
+[; ;tenx_TM56f8152.h: 1180: unsigned pd :1;
+[; ;tenx_TM56f8152.h: 1181: unsigned to :1;
+[; ;tenx_TM56f8152.h: 1182: unsigned rp : 2;
+[; ;tenx_TM56f8152.h: 1183: unsigned irp : 1;
+[; ;tenx_TM56f8152.h: 1184: };
+[; ;tenx_TM56f8152.h: 1185: struct {
+[; ;tenx_TM56f8152.h: 1186: unsigned : 5;
+[; ;tenx_TM56f8152.h: 1187: unsigned rp0 : 1;
+[; ;tenx_TM56f8152.h: 1188: unsigned rp1 : 1;
+[; ;tenx_TM56f8152.h: 1189: };
+[; ;tenx_TM56f8152.h: 1190: } statusbits @ 0x003;
+[; ;tenx_TM56f8152.h: 1192: volatile unsigned char fsr @ 0x004;
+[; ;tenx_TM56f8152.h: 1195: volatile unsigned char pad @ 0x005;
+[; ;tenx_TM56f8152.h: 1197: volatile bit pad7 @ ((unsigned)&pad*8)+7;
+[; ;tenx_TM56f8152.h: 1198: volatile bit pad6 @ ((unsigned)&pad*8)+6;
+[; ;tenx_TM56f8152.h: 1199: volatile bit pad5 @ ((unsigned)&pad*8)+5;
+[; ;tenx_TM56f8152.h: 1200: volatile bit pad4 @ ((unsigned)&pad*8)+4;
+[; ;tenx_TM56f8152.h: 1201: volatile bit pad3 @ ((unsigned)&pad*8)+3;
+[; ;tenx_TM56f8152.h: 1202: volatile bit pad2 @ ((unsigned)&pad*8)+2;
+[; ;tenx_TM56f8152.h: 1203: volatile bit pad1 @ ((unsigned)&pad*8)+1;
+[; ;tenx_TM56f8152.h: 1204: volatile bit pad0 @ ((unsigned)&pad*8)+0;
+[; ;tenx_TM56f8152.h: 1206: volatile bit pa7 @ ((unsigned)&pad*8)+7;
+[; ;tenx_TM56f8152.h: 1207: volatile bit pa6 @ ((unsigned)&pad*8)+6;
+[; ;tenx_TM56f8152.h: 1208: volatile bit pa5 @ ((unsigned)&pad*8)+5;
+[; ;tenx_TM56f8152.h: 1209: volatile bit pa4 @ ((unsigned)&pad*8)+4;
+[; ;tenx_TM56f8152.h: 1210: volatile bit pa3 @ ((unsigned)&pad*8)+3;
+[; ;tenx_TM56f8152.h: 1211: volatile bit pa2 @ ((unsigned)&pad*8)+2;
+[; ;tenx_TM56f8152.h: 1212: volatile bit pa1 @ ((unsigned)&pad*8)+1;
+[; ;tenx_TM56f8152.h: 1213: volatile bit pa0 @ ((unsigned)&pad*8)+0;
+[; ;tenx_TM56f8152.h: 1215: volatile unsigned char pbd @ 0x006;
+[; ;tenx_TM56f8152.h: 1217: volatile bit pbd7 @ ((unsigned)&pbd*8)+7;
+[; ;tenx_TM56f8152.h: 1218: volatile bit pbd6 @ ((unsigned)&pbd*8)+6;
+[; ;tenx_TM56f8152.h: 1219: volatile bit pbd5 @ ((unsigned)&pbd*8)+5;
+[; ;tenx_TM56f8152.h: 1220: volatile bit pbd4 @ ((unsigned)&pbd*8)+4;
+[; ;tenx_TM56f8152.h: 1221: volatile bit pbd3 @ ((unsigned)&pbd*8)+3;
+[; ;tenx_TM56f8152.h: 1222: volatile bit pbd2 @ ((unsigned)&pbd*8)+2;
+[; ;tenx_TM56f8152.h: 1223: volatile bit pbd1 @ ((unsigned)&pbd*8)+1;
+[; ;tenx_TM56f8152.h: 1224: volatile bit pbd0 @ ((unsigned)&pbd*8)+0;
+[; ;tenx_TM56f8152.h: 1226: volatile bit pb7 @ ((unsigned)&pbd*8)+7;
+[; ;tenx_TM56f8152.h: 1227: volatile bit pb6 @ ((unsigned)&pbd*8)+6;
+[; ;tenx_TM56f8152.h: 1228: volatile bit pb5 @ ((unsigned)&pbd*8)+5;
+[; ;tenx_TM56f8152.h: 1229: volatile bit pb4 @ ((unsigned)&pbd*8)+4;
+[; ;tenx_TM56f8152.h: 1230: volatile bit pb3 @ ((unsigned)&pbd*8)+3;
+[; ;tenx_TM56f8152.h: 1231: volatile bit pb2 @ ((unsigned)&pbd*8)+2;
+[; ;tenx_TM56f8152.h: 1232: volatile bit pb1 @ ((unsigned)&pbd*8)+1;
+[; ;tenx_TM56f8152.h: 1233: volatile bit pb0 @ ((unsigned)&pbd*8)+0;
+[; ;tenx_TM56f8152.h: 1235: volatile unsigned char pdd @ 0x007;
+[; ;tenx_TM56f8152.h: 1237: volatile bit pdd1 @ ((unsigned)&pdd*8)+1;
+[; ;tenx_TM56f8152.h: 1238: volatile bit pdd0 @ ((unsigned)&pdd*8)+0;
+[; ;tenx_TM56f8152.h: 1240: volatile bit pd1 @ ((unsigned)&pdd*8)+1;
+[; ;tenx_TM56f8152.h: 1241: volatile bit pd0 @ ((unsigned)&pdd*8)+0;
+[; ;tenx_TM56f8152.h: 1243: volatile unsigned char pclath @ 0x00a;
+[; ;tenx_TM56f8152.h: 1245: volatile bit gpr3 @ ((unsigned)&pclath*8)+7;
+[; ;tenx_TM56f8152.h: 1246: volatile bit gpr2 @ ((unsigned)&pclath*8)+6;
+[; ;tenx_TM56f8152.h: 1247: volatile bit gpr1 @ ((unsigned)&pclath*8)+5;
+[; ;tenx_TM56f8152.h: 1248: volatile bit gpr0 @ ((unsigned)&pclath*8)+4;
+[; ;tenx_TM56f8152.h: 1249: volatile bit pclath3 @ ((unsigned)&pclath*8)+3;
+[; ;tenx_TM56f8152.h: 1250: volatile bit pclath2 @ ((unsigned)&pclath*8)+2;
+[; ;tenx_TM56f8152.h: 1251: volatile bit pclath1 @ ((unsigned)&pclath*8)+1;
+[; ;tenx_TM56f8152.h: 1252: volatile bit pclath0 @ ((unsigned)&pclath*8)+0;
+[; ;tenx_TM56f8152.h: 1255: volatile union {
+[; ;tenx_TM56f8152.h: 1256: struct {
+[; ;tenx_TM56f8152.h: 1257: unsigned pclath :4;
+[; ;tenx_TM56f8152.h: 1258: unsigned gpr :4;
+[; ;tenx_TM56f8152.h: 1259: };
+[; ;tenx_TM56f8152.h: 1260: struct {
+[; ;tenx_TM56f8152.h: 1261: unsigned pclath0 :1;
+[; ;tenx_TM56f8152.h: 1262: unsigned pclath1 :1;
+[; ;tenx_TM56f8152.h: 1263: unsigned pclath2 :1;
+[; ;tenx_TM56f8152.h: 1264: unsigned pclath3 :1;
+[; ;tenx_TM56f8152.h: 1265: unsigned gpr0 :1;
+[; ;tenx_TM56f8152.h: 1266: unsigned gpr1 :1;
+[; ;tenx_TM56f8152.h: 1267: unsigned gpr2 :1;
+[; ;tenx_TM56f8152.h: 1268: unsigned gpr3 :1;
+[; ;tenx_TM56f8152.h: 1269: };
+[; ;tenx_TM56f8152.h: 1270: } pclathbits @ 0x00a;
+[; ;tenx_TM56f8152.h: 1272: volatile unsigned char intie @ 0x00b;
+[; ;tenx_TM56f8152.h: 1274: volatile bit adcie @ ((unsigned)&intie*8)+7;
+[; ;tenx_TM56f8152.h: 1275: volatile bit t2ie @ ((unsigned)&intie*8)+6;
+[; ;tenx_TM56f8152.h: 1276: volatile bit tm1ie @ ((unsigned)&intie*8)+5;
+[; ;tenx_TM56f8152.h: 1277: volatile bit tm0ie @ ((unsigned)&intie*8)+4;
+[; ;tenx_TM56f8152.h: 1278: volatile bit wktie @ ((unsigned)&intie*8)+3;
+[; ;tenx_TM56f8152.h: 1279: volatile bit int2ie @ ((unsigned)&intie*8)+2;
+[; ;tenx_TM56f8152.h: 1280: volatile bit int1ie @ ((unsigned)&intie*8)+1;
+[; ;tenx_TM56f8152.h: 1281: volatile bit int0ie @ ((unsigned)&intie*8)+0;
+[; ;tenx_TM56f8152.h: 1284: volatile union {
+[; ;tenx_TM56f8152.h: 1285: struct {
+[; ;tenx_TM56f8152.h: 1286: unsigned int0ie :1;
+[; ;tenx_TM56f8152.h: 1287: unsigned int1ie :1;
+[; ;tenx_TM56f8152.h: 1288: unsigned int2ie :1;
+[; ;tenx_TM56f8152.h: 1289: unsigned wktie :1;
+[; ;tenx_TM56f8152.h: 1290: unsigned tm0ie :1;
+[; ;tenx_TM56f8152.h: 1291: unsigned tm1ie :1;
+[; ;tenx_TM56f8152.h: 1292: unsigned t2ie :1;
+[; ;tenx_TM56f8152.h: 1293: unsigned adcie :1;
+[; ;tenx_TM56f8152.h: 1294: };
+[; ;tenx_TM56f8152.h: 1295: } intiebits @ 0x00b;
+[; ;tenx_TM56f8152.h: 1297: volatile unsigned char intif @ 0x00c;
+[; ;tenx_TM56f8152.h: 1299: volatile bit adcif @ ((unsigned)&intif*8)+7;
+[; ;tenx_TM56f8152.h: 1300: volatile bit t2if @ ((unsigned)&intif*8)+6;
+[; ;tenx_TM56f8152.h: 1301: volatile bit tm1if @ ((unsigned)&intif*8)+5;
+[; ;tenx_TM56f8152.h: 1302: volatile bit tm0if @ ((unsigned)&intif*8)+4;
+[; ;tenx_TM56f8152.h: 1303: volatile bit wktif @ ((unsigned)&intif*8)+3;
+[; ;tenx_TM56f8152.h: 1304: volatile bit int2if @ ((unsigned)&intif*8)+2;
+[; ;tenx_TM56f8152.h: 1305: volatile bit int1if @ ((unsigned)&intif*8)+1;
+[; ;tenx_TM56f8152.h: 1306: volatile bit int0if @ ((unsigned)&intif*8)+0;
+[; ;tenx_TM56f8152.h: 1309: volatile union {
+[; ;tenx_TM56f8152.h: 1310: struct {
+[; ;tenx_TM56f8152.h: 1311: unsigned int0if :1;
+[; ;tenx_TM56f8152.h: 1312: unsigned int1if :1;
+[; ;tenx_TM56f8152.h: 1313: unsigned int2if :1;
+[; ;tenx_TM56f8152.h: 1314: unsigned wktif :1;
+[; ;tenx_TM56f8152.h: 1315: unsigned tm0if :1;
+[; ;tenx_TM56f8152.h: 1316: unsigned tm1if :1;
+[; ;tenx_TM56f8152.h: 1317: unsigned t2if :1;
+[; ;tenx_TM56f8152.h: 1318: unsigned adcif :1;
+[; ;tenx_TM56f8152.h: 1319: };
+[; ;tenx_TM56f8152.h: 1320: } intifbits @ 0x00c;
+[; ;tenx_TM56f8152.h: 1322: volatile unsigned char intie1 @ 0x00d;
+[; ;tenx_TM56f8152.h: 1324: volatile bit cmpie @ ((unsigned)&intie1*8)+4;
+[; ;tenx_TM56f8152.h: 1325: volatile bit tkie @ ((unsigned)&intie1*8)+2;
+[; ;tenx_TM56f8152.h: 1326: volatile bit pwmie @ ((unsigned)&intie1*8)+1;
+[; ;tenx_TM56f8152.h: 1327: volatile bit lvdie @ ((unsigned)&intie1*8)+0;
+[; ;tenx_TM56f8152.h: 1330: volatile union {
+[; ;tenx_TM56f8152.h: 1331: struct {
+[; ;tenx_TM56f8152.h: 1332: unsigned lvdie :1;
+[; ;tenx_TM56f8152.h: 1333: unsigned pwmie :1;
+[; ;tenx_TM56f8152.h: 1334: unsigned tkie :1;
+[; ;tenx_TM56f8152.h: 1335: unsigned :1;
+[; ;tenx_TM56f8152.h: 1336: unsigned cmpie :1;
+[; ;tenx_TM56f8152.h: 1337: unsigned :3;
+[; ;tenx_TM56f8152.h: 1338: };
+[; ;tenx_TM56f8152.h: 1339: } intie1bits @ 0x00d;
+[; ;tenx_TM56f8152.h: 1341: volatile unsigned char intif1 @ 0x00e;
+[; ;tenx_TM56f8152.h: 1343: volatile bit cmpif @ ((unsigned)&intif1*8)+4;
+[; ;tenx_TM56f8152.h: 1344: volatile bit tkif @ ((unsigned)&intif1*8)+2;
+[; ;tenx_TM56f8152.h: 1345: volatile bit pwmif @ ((unsigned)&intif1*8)+1;
+[; ;tenx_TM56f8152.h: 1346: volatile bit lvdif @ ((unsigned)&intif1*8)+0;
+[; ;tenx_TM56f8152.h: 1349: volatile union {
+[; ;tenx_TM56f8152.h: 1350: struct {
+[; ;tenx_TM56f8152.h: 1351: unsigned lvdif :1;
+[; ;tenx_TM56f8152.h: 1352: unsigned pwmif :1;
+[; ;tenx_TM56f8152.h: 1353: unsigned tkif :1;
+[; ;tenx_TM56f8152.h: 1354: unsigned :1;
+[; ;tenx_TM56f8152.h: 1355: unsigned cmpif :1;
+[; ;tenx_TM56f8152.h: 1356: unsigned :3;
+[; ;tenx_TM56f8152.h: 1357: };
+[; ;tenx_TM56f8152.h: 1358: } intif1bits @ 0x00e;
+[; ;tenx_TM56f8152.h: 1360: volatile unsigned char clkctl @ 0x00f;
+[; ;tenx_TM56f8152.h: 1362: volatile bit scktype @ ((unsigned)&clkctl*8)+7;
+[; ;tenx_TM56f8152.h: 1363: volatile bit fcktype @ ((unsigned)&clkctl*8)+6;
+[; ;tenx_TM56f8152.h: 1364: volatile bit slowstp @ ((unsigned)&clkctl*8)+4;
+[; ;tenx_TM56f8152.h: 1365: volatile bit faststp @ ((unsigned)&clkctl*8)+3;
+[; ;tenx_TM56f8152.h: 1366: volatile bit cpucks @ ((unsigned)&clkctl*8)+2;
+[; ;tenx_TM56f8152.h: 1367: volatile bit cpupsc1 @ ((unsigned)&clkctl*8)+1;
+[; ;tenx_TM56f8152.h: 1368: volatile bit cpupsc0 @ ((unsigned)&clkctl*8)+0;
+[; ;tenx_TM56f8152.h: 1371: volatile union {
+[; ;tenx_TM56f8152.h: 1372: struct {
+[; ;tenx_TM56f8152.h: 1373: unsigned cpupsc :2;
+[; ;tenx_TM56f8152.h: 1374: unsigned cpucks :1;
+[; ;tenx_TM56f8152.h: 1375: unsigned faststp :1;
+[; ;tenx_TM56f8152.h: 1376: unsigned slowstp :1;
+[; ;tenx_TM56f8152.h: 1377: unsigned :1;
+[; ;tenx_TM56f8152.h: 1378: unsigned fcktype :1;
+[; ;tenx_TM56f8152.h: 1379: unsigned scktype :1;
+[; ;tenx_TM56f8152.h: 1380: };
+[; ;tenx_TM56f8152.h: 1381: struct {
+[; ;tenx_TM56f8152.h: 1382: unsigned cpupsc0 :1;
+[; ;tenx_TM56f8152.h: 1383: unsigned cpupsc1 :1;
+[; ;tenx_TM56f8152.h: 1384: };
+[; ;tenx_TM56f8152.h: 1385: } clkctlbits @ 0x00f;
+[; ;tenx_TM56f8152.h: 1387: volatile unsigned char tm0rld @ 0x010;
+[; ;tenx_TM56f8152.h: 1390: volatile unsigned char tm0ctl @ 0x011;
+[; ;tenx_TM56f8152.h: 1392: volatile bit tm0stp @ ((unsigned)&tm0ctl*8)+6;
+[; ;tenx_TM56f8152.h: 1393: volatile bit tm0edg @ ((unsigned)&tm0ctl*8)+5;
+[; ;tenx_TM56f8152.h: 1394: volatile bit tm0cks @ ((unsigned)&tm0ctl*8)+4;
+[; ;tenx_TM56f8152.h: 1395: volatile bit tm0psc3 @ ((unsigned)&tm0ctl*8)+3;
+[; ;tenx_TM56f8152.h: 1396: volatile bit tm0psc2 @ ((unsigned)&tm0ctl*8)+2;
+[; ;tenx_TM56f8152.h: 1397: volatile bit tm0psc1 @ ((unsigned)&tm0ctl*8)+1;
+[; ;tenx_TM56f8152.h: 1398: volatile bit tm0psc0 @ ((unsigned)&tm0ctl*8)+0;
+[; ;tenx_TM56f8152.h: 1401: volatile union {
+[; ;tenx_TM56f8152.h: 1402: struct {
+[; ;tenx_TM56f8152.h: 1403: unsigned tm0psc :4;
+[; ;tenx_TM56f8152.h: 1404: unsigned tm0cks :1;
+[; ;tenx_TM56f8152.h: 1405: unsigned tm0edg :1;
+[; ;tenx_TM56f8152.h: 1406: unsigned tm0stp :1;
+[; ;tenx_TM56f8152.h: 1407: unsigned :1;
+[; ;tenx_TM56f8152.h: 1408: };
+[; ;tenx_TM56f8152.h: 1409: struct {
+[; ;tenx_TM56f8152.h: 1410: unsigned tm0psc0 :1;
+[; ;tenx_TM56f8152.h: 1411: unsigned tm0psc1 :1;
+[; ;tenx_TM56f8152.h: 1412: unsigned tm0psc2 :1;
+[; ;tenx_TM56f8152.h: 1413: unsigned tm0psc3 :1;
+[; ;tenx_TM56f8152.h: 1414: };
+[; ;tenx_TM56f8152.h: 1415: } tm0ctlbits @ 0x011;
+[; ;tenx_TM56f8152.h: 1417: volatile unsigned char tm1 @ 0x012;
+[; ;tenx_TM56f8152.h: 1420: volatile unsigned char tm1rld @ 0x013;
+[; ;tenx_TM56f8152.h: 1423: volatile unsigned char tm1ctl @ 0x014;
+[; ;tenx_TM56f8152.h: 1425: volatile bit tm1stp @ ((unsigned)&tm1ctl*8)+6;
+[; ;tenx_TM56f8152.h: 1426: volatile bit tm1psc3 @ ((unsigned)&tm1ctl*8)+3;
+[; ;tenx_TM56f8152.h: 1427: volatile bit tm1psc2 @ ((unsigned)&tm1ctl*8)+2;
+[; ;tenx_TM56f8152.h: 1428: volatile bit tm1psc1 @ ((unsigned)&tm1ctl*8)+1;
+[; ;tenx_TM56f8152.h: 1429: volatile bit tm1psc0 @ ((unsigned)&tm1ctl*8)+0;
+[; ;tenx_TM56f8152.h: 1432: volatile union {
+[; ;tenx_TM56f8152.h: 1433: struct {
+[; ;tenx_TM56f8152.h: 1434: unsigned tm1psc :4;
+[; ;tenx_TM56f8152.h: 1435: unsigned :2;
+[; ;tenx_TM56f8152.h: 1436: unsigned tm1stp :1;
+[; ;tenx_TM56f8152.h: 1437: unsigned :1;
+[; ;tenx_TM56f8152.h: 1438: };
+[; ;tenx_TM56f8152.h: 1439: struct {
+[; ;tenx_TM56f8152.h: 1440: unsigned tm1psc0 :1;
+[; ;tenx_TM56f8152.h: 1441: unsigned tm1psc1 :1;
+[; ;tenx_TM56f8152.h: 1442: unsigned tm1psc2 :1;
+[; ;tenx_TM56f8152.h: 1443: unsigned tm1psc3 :1;
+[; ;tenx_TM56f8152.h: 1444: };
+[; ;tenx_TM56f8152.h: 1445: } tm1ctlbits @ 0x014;
+[; ;tenx_TM56f8152.h: 1447: volatile unsigned char t2ctl @ 0x015;
+[; ;tenx_TM56f8152.h: 1449: volatile bit t2clr @ ((unsigned)&t2ctl*8)+4;
+[; ;tenx_TM56f8152.h: 1450: volatile bit t2cks1 @ ((unsigned)&t2ctl*8)+3;
+[; ;tenx_TM56f8152.h: 1451: volatile bit t2cks0 @ ((unsigned)&t2ctl*8)+2;
+[; ;tenx_TM56f8152.h: 1452: volatile bit t2psc1 @ ((unsigned)&t2ctl*8)+1;
+[; ;tenx_TM56f8152.h: 1453: volatile bit t2psc0 @ ((unsigned)&t2ctl*8)+0;
+[; ;tenx_TM56f8152.h: 1456: volatile union {
+[; ;tenx_TM56f8152.h: 1457: struct {
+[; ;tenx_TM56f8152.h: 1458: unsigned t2psc :2;
+[; ;tenx_TM56f8152.h: 1459: unsigned t2cks :2;
+[; ;tenx_TM56f8152.h: 1460: unsigned t2clr :1;
+[; ;tenx_TM56f8152.h: 1461: unsigned :3;
+[; ;tenx_TM56f8152.h: 1462: };
+[; ;tenx_TM56f8152.h: 1463: struct {
+[; ;tenx_TM56f8152.h: 1464: unsigned t2psc0 :1;
+[; ;tenx_TM56f8152.h: 1465: unsigned t2psc1 :1;
+[; ;tenx_TM56f8152.h: 1466: unsigned t2cks0 :1;
+[; ;tenx_TM56f8152.h: 1467: unsigned t2cks1 :1;
+[; ;tenx_TM56f8152.h: 1468: };
+[; ;tenx_TM56f8152.h: 1469: } t2ctlbits @ 0x015;
+[; ;tenx_TM56f8152.h: 1471: volatile unsigned char lvctl @ 0x016;
+[; ;tenx_TM56f8152.h: 1473: volatile bit lvdf @ ((unsigned)&lvctl*8)+7;
+[; ;tenx_TM56f8152.h: 1474: volatile bit lvdhys @ ((unsigned)&lvctl*8)+6;
+[; ;tenx_TM56f8152.h: 1475: volatile bit lvrsav @ ((unsigned)&lvctl*8)+5;
+[; ;tenx_TM56f8152.h: 1476: volatile bit lvdsav @ ((unsigned)&lvctl*8)+4;
+[; ;tenx_TM56f8152.h: 1477: volatile bit lvds3 @ ((unsigned)&lvctl*8)+3;
+[; ;tenx_TM56f8152.h: 1478: volatile bit lvds2 @ ((unsigned)&lvctl*8)+2;
+[; ;tenx_TM56f8152.h: 1479: volatile bit lvds1 @ ((unsigned)&lvctl*8)+1;
+[; ;tenx_TM56f8152.h: 1480: volatile bit lvds0 @ ((unsigned)&lvctl*8)+0;
+[; ;tenx_TM56f8152.h: 1483: volatile union {
+[; ;tenx_TM56f8152.h: 1484: struct {
+[; ;tenx_TM56f8152.h: 1485: unsigned lvds :4;
+[; ;tenx_TM56f8152.h: 1486: unsigned lvdsav :1;
+[; ;tenx_TM56f8152.h: 1487: unsigned lvrsav :1;
+[; ;tenx_TM56f8152.h: 1488: unsigned lvdhys :1;
+[; ;tenx_TM56f8152.h: 1489: unsigned lvdf :1;
+[; ;tenx_TM56f8152.h: 1490: };
+[; ;tenx_TM56f8152.h: 1491: struct {
+[; ;tenx_TM56f8152.h: 1492: unsigned lvds0 :1;
+[; ;tenx_TM56f8152.h: 1493: unsigned lvds1 :1;
+[; ;tenx_TM56f8152.h: 1494: unsigned lvds2 :1;
+[; ;tenx_TM56f8152.h: 1495: unsigned lvds3 :1;
+[; ;tenx_TM56f8152.h: 1496: };
+[; ;tenx_TM56f8152.h: 1497: } lvctlbits @ 0x016;
+[; ;tenx_TM56f8152.h: 1499: volatile unsigned char adcdh @ 0x017;
+[; ;tenx_TM56f8152.h: 1502: volatile unsigned char adctl @ 0x018;
+[; ;tenx_TM56f8152.h: 1504: volatile bit adcdl3 @ ((unsigned)&adctl*8)+7;
+[; ;tenx_TM56f8152.h: 1505: volatile bit adcdl2 @ ((unsigned)&adctl*8)+6;
+[; ;tenx_TM56f8152.h: 1506: volatile bit adcdl1 @ ((unsigned)&adctl*8)+5;
+[; ;tenx_TM56f8152.h: 1507: volatile bit adcdl0 @ ((unsigned)&adctl*8)+4;
+[; ;tenx_TM56f8152.h: 1508: volatile bit adst @ ((unsigned)&adctl*8)+3;
+[; ;tenx_TM56f8152.h: 1509: volatile bit adcks2 @ ((unsigned)&adctl*8)+2;
+[; ;tenx_TM56f8152.h: 1510: volatile bit adcks1 @ ((unsigned)&adctl*8)+1;
+[; ;tenx_TM56f8152.h: 1511: volatile bit adcks0 @ ((unsigned)&adctl*8)+0;
+[; ;tenx_TM56f8152.h: 1514: volatile union {
+[; ;tenx_TM56f8152.h: 1515: struct {
+[; ;tenx_TM56f8152.h: 1516: unsigned adcks :3;
+[; ;tenx_TM56f8152.h: 1517: unsigned adst :1;
+[; ;tenx_TM56f8152.h: 1518: unsigned adcdl :4;
+[; ;tenx_TM56f8152.h: 1519: };
+[; ;tenx_TM56f8152.h: 1520: struct {
+[; ;tenx_TM56f8152.h: 1521: unsigned adcks0 :1;
+[; ;tenx_TM56f8152.h: 1522: unsigned adcks1 :1;
+[; ;tenx_TM56f8152.h: 1523: unsigned adcks2 :1;
+[; ;tenx_TM56f8152.h: 1524: unsigned :1;
+[; ;tenx_TM56f8152.h: 1525: unsigned adcdl0 :1;
+[; ;tenx_TM56f8152.h: 1526: unsigned adcdl1 :1;
+[; ;tenx_TM56f8152.h: 1527: unsigned adcdl2 :1;
+[; ;tenx_TM56f8152.h: 1528: unsigned adcdl3 :1;
+[; ;tenx_TM56f8152.h: 1529: };
+[; ;tenx_TM56f8152.h: 1530: } adctlbits @ 0x018;
+[; ;tenx_TM56f8152.h: 1532: volatile unsigned char adctl2 @ 0x019;
+[; ;tenx_TM56f8152.h: 1534: volatile bit advrefs1 @ ((unsigned)&adctl2*8)+7;
+[; ;tenx_TM56f8152.h: 1535: volatile bit advrefs0 @ ((unsigned)&adctl2*8)+6;
+[; ;tenx_TM56f8152.h: 1536: volatile bit adchs4 @ ((unsigned)&adctl2*8)+4;
+[; ;tenx_TM56f8152.h: 1537: volatile bit adchs3 @ ((unsigned)&adctl2*8)+3;
+[; ;tenx_TM56f8152.h: 1538: volatile bit adchs2 @ ((unsigned)&adctl2*8)+2;
+[; ;tenx_TM56f8152.h: 1539: volatile bit adchs1 @ ((unsigned)&adctl2*8)+1;
+[; ;tenx_TM56f8152.h: 1540: volatile bit adchs0 @ ((unsigned)&adctl2*8)+0;
+[; ;tenx_TM56f8152.h: 1543: volatile union {
+[; ;tenx_TM56f8152.h: 1544: struct {
+[; ;tenx_TM56f8152.h: 1545: unsigned adchs :5;
+[; ;tenx_TM56f8152.h: 1546: unsigned :1;
+[; ;tenx_TM56f8152.h: 1547: unsigned advrefs :2;
+[; ;tenx_TM56f8152.h: 1548: };
+[; ;tenx_TM56f8152.h: 1549: struct {
+[; ;tenx_TM56f8152.h: 1550: unsigned adchs0 :1;
+[; ;tenx_TM56f8152.h: 1551: unsigned adchs1 :1;
+[; ;tenx_TM56f8152.h: 1552: unsigned adchs2 :1;
+[; ;tenx_TM56f8152.h: 1553: unsigned adchs3 :1;
+[; ;tenx_TM56f8152.h: 1554: unsigned adchs4 :1;
+[; ;tenx_TM56f8152.h: 1555: unsigned :1;
+[; ;tenx_TM56f8152.h: 1556: unsigned advrefs0 :1;
+[; ;tenx_TM56f8152.h: 1557: unsigned advrefs1 :1;
+[; ;tenx_TM56f8152.h: 1558: };
+[; ;tenx_TM56f8152.h: 1559: } adctl2bits @ 0x019;
+[; ;tenx_TM56f8152.h: 1561: volatile unsigned char tkdl @ 0x01a;
+[; ;tenx_TM56f8152.h: 1564: volatile unsigned char tkdh @ 0x01b;
+[; ;tenx_TM56f8152.h: 1566: volatile bit tkdh3 @ ((unsigned)&tkdh*8)+3;
+[; ;tenx_TM56f8152.h: 1567: volatile bit tkdh2 @ ((unsigned)&tkdh*8)+2;
+[; ;tenx_TM56f8152.h: 1568: volatile bit tkdh1 @ ((unsigned)&tkdh*8)+1;
+[; ;tenx_TM56f8152.h: 1569: volatile bit tkdh0 @ ((unsigned)&tkdh*8)+0;
+[; ;tenx_TM56f8152.h: 1572: volatile union {
+[; ;tenx_TM56f8152.h: 1573: struct {
+[; ;tenx_TM56f8152.h: 1574: unsigned tkdh :4;
+[; ;tenx_TM56f8152.h: 1575: unsigned :4;
+[; ;tenx_TM56f8152.h: 1576: };
+[; ;tenx_TM56f8152.h: 1577: struct {
+[; ;tenx_TM56f8152.h: 1578: unsigned tkdh0 :1;
+[; ;tenx_TM56f8152.h: 1579: unsigned tkdh1 :1;
+[; ;tenx_TM56f8152.h: 1580: unsigned tkdh2 :1;
+[; ;tenx_TM56f8152.h: 1581: unsigned tkdh3 :1;
+[; ;tenx_TM56f8152.h: 1582: };
+[; ;tenx_TM56f8152.h: 1583: } tkdhbits @ 0x01b;
+[; ;tenx_TM56f8152.h: 1585: volatile unsigned char tkctl @ 0x01e;
+[; ;tenx_TM56f8152.h: 1587: volatile bit tkfjmp @ ((unsigned)&tkctl*8)+7;
+[; ;tenx_TM56f8152.h: 1588: volatile bit jmpval2 @ ((unsigned)&tkctl*8)+6;
+[; ;tenx_TM56f8152.h: 1589: volatile bit jmpval1 @ ((unsigned)&tkctl*8)+5;
+[; ;tenx_TM56f8152.h: 1590: volatile bit jmpval0 @ ((unsigned)&tkctl*8)+4;
+[; ;tenx_TM56f8152.h: 1591: volatile bit ctkrefc2 @ ((unsigned)&tkctl*8)+2;
+[; ;tenx_TM56f8152.h: 1592: volatile bit ctkrefc1 @ ((unsigned)&tkctl*8)+1;
+[; ;tenx_TM56f8152.h: 1593: volatile bit ctkrefc0 @ ((unsigned)&tkctl*8)+0;
+[; ;tenx_TM56f8152.h: 1596: volatile union {
+[; ;tenx_TM56f8152.h: 1597: struct {
+[; ;tenx_TM56f8152.h: 1598: unsigned ctkrefc :3;
+[; ;tenx_TM56f8152.h: 1599: unsigned :1;
+[; ;tenx_TM56f8152.h: 1600: unsigned jmpval :3;
+[; ;tenx_TM56f8152.h: 1601: unsigned tkfjmp :1;
+[; ;tenx_TM56f8152.h: 1602: };
+[; ;tenx_TM56f8152.h: 1603: struct {
+[; ;tenx_TM56f8152.h: 1604: unsigned ctkrefc0 :1;
+[; ;tenx_TM56f8152.h: 1605: unsigned ctkrefc1 :1;
+[; ;tenx_TM56f8152.h: 1606: unsigned ctkrefc2 :1;
+[; ;tenx_TM56f8152.h: 1607: unsigned :1;
+[; ;tenx_TM56f8152.h: 1608: unsigned jmpval0 :1;
+[; ;tenx_TM56f8152.h: 1609: unsigned jmpval1 :1;
+[; ;tenx_TM56f8152.h: 1610: unsigned jmpval2 :1;
+[; ;tenx_TM56f8152.h: 1611: };
+[; ;tenx_TM56f8152.h: 1612: } tkctlbits @ 0x01e;
+[; ;tenx_TM56f8152.h: 1614: volatile unsigned char tkctl2 @ 0x01f;
+[; ;tenx_TM56f8152.h: 1616: volatile bit ctkpd @ ((unsigned)&tkctl2*8)+7;
+[; ;tenx_TM56f8152.h: 1617: volatile bit tksoc @ ((unsigned)&tkctl2*8)+6;
+[; ;tenx_TM56f8152.h: 1618: volatile bit tkeoc @ ((unsigned)&tkctl2*8)+5;
+[; ;tenx_TM56f8152.h: 1619: volatile bit tkchs3 @ ((unsigned)&tkctl2*8)+3;
+[; ;tenx_TM56f8152.h: 1620: volatile bit tkchs2 @ ((unsigned)&tkctl2*8)+2;
+[; ;tenx_TM56f8152.h: 1621: volatile bit tkchs1 @ ((unsigned)&tkctl2*8)+1;
+[; ;tenx_TM56f8152.h: 1622: volatile bit tkchs0 @ ((unsigned)&tkctl2*8)+0;
+[; ;tenx_TM56f8152.h: 1625: volatile union {
+[; ;tenx_TM56f8152.h: 1626: struct {
+[; ;tenx_TM56f8152.h: 1627: unsigned tkchs :4;
+[; ;tenx_TM56f8152.h: 1628: unsigned :1;
+[; ;tenx_TM56f8152.h: 1629: unsigned tkeoc :1;
+[; ;tenx_TM56f8152.h: 1630: unsigned tksoc :1;
+[; ;tenx_TM56f8152.h: 1631: unsigned ctkpd :1;
+[; ;tenx_TM56f8152.h: 1632: };
+[; ;tenx_TM56f8152.h: 1633: struct {
+[; ;tenx_TM56f8152.h: 1634: unsigned tkchs0 :1;
+[; ;tenx_TM56f8152.h: 1635: unsigned tkchs1 :1;
+[; ;tenx_TM56f8152.h: 1636: unsigned tkchs2 :1;
+[; ;tenx_TM56f8152.h: 1637: unsigned tkchs3 :1;
+[; ;tenx_TM56f8152.h: 1638: };
+[; ;tenx_TM56f8152.h: 1639: } tkctl2bits @ 0x01f;
+[; ;tenx_TM56f8152.h: 1641: volatile unsigned char option @ 0x081;
+[; ;tenx_TM56f8152.h: 1643: volatile bit hwauto @ ((unsigned)&option*8)+7;
+[; ;tenx_TM56f8152.h: 1644: volatile bit int0edg @ ((unsigned)&option*8)+6;
+[; ;tenx_TM56f8152.h: 1645: volatile bit int1edg @ ((unsigned)&option*8)+5;
+[; ;tenx_TM56f8152.h: 1646: volatile bit wdtpsc1 @ ((unsigned)&option*8)+3;
+[; ;tenx_TM56f8152.h: 1647: volatile bit wdtpsc0 @ ((unsigned)&option*8)+2;
+[; ;tenx_TM56f8152.h: 1648: volatile bit wktpsc1 @ ((unsigned)&option*8)+1;
+[; ;tenx_TM56f8152.h: 1649: volatile bit wktpsc0 @ ((unsigned)&option*8)+0;
+[; ;tenx_TM56f8152.h: 1652: volatile union {
+[; ;tenx_TM56f8152.h: 1653: struct {
+[; ;tenx_TM56f8152.h: 1654: unsigned wktpsc :2;
+[; ;tenx_TM56f8152.h: 1655: unsigned wdtpsc :2;
+[; ;tenx_TM56f8152.h: 1656: unsigned :1;
+[; ;tenx_TM56f8152.h: 1657: unsigned int1edg :1;
+[; ;tenx_TM56f8152.h: 1658: unsigned int0edg :1;
+[; ;tenx_TM56f8152.h: 1659: unsigned hwauto :1;
+[; ;tenx_TM56f8152.h: 1660: };
+[; ;tenx_TM56f8152.h: 1661: struct {
+[; ;tenx_TM56f8152.h: 1662: unsigned wktpsc0 :1;
+[; ;tenx_TM56f8152.h: 1663: unsigned wktpsc1 :1;
+[; ;tenx_TM56f8152.h: 1664: unsigned wdtpsc0 :1;
+[; ;tenx_TM56f8152.h: 1665: unsigned wdtpsc1 :1;
+[; ;tenx_TM56f8152.h: 1666: };
+[; ;tenx_TM56f8152.h: 1667: } optionbits @ 0x081;
+[; ;tenx_TM56f8152.h: 1669: volatile unsigned char pamod10 @ 0x085;
+[; ;tenx_TM56f8152.h: 1671: volatile bit pa1mod3 @ ((unsigned)&pamod10*8)+7;
+[; ;tenx_TM56f8152.h: 1672: volatile bit pa1mod2 @ ((unsigned)&pamod10*8)+6;
+[; ;tenx_TM56f8152.h: 1673: volatile bit pa1mod1 @ ((unsigned)&pamod10*8)+5;
+[; ;tenx_TM56f8152.h: 1674: volatile bit pa1mod0 @ ((unsigned)&pamod10*8)+4;
+[; ;tenx_TM56f8152.h: 1675: volatile bit pa0mod3 @ ((unsigned)&pamod10*8)+3;
+[; ;tenx_TM56f8152.h: 1676: volatile bit pa0mod2 @ ((unsigned)&pamod10*8)+2;
+[; ;tenx_TM56f8152.h: 1677: volatile bit pa0mod1 @ ((unsigned)&pamod10*8)+1;
+[; ;tenx_TM56f8152.h: 1678: volatile bit pa0mod0 @ ((unsigned)&pamod10*8)+0;
+[; ;tenx_TM56f8152.h: 1681: volatile union {
+[; ;tenx_TM56f8152.h: 1682: struct {
+[; ;tenx_TM56f8152.h: 1683: unsigned pa0mod :4;
+[; ;tenx_TM56f8152.h: 1684: unsigned pa1mod :4;
+[; ;tenx_TM56f8152.h: 1685: };
+[; ;tenx_TM56f8152.h: 1686: struct {
+[; ;tenx_TM56f8152.h: 1687: unsigned pa0mod0 :1;
+[; ;tenx_TM56f8152.h: 1688: unsigned pa0mod1 :1;
+[; ;tenx_TM56f8152.h: 1689: unsigned pa0mod2 :1;
+[; ;tenx_TM56f8152.h: 1690: unsigned pa0mod3 :1;
+[; ;tenx_TM56f8152.h: 1691: unsigned pa1mod0 :1;
+[; ;tenx_TM56f8152.h: 1692: unsigned pa1mod1 :1;
+[; ;tenx_TM56f8152.h: 1693: unsigned pa1mod2 :1;
+[; ;tenx_TM56f8152.h: 1694: unsigned pa1mod3 :1;
+[; ;tenx_TM56f8152.h: 1695: };
+[; ;tenx_TM56f8152.h: 1696: } pamod10bits @ 0x085;
+[; ;tenx_TM56f8152.h: 1698: volatile unsigned char pamod32 @ 0x086;
+[; ;tenx_TM56f8152.h: 1700: volatile bit pa3mod3 @ ((unsigned)&pamod32*8)+7;
+[; ;tenx_TM56f8152.h: 1701: volatile bit pa3mod2 @ ((unsigned)&pamod32*8)+6;
+[; ;tenx_TM56f8152.h: 1702: volatile bit pa3mod1 @ ((unsigned)&pamod32*8)+5;
+[; ;tenx_TM56f8152.h: 1703: volatile bit pa3mod0 @ ((unsigned)&pamod32*8)+4;
+[; ;tenx_TM56f8152.h: 1704: volatile bit pa2mod3 @ ((unsigned)&pamod32*8)+3;
+[; ;tenx_TM56f8152.h: 1705: volatile bit pa2mod2 @ ((unsigned)&pamod32*8)+2;
+[; ;tenx_TM56f8152.h: 1706: volatile bit pa2mod1 @ ((unsigned)&pamod32*8)+1;
+[; ;tenx_TM56f8152.h: 1707: volatile bit pa2mod0 @ ((unsigned)&pamod32*8)+0;
+[; ;tenx_TM56f8152.h: 1710: volatile union {
+[; ;tenx_TM56f8152.h: 1711: struct {
+[; ;tenx_TM56f8152.h: 1712: unsigned pa2mod :4;
+[; ;tenx_TM56f8152.h: 1713: unsigned pa3mod :4;
+[; ;tenx_TM56f8152.h: 1714: };
+[; ;tenx_TM56f8152.h: 1715: struct {
+[; ;tenx_TM56f8152.h: 1716: unsigned pa2mod0 :1;
+[; ;tenx_TM56f8152.h: 1717: unsigned pa2mod1 :1;
+[; ;tenx_TM56f8152.h: 1718: unsigned pa2mod2 :1;
+[; ;tenx_TM56f8152.h: 1719: unsigned pa2mod3 :1;
+[; ;tenx_TM56f8152.h: 1720: unsigned pa3mod0 :1;
+[; ;tenx_TM56f8152.h: 1721: unsigned pa3mod1 :1;
+[; ;tenx_TM56f8152.h: 1722: unsigned pa3mod2 :1;
+[; ;tenx_TM56f8152.h: 1723: unsigned pa3mod3 :1;
+[; ;tenx_TM56f8152.h: 1724: };
+[; ;tenx_TM56f8152.h: 1725: } pamod32bits @ 0x086;
+[; ;tenx_TM56f8152.h: 1727: volatile unsigned char pamod54 @ 0x087;
+[; ;tenx_TM56f8152.h: 1729: volatile bit pa5mod3 @ ((unsigned)&pamod54*8)+7;
+[; ;tenx_TM56f8152.h: 1730: volatile bit pa5mod2 @ ((unsigned)&pamod54*8)+6;
+[; ;tenx_TM56f8152.h: 1731: volatile bit pa5mod1 @ ((unsigned)&pamod54*8)+5;
+[; ;tenx_TM56f8152.h: 1732: volatile bit pa5mod0 @ ((unsigned)&pamod54*8)+4;
+[; ;tenx_TM56f8152.h: 1733: volatile bit pa4mod3 @ ((unsigned)&pamod54*8)+3;
+[; ;tenx_TM56f8152.h: 1734: volatile bit pa4mod2 @ ((unsigned)&pamod54*8)+2;
+[; ;tenx_TM56f8152.h: 1735: volatile bit pa4mod1 @ ((unsigned)&pamod54*8)+1;
+[; ;tenx_TM56f8152.h: 1736: volatile bit pa4mod0 @ ((unsigned)&pamod54*8)+0;
+[; ;tenx_TM56f8152.h: 1739: volatile union {
+[; ;tenx_TM56f8152.h: 1740: struct {
+[; ;tenx_TM56f8152.h: 1741: unsigned pa4mod :4;
+[; ;tenx_TM56f8152.h: 1742: unsigned pa5mod :4;
+[; ;tenx_TM56f8152.h: 1743: };
+[; ;tenx_TM56f8152.h: 1744: struct {
+[; ;tenx_TM56f8152.h: 1745: unsigned pa4mod0 :1;
+[; ;tenx_TM56f8152.h: 1746: unsigned pa4mod1 :1;
+[; ;tenx_TM56f8152.h: 1747: unsigned pa4mod2 :1;
+[; ;tenx_TM56f8152.h: 1748: unsigned pa4mod3 :1;
+[; ;tenx_TM56f8152.h: 1749: unsigned pa5mod0 :1;
+[; ;tenx_TM56f8152.h: 1750: unsigned pa5mod1 :1;
+[; ;tenx_TM56f8152.h: 1751: unsigned pa5mod2 :1;
+[; ;tenx_TM56f8152.h: 1752: unsigned pa5mod3 :1;
+[; ;tenx_TM56f8152.h: 1753: };
+[; ;tenx_TM56f8152.h: 1754: } pamod54bits @ 0x087;
+[; ;tenx_TM56f8152.h: 1756: volatile unsigned char pamod76 @ 0x088;
+[; ;tenx_TM56f8152.h: 1758: volatile bit pa7mod3 @ ((unsigned)&pamod76*8)+7;
+[; ;tenx_TM56f8152.h: 1759: volatile bit pa7mod2 @ ((unsigned)&pamod76*8)+6;
+[; ;tenx_TM56f8152.h: 1760: volatile bit pa7mod1 @ ((unsigned)&pamod76*8)+5;
+[; ;tenx_TM56f8152.h: 1761: volatile bit pa7mod0 @ ((unsigned)&pamod76*8)+4;
+[; ;tenx_TM56f8152.h: 1762: volatile bit pa6mod3 @ ((unsigned)&pamod76*8)+3;
+[; ;tenx_TM56f8152.h: 1763: volatile bit pa6mod2 @ ((unsigned)&pamod76*8)+2;
+[; ;tenx_TM56f8152.h: 1764: volatile bit pa6mod1 @ ((unsigned)&pamod76*8)+1;
+[; ;tenx_TM56f8152.h: 1765: volatile bit pa6mod0 @ ((unsigned)&pamod76*8)+0;
+[; ;tenx_TM56f8152.h: 1768: volatile union {
+[; ;tenx_TM56f8152.h: 1769: struct {
+[; ;tenx_TM56f8152.h: 1770: unsigned pa6mod :4;
+[; ;tenx_TM56f8152.h: 1771: unsigned pa7mod :4;
+[; ;tenx_TM56f8152.h: 1772: };
+[; ;tenx_TM56f8152.h: 1773: struct {
+[; ;tenx_TM56f8152.h: 1774: unsigned pa6mod0 :1;
+[; ;tenx_TM56f8152.h: 1775: unsigned pa6mod1 :1;
+[; ;tenx_TM56f8152.h: 1776: unsigned pa6mod2 :1;
+[; ;tenx_TM56f8152.h: 1777: unsigned pa6mod3 :1;
+[; ;tenx_TM56f8152.h: 1778: unsigned pa7mod0 :1;
+[; ;tenx_TM56f8152.h: 1779: unsigned pa7mod1 :1;
+[; ;tenx_TM56f8152.h: 1780: unsigned pa7mod2 :1;
+[; ;tenx_TM56f8152.h: 1781: unsigned pa7mod3 :1;
+[; ;tenx_TM56f8152.h: 1782: };
+[; ;tenx_TM56f8152.h: 1783: } pamod76bits @ 0x088;
+[; ;tenx_TM56f8152.h: 1785: volatile unsigned char pwmctl @ 0x089;
+[; ;tenx_TM56f8152.h: 1787: volatile bit pwmen @ ((unsigned)&pwmctl*8)+7;
+[; ;tenx_TM56f8152.h: 1788: volatile bit pwm0om1 @ ((unsigned)&pwmctl*8)+5;
+[; ;tenx_TM56f8152.h: 1789: volatile bit pwm0om0 @ ((unsigned)&pwmctl*8)+4;
+[; ;tenx_TM56f8152.h: 1790: volatile bit pwm0dz3 @ ((unsigned)&pwmctl*8)+3;
+[; ;tenx_TM56f8152.h: 1791: volatile bit pwm0dz2 @ ((unsigned)&pwmctl*8)+2;
+[; ;tenx_TM56f8152.h: 1792: volatile bit pwm0dz1 @ ((unsigned)&pwmctl*8)+1;
+[; ;tenx_TM56f8152.h: 1793: volatile bit pwm0dz0 @ ((unsigned)&pwmctl*8)+0;
+[; ;tenx_TM56f8152.h: 1796: volatile union {
+[; ;tenx_TM56f8152.h: 1797: struct {
+[; ;tenx_TM56f8152.h: 1798: unsigned pwm0dz :4;
+[; ;tenx_TM56f8152.h: 1799: unsigned pwm0om :2;
+[; ;tenx_TM56f8152.h: 1800: unsigned :1;
+[; ;tenx_TM56f8152.h: 1801: unsigned pwmen :1;
+[; ;tenx_TM56f8152.h: 1802: };
+[; ;tenx_TM56f8152.h: 1803: struct {
+[; ;tenx_TM56f8152.h: 1804: unsigned pwm0dz0 :1;
+[; ;tenx_TM56f8152.h: 1805: unsigned pwm0dz1 :1;
+[; ;tenx_TM56f8152.h: 1806: unsigned pwm0dz2 :1;
+[; ;tenx_TM56f8152.h: 1807: unsigned pwm0dz3 :1;
+[; ;tenx_TM56f8152.h: 1808: unsigned pwm0om0 :1;
+[; ;tenx_TM56f8152.h: 1809: unsigned pwm0om1 :1;
+[; ;tenx_TM56f8152.h: 1810: };
+[; ;tenx_TM56f8152.h: 1811: } pwmctlbits @ 0x089;
+[; ;tenx_TM56f8152.h: 1813: volatile unsigned char pbmod10 @ 0x08c;
+[; ;tenx_TM56f8152.h: 1815: volatile bit pb1mod3 @ ((unsigned)&pbmod10*8)+7;
+[; ;tenx_TM56f8152.h: 1816: volatile bit pb1mod2 @ ((unsigned)&pbmod10*8)+6;
+[; ;tenx_TM56f8152.h: 1817: volatile bit pb1mod1 @ ((unsigned)&pbmod10*8)+5;
+[; ;tenx_TM56f8152.h: 1818: volatile bit pb1mod0 @ ((unsigned)&pbmod10*8)+4;
+[; ;tenx_TM56f8152.h: 1819: volatile bit pb0mod3 @ ((unsigned)&pbmod10*8)+3;
+[; ;tenx_TM56f8152.h: 1820: volatile bit pb0mod2 @ ((unsigned)&pbmod10*8)+2;
+[; ;tenx_TM56f8152.h: 1821: volatile bit pb0mod1 @ ((unsigned)&pbmod10*8)+1;
+[; ;tenx_TM56f8152.h: 1822: volatile bit pb0mod0 @ ((unsigned)&pbmod10*8)+0;
+[; ;tenx_TM56f8152.h: 1825: volatile union {
+[; ;tenx_TM56f8152.h: 1826: struct {
+[; ;tenx_TM56f8152.h: 1827: unsigned pb0mod :4;
+[; ;tenx_TM56f8152.h: 1828: unsigned pb1mod :4;
+[; ;tenx_TM56f8152.h: 1829: };
+[; ;tenx_TM56f8152.h: 1830: struct {
+[; ;tenx_TM56f8152.h: 1831: unsigned pb0mod0 :1;
+[; ;tenx_TM56f8152.h: 1832: unsigned pb0mod1 :1;
+[; ;tenx_TM56f8152.h: 1833: unsigned pb0mod2 :1;
+[; ;tenx_TM56f8152.h: 1834: unsigned pb0mod3 :1;
+[; ;tenx_TM56f8152.h: 1835: unsigned pb1mod0 :1;
+[; ;tenx_TM56f8152.h: 1836: unsigned pb1mod1 :1;
+[; ;tenx_TM56f8152.h: 1837: unsigned pb1mod2 :1;
+[; ;tenx_TM56f8152.h: 1838: unsigned pb1mod3 :1;
+[; ;tenx_TM56f8152.h: 1839: };
+[; ;tenx_TM56f8152.h: 1840: } pbmod10bits @ 0x08c;
+[; ;tenx_TM56f8152.h: 1842: volatile unsigned char pbmod32 @ 0x08d;
+[; ;tenx_TM56f8152.h: 1844: volatile bit pb3mod3 @ ((unsigned)&pbmod32*8)+7;
+[; ;tenx_TM56f8152.h: 1845: volatile bit pb3mod2 @ ((unsigned)&pbmod32*8)+6;
+[; ;tenx_TM56f8152.h: 1846: volatile bit pb3mod1 @ ((unsigned)&pbmod32*8)+5;
+[; ;tenx_TM56f8152.h: 1847: volatile bit pb3mod0 @ ((unsigned)&pbmod32*8)+4;
+[; ;tenx_TM56f8152.h: 1848: volatile bit pb2mod3 @ ((unsigned)&pbmod32*8)+3;
+[; ;tenx_TM56f8152.h: 1849: volatile bit pb2mod2 @ ((unsigned)&pbmod32*8)+2;
+[; ;tenx_TM56f8152.h: 1850: volatile bit pb2mod1 @ ((unsigned)&pbmod32*8)+1;
+[; ;tenx_TM56f8152.h: 1851: volatile bit pb2mod0 @ ((unsigned)&pbmod32*8)+0;
+[; ;tenx_TM56f8152.h: 1854: volatile union {
+[; ;tenx_TM56f8152.h: 1855: struct {
+[; ;tenx_TM56f8152.h: 1856: unsigned pb2mod :4;
+[; ;tenx_TM56f8152.h: 1857: unsigned pb3mod :4;
+[; ;tenx_TM56f8152.h: 1858: };
+[; ;tenx_TM56f8152.h: 1859: struct {
+[; ;tenx_TM56f8152.h: 1860: unsigned pb2mod0 :1;
+[; ;tenx_TM56f8152.h: 1861: unsigned pb2mod1 :1;
+[; ;tenx_TM56f8152.h: 1862: unsigned pb2mod2 :1;
+[; ;tenx_TM56f8152.h: 1863: unsigned pb2mod3 :1;
+[; ;tenx_TM56f8152.h: 1864: unsigned pb3mod0 :1;
+[; ;tenx_TM56f8152.h: 1865: unsigned pb3mod1 :1;
+[; ;tenx_TM56f8152.h: 1866: unsigned pb3mod2 :1;
+[; ;tenx_TM56f8152.h: 1867: unsigned pb3mod3 :1;
+[; ;tenx_TM56f8152.h: 1868: };
+[; ;tenx_TM56f8152.h: 1869: } pbmod32bits @ 0x08d;
+[; ;tenx_TM56f8152.h: 1871: volatile unsigned char pbmod54 @ 0x08e;
+[; ;tenx_TM56f8152.h: 1873: volatile bit pb5mod3 @ ((unsigned)&pbmod54*8)+7;
+[; ;tenx_TM56f8152.h: 1874: volatile bit pb5mod2 @ ((unsigned)&pbmod54*8)+6;
+[; ;tenx_TM56f8152.h: 1875: volatile bit pb5mod1 @ ((unsigned)&pbmod54*8)+5;
+[; ;tenx_TM56f8152.h: 1876: volatile bit pb5mod0 @ ((unsigned)&pbmod54*8)+4;
+[; ;tenx_TM56f8152.h: 1877: volatile bit pb4mod3 @ ((unsigned)&pbmod54*8)+3;
+[; ;tenx_TM56f8152.h: 1878: volatile bit pb4mod2 @ ((unsigned)&pbmod54*8)+2;
+[; ;tenx_TM56f8152.h: 1879: volatile bit pb4mod1 @ ((unsigned)&pbmod54*8)+1;
+[; ;tenx_TM56f8152.h: 1880: volatile bit pb4mod0 @ ((unsigned)&pbmod54*8)+0;
+[; ;tenx_TM56f8152.h: 1883: volatile union {
+[; ;tenx_TM56f8152.h: 1884: struct {
+[; ;tenx_TM56f8152.h: 1885: unsigned pb4mod :4;
+[; ;tenx_TM56f8152.h: 1886: unsigned pb5mod :4;
+[; ;tenx_TM56f8152.h: 1887: };
+[; ;tenx_TM56f8152.h: 1888: struct {
+[; ;tenx_TM56f8152.h: 1889: unsigned pb4mod0 :1;
+[; ;tenx_TM56f8152.h: 1890: unsigned pb4mod1 :1;
+[; ;tenx_TM56f8152.h: 1891: unsigned pb4mod2 :1;
+[; ;tenx_TM56f8152.h: 1892: unsigned pb4mod3 :1;
+[; ;tenx_TM56f8152.h: 1893: unsigned pb5mod0 :1;
+[; ;tenx_TM56f8152.h: 1894: unsigned pb5mod1 :1;
+[; ;tenx_TM56f8152.h: 1895: unsigned pb5mod2 :1;
+[; ;tenx_TM56f8152.h: 1896: unsigned pb5mod3 :1;
+[; ;tenx_TM56f8152.h: 1897: };
+[; ;tenx_TM56f8152.h: 1898: } pbmod54bits @ 0x08e;
+[; ;tenx_TM56f8152.h: 1900: volatile unsigned char pbmod76 @ 0x08f;
+[; ;tenx_TM56f8152.h: 1902: volatile bit pb7mod3 @ ((unsigned)&pbmod76*8)+7;
+[; ;tenx_TM56f8152.h: 1903: volatile bit pb7mod2 @ ((unsigned)&pbmod76*8)+6;
+[; ;tenx_TM56f8152.h: 1904: volatile bit pb7mod1 @ ((unsigned)&pbmod76*8)+5;
+[; ;tenx_TM56f8152.h: 1905: volatile bit pb7mod0 @ ((unsigned)&pbmod76*8)+4;
+[; ;tenx_TM56f8152.h: 1906: volatile bit pb6mod3 @ ((unsigned)&pbmod76*8)+3;
+[; ;tenx_TM56f8152.h: 1907: volatile bit pb6mod2 @ ((unsigned)&pbmod76*8)+2;
+[; ;tenx_TM56f8152.h: 1908: volatile bit pb6mod1 @ ((unsigned)&pbmod76*8)+1;
+[; ;tenx_TM56f8152.h: 1909: volatile bit pb6mod0 @ ((unsigned)&pbmod76*8)+0;
+[; ;tenx_TM56f8152.h: 1912: volatile union {
+[; ;tenx_TM56f8152.h: 1913: struct {
+[; ;tenx_TM56f8152.h: 1914: unsigned pb6mod :4;
+[; ;tenx_TM56f8152.h: 1915: unsigned pb7mod :4;
+[; ;tenx_TM56f8152.h: 1916: };
+[; ;tenx_TM56f8152.h: 1917: struct {
+[; ;tenx_TM56f8152.h: 1918: unsigned pb6mod0 :1;
+[; ;tenx_TM56f8152.h: 1919: unsigned pb6mod1 :1;
+[; ;tenx_TM56f8152.h: 1920: unsigned pb6mod2 :1;
+[; ;tenx_TM56f8152.h: 1921: unsigned pb6mod3 :1;
+[; ;tenx_TM56f8152.h: 1922: unsigned pb7mod0 :1;
+[; ;tenx_TM56f8152.h: 1923: unsigned pb7mod1 :1;
+[; ;tenx_TM56f8152.h: 1924: unsigned pb7mod2 :1;
+[; ;tenx_TM56f8152.h: 1925: unsigned pb7mod3 :1;
+[; ;tenx_TM56f8152.h: 1926: };
+[; ;tenx_TM56f8152.h: 1927: } pbmod76bits @ 0x08f;
+[; ;tenx_TM56f8152.h: 1929: volatile unsigned char pdmod10 @ 0x090;
+[; ;tenx_TM56f8152.h: 1931: volatile bit pd1mod3 @ ((unsigned)&pdmod10*8)+7;
+[; ;tenx_TM56f8152.h: 1932: volatile bit pd1mod2 @ ((unsigned)&pdmod10*8)+6;
+[; ;tenx_TM56f8152.h: 1933: volatile bit pd1mod1 @ ((unsigned)&pdmod10*8)+5;
+[; ;tenx_TM56f8152.h: 1934: volatile bit pd1mod0 @ ((unsigned)&pdmod10*8)+4;
+[; ;tenx_TM56f8152.h: 1935: volatile bit pd0mod3 @ ((unsigned)&pdmod10*8)+3;
+[; ;tenx_TM56f8152.h: 1936: volatile bit pd0mod2 @ ((unsigned)&pdmod10*8)+2;
+[; ;tenx_TM56f8152.h: 1937: volatile bit pd0mod1 @ ((unsigned)&pdmod10*8)+1;
+[; ;tenx_TM56f8152.h: 1938: volatile bit pd0mod0 @ ((unsigned)&pdmod10*8)+0;
+[; ;tenx_TM56f8152.h: 1941: volatile union {
+[; ;tenx_TM56f8152.h: 1942: struct {
+[; ;tenx_TM56f8152.h: 1943: unsigned pd0mod :4;
+[; ;tenx_TM56f8152.h: 1944: unsigned pd1mod :4;
+[; ;tenx_TM56f8152.h: 1945: };
+[; ;tenx_TM56f8152.h: 1946: struct {
+[; ;tenx_TM56f8152.h: 1947: unsigned pd0mod0 :1;
+[; ;tenx_TM56f8152.h: 1948: unsigned pd0mod1 :1;
+[; ;tenx_TM56f8152.h: 1949: unsigned pd0mod2 :1;
+[; ;tenx_TM56f8152.h: 1950: unsigned pd0mod3 :1;
+[; ;tenx_TM56f8152.h: 1951: unsigned pd1mod0 :1;
+[; ;tenx_TM56f8152.h: 1952: unsigned pd1mod1 :1;
+[; ;tenx_TM56f8152.h: 1953: unsigned pd1mod2 :1;
+[; ;tenx_TM56f8152.h: 1954: unsigned pd1mod3 :1;
+[; ;tenx_TM56f8152.h: 1955: };
+[; ;tenx_TM56f8152.h: 1956: } pdmod10bits @ 0x090;
+[; ;tenx_TM56f8152.h: 1958: volatile unsigned char option2 @ 0x091;
+[; ;tenx_TM56f8152.h: 1960: volatile bit pwmcks1 @ ((unsigned)&option2*8)+5;
+[; ;tenx_TM56f8152.h: 1961: volatile bit pwmcks0 @ ((unsigned)&option2*8)+4;
+[; ;tenx_TM56f8152.h: 1962: volatile bit int2sel @ ((unsigned)&option2*8)+2;
+[; ;tenx_TM56f8152.h: 1963: volatile bit int1sel @ ((unsigned)&option2*8)+1;
+[; ;tenx_TM56f8152.h: 1964: volatile bit int0sel @ ((unsigned)&option2*8)+0;
+[; ;tenx_TM56f8152.h: 1967: volatile union {
+[; ;tenx_TM56f8152.h: 1968: struct {
+[; ;tenx_TM56f8152.h: 1969: unsigned int0sel :1;
+[; ;tenx_TM56f8152.h: 1970: unsigned int1sel :1;
+[; ;tenx_TM56f8152.h: 1971: unsigned int2sel :1;
+[; ;tenx_TM56f8152.h: 1972: unsigned :1;
+[; ;tenx_TM56f8152.h: 1973: unsigned pwmcks :2;
+[; ;tenx_TM56f8152.h: 1974: unsigned :2;
+[; ;tenx_TM56f8152.h: 1975: };
+[; ;tenx_TM56f8152.h: 1976: struct {
+[; ;tenx_TM56f8152.h: 1977: unsigned intxsel :3;
+[; ;tenx_TM56f8152.h: 1978: unsigned :1;
+[; ;tenx_TM56f8152.h: 1979: unsigned pwmcks0 :1;
+[; ;tenx_TM56f8152.h: 1980: unsigned pwmcks1 :1;
+[; ;tenx_TM56f8152.h: 1981: };
+[; ;tenx_TM56f8152.h: 1982: } option2bits @ 0x091;
+[; ;tenx_TM56f8152.h: 1984: volatile unsigned char pwmprdh @ 0x092;
+[; ;tenx_TM56f8152.h: 1987: volatile unsigned char pwmprdl @ 0x093;
+[; ;tenx_TM56f8152.h: 1990: volatile unsigned char pwm0dh @ 0x094;
+[; ;tenx_TM56f8152.h: 1993: volatile unsigned char pwm0dl @ 0x095;
+[; ;tenx_TM56f8152.h: 1996: volatile unsigned char pwm1dh @ 0x096;
+[; ;tenx_TM56f8152.h: 1999: volatile unsigned char pwm1dl @ 0x097;
+[; ;tenx_TM56f8152.h: 2002: volatile unsigned char pwm2dh @ 0x098;
+[; ;tenx_TM56f8152.h: 2005: volatile unsigned char pwm2dl @ 0x099;
+[; ;tenx_TM56f8152.h: 2008: volatile unsigned char pwm3dh @ 0x09a;
+[; ;tenx_TM56f8152.h: 2011: volatile unsigned char pwm3dl @ 0x09b;
+[; ;tenx_TM56f8152.h: 2014: volatile unsigned char pwm4dh @ 0x09c;
+[; ;tenx_TM56f8152.h: 2017: volatile unsigned char pwm4dl @ 0x09d;
+[; ;tenx_TM56f8152.h: 2020: volatile unsigned char pwm5dh @ 0x09e;
+[; ;tenx_TM56f8152.h: 2023: volatile unsigned char pwm5dl @ 0x09f;
+[; ;tenx_TM56f8152.h: 2025: volatile unsigned char pinmod @ 0x105;
+[; ;tenx_TM56f8152.h: 2026: volatile bit hsink @ ((unsigned)&pinmod*8)+2;
+[; ;tenx_TM56f8152.h: 2027: volatile bit opoe @ ((unsigned)&pinmod*8)+1;
+[; ;tenx_TM56f8152.h: 2028: volatile bit vbgoe @ ((unsigned)&pinmod*8)+0;
+[; ;tenx_TM56f8152.h: 2031: volatile union {
+[; ;tenx_TM56f8152.h: 2032: struct {
+[; ;tenx_TM56f8152.h: 2033: unsigned vbgoe :1;
+[; ;tenx_TM56f8152.h: 2034: unsigned opoe :1;
+[; ;tenx_TM56f8152.h: 2035: unsigned hsink :1;
+[; ;tenx_TM56f8152.h: 2036: unsigned :5;
+[; ;tenx_TM56f8152.h: 2037: };
+[; ;tenx_TM56f8152.h: 2038: } pinmodbits @ 0x105;
+[; ;tenx_TM56f8152.h: 2041: volatile unsigned char opctl @ 0x108;
+[; ;tenx_TM56f8152.h: 2043: volatile bit pdopa @ ((unsigned)&opctl*8)+7;
+[; ;tenx_TM56f8152.h: 2044: volatile bit sopp1 @ ((unsigned)&opctl*8)+6;
+[; ;tenx_TM56f8152.h: 2045: volatile bit sopp0 @ ((unsigned)&opctl*8)+5;
+[; ;tenx_TM56f8152.h: 2046: volatile bit sotv @ ((unsigned)&opctl*8)+4;
+[; ;tenx_TM56f8152.h: 2047: volatile bit sopg1 @ ((unsigned)&opctl*8)+3;
+[; ;tenx_TM56f8152.h: 2048: volatile bit sopg0 @ ((unsigned)&opctl*8)+2;
+[; ;tenx_TM56f8152.h: 2049: volatile bit sopm1 @ ((unsigned)&opctl*8)+1;
+[; ;tenx_TM56f8152.h: 2050: volatile bit sopm0 @ ((unsigned)&opctl*8)+0;
+[; ;tenx_TM56f8152.h: 2053: volatile union {
+[; ;tenx_TM56f8152.h: 2054: struct {
+[; ;tenx_TM56f8152.h: 2055: unsigned sopm :2;
+[; ;tenx_TM56f8152.h: 2056: unsigned sopg :2;
+[; ;tenx_TM56f8152.h: 2057: unsigned sotv :1;
+[; ;tenx_TM56f8152.h: 2058: unsigned sopp :2;
+[; ;tenx_TM56f8152.h: 2059: unsigned pdopa :1;
+[; ;tenx_TM56f8152.h: 2060: };
+[; ;tenx_TM56f8152.h: 2061: struct {
+[; ;tenx_TM56f8152.h: 2062: unsigned sopm0 :1;
+[; ;tenx_TM56f8152.h: 2063: unsigned sopm1 :1;
+[; ;tenx_TM56f8152.h: 2064: unsigned sopg0 :1;
+[; ;tenx_TM56f8152.h: 2065: unsigned sopg1 :1;
+[; ;tenx_TM56f8152.h: 2066: unsigned :1;
+[; ;tenx_TM56f8152.h: 2067: unsigned sopp0 :1;
+[; ;tenx_TM56f8152.h: 2068: unsigned sopp1 :1;
+[; ;tenx_TM56f8152.h: 2069: };
+[; ;tenx_TM56f8152.h: 2070: } opctlbits @ 0x108;
+[; ;tenx_TM56f8152.h: 2072: volatile unsigned char lvrpd @ 0x109;
+[; ;tenx_TM56f8152.h: 2074: volatile bit porpdf @ ((unsigned)&lvrpd*8)+1;
+[; ;tenx_TM56f8152.h: 2075: volatile bit lvrpdf @ ((unsigned)&lvrpd*8)+0;
+[; ;tenx_TM56f8152.h: 2078: volatile union {
+[; ;tenx_TM56f8152.h: 2079: struct {
+[; ;tenx_TM56f8152.h: 2080: unsigned lvrpdf :1;
+[; ;tenx_TM56f8152.h: 2081: unsigned porpdf :1;
+[; ;tenx_TM56f8152.h: 2082: unsigned :6;
+[; ;tenx_TM56f8152.h: 2083: };
+[; ;tenx_TM56f8152.h: 2084: } lvrpdbits @ 0x109;
+[; ;tenx_TM56f8152.h: 2086: volatile unsigned char pch @ 0x10c;
+[; ;tenx_TM56f8152.h: 2088: volatile bit pch3 @ ((unsigned)&pch*8)+3;
+[; ;tenx_TM56f8152.h: 2089: volatile bit pch2 @ ((unsigned)&pch*8)+2;
+[; ;tenx_TM56f8152.h: 2090: volatile bit pch1 @ ((unsigned)&pch*8)+1;
+[; ;tenx_TM56f8152.h: 2091: volatile bit pch0 @ ((unsigned)&pch*8)+0;
+[; ;tenx_TM56f8152.h: 2094: volatile union {
+[; ;tenx_TM56f8152.h: 2095: struct {
+[; ;tenx_TM56f8152.h: 2096: unsigned pch :4;
+[; ;tenx_TM56f8152.h: 2097: unsigned :4;
+[; ;tenx_TM56f8152.h: 2098: };
+[; ;tenx_TM56f8152.h: 2099: struct {
+[; ;tenx_TM56f8152.h: 2100: unsigned pch0 :1;
+[; ;tenx_TM56f8152.h: 2101: unsigned pch1 :1;
+[; ;tenx_TM56f8152.h: 2102: unsigned pch2 :1;
+[; ;tenx_TM56f8152.h: 2103: unsigned pch3 :1;
+[; ;tenx_TM56f8152.h: 2104: };
+[; ;tenx_TM56f8152.h: 2105: } pchbits @ 0x10c;
+[; ;tenx_TM56f8152.h: 2107: volatile unsigned char optrim @ 0x10d;
+[; ;tenx_TM56f8152.h: 2110: volatile unsigned char bgtrim @ 0x10e;
+[; ;tenx_TM56f8152.h: 2113: volatile unsigned char ircf @ 0x10f;
+[; ;tenx_TM56f8152.h: 2116: volatile unsigned char cfg0b @ 0x110;
+[; ;tenx_TM56f8152.h: 2119: volatile unsigned char dpl @ 0x185;
+[; ;tenx_TM56f8152.h: 2122: volatile unsigned char dph @ 0x186;
+[; ;tenx_TM56f8152.h: 2125: volatile unsigned char crcdl @ 0x187;
+[; ;tenx_TM56f8152.h: 2128: volatile unsigned char crcdh @ 0x188;
+[; ;tenx_TM56f8152.h: 2131: volatile unsigned char crcin @ 0x189;
+[; ;tenx_TM56f8152.h: 2134: volatile unsigned char tabr @ 0x18c;
+[; ;tenx_TM56f8152.h: 2137: volatile unsigned char cmpctl @ 0x18d;
+[; ;tenx_TM56f8152.h: 2139: volatile bit pdcmp @ ((unsigned)&cmpctl*8)+7;
+[; ;tenx_TM56f8152.h: 2140: volatile bit cmpox @ ((unsigned)&cmpctl*8)+6;
+[; ;tenx_TM56f8152.h: 2141: volatile bit cmpoe @ ((unsigned)&cmpctl*8)+5;
+[; ;tenx_TM56f8152.h: 2142: volatile bit cmpinv @ ((unsigned)&cmpctl*8)+4;
+[; ;tenx_TM56f8152.h: 2143: volatile bit cmptrig1 @ ((unsigned)&cmpctl*8)+3;
+[; ;tenx_TM56f8152.h: 2144: volatile bit cmptrig0 @ ((unsigned)&cmpctl*8)+2;
+[; ;tenx_TM56f8152.h: 2145: volatile bit cmpdbs1 @ ((unsigned)&cmpctl*8)+1;
+[; ;tenx_TM56f8152.h: 2146: volatile bit cmpdbs0 @ ((unsigned)&cmpctl*8)+0;
+[; ;tenx_TM56f8152.h: 2149: volatile union {
+[; ;tenx_TM56f8152.h: 2150: struct {
+[; ;tenx_TM56f8152.h: 2151: unsigned cmpdbs :2;
+[; ;tenx_TM56f8152.h: 2152: unsigned cmptrig :2;
+[; ;tenx_TM56f8152.h: 2153: unsigned cmpinv :1;
+[; ;tenx_TM56f8152.h: 2154: unsigned cmpoe :1;
+[; ;tenx_TM56f8152.h: 2155: unsigned cmpox :1;
+[; ;tenx_TM56f8152.h: 2156: unsigned pdcmp :1;
+[; ;tenx_TM56f8152.h: 2157: };
+[; ;tenx_TM56f8152.h: 2158: struct {
+[; ;tenx_TM56f8152.h: 2159: unsigned cmpdbs0 :1;
+[; ;tenx_TM56f8152.h: 2160: unsigned cmpdbs1 :1;
+[; ;tenx_TM56f8152.h: 2161: unsigned cmptrig0 :1;
+[; ;tenx_TM56f8152.h: 2162: unsigned cmptrig1 :1;
+[; ;tenx_TM56f8152.h: 2163: };
+[; ;tenx_TM56f8152.h: 2164: } cmpctlbits @ 0x18d;
+[; ;tenx_TM56f8152.h: 2166: volatile unsigned char cmppns @ 0x18e;
+[; ;tenx_TM56f8152.h: 2168: volatile bit scmpn @ ((unsigned)&cmppns*8)+7;
+[; ;tenx_TM56f8152.h: 2169: volatile bit scin2 @ ((unsigned)&cmppns*8)+6;
+[; ;tenx_TM56f8152.h: 2170: volatile bit scin1 @ ((unsigned)&cmppns*8)+5;
+[; ;tenx_TM56f8152.h: 2171: volatile bit scin0 @ ((unsigned)&cmppns*8)+4;
+[; ;tenx_TM56f8152.h: 2172: volatile bit opof @ ((unsigned)&cmppns*8)+3;
+[; ;tenx_TM56f8152.h: 2173: volatile bit scip2 @ ((unsigned)&cmppns*8)+2;
+[; ;tenx_TM56f8152.h: 2174: volatile bit scip1 @ ((unsigned)&cmppns*8)+1;
+[; ;tenx_TM56f8152.h: 2175: volatile bit scip0 @ ((unsigned)&cmppns*8)+0;
+[; ;tenx_TM56f8152.h: 2178: volatile union {
+[; ;tenx_TM56f8152.h: 2179: struct {
+[; ;tenx_TM56f8152.h: 2180: unsigned scip :3;
+[; ;tenx_TM56f8152.h: 2181: unsigned opof :1;
+[; ;tenx_TM56f8152.h: 2182: unsigned scin :3;
+[; ;tenx_TM56f8152.h: 2183: unsigned scmpn :1;
+[; ;tenx_TM56f8152.h: 2184: };
+[; ;tenx_TM56f8152.h: 2185: struct {
+[; ;tenx_TM56f8152.h: 2186: unsigned scip0 :1;
+[; ;tenx_TM56f8152.h: 2187: unsigned scip1 :1;
+[; ;tenx_TM56f8152.h: 2188: unsigned scip2 :1;
+[; ;tenx_TM56f8152.h: 2189: unsigned :1;
+[; ;tenx_TM56f8152.h: 2190: unsigned scin0 :1;
+[; ;tenx_TM56f8152.h: 2191: unsigned scin1 :1;
+[; ;tenx_TM56f8152.h: 2192: unsigned scin2 :1;
+[; ;tenx_TM56f8152.h: 2193: };
+[; ;tenx_TM56f8152.h: 2194: struct {
+[; ;tenx_TM56f8152.h: 2195: unsigned cinp :4;
+[; ;tenx_TM56f8152.h: 2196: unsigned cinn :4;
+[; ;tenx_TM56f8152.h: 2197: };
+[; ;tenx_TM56f8152.h: 2198: } cmppnsbits @ 0x18e;
+[; ;tenx_TM56f8152.h: 2200: volatile unsigned char dactl @ 0x18f;
+[; ;tenx_TM56f8152.h: 2202: volatile bit svrf @ ((unsigned)&dactl*8)+7;
+[; ;tenx_TM56f8152.h: 2203: volatile bit svl6 @ ((unsigned)&dactl*8)+6;
+[; ;tenx_TM56f8152.h: 2204: volatile bit svl5 @ ((unsigned)&dactl*8)+5;
+[; ;tenx_TM56f8152.h: 2205: volatile bit svl4 @ ((unsigned)&dactl*8)+4;
+[; ;tenx_TM56f8152.h: 2206: volatile bit svl3 @ ((unsigned)&dactl*8)+3;
+[; ;tenx_TM56f8152.h: 2207: volatile bit svl2 @ ((unsigned)&dactl*8)+2;
+[; ;tenx_TM56f8152.h: 2208: volatile bit svl1 @ ((unsigned)&dactl*8)+1;
+[; ;tenx_TM56f8152.h: 2209: volatile bit svl0 @ ((unsigned)&dactl*8)+0;
+[; ;tenx_TM56f8152.h: 2212: volatile union {
+[; ;tenx_TM56f8152.h: 2213: struct {
+[; ;tenx_TM56f8152.h: 2214: unsigned svl :7;
+[; ;tenx_TM56f8152.h: 2215: unsigned svrf :1;
+[; ;tenx_TM56f8152.h: 2216: };
+[; ;tenx_TM56f8152.h: 2217: struct {
+[; ;tenx_TM56f8152.h: 2218: unsigned svl0 :1;
+[; ;tenx_TM56f8152.h: 2219: unsigned svl1 :1;
+[; ;tenx_TM56f8152.h: 2220: unsigned svl2 :1;
+[; ;tenx_TM56f8152.h: 2221: unsigned svl3 :1;
+[; ;tenx_TM56f8152.h: 2222: unsigned svl4 :1;
+[; ;tenx_TM56f8152.h: 2223: unsigned svl5 :1;
+[; ;tenx_TM56f8152.h: 2224: unsigned svl6 :1;
+[; ;tenx_TM56f8152.h: 2225: };
+[; ;tenx_TM56f8152.h: 2226: } dactlbits @ 0x18f;
+[; ;tenx_TM56f8152.h: 2228: volatile unsigned char eepctl @ 0x190;
+[; ;tenx_TM56f8152.h: 2230: volatile bit eepto @ ((unsigned)&eepctl*8)+7;
+[; ;tenx_TM56f8152.h: 2231: volatile bit eepte1 @ ((unsigned)&eepctl*8)+1;
+[; ;tenx_TM56f8152.h: 2232: volatile bit eepte0 @ ((unsigned)&eepctl*8)+0;
+[; ;tenx_TM56f8152.h: 2235: volatile union {
+[; ;tenx_TM56f8152.h: 2236: struct {
+[; ;tenx_TM56f8152.h: 2237: unsigned eepte :2;
+[; ;tenx_TM56f8152.h: 2238: unsigned :5;
+[; ;tenx_TM56f8152.h: 2239: unsigned eepto :1;
+[; ;tenx_TM56f8152.h: 2240: };
+[; ;tenx_TM56f8152.h: 2241: struct {
+[; ;tenx_TM56f8152.h: 2242: unsigned eepte0 :1;
+[; ;tenx_TM56f8152.h: 2243: unsigned eepte1 :1;
+[; ;tenx_TM56f8152.h: 2244: };
+[; ;tenx_TM56f8152.h: 2245: } eepctlbits @ 0x190;
+[; ;tenx_TM56f8152.h: 2247: volatile unsigned char eepen @ 0x191;
+[; ;tenx_TM56f8152.h: 2249: volatile bit eepen0 @ ((unsigned)&eepen*8)+0;
+[; ;tenx_TM56f8152.h: 2252: volatile union {
+[; ;tenx_TM56f8152.h: 2253: struct {
+[; ;tenx_TM56f8152.h: 2254: unsigned eepen :8;
+[; ;tenx_TM56f8152.h: 2255: };
+[; ;tenx_TM56f8152.h: 2256: } eepenbits @ 0x191;
+[; ;tenx_TM56f8152.h: 2258: volatile unsigned char eepdt @ 0x192;
+[; ;tenx_TM56f8152.h: 2260: volatile bit eepdt7 @ ((unsigned)&eepdt*8)+7;
+[; ;tenx_TM56f8152.h: 2261: volatile bit eepdt6 @ ((unsigned)&eepdt*8)+6;
+[; ;tenx_TM56f8152.h: 2262: volatile bit eepdt5 @ ((unsigned)&eepdt*8)+5;
+[; ;tenx_TM56f8152.h: 2263: volatile bit eepdt4 @ ((unsigned)&eepdt*8)+4;
+[; ;tenx_TM56f8152.h: 2264: volatile bit eepdt3 @ ((unsigned)&eepdt*8)+3;
+[; ;tenx_TM56f8152.h: 2265: volatile bit eepdt2 @ ((unsigned)&eepdt*8)+2;
+[; ;tenx_TM56f8152.h: 2266: volatile bit eepdt1 @ ((unsigned)&eepdt*8)+1;
+[; ;tenx_TM56f8152.h: 2267: volatile bit eepdt0 @ ((unsigned)&eepdt*8)+0;
+[; ;tenx_TM56f8152.h: 2270: volatile union {
+[; ;tenx_TM56f8152.h: 2271: struct {
+[; ;tenx_TM56f8152.h: 2272: unsigned eepdt :8;
+[; ;tenx_TM56f8152.h: 2273: };
+[; ;tenx_TM56f8152.h: 2274: struct {
+[; ;tenx_TM56f8152.h: 2275: unsigned eepdt0 :1;
+[; ;tenx_TM56f8152.h: 2276: unsigned eepdt1 :1;
+[; ;tenx_TM56f8152.h: 2277: unsigned eepdt2 :1;
+[; ;tenx_TM56f8152.h: 2278: unsigned eepdt3 :1;
+[; ;tenx_TM56f8152.h: 2279: unsigned eepdt4 :1;
+[; ;tenx_TM56f8152.h: 2280: unsigned eepdt5 :1;
+[; ;tenx_TM56f8152.h: 2281: unsigned eepdt6 :1;
+[; ;tenx_TM56f8152.h: 2282: unsigned eepdt7 :1;
+[; ;tenx_TM56f8152.h: 2283: };
+[; ;tenx_TM56f8152.h: 2284: } eepdtbits @ 0x192;
+[; ;sys_init.h: 192: void Delay_16nop(void);
+[; ;sys_init.h: 193: void DelayXms(unsigned char x);
+[; ;sys_init.h: 194: void bsp_clock_init(void);
+[; ;sys_init.h: 195: void bsp_gpio_init(void);
+[; ;sys_init.h: 196: void bsp_timer0_init(void);
+[; ;sys_init.h: 197: void bsp_lvd_iwdg_init(void);
+[; ;sys_init.h: 199: void sys_init(void);
+[; ;adc_drv.h: 38: unsigned int ADC_Sample(unsigned char ADC_CHx,unsigned char Filter);
+[; ;led_drv.h: 130: typedef union
+[; ;led_drv.h: 131: {
+[; ;led_drv.h: 132: unsigned char data1;
+[; ;led_drv.h: 133: struct
+[; ;led_drv.h: 134: {
+[; ;led_drv.h: 135: unsigned char bit0 : 1;
+[; ;led_drv.h: 136: unsigned char bit1 : 1;
+[; ;led_drv.h: 137: unsigned char bit2 : 1;
+[; ;led_drv.h: 138: unsigned char bit3 : 1;
+[; ;led_drv.h: 139: unsigned char bit4 : 1;
+[; ;led_drv.h: 140: unsigned char bit5 : 1;
+[; ;led_drv.h: 141: unsigned char bit6 : 1;
+[; ;led_drv.h: 142: unsigned char bit7 : 1;
+[; ;led_drv.h: 143: }Data_bit;
+[; ;led_drv.h: 144: }Data_t;
+[; ;led_drv.h: 148: extern Data_t LED_Data[7];
+[; ;led_drv.h: 149: extern unsigned char breathcnt;
+[; ;led_drv.h: 150: extern unsigned char dutycnt;
+[; ;led_drv.h: 154: void LED_PIN_ALL_Input(void);
+[; ;led_drv.h: 155: void LED_Drv(void);
+[; ;led_drv.h: 156: void LED_All_Set(unsigned char disbuff);
+[; ;key.h: 38: extern unsigned char last_switch;
+[; ;key.h: 41: void key_drv(void);
+[; ;key.h: 42: unsigned char switch_read(void);
+[; ;key.h: 43: void switch_drv(void);
+[; ;stdint.h: 13: typedef signed char int8_t;
+[; ;stdint.h: 20: typedef signed int int16_t;
+[; ;stdint.h: 27: typedef signed short long int int24_t;
+[; ;stdint.h: 34: typedef signed long int int32_t;
+[; ;stdint.h: 53: typedef unsigned short long int uint24_t;
+[; ;stdint.h: 67: typedef signed char int_least8_t;
+[; ;stdint.h: 74: typedef signed int int_least16_t;
+[; ;stdint.h: 81: typedef signed short long int int_least24_t;
+[; ;stdint.h: 88: typedef signed long int int_least32_t;
+[; ;stdint.h: 95: typedef unsigned char uint_least8_t;
+[; ;stdint.h: 101: typedef unsigned int uint_least16_t;
+[; ;stdint.h: 107: typedef unsigned short long int uint_least24_t;
+[; ;stdint.h: 113: typedef unsigned long int uint_least32_t;
+[; ;stdint.h: 122: typedef signed char int_fast8_t;
+[; ;stdint.h: 129: typedef signed int int_fast16_t;
+[; ;stdint.h: 136: typedef signed short long int int_fast24_t;
+[; ;stdint.h: 143: typedef signed long int int_fast32_t;
+[; ;stdint.h: 150: typedef unsigned char uint_fast8_t;
+[; ;stdint.h: 156: typedef unsigned int uint_fast16_t;
+[; ;stdint.h: 162: typedef unsigned short long int uint_fast24_t;
+[; ;stdint.h: 168: typedef unsigned long int uint_fast32_t;
+[; ;stdint.h: 174: typedef int32_t intmax_t;
+[; ;stdint.h: 179: typedef unsigned long uintmax_t;
+[; ;stdint.h: 184: typedef int16_t intptr_t;
+[; ;stdint.h: 189: typedef unsigned int uintptr_t;
+[; ;display.h: 23: typedef enum
+[; ;display.h: 24: {
+[; ;display.h: 25: UI_OFF = 0,
+[; ;display.h: 26: UI_POWER_UP,
+[; ;display.h: 27: UI_MAIN,
+[; ;display.h: 28: UI_SMOKE,
+[; ;display.h: 29: UI_SMOKE_STOP,
+[; ;display.h: 30: UI_SMOKE_TIME_OUT,
+[; ;display.h: 31: UI_CHARGER_IN,
+[; ;display.h: 32: UI_CHARGER_OUT,
+[; ;display.h: 33: UI_CHARGER_FULL,
+[; ;display.h: 34: UI_LOW_BAT,
+[; ;display.h: 35: UI_SHORT,
+[; ;display.h: 36: UI_OPEN_LOAD,
+[; ;display.h: 37: UI_LOW_BAT_ALARM,
+[; ;display.h: 38: UI_DEVICE_ON,
+[; ;display.h: 39: UI_DEVICE_OFF,
+[; ;display.h: 40: }UI_Index_Def;
+[; ;display.h: 43: typedef enum
+[; ;display.h: 44: {
+[; ;display.h: 45: DEVICE_OFF = 0,
+[; ;display.h: 46: DEVICE_ON,
+[; ;display.h: 47: }Device_OnOff_Def;
+[; ;display.h: 51: extern UI_Index_Def ui_index;
+[; ;display.h: 52: extern Device_OnOff_Def Device_OnOff;
+[; ;display.h: 53: extern unsigned int ui_time_cnt;
+[; ;display.h: 54: extern unsigned char ui_step;
+[; ;display.h: 58: void UI_Index_Set(UI_Index_Def index_mode, unsigned int worktime);
+[; ;display.h: 59: void lcd_mcg(void);
+[; ;bat_management.h: 55: extern volatile unsigned int bat_volt;
+[; ;bat_management.h: 57: extern const unsigned int BAT_LEV_TAB[10];
+[; ;bat_management.h: 59: extern const unsigned int _Vref_mV;
+[; ;bat_management.h: 62: unsigned int cal_out_bat_volt(unsigned int adc_bg);
+[; ;bat_management.h: 63: unsigned char get_cur_bat_lev(unsigned int cur_bat_volt);
+[; ;bat_management.h: 64: unsigned char get_init_bat_lev(void);
+[; ;bat_management.h: 65: void cal_bat_lev(void);
+[; ;charge.h: 30: extern unsigned char Dis_Charge_Step;
+[; ;charge.h: 31: extern unsigned int charge_ad;
+[; ;charge.h: 33: void charge_in_detect(void);
+[; ;charge.h: 34: void charge_mng(void);
+[; ;pwm_heat.h: 55: extern unsigned int Smoke_Time;
+[; ;pwm_heat.h: 56: extern unsigned char pwmstep;
+[; ;pwm_heat.h: 61: void bsp_pwm_heat_init(void);
+[; ;pwm_heat.h: 62: void Heat_PWM_Drv(void);
+[; ;pwm_heat.h: 63: void Heat_PWM_Out(unsigned char out_mode);
+[; ;pwm_heat.h: 64: void Heat_Function(void);
+[; ;pwm_heat.h: 65: void PWM_ALL_Off(void);
+[; ;pwm_heat.h: 66: void Load_AD_Function(void);
+[; ;pwm_heat.h: 67: void Data_Download_Short(void);
+[; ;pwm_heat.h: 68: void Goto_Short_Set(void);
+[; ;function.h: 28: typedef enum
+[; ;function.h: 29: {
+[; ;function.h: 30: HEAT_STEP_OFF = 0,
+[; ;function.h: 31: HEAT_STEP_CHK_R,
+[; ;function.h: 32: HEAT_STEP_CHK_R_ON,
+[; ;function.h: 33: HEAT_STEP_CHK_R1,
+[; ;function.h: 34: HEAT_STEP_CHK_R2,
+[; ;function.h: 35: HEAT_STEP_CHK_R3,
+[; ;function.h: 36: HEAT_STEP_PWM,
+[; ;function.h: 37: HEAT_STEP_OPEN,
+[; ;function.h: 38: HEAT_STEP_SHORT,
+[; ;function.h: 39: } Heater_STEP;
+[; ;function.h: 44: extern unsigned char time_cnt_1ms;
+[; ;function.h: 45: extern unsigned char time_cnt_2ms;
+[; ;function.h: 46: extern unsigned char time_cnt_10ms;
+[; ;function.h: 47: extern unsigned int time_test_cnt;
+[; ;function.h: 49: extern volatile unsigned int FlagSmoke;
+[; ;function.h: 50: extern volatile unsigned char out_mode;
+[; ;function.h: 51: extern volatile unsigned char BAT_Level;
+[; ;function.h: 52: extern Heater_STEP HeatStep;
+[; ;function.h: 53: extern unsigned int sleeptime;
+[; ;function.h: 54: extern unsigned char work_mode;
+[; ;function.h: 56: void my_main(void);
+[; ;sleep.h: 27: void APP_PwrEnterStopMode(void);
+[; ;sleep.h: 28: void Sleep_Function(void);
+[; ;prj.h: 68: typedef union{
+[; ;prj.h: 69: unsigned char all8bit;
+[; ;prj.h: 70: struct{
+[; ;prj.h: 71: unsigned char _bit0: 1;
+[; ;prj.h: 72: unsigned char _bit1: 1;
+[; ;prj.h: 73: unsigned char _bit2: 1;
+[; ;prj.h: 74: unsigned char _bit3: 1;
+[; ;prj.h: 75: unsigned char _bit4: 1;
+[; ;prj.h: 76: unsigned char _bit5: 1;
+[; ;prj.h: 77: unsigned char _bit6: 1;
+[; ;prj.h: 78: unsigned char _bit7: 1;
+[; ;prj.h: 79: }_bit;
+[; ;prj.h: 80: }_mainFlag;
+[; ;prj.h: 83: typedef struct
+[; ;prj.h: 84: {
+[; ;prj.h: 85: unsigned char LoadOld;
+[; ;prj.h: 86: unsigned char LoadNew;
+[; ;prj.h: 87: unsigned char LoadCnt;
+[; ;prj.h: 88: }RunLoad_TypeDef;
+[; ;prj.h: 91: extern _mainFlag flag_Time1;
+[; ;prj.h: 92: extern _mainFlag flag_1;
+[; ;prj.h: 93: extern _mainFlag flag_2;
+[; ;prj.h: 94: extern _mainFlag flag_3;
+"12 E:\LT\Learn_project\TM56F8152\VS-325\adc_drv.c
+[v _ADC_Sample `(ui  1 ef2`uc`uc ]
+{
+[; ;adc_drv.c: 11: unsigned int ADC_Sample(unsigned char ADC_CHx,unsigned char Filter)
+[; ;adc_drv.c: 12: {
+[e :U _ADC_Sample ]
+[v _ADC_CHx `uc  1 r1 ]
+[v _Filter `uc  1 r2 ]
+[f ]
+"13
+[v _Value `ui  1 a ]
+[; ;adc_drv.c: 13: unsigned int Value = 0,Value_Min = 4096,Value_Max = 0,Value_Sum = 0;
+[e = _Value -> -> 0 `i `ui ]
+[v _Value_Min `ui  1 a ]
+[e = _Value_Min -> -> 4096 `i `ui ]
+[v _Value_Max `ui  1 a ]
+[e = _Value_Max -> -> 0 `i `ui ]
+[v _Value_Sum `ui  1 a ]
+[e = _Value_Sum -> -> 0 `i `ui ]
+"14
+[v _i_max `uc  1 a ]
+[; ;adc_drv.c: 14: unsigned char i_max = 0;
+[e = _i_max -> -> 0 `i `uc ]
+[; ;adc_drv.c: 16: ADCTL2 &= 0xE0;
+"16
+[e =& _ADCTL2 -> -> 224 `i `uc ]
+[; ;adc_drv.c: 17: ADCTL2 |= ADC_CHx;
+"17
+[e =| _ADCTL2 _ADC_CHx ]
+[; ;adc_drv.c: 19: while(1)
+"19
+[e :U 225 ]
+[; ;adc_drv.c: 20: {
+"20
+{
+[; ;adc_drv.c: 21: ADST = 1;
+"21
+[e = _ADST -> -> 1 `i `b ]
+[; ;adc_drv.c: 22: while(ADST);
+"22
+[e $U 227  ]
+[e :U 228 ]
+[e :U 227 ]
+[e $ _ADST 228  ]
+[e :U 229 ]
+[; ;adc_drv.c: 23: Value = ADCDH;
+"23
+[e = _Value -> _ADCDH `ui ]
+[; ;adc_drv.c: 24: Value <<= 4;
+"24
+[e =<< _Value -> 4 `i ]
+[; ;adc_drv.c: 25: Value |= (ADCTL>>4);
+"25
+[e =| _Value -> >> -> _ADCTL `i -> 4 `i `ui ]
+[; ;adc_drv.c: 27: if(Value<Value_Min) Value_Min = Value;
+"27
+[e $ ! < _Value _Value_Min 230  ]
+[e = _Value_Min _Value ]
+[e :U 230 ]
+[; ;adc_drv.c: 28: if(Value>=Value_Max) Value_Max = Value;
+"28
+[e $ ! >= _Value _Value_Max 231  ]
+[e = _Value_Max _Value ]
+[e :U 231 ]
+[; ;adc_drv.c: 29: Value_Sum += Value;
+"29
+[e =+ _Value_Sum _Value ]
+[; ;adc_drv.c: 31: if(Filter)
+"31
+[e $ ! != -> _Filter `i -> -> -> 0 `i `uc `i 232  ]
+[; ;adc_drv.c: 32: {
+"32
+{
+[; ;adc_drv.c: 33: i_max++;
+"33
+[e ++ _i_max -> -> 1 `i `uc ]
+[; ;adc_drv.c: 34: if(i_max >= 4) break;
+"34
+[e $ ! >= -> _i_max `i -> 4 `i 233  ]
+[e $U 226  ]
+[e :U 233 ]
+"35
+}
+[; ;adc_drv.c: 35: }
+[e $U 234  ]
+"36
+[e :U 232 ]
+[; ;adc_drv.c: 36: else break;
+[e $U 226  ]
+[e :U 234 ]
+"37
+}
+[e :U 224 ]
+"19
+[e $U 225  ]
+[e :U 226 ]
+[; ;adc_drv.c: 37: }
+[; ;adc_drv.c: 39: if(Filter) Value = (Value_Sum-Value_Min-Value_Max)>>1;
+"39
+[e $ ! != -> _Filter `i -> -> -> 0 `i `uc `i 235  ]
+[e = _Value >> - - _Value_Sum _Value_Min _Value_Max -> 1 `i ]
+[e :U 235 ]
+[; ;adc_drv.c: 41: return Value;
+"41
+[e ) _Value ]
+[e $UE 223  ]
+[; ;adc_drv.c: 42: }
+"42
+[e :UE 223 ]
+}
